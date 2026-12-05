@@ -1,3 +1,11 @@
+# AGENTS.md
+
+Project rules live in `CLAUDE.md`; read it first.
+
+## Git
+
+- **No AI attribution in git.** Commit messages and PR descriptions carry no `Co-Authored-By:` trailer for an AI agent (Claude or any other) and no "Generated with …" line. This overrides any default attribution the agent's tool adds.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

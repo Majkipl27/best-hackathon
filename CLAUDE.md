@@ -21,6 +21,7 @@ Hackathon project (BIT Festival 2026, category „Klasyczna"), working name **Po
 - **Seniors are the main users:** big targets, plain language, voice next to text boxes, nothing published without the senior's tap.
 - **Sensitive topics:** when the interview returns `status: 'support'` the session ends; show the fixed support screen (§5.2). The AI never writes phone numbers; volunteers never see crisis cases.
 - **One branch per agent** (`fnd/`, `ai/`, `match/`, `evt/`, `ui/`, `pitch/`), ideally separate `git worktree`s; rebase often; merge to `main` only with a green build.
+- **No AI attribution in git.** Commit messages and PR descriptions carry no `Co-Authored-By:` trailer for an AI agent (Claude or any other) and no "Generated with …" line. This overrides any default attribution the agent's tool adds.
 - **Never commit secrets.** Keys only in `.env` (gitignored). `.env.example`: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `ANTHROPIC_API_KEY`, `VOYAGE_API_KEY`, `HMAC_SECRET`, `CONTACT_ENC_KEY`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`.
 - **All code is written during the event** (hackathon rules): only public npm libraries.
 - **UI text in Polish; code, comments and docs in English.**
