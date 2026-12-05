@@ -2,14 +2,14 @@ import { describe, expect, it } from "vitest";
 
 import { announcementsFromAnswers, draftFromText, guessAddressForm } from "../heuristics";
 import { detectSeriousTopic } from "../safety";
+import { DEMO_LINES } from "../test-sentences";
 
 /**
  * The live demo runs without an API key (pitch/script.md, demo steps 2–4), so the no-key
  * fallback must turn Halina's exact lines into the cards the pitch talks about.
  */
-const ADDRESS = "Pani Halino.";
-const DAY =
-  "Wnuk jest w Anglii, a ja nie umiem na tym telefonie do niego dzwonić… No i zakupy, woda jest ciężka.";
+const ADDRESS = DEMO_LINES.address;
+const DAY = DEMO_LINES.day;
 
 describe("demo script without a key", () => {
   it("opening answer → address form, no card, no support screen", () => {

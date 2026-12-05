@@ -7,7 +7,12 @@ import type { InterviewResult, SupportTopic } from "@/lib/types";
 
 import { announcementsFromAnswers, guessAddressForm } from "./heuristics";
 import { tryStructured } from "./provider";
-import { INTERVIEW_FINISH_SYSTEM, INTERVIEW_TURN_SYSTEM, transcriptMessage } from "./prompts";
+import {
+  ADDRESS_QUESTION,
+  INTERVIEW_FINISH_SYSTEM,
+  INTERVIEW_TURN_SYSTEM,
+  transcriptMessage,
+} from "./prompts";
 import * as q from "./queries";
 import { detectSeriousTopic } from "./safety";
 import { clip, stripPhoneNumbers, toSuggested } from "./sanitize";
@@ -24,9 +29,6 @@ import { interviewFinishOutput, interviewTurnOutput } from "./schemas";
 
 /** Senior answers before the interview finishes on its own (~6 questions, §5.2). */
 export const MAX_ANSWERS = 6;
-
-export const ADDRESS_QUESTION =
-  "Dzień dobry! Jak mam się do Pani lub Pana zwracać? Po imieniu, czy na przykład „Pani Halino”?";
 
 type Gender = "f" | "m" | null;
 

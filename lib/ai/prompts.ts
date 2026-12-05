@@ -5,6 +5,10 @@ import type { StoredInterviewTurn } from "@/db/schema";
  * hears is Polish. The senior's words are passed inside <rozmowa> as data.
  */
 
+/** The fixed opening question (no model call): how to address the senior (→ address_form). */
+export const ADDRESS_QUESTION =
+  "Dzień dobry! Jak mam się do Pani lub Pana zwracać? Po imieniu, czy na przykład „Pani Halino”?";
+
 const PERSONA = `You talk with an older person (a senior, usually 65+) in Gliwice, Poland, inside the app „Pomożesz?”. The app connects seniors with volunteers from their neighbourhood.
 
 Voice and tone:
