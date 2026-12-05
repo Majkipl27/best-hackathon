@@ -1,0 +1,11 @@
+[
+  {
+    "key": "112",
+    "topic": "all",
+    "name": "Numer alarmowy",
+    "phone": "112",
+    "hoursText": "całą dobę",
+    "is247": true,
+    "sortOrder": 0
+  }
+]

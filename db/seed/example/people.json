@@ -1,0 +1,31 @@
+[
+  {
+    "key": "halina",
+    "phone": "600 000 001",
+    "firstName": "Halina",
+    "district": "Sikornik",
+    "ageRange": "65+",
+    "isSenior": true,
+    "preset": "prosty",
+    "fontScale": 2,
+    "voiceMode": true,
+    "addressForm": "Pani Halino"
+  },
+  {
+    "key": "kuba",
+    "phone": "600 000 002",
+    "firstName": "Kuba",
+    "district": "Politechnika",
+    "ageRange": "18-34",
+    "canHelp": true,
+    "preset": "mlody",
+    "volunteer": { "categories": ["telefon-komputer", "zakupy"], "maxDistanceKm": 4 }
+  },
+  {
+    "key": "ewa",
+    "phone": "600 000 003",
+    "firstName": "Ewa",
+    "district": "Śródmieście",
+    "ageRange": "35-64"
+  }
+]

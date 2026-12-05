@@ -1,0 +1,30 @@
+[
+  {
+    "key": "bingo",
+    "org": "biblioteka",
+    "createdBy": "ewa",
+    "title": "Bingo w bibliotece",
+    "placeName": "Biblioteka",
+    "address": "ul. Przykładowa 1",
+    "day": 3,
+    "time": "17:00",
+    "capacity": 20,
+    "category": "spotkanie",
+    "volunteersNeeded": 2,
+    "signups": [
+      { "person": "halina", "needsCompanion": true },
+      { "person": "kuba", "role": "helper" }
+    ]
+  },
+  {
+    "key": "bingo-old",
+    "org": "biblioteka",
+    "title": "Bingo (poprzednie)",
+    "placeName": "Biblioteka",
+    "address": "ul. Przykładowa 1",
+    "day": -7,
+    "time": "17:00",
+    "category": "spotkanie",
+    "signups": [{ "person": "kuba", "role": "helper" }]
+  }
+]

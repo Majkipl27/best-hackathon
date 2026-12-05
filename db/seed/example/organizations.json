@@ -1,0 +1,15 @@
+[
+  {
+    "key": "biblioteka",
+    "name": "Biblioteka Miejska",
+    "kind": "library",
+    "members": [{ "person": "ewa", "role": "admin" }]
+  },
+  {
+    "key": "fundacja",
+    "name": "Fundacja Przykład",
+    "kind": "foundation",
+    "supportTopics": ["samotnosc", "kryzys"],
+    "workingHours": { "mon": ["09:00", "17:00"], "sat": null }
+  }
+]

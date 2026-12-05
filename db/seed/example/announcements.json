@@ -1,0 +1,29 @@
+[
+  {
+    "key": "halina-telefon",
+    "senior": "halina",
+    "category": "telefon-komputer",
+    "title": "Pomoc z telefonem",
+    "whenText": "w tym tygodniu przed południem",
+    "mode": ["in_person", "phone"],
+    "source": "interview"
+  },
+  {
+    "key": "halina-bingo",
+    "senior": "halina",
+    "category": "wydarzenie",
+    "title": "Towarzystwo na bingo",
+    "source": "event_companion",
+    "event": "bingo",
+    "day": 3,
+    "time": "17:00"
+  },
+  {
+    "key": "halina-zakupy",
+    "senior": "halina",
+    "category": "zakupy",
+    "title": "Zakupy",
+    "status": "done",
+    "createdDaysAgo": 10
+  }
+]

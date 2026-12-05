@@ -1,0 +1,19 @@
+[
+  {
+    "key": "kuba-zakupy",
+    "announcement": "halina-zakupy",
+    "helper": "kuba",
+    "status": "done",
+    "day": -8,
+    "time": "10:00",
+    "phoneShared": true,
+    "intro": "Dzień dobry!",
+    "createdDaysAgo": 9,
+    "messages": [{ "from": "kuba", "body": "Będę o 10", "minutesAgo": 12000 }],
+    "confirmations": [
+      { "person": "kuba", "outcome": "ok", "durationMinutes": 60 },
+      { "person": "halina", "outcome": "ok" }
+    ],
+    "thanks": { "message": "Dziękuję bardzo!", "daysAgo": 7 }
+  }
+]
