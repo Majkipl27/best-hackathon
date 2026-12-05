@@ -30,13 +30,13 @@ const NAV = [
   { href: "/", label: "Start" },
   { href: "/ogloszenia", label: "Ogłoszenia" },
   { href: "/wydarzenia", label: "Wydarzenia" },
-  { href: "/wiadomosci", label: "Wiadomości" },
+  { href: "/rozmowy", label: "Rozmowy" },
   { href: "/profil", label: "Profil" },
 ];
 const PROSTY_TILES = [
-  { href: "/porozmawiajmy", label: "Porozmawiajmy" },
+  { href: "/rozmowa", label: "Porozmawiajmy" },
   { href: "/wydarzenia", label: "Wydarzenia" },
-  { href: "/moje-sprawy", label: "Moje sprawy" },
+  { href: "/ogloszenia", label: "Moje sprawy" },
 ];
 
 const focus = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring";

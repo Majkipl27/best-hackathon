@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { sendCode, verifyCode } from "@/lib/api/account";
 import { ApiClientError } from "@/lib/api/client";
@@ -29,6 +29,12 @@ export default function SignInPage() {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const codeRef = useRef<HTMLInputElement>(null);
+
+  // After „Wyślij kod” the phone field is gone: put keyboard and screen reader focus on the code.
+  useEffect(() => {
+    if (step === "code") codeRef.current?.focus();
+  }, [step]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -80,6 +86,7 @@ export default function SignInPage() {
               W wersji pokazowej kod to 000000.
             </p>
             <input
+              ref={codeRef}
               id="code"
               className={field}
               type="text"
