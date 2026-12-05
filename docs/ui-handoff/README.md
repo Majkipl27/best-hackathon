@@ -3,16 +3,18 @@
 You are taking over one part of the **UI** workstream of the hackathon project **„Pomożesz?”**
 (BIT Festival 2026). The earlier UI agent split the remaining UI work into 5 parts. Part 1 is
 still worked on by the original UI agent; **parts 2–5 are for you** (one agent = one part).
+Assigned at 21:38: parts 2–5 go to Tomasz's existing agents (table below), each keeps its own worktree
+and also keeps its own area; dev ports 3102 (p2), 3103 (p3), 3104 (p4), 3105 (p5).
 You have no memory of earlier sessions: everything you need is in this folder, `CLAUDE.md`,
 `PROJECT.md`, `STATUS.md` and the code.
 
 | Part | File | What | Who |
 |---|---|---|---|
 | 1 | — | Profile screen `app/(main)/profil/page.tsx` | original UI agent (don't touch) |
-| 2 | [part-2-copy.md](part-2-copy.md) | M8 plain-language copy pass (`lib/copy/`) | colleague's agent |
-| 3 | [part-3-a11y-automated.md](part-3-a11y-automated.md) | M8 automated accessibility (axe, contrast, targets) + design tokens/base components | colleague's agent |
-| 4 | [part-4-a11y-manual-and-demo.md](part-4-a11y-manual-and-demo.md) | M8 keyboard / screen reader / reflow + states everywhere + demo path run 3× | colleague's agent |
-| 5 | [part-5-requests-and-design-system.md](part-5-requests-and-design-system.md) | Requests to UI in `STATUS.md`, `/design-system` page, shared voice components | colleague's agent |
+| 2 | [part-2-copy.md](part-2-copy.md) | M8 plain-language copy pass (`lib/copy/`) | Tomasz's **AI & voice** agent |
+| 3 | [part-3-a11y-automated.md](part-3-a11y-automated.md) | M8 automated accessibility (axe, contrast, targets) + design tokens/base components | Tomasz's **Foundation** agent |
+| 4 | [part-4-a11y-manual-and-demo.md](part-4-a11y-manual-and-demo.md) | M8 keyboard / screen reader / reflow + states everywhere + demo path run 3× | Tomasz's **Matching** agent |
+| 5 | [part-5-requests-and-design-system.md](part-5-requests-and-design-system.md) | Requests to UI in `STATUS.md`, `/design-system` page, shared voice components | Tomasz's **Events & history** agent |
 
 ## 1. The product in 60 seconds
 
