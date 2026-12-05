@@ -3,6 +3,14 @@
 > Every agent: read this at the start of a session, add a line at the end of every task. Newest lines at the top of each list. Format: `HH:MM — text`.
 > Requests (contract/schema/dependency changes) are addressed to Foundation, who answers under "Notes for others" after applying them.
 
+## Who runs which agent
+| Person | From the start | After C1 |
+|---|---|---|
+| Tomasz | Foundation (`fnd/main`) | AI & voice (`ai/main`), Matching (`match/main`) |
+| Colleague | UI (`ui/main`), Pitch & data (`pitch/main`) | Events & history (`evt/main`) |
+
+Cross-person contact points: contracts in PROJECT.md §21, and Requests below (all go to Foundation = Tomasz).
+
 ## Checkpoints
 - [ ] C1 — contracts frozen, stubs for all routes on `main`, fresh clone runs
 - [ ] C2 — senior publishes an announcement from the interview
