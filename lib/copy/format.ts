@@ -24,11 +24,16 @@ function dayDiff(date: Date, now: Date): number {
   return Math.round((a - b) / 86_400_000);
 }
 
-/** „dziś, 10:00” / „jutro, 15:00” / „czwartek, 11 grudnia, 10:00”. */
-export function formatWhen(iso: string, now: Date = new Date()): string {
+/**
+ * „czwartek, 11 grudnia, 10:00”; with `now` also „dziś, 10:00” / „jutro, 15:00”.
+ * `now` is explicit (pass it from the client after mount): reading the clock
+ * during a prerender breaks the build under Cache Components.
+ */
+export function formatWhen(iso: string, now?: Date): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
   const time = timeFmt.format(d);
+  if (!now) return `${dayFmt.format(d)}, ${time}`;
   const diff = dayDiff(d, now);
   if (diff === 0) return `dziś, ${time}`;
   if (diff === 1) return `jutro, ${time}`;

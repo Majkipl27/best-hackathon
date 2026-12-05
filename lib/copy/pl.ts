@@ -22,7 +22,8 @@ import type {
 import { formatDistance, formatWhen } from "./format";
 
 type Params = Record<string, string | number>;
-const when = (p: Params) => (typeof p.startsAt === "string" ? formatWhen(p.startsAt) : "");
+const when = (p: Params, now?: Date) =>
+  typeof p.startsAt === "string" ? formatWhen(p.startsAt, now) : "";
 const s = (p: Params, key: string, fallback = "") => {
   const v = p[key];
   return v === undefined || v === null || v === "" ? fallback : String(v);
@@ -386,6 +387,7 @@ export const pl = {
    * Notification texts. Params (set by the backend job that notifies):
    * `firstName` = the other person, `title` = announcement/event title,
    * `startsAt` = ISO time (formatted here), `orgName` = organization name.
+   * Pass `now` (client-side, after mount) to get „dziś” / „jutro”.
    */
   notifications: {
     suggestion_new: (p: Params) =>
@@ -401,24 +403,24 @@ export const pl = {
     connection_cancelled: (p: Params) =>
       `Spotkanie „${s(p, "title", "pomoc")}” zostało odwołane. Nic się nie stało.`,
     message_new: (p: Params) => `Nowa wiadomość od: ${s(p, "firstName", "Twojego rozmówcy")}`,
-    meeting_reminder: (p: Params) =>
-      `Przypomnienie: ${when(p) || "wkrótce"} spotkanie z: ${s(p, "firstName", "Twoim rozmówcą")}`,
+    meeting_reminder: (p: Params, now?: Date) =>
+      `Przypomnienie: ${when(p, now) || "wkrótce"} spotkanie z: ${s(p, "firstName", "Twoim rozmówcą")}`,
     confirm_prompt: (p: Params) =>
       `Czy pomoc się odbyła? (${s(p, "firstName", "spotkanie")}) Daj nam znać.`,
     thanks_received: (p: Params) => `${s(p, "firstName", "Ktoś")} dziękuje Ci za pomoc!`,
     thanks_reminder: (p: Params) =>
       `Możesz jeszcze podziękować: ${s(p, "firstName", "pomocnikowi")}`,
-    event_reminder: (p: Params) =>
-      `Przypomnienie: ${s(p, "title", "wydarzenie")}${when(p) ? `, ${when(p)}` : ""}`,
+    event_reminder: (p: Params, now?: Date) =>
+      `Przypomnienie: ${s(p, "title", "wydarzenie")}${when(p, now) ? `, ${when(p, now)}` : ""}`,
     event_waitlist_promoted: (p: Params) =>
       `Zwolniło się miejsce na „${s(p, "title", "wydarzenie")}”. Masz zapis.`,
-    event_invitation: (p: Params) =>
-      `Zaproszenie: ${s(p, "title", "wydarzenie")}${when(p) ? `, ${when(p)}` : ""}`,
+    event_invitation: (p: Params, now?: Date) =>
+      `Zaproszenie: ${s(p, "title", "wydarzenie")}${when(p, now) ? `, ${when(p, now)}` : ""}`,
     support_contact_reminder: (p: Params) =>
       p.orgName
         ? `Pamiętamy o Twojej prośbie. Ktoś z organizacji „${s(p, "orgName")}” zadzwoni wkrótce.`
         : "Pamiętamy o Twojej prośbie. Ktoś z fundacji zadzwoni wkrótce.",
-  } satisfies Record<NotificationKind, (p: Params) => string>,
+  } satisfies Record<NotificationKind, (p: Params, now?: Date) => string>,
 
   designSystem: {
     title: "System projektowy",
