@@ -46,7 +46,7 @@ Everything in containers instead (app on port 3000): `docker compose --profile f
 |---|---|
 | `lib/types.ts`, `lib/contracts/` | API types and zod schemas for every route (PROJECT.md §21); a compile-time check keeps them equal |
 | `lib/http/` | `handle()`, `ok(schema, data)`, `parseBody/parseQuery/parseId`, `ApiError` helpers for route handlers |
-| `lib/auth/` | `requireUser(req)`, `getCurrentUser()`, `requireOrgMember()`, phone normalization, fake OTP verifier |
+| `lib/auth/` | `requireUser(req)`, `getCurrentUser()`, `requireOrgMember()`, phone normalization, fake OTP verifier; Better Auth config in `better-auth.ts` (used only inside lib/auth) |
 | `lib/crypto/` | phone HMAC, AES-256-GCM `encrypt` / `decrypt` |
 | `lib/api/client.ts` | `apiGet` / `apiSend` for the typed clients in `lib/api/<area>.ts` |
 | `lib/notifications/service.ts` | `notify(userId, kind, params)` for every area |
@@ -55,6 +55,6 @@ Everything in containers instead (app on port 3000): `docker compose --profile f
 
 ## Stack
 
-Next.js 16 (App Router, Cache Components on) · TypeScript · Tailwind 4 · shadcn/ui (Radix, Lucide) · PostgreSQL 17 + pgvector in Docker (host port 5433) · Drizzle · phone + OTP auth with own sessions · Anthropic SDK (`@anthropic-ai/sdk`) · zod · SWR · PostHog · Atkinson Hyperlegible Next.
+Next.js 16 (App Router, Cache Components on) · TypeScript · Tailwind 4 · shadcn/ui (Radix, Lucide) · PostgreSQL 17 + pgvector in Docker (host port 5433) · Drizzle · Better Auth (phone number + OTP) · Anthropic SDK (`@anthropic-ai/sdk`) · zod · SWR · PostHog · Atkinson Hyperlegible Next.
 
 Rules for who owns which folder: PROJECT.md §20 and §11.

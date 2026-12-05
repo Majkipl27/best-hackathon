@@ -37,7 +37,7 @@
 6. **Events:** organizations create them; seniors sign up with one tap, can tick „Potrzebuję kogoś do towarzystwa", share with „Podaj dalej", and **propose** new events to organizations.
 
 **MVP scope ✅:** seniors' announcements (AI interview + custom), volunteer responses, events, history; one city (Gliwice); free help only; no points or gamification. mObywatel verification, foundation badges and certificates are **future, pitch only** (no mock in the app).
-**Stack ✅:** Next.js (App Router, TS) + Tailwind + shadcn/ui, PostgreSQL + pgvector in Docker, Drizzle, phone number + OTP only (own small session table, decision #24), official Anthropic SDK (`@anthropic-ai/sdk`) with Claude Sonnet 5.5 / Haiku 5.5, embeddings via `lib/ai/embed.ts`, Web Speech API (speech-to-text + text-to-speech), PostHog (anonymous, no session recording). Runs locally with `docker compose up`; no hosting.
+**Stack ✅:** Next.js (App Router, TS) + Tailwind + shadcn/ui, PostgreSQL + pgvector in Docker, Drizzle, Better Auth (phone number + OTP only, decision #27), official Anthropic SDK (`@anthropic-ai/sdk`) with Claude Sonnet 5.5 / Haiku 5.5, embeddings via `lib/ai/embed.ts`, Web Speech API (speech-to-text + text-to-speech), PostHog (anonymous, no session recording). Runs locally with `docker compose up`; no hosting.
 **Shared contract:** §21 → `lib/types.ts` + `lib/contracts/` (zod) + `db/schema.ts`, owned by Foundation, frozen after M1; changes only through the request process in §22. **Conventions:** §20. **Progress and hand-offs between agents:** `STATUS.md`.
 **Language:** UI in Polish. Code, comments and docs in English.
 
@@ -47,7 +47,7 @@
 
 ## 7. Domain model (PostgreSQL + pgvector, Drizzle)
 
-`profiles` is the user table; a small `sessions` table holds login sessions (decision #24, no Better Auth). Embedding columns use `vector(EMBEDDING_DIM)`; the constant lives in `db/schema.ts` (changing it needs a migration) and all embedding calls in `lib/ai/embed.ts` (1024 for Voyage `voyage-4`, 384 for a local `multilingual-e5-small`). Migration 0 runs `create extension if not exists vector;`.
+Better Auth with the phone-number plugin provides sessions (decision #27): `profiles` is its user table, plus its `sessions`, `accounts`, `verifications` tables. Embedding columns use `vector(EMBEDDING_DIM)`; the constant lives in `db/schema.ts` (changing it needs a migration) and all embedding calls in `lib/ai/embed.ts` (1024 for Voyage `voyage-4`, 384 for a local `multilingual-e5-small`). Migration 0 runs `create extension if not exists vector;`.
 
 ```text
 profiles            id (= auth user id), first_name, avatar_url, district, city,
@@ -56,8 +56,11 @@ profiles            id (= auth user id), first_name, avatar_url, district, city,
                     theme ('light'|'dark'|'contrast'), font_scale smallint, voice_mode bool,
                     address_form text (e.g. 'Pani Halino', 'Halina'),
                     phone_hash text unique (HMAC), phone_enc text (AES-GCM, decrypted only when shared),
-                    phone_verified bool, onboarding_done bool, created_at
-sessions            id (SHA-256 of the cookie token), user_id, expires_at, created_at
+                    phone_verified bool, onboarding_done bool,
+                    email (Better Auth placeholder from phone_hash), email_verified, created_at, updated_at
+sessions            id, token unique, user_id, expires_at, ip_address, user_agent, created_at, updated_at
+accounts            Better Auth shape (unused with phone-only sign-in)
+verifications       id, identifier, value, expires_at, created_at, updated_at
 
 volunteer_settings  user_id, categories int[] (help_categories), availability jsonb,
                     max_distance_km, suggest_frequency ('daily'|'few_weekly'|'urgent_only'),
@@ -131,7 +134,7 @@ All enums are Postgres enums built from the tuples in `lib/contracts/enums.ts`. 
 | UI | Tailwind + shadcn/ui (Radix) | Fast, accessible primitives |
 | DB | PostgreSQL + pgvector in Docker (`pgvector/pgvector:pg17`) | Data and vectors in one place |
 | ORM | Drizzle + drizzle-kit | Native `vector` columns |
-| Auth | **Phone number + OTP only** (fake OTP `000000` behind `PhoneVerifier`), own `sessions` table + httpOnly cookie; phone stored as HMAC (+ AES-GCM copy for sharing) | Simplest sign-up for seniors; no SMS cost in the demo |
+| Auth | Better Auth, **phone number + OTP only** (phone-number plugin, fake OTP `000000` behind `PhoneVerifier`); the plugin only ever sees the phone HMAC (+ AES-GCM copy for sharing) | Simplest sign-up for seniors; no SMS cost in the demo |
 | AI | `@anthropic-ai/sdk` (Sonnet 5.5 / Haiku 5.5); embeddings via `lib/ai/embed.ts`. **All model calls go through `lib/ai/provider.ts`**, so the provider can be swapped (see below) | MVP uses Claude because we had credits |
 | AI in production (pitch) | Swap to a model hosted in the EU or run locally (e.g. an open Polish model such as Bielik or PLLuM, or another EU provider); local speech-to-text (e.g. Whisper) instead of the browser's cloud recognition. Same code path thanks to `lib/ai/provider.ts` | Seniors' conversations stay in the EU / on the city's servers |
 | Voice | Web Speech API: `SpeechRecognition` (`pl-PL`) + `speechSynthesis`; typing fallback | No extra service; works in Chrome/Edge for the demo |
@@ -198,7 +201,7 @@ db/seed-data/, docs/, pitch/   → Pitch & data
 - [x] `[FND]` Next.js + TS + Tailwind + shadcn repo, `.env` in `.gitignore` in the first commit
 - [x] `[FND]` `docker-compose.yml` (`pgvector/pgvector:pg17`, app, worker), `.env.example`
 - [x] `[FND]` Drizzle schema for §7 + migrations (`create extension vector`, unique indexes, HNSW on embeddings)
-- [x] `[FND]` **Phone number + OTP only** (own sessions, decision #24), fake code `000000` behind `PhoneVerifier`, phone stored as HMAC
+- [x] `[FND]` Better Auth **phone number + OTP only** (decision #27), fake code `000000` behind `PhoneVerifier`, phone stored as HMAC
 - [x] `[FND]` `lib/types.ts` + `lib/contracts/` (zod) exactly from PROJECT.md §21, `lib/env.ts` → **contracts frozen** (checkpoint C1)
 - [x] `[FND]` `requireUser` / `requireOrgMember`, response helpers `{ data } | { error }`, `STATUS.md` with a section per agent
 - [x] `[FND]` Seed runner `pnpm db:seed`; README "3 commands"; `worker/jobs.ts` registry with all jobs from §21 pointing to stub functions in `lib/<area>/jobs.ts`
@@ -457,7 +460,7 @@ t2   polish, a11y, demo (all)
 
 | # | Decision |
 |---|---|
-| 1 | Stack: Next.js + Postgres/pgvector in Docker + Drizzle + Better Auth (replaced, see #24) + Anthropic SDK; no hosting, laptop demo |
+| 1 | Stack: Next.js + Postgres/pgvector in Docker + Drizzle + Better Auth + Anthropic SDK; no hosting, laptop demo |
 | 2 | **Seniors only** (v3). Other groups dropped from scope |
 | 3 | **No points system**, no gamification; „Dziękuję" is a message only |
 | 4 | City/OPS funds upkeep; foundations partner to bring volunteers and seniors; the app is the middleman, no coordinator in the MVP loop |
@@ -480,6 +483,7 @@ t2   polish, a11y, demo (all)
 | 21 | Crisis flow details: fixed warm sentence, threshold (only serious situations end the conversation), „To nie o to chodziło", agreed response time + escalation, 24/7 lines first outside working hours, data processing agreement with foundations |
 | 22 | MVP uses Claude (credits); production plan (pitch): EU-hosted or local models + local speech-to-text behind `lib/ai/provider.ts` |
 | 23 | Official `@anthropic-ai/sdk` instead of Vercel AI SDK: new model features (effort, structured outputs, refusal fallbacks) land there first, one fewer layer to debug in 24 h. Provider swap for the pitch stays our own interface in `lib/ai/provider.ts` |
-| 24 | Own phone sessions instead of Better Auth: `profiles` is the user table, `sessions` keeps SHA-256 of a random cookie token. Fewer tables, UUID user ids everywhere, HMAC phone lookup without plugin workarounds (§7 allowed a small custom table) |
-| 25 | Schema additions in M1: `sessions`, `profiles.phone_enc`, `interview_sessions.status`, `events.geo`, `support_resources.sort_order`, `blocks.created_at`; new route `POST /api/auth/logout` |
+| 24 | ~~Own phone sessions instead of Better Auth~~ — replaced by #27 |
+| 25 | Schema additions in M1: `profiles.phone_enc`, `interview_sessions.status`, `events.geo`, `support_resources.sort_order`, `blocks.created_at`; new route `POST /api/auth/logout` |
 | 26 | Seed data format = zod schemas in `db/seed/format.ts`: rows refer to each other by readable keys, dates relative to seeding time; `pnpm db:seed` wipes and reloads (= demo reset) |
+| 27 | **Better Auth stays** (phone-number plugin, OTP only), not our own sessions: a known auth library reads better for the technology criterion and swapping login late in the 24 h would risk the demo. `profiles` is Better Auth's user table (UUID ids, fields mapped); the plugin is given the HMAC of the number as its `phoneNumber`, so the plain number is never stored (only the AES-GCM copy for share-phone); the E.164 number reaches `verifyOTP` → `PhoneVerifier` through AsyncLocalStorage. Better Auth's HTTP handler is not mounted: our `/api/auth/phone/*` routes call `auth.api`. Placeholder e-mail `<phone_hash>@phone.pomozesz.invalid` because Better Auth requires one |

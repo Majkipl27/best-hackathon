@@ -83,7 +83,11 @@ export const supportContactStatusEnum = pgEnum("support_contact_status", SUPPORT
 
 // ---- people & auth ----
 
-/** One row per user; `id` is the user id used everywhere (sessions, announcements, …). */
+/**
+ * One row per user; `id` is the user id used everywhere (sessions, announcements, …).
+ * This is also Better Auth's `user` table (lib/auth/better-auth.ts maps its fields):
+ * name → firstName, image → avatarUrl, phoneNumber → phoneHash, phoneNumberVerified → phoneVerified.
+ */
 export const profiles = pgTable("profiles", {
   id: id(),
   firstName: text().notNull().default(""),
@@ -100,27 +104,75 @@ export const profiles = pgTable("profiles", {
   fontScale: smallint().notNull().default(1),
   voiceMode: boolean().notNull().default(false),
   addressForm: text(),
-  /** HMAC-SHA256 of the E.164 phone number (lib/crypto). One phone = one account. */
+  /**
+   * HMAC-SHA256 of the E.164 phone number (lib/crypto). One phone = one account.
+   * Better Auth's phone plugin stores its "phoneNumber" here: we hand it the HMAC, never the number.
+   */
   phoneHash: text().notNull().unique(),
   /** AES-256-GCM of the E.164 phone number; decrypted only for a connection with phone_shared. */
   phoneEnc: text(),
   phoneVerified: boolean().notNull().default(false),
   onboardingDone: boolean().notNull().default(false),
+  /** Better Auth requires an e-mail; ours is a placeholder derived from phone_hash (no e-mail sign-in). */
+  email: text().notNull().unique(),
+  emailVerified: boolean().notNull().default(false),
   createdAt: createdAt(),
+  updatedAt: ts().notNull().defaultNow(),
 });
 
-/** Login sessions. `id` = SHA-256 of the cookie token, so a DB leak can't be replayed. */
+/** Better Auth sessions (cookie `better-auth.session_token`, signed with BETTER_AUTH_SECRET). */
 export const sessions = pgTable(
   "sessions",
   {
-    id: text().primaryKey(),
+    id: id(),
+    token: text().notNull().unique(),
     userId: uuid()
       .notNull()
       .references(() => profiles.id, { onDelete: "cascade" }),
     expiresAt: ts().notNull(),
+    ipAddress: text(),
+    userAgent: text(),
     createdAt: createdAt(),
+    updatedAt: ts().notNull().defaultNow(),
   },
   (t) => [index().on(t.userId)],
+);
+
+/** Better Auth accounts (unused with phone-only sign-in, required by Better Auth). */
+export const accounts = pgTable(
+  "accounts",
+  {
+    id: id(),
+    accountId: text().notNull(),
+    providerId: text().notNull(),
+    userId: uuid()
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    accessToken: text(),
+    refreshToken: text(),
+    idToken: text(),
+    accessTokenExpiresAt: ts(),
+    refreshTokenExpiresAt: ts(),
+    scope: text(),
+    password: text(),
+    createdAt: createdAt(),
+    updatedAt: ts().notNull().defaultNow(),
+  },
+  (t) => [index().on(t.userId)],
+);
+
+/** Better Auth verification values (OTP bookkeeping). */
+export const verifications = pgTable(
+  "verifications",
+  {
+    id: id(),
+    identifier: text().notNull(),
+    value: text().notNull(),
+    expiresAt: ts().notNull(),
+    createdAt: createdAt(),
+    updatedAt: ts().notNull().defaultNow(),
+  },
+  (t) => [index().on(t.identifier)],
 );
 
 export type Availability = {

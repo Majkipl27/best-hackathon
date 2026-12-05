@@ -14,3 +14,11 @@ export function normalizePhone(input: string): string | null {
   if (digits.startsWith("48")) return /^48\d{9}$/.test(digits) ? `+${digits}` : null;
   return /^\d{8,15}$/.test(digits) ? `+${digits}` : null;
 }
+
+/**
+ * Better Auth needs a unique e-mail per user; we never use e-mail, so it is a placeholder
+ * built from the phone HMAC (`.invalid` is a reserved TLD, nothing can be sent there).
+ */
+export function tempEmail(phoneHash: string): string {
+  return `${phoneHash}@phone.pomozesz.invalid`;
+}

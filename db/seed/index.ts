@@ -8,7 +8,7 @@ import { PgTable } from "drizzle-orm/pg-core";
 import type { z } from "zod";
 
 import { districtCenter, fuzzPoint } from "../../lib/account/districts";
-import { normalizePhone } from "../../lib/auth/phone";
+import { normalizePhone, tempEmail } from "../../lib/auth/phone";
 import { encrypt, hmacPhone } from "../../lib/crypto";
 import * as schema from "../schema";
 import { DEFAULT_CATEGORIES } from "./defaults";
@@ -151,6 +151,7 @@ async function insertAll(d: SeedData) {
       await tx.insert(schema.profiles).values(
         people.map((p) => {
           const e164 = normalizePhone(p.phone)!;
+          const phoneHash = hmacPhone(e164);
           return {
             id: person(p.key),
             firstName: p.firstName,
@@ -164,7 +165,8 @@ async function insertAll(d: SeedData) {
             fontScale: p.fontScale,
             voiceMode: p.voiceMode,
             addressForm: p.addressForm,
-            phoneHash: hmacPhone(e164),
+            phoneHash,
+            email: tempEmail(phoneHash),
             phoneEnc: encrypt(e164),
             phoneVerified: true,
             onboardingDone: p.onboardingDone,

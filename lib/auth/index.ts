@@ -1,71 +1,67 @@
 import "server-only";
 
-import { cookies } from "next/headers";
+import { APIError } from "better-auth/api";
+import { headers } from "next/headers";
 
-import { encrypt, hmacPhone, randomToken, sha256 } from "@/lib/crypto";
-import { forbidden, unauthorized } from "@/lib/http";
+import { encrypt, hmacPhone } from "@/lib/crypto";
+import { badRequest, forbidden, unauthorized } from "@/lib/http";
 
+import { getAuth, phoneContext } from "./better-auth";
 import * as q from "./queries";
 
 /**
- * Phone-only auth (PROJECT.md §5.1, §11): number + one-time code, no password, no e-mail.
- * Sessions are random tokens in an httpOnly cookie; the DB keeps only their SHA-256.
+ * Phone-only auth (PROJECT.md §5.1, §11) on Better Auth (decision #27): number + one-time code,
+ * no password, no e-mail. Other areas only use the helpers below; Better Auth stays inside lib/auth.
  *
  * In route handlers:   const user = await requireUser(req);
  * In server components: const user = await getCurrentUser();
  */
 
+/** The full profiles row of the signed-in user. */
 export type SessionUser = q.ProfileRow;
 
-export const SESSION_COOKIE = "pz_session";
-const SESSION_DAYS = 30;
-
-/** Find or create the profile for a verified phone number (E.164). */
-export async function upsertProfileForPhone(e164: string) {
-  const hash = hmacPhone(e164);
-  return (await q.findProfileByPhoneHash(hash)) ?? (await q.createProfile(hash, encrypt(e164)));
-}
-
-/** Create a session and set the cookie. Call from a route handler. */
-export async function startSession(userId: string) {
-  const token = randomToken();
-  const expiresAt = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
-  await q.insertSession(sha256(token), userId, expiresAt);
-  (await cookies()).set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    expires: expiresAt,
-  });
+/**
+ * Verify the code for a phone number (E.164), create the profile on first sign-in and set the
+ * session cookie. Call from a route handler. Throws 400 `invalid_code` on a wrong code.
+ */
+export async function signInWithPhone(e164: string, code: string): Promise<SessionUser> {
+  const phoneHash = hmacPhone(e164);
+  let userId: string;
+  try {
+    const res = await phoneContext.run({ e164 }, () =>
+      getAuth().api.verifyPhoneNumber({
+        body: { phoneNumber: phoneHash, code },
+        headers: new Headers(),
+      }),
+    );
+    userId = res.user.id;
+  } catch (err) {
+    if (err instanceof APIError && err.status === "BAD_REQUEST") {
+      throw badRequest("The code is not right", "invalid_code");
+    }
+    throw err;
+  }
+  const profile = await q.setPhoneEncIfMissing(userId, encrypt(e164));
+  if (!profile) throw new Error("signInWithPhone: profile missing after verification");
+  return profile;
 }
 
 /** Delete the current session and clear the cookie. Call from a route handler. */
 export async function endSession() {
-  const jar = await cookies();
-  const token = jar.get(SESSION_COOKIE)?.value;
-  if (token) await q.deleteSession(sha256(token));
-  jar.delete(SESSION_COOKIE);
+  await getAuth()
+    .api.signOut({ headers: await headers() })
+    .catch(() => {});
 }
 
-function tokenFromRequest(req: Request): string | null {
-  const header = req.headers.get("cookie");
-  if (!header) return null;
-  for (const part of header.split(";")) {
-    const [name, ...rest] = part.trim().split("=");
-    if (name === SESSION_COOKIE) return decodeURIComponent(rest.join("="));
-  }
-  return null;
-}
-
-async function userForToken(token: string | null | undefined): Promise<SessionUser | null> {
-  if (!token) return null;
-  return q.findSessionUser(sha256(token));
+async function userForHeaders(h: Headers): Promise<SessionUser | null> {
+  const session = await getAuth().api.getSession({ headers: h });
+  if (!session) return null;
+  return q.findProfile(session.user.id);
 }
 
 /** The signed-in user, or null. */
 export async function getUser(req: Request): Promise<SessionUser | null> {
-  return userForToken(tokenFromRequest(req));
+  return userForHeaders(req.headers);
 }
 
 /** The signed-in user; throws 401 otherwise. */
@@ -75,9 +71,9 @@ export async function requireUser(req: Request): Promise<SessionUser> {
   return user;
 }
 
-/** For server components and layouts (reads cookies via next/headers). */
+/** For server components and layouts (reads the request headers via next/headers). */
 export async function getCurrentUser(): Promise<SessionUser | null> {
-  return userForToken((await cookies()).get(SESSION_COOKIE)?.value);
+  return userForHeaders(await headers());
 }
 
 /** Throws 403 unless the user belongs to the organization. Returns their role. */
