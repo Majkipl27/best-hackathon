@@ -27,13 +27,9 @@
     "voiceMode": false,
     "addressForm": null,
     "volunteer": {
-      "categories": [
-        "telefon-komputer",
-        "rozmowa-telefoniczna",
-        "wydarzenie"
-      ],
+      "categories": ["telefon-komputer", "rozmowa-telefoniczna", "wydarzenie"],
       "availability": {
-        "morning": false,
+        "morning": true,
         "afternoon": true,
         "evening": true,
         "weekend": true
@@ -86,10 +82,7 @@
     "voiceMode": false,
     "addressForm": "Panie Józefie",
     "volunteer": {
-      "categories": [
-        "naprawy",
-        "dom"
-      ],
+      "categories": ["naprawy", "dom"],
       "availability": {
         "morning": true,
         "afternoon": true,
@@ -116,11 +109,7 @@
     "voiceMode": false,
     "addressForm": "Teresa",
     "volunteer": {
-      "categories": [
-        "spacer",
-        "rozmowa-telefoniczna",
-        "wydarzenie"
-      ],
+      "categories": ["spacer", "rozmowa-telefoniczna", "wydarzenie"],
       "availability": {
         "morning": true,
         "afternoon": true,
@@ -245,11 +234,7 @@
     "voiceMode": false,
     "addressForm": null,
     "volunteer": {
-      "categories": [
-        "urzedy",
-        "lekarz",
-        "rozmowa-telefoniczna"
-      ],
+      "categories": ["urzedy", "lekarz", "rozmowa-telefoniczna"],
       "availability": {
         "morning": true,
         "afternoon": true,
@@ -276,11 +261,7 @@
     "voiceMode": false,
     "addressForm": null,
     "volunteer": {
-      "categories": [
-        "telefon-komputer",
-        "wydarzenie",
-        "spacer"
-      ],
+      "categories": ["telefon-komputer", "wydarzenie", "spacer"],
       "availability": {
         "morning": true,
         "afternoon": false,
@@ -307,10 +288,7 @@
     "voiceMode": false,
     "addressForm": null,
     "volunteer": {
-      "categories": [
-        "transport",
-        "lekarz"
-      ],
+      "categories": ["transport", "lekarz"],
       "availability": {
         "morning": true,
         "afternoon": true,
@@ -337,10 +315,7 @@
     "voiceMode": false,
     "addressForm": null,
     "volunteer": {
-      "categories": [
-        "zakupy",
-        "dom"
-      ],
+      "categories": ["zakupy", "dom"],
       "availability": {
         "morning": false,
         "afternoon": true,
@@ -367,10 +342,7 @@
     "voiceMode": false,
     "addressForm": null,
     "volunteer": {
-      "categories": [
-        "telefon-komputer",
-        "naprawy"
-      ],
+      "categories": ["telefon-komputer", "naprawy"],
       "availability": {
         "morning": false,
         "afternoon": false,
@@ -397,10 +369,7 @@
     "voiceMode": false,
     "addressForm": null,
     "volunteer": {
-      "categories": [
-        "zwierzeta",
-        "spacer"
-      ],
+      "categories": ["zwierzeta", "spacer"],
       "availability": {
         "morning": true,
         "afternoon": true,
@@ -427,11 +396,7 @@
     "voiceMode": false,
     "addressForm": null,
     "volunteer": {
-      "categories": [
-        "transport",
-        "lekarz",
-        "naprawy"
-      ],
+      "categories": ["transport", "lekarz", "naprawy"],
       "availability": {
         "morning": true,
         "afternoon": false,
@@ -458,10 +423,7 @@
     "voiceMode": false,
     "addressForm": null,
     "volunteer": {
-      "categories": [
-        "spacer",
-        "rozmowa-telefoniczna"
-      ],
+      "categories": ["spacer", "rozmowa-telefoniczna"],
       "availability": {
         "morning": true,
         "afternoon": true,
@@ -488,11 +450,7 @@
     "voiceMode": false,
     "addressForm": null,
     "volunteer": {
-      "categories": [
-        "dom",
-        "naprawy",
-        "zakupy"
-      ],
+      "categories": ["dom", "naprawy", "zakupy"],
       "availability": {
         "morning": false,
         "afternoon": false,
@@ -519,10 +477,7 @@
     "voiceMode": false,
     "addressForm": null,
     "volunteer": {
-      "categories": [
-        "urzedy",
-        "lekarz"
-      ],
+      "categories": ["urzedy", "lekarz"],
       "availability": {
         "morning": true,
         "afternoon": false,
@@ -549,10 +504,7 @@
     "voiceMode": false,
     "addressForm": null,
     "volunteer": {
-      "categories": [
-        "telefon-komputer",
-        "wydarzenie"
-      ],
+      "categories": ["telefon-komputer", "wydarzenie"],
       "availability": {
         "morning": false,
         "afternoon": true,
@@ -579,10 +531,7 @@
     "voiceMode": false,
     "addressForm": null,
     "volunteer": {
-      "categories": [
-        "zakupy",
-        "zwierzeta"
-      ],
+      "categories": ["zakupy", "zwierzeta"],
       "availability": {
         "morning": true,
         "afternoon": true,
@@ -609,11 +558,7 @@
     "voiceMode": false,
     "addressForm": null,
     "volunteer": {
-      "categories": [
-        "wydarzenie",
-        "spacer",
-        "transport"
-      ],
+      "categories": ["wydarzenie", "spacer", "transport"],
       "availability": {
         "morning": false,
         "afternoon": true,

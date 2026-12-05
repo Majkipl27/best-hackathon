@@ -11,7 +11,7 @@ pnpm db:seed                    # truncates every table and loads this folder = 
 **Run the seed on demo day (Sunday 2026-12-06).** Dates are relative to the moment of seeding
 (`day: 3` = three days later), and the weekdays in the demo script assume seeding on a Sunday:
 the next bingo (`day: 3`) is then Wednesday 10:00. Seeded on another weekday, everything moves with it.
-Seed with `TZ=Europe/Warsaw` (the runner uses the process time zone; containers default to UTC).
+The runner computes dates in Europe/Warsaw whatever the process time zone.
 
 ## Files
 
@@ -49,6 +49,11 @@ The other numbers follow the order of `people.json`.
   wydarzenie), so the suggestion job doesn't use up his quota before Halina publishes.
 - Kuba is `few_weekly`, so he can get both Halina's announcement and the bingo invitation on the
   same day.
+- Kuba is free in the mornings: Matching only invites volunteers who are free at the event's time,
+  and the next bingo is at 10:00.
+- Only `bingo-next-1` still needs a helper. Every other upcoming event is fully staffed. Event
+  invitations share the volunteer's limit (3 a week for Kuba), so open helper spots elsewhere would
+  use it up before Halina publishes.
 
 ## Support resources (checked 2026-12-05)
 

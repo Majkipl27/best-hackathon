@@ -121,6 +121,17 @@ if not any(c["helper"] == "student-kuba" and c["status"] == "done"
     errors.append("Kuba needs a finished phone help („pomagałeś już z telefonem”)")
 if not any(s["person"] == "student-kuba" and s["role"] == "helper" for s in events["bingo-past-1"]["signups"]):
     errors.append("Kuba must have helped at last week's bingo")
+# Matching drops an event invitation unless the volunteer is free in that slot (lib/matching/scoring.ts).
+h = int(next_bingo["time"][:2])
+slot = "morning" if h < 12 else "afternoon" if h < 17 else "evening"
+if not kuba["volunteer"]["availability"][slot]:
+    errors.append(f"Kuba must be free on {slot}s, or he never gets the next-bingo invitation")
+# Event invitations share the volunteer's suggestion limit (lib/matching/jobs.ts): if other upcoming
+# events still need helpers, the worker can spend Kuba's 3-a-week on them before Halina publishes.
+for e in events.values():
+    going = sum(s["role"] == "helper" and s["status"] == "going" for s in e["signups"])
+    if e["key"] != "bingo-next-1" and e["day"] > 0 and going < e["volunteersNeeded"]:
+        errors.append(f"events.json {e['key']}: still needs helpers, its invitation could use up Kuba's limit")
 if events["bingo-past-1"]["day"] != -4:
     errors.append("last week's bingo must be day -4 (Wednesday before demo day)")
 

@@ -6,9 +6,7 @@
     "title": "Ktoś do towarzystwa u lekarza",
     "description": "Chodzę o lasce. Potrzebuję kogoś, kto pójdzie ze mną do przychodni i poczeka, aż wyjdę od lekarza.",
     "whenText": "rano, o 9:30",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "soon",
     "source": "interview",
     "status": "open",
@@ -23,9 +21,7 @@
     "title": "Wspólny spacer po parku",
     "description": "Od śmierci męża rzadko wychodzę. Chętnie pospaceruję z kimś po parku i porozmawiam.",
     "whenText": "w tygodniu, przed południem",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "interview",
     "status": "open",
@@ -38,9 +34,7 @@
     "title": "Większe zakupy raz w tygodniu",
     "description": "Nie dam rady nosić ciężkich siatek. Lista będzie gotowa, pieniądze oddam od razu.",
     "whenText": "czwartek albo piątek",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "custom",
     "status": "open",
@@ -53,9 +47,7 @@
     "title": "Pomoc z wnioskiem o Kartę Seniora",
     "description": "Mam wniosek, ale nie wiem, co wpisać w kilku miejscach. Wystarczy, że ktoś usiądzie ze mną na pół godziny.",
     "whenText": "w przyszłym tygodniu",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "custom",
     "status": "open",
@@ -68,9 +60,7 @@
     "title": "Wymiana żarówki i dokręcenie szafki",
     "description": "W kuchni nie świeci lampa, a drzwiczki szafki wiszą na jednym zawiasie. Nie wejdę już na drabinę.",
     "whenText": "w tym tygodniu, po południu",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "custom",
     "status": "open",
@@ -83,9 +73,7 @@
     "title": "Wyprowadzenie psa w weekend",
     "description": "Mam małego, spokojnego psa. W weekend boli mnie kolano i nie dam rady wyjść na dłuższy spacer.",
     "whenText": "w weekend rano",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "soon",
     "source": "interview",
     "status": "open",
@@ -100,9 +88,7 @@
     "title": "Odbiór leków z apteki",
     "description": "Recepta jest w telefonie, kod podam przez czat. Apteka jest blisko, na rogu.",
     "whenText": "jutro rano",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "urgent",
     "source": "custom",
     "status": "open",
@@ -117,9 +103,7 @@
     "title": "Podwiezienie na badanie krwi",
     "description": "Badanie jest rano na czczo, autobusem jadę z przesiadką. Wystarczy podwózka w jedną stronę.",
     "whenText": "rano, o 7:30, na czczo",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "custom",
     "status": "open",
@@ -134,9 +118,7 @@
     "title": "Powieszenie firanek przed świętami",
     "description": "Firanki są wyprane, ale nie wejdę na krzesło. To zajmie może pół godziny.",
     "whenText": "przed świętami",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "interview",
     "status": "open",
@@ -149,9 +131,7 @@
     "title": "Pomoc z kartkami świątecznymi",
     "description": "Chcę wysłać kartki do rodziny, ale ręka mi drży. Podyktuję, a ktoś napisze.",
     "whenText": "w tym tygodniu",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "interview",
     "status": "open",
@@ -164,9 +144,7 @@
     "title": "Większe litery w telefonie",
     "description": "Litery w telefonie są za małe i nie widzę, kto dzwoni. Proszę o pomoc w ustawieniu.",
     "whenText": "jutro po południu",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "interview",
     "status": "matched",
@@ -181,9 +159,7 @@
     "title": "Towarzystwo na spotkaniu opłatkowym",
     "description": "Chcę pójść na spotkanie opłatkowe, ale sam nie dojdę. Proszę o kogoś do towarzystwa.",
     "whenText": "w dniu spotkania, 14:00",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "event_companion",
     "status": "matched",
@@ -199,9 +175,7 @@
     "title": "Nauka rozmów wideo na WhatsAppie",
     "description": "Córka mieszka w Niemczech. Chcę ją widzieć, a nie tylko słyszeć.",
     "whenText": "sobota po południu",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "interview",
     "status": "done",
@@ -216,9 +190,7 @@
     "title": "Ktoś do towarzystwa u okulisty",
     "description": "Po kroplach do oczu nie widzę dobrze i nie wrócę sam.",
     "whenText": "wtorek rano",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "soon",
     "source": "custom",
     "status": "done",
@@ -233,9 +205,7 @@
     "title": "Zakupy na cały tydzień",
     "description": "Ciężkie rzeczy: woda, ziemniaki, mleko. Lista będzie gotowa.",
     "whenText": "czwartek",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "interview",
     "status": "done",
@@ -250,10 +220,7 @@
     "title": "Pomoc z pismem ze spółdzielni",
     "description": "Przyszło pismo i nie rozumiem, co mam zrobić. Proszę o wyjaśnienie.",
     "whenText": "w tygodniu, rano",
-    "mode": [
-      "in_person",
-      "phone"
-    ],
+    "mode": ["in_person", "phone"],
     "urgency": "normal",
     "source": "custom",
     "status": "done",
@@ -268,9 +235,7 @@
     "title": "Naprawa gniazdka w pokoju",
     "description": "Gniazdko wypada ze ściany. Boję się go używać.",
     "whenText": "jak najszybciej",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "soon",
     "source": "custom",
     "status": "done",
@@ -285,9 +250,7 @@
     "title": "Spacer na rynek",
     "description": "Chciałabym pójść na rynek, ale nie lubię chodzić sama.",
     "whenText": "niedziela po obiedzie",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "interview",
     "status": "done",
@@ -302,9 +265,7 @@
     "title": "Spacer z psem, gdy byłam chora",
     "description": "Przez kilka dni nie wychodzę z domu. Pies musi wyjść.",
     "whenText": "sobota rano",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "urgent",
     "source": "custom",
     "status": "done",
@@ -319,9 +280,7 @@
     "title": "Przestawienie łóżka i szafki",
     "description": "Chcę przestawić łóżko bliżej okna. Sama nie dam rady.",
     "whenText": "sobota",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "interview",
     "status": "done",
@@ -336,9 +295,7 @@
     "title": "Internet w telewizorze",
     "description": "Kupiłem nowy telewizor i nie umiem podłączyć go do internetu.",
     "whenText": "niedziela wieczorem",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "custom",
     "status": "done",
@@ -353,9 +310,7 @@
     "title": "Podwiezienie do przychodni",
     "description": "Badanie na drugim końcu miasta, autobus jedzie bardzo długo.",
     "whenText": "czwartek, 8:00",
-    "mode": [
-      "in_person"
-    ],
+    "mode": ["in_person"],
     "urgency": "normal",
     "source": "custom",
     "status": "done",

@@ -240,7 +240,20 @@
     "isFree": true,
     "seniorsTeach": false,
     "volunteersNeeded": 2,
-    "signups": []
+    "signups": [
+      {
+        "person": "teresa",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "natalia",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      }
+    ]
   },
   {
     "key": "seniorzy-ucza-naprawy",
@@ -281,6 +294,12 @@
       {
         "person": "bartek",
         "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "dawid",
+        "role": "helper",
         "status": "going",
         "needsCompanion": false
       }
@@ -330,6 +349,18 @@
       },
       {
         "person": "lukasz",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "zuzanna",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "teresa",
         "role": "helper",
         "status": "going",
         "needsCompanion": false
@@ -383,6 +414,30 @@
         "role": "helper",
         "status": "going",
         "needsCompanion": false
+      },
+      {
+        "person": "magda",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "natalia",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "pawel",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "dawid",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
       }
     ]
   },
@@ -424,6 +479,12 @@
       },
       {
         "person": "ewa",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "natalia",
         "role": "helper",
         "status": "going",
         "needsCompanion": false
@@ -471,6 +532,12 @@
         "role": "helper",
         "status": "going",
         "needsCompanion": false
+      },
+      {
+        "person": "igor",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
       }
     ]
   },
@@ -513,6 +580,18 @@
       {
         "person": "stanislawa",
         "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "lukasz",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "igor",
+        "role": "helper",
         "status": "going",
         "needsCompanion": false
       }
