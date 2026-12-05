@@ -1,0 +1,199 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { cn } from "cn";
+import {
+  ArrowLeft,
+  CalendarDays,
+  House,
+  LifeBuoy,
+  type LucideIcon,
+  Megaphone,
+  MessageCircle,
+  UserRound,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { pl } from "@/lib/copy/pl";
+
+/** „Przejdź do treści”: first focusable element on every page (WCAG 2.4.1). */
+export function SkipLink({ target = "main" }: { target?: string }) {
+  return (
+    <a href={`#${target}`} className="skip-link">
+      {pl.common.skipToContent}
+    </a>
+  );
+}
+
+/** „Wróć”: on every screen in Prosty (no nav bar there), optional elsewhere. */
+export function BackButton({ href, className }: { href?: string; className?: string }) {
+  const router = useRouter();
+  if (href) {
+    return (
+      <Button asChild variant="ghost" className={cn("-ml-2 px-3", className)}>
+        <Link href={href}>
+          <ArrowLeft aria-hidden />
+          <span>{pl.common.back}</span>
+        </Link>
+      </Button>
+    );
+  }
+  return (
+    <Button variant="ghost" onClick={() => router.back()} className={cn("-ml-2 px-3", className)}>
+      <ArrowLeft aria-hidden />
+      <span>{pl.common.back}</span>
+    </Button>
+  );
+}
+
+/** „Pomoc / Zgłoś problem”: same place on every screen (WCAG 3.2.6). */
+export function HelpLink({ href = "/help", className }: { href?: string; className?: string }) {
+  return (
+    <Button asChild variant="ghost" size="sm" className={cn("text-primary", className)}>
+      <Link href={href}>
+        <LifeBuoy aria-hidden />
+        <span>{pl.common.helpAndReport}</span>
+      </Link>
+    </Button>
+  );
+}
+
+/** Screen header: back (optional) + help on one row, then the page title. */
+export function PageHeader({
+  title,
+  back,
+  children,
+}: {
+  title: React.ReactNode;
+  /** true = history back; string = link. */
+  back?: boolean | string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <header className="flex flex-col gap-2 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        {back ? <BackButton href={typeof back === "string" ? back : undefined} /> : <span />}
+        <HelpLink />
+      </div>
+      <h1 className="text-3xl font-bold">{title}</h1>
+      {children}
+    </header>
+  );
+}
+
+export interface NavItem {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+}
+
+export const NAV_ITEMS: NavItem[] = [
+  { href: "/", label: pl.nav.home, icon: House },
+  { href: "/announcements", label: pl.nav.announcements, icon: Megaphone },
+  { href: "/events", label: pl.nav.events, icon: CalendarDays },
+  { href: "/messages", label: pl.nav.messages, icon: MessageCircle },
+  { href: "/profile", label: pl.nav.profile, icon: UserRound },
+];
+
+/**
+ * Bottom nav, 5 items, icon + label (Młody / Standard). Hidden in Prosty by
+ * CSS, so it never flashes there. Height matches --bottom-nav-h (WCAG 2.4.11).
+ */
+export function BottomNav({
+  items = NAV_ITEMS,
+  preview = false,
+}: {
+  items?: NavItem[];
+  /** Static, labelled copy for /design-system (not fixed, not hidden in Prosty). */
+  preview?: boolean;
+}) {
+  const pathname = usePathname();
+  return (
+    <nav
+      aria-label={preview ? pl.nav.labelPreview : pl.nav.label}
+      className={cn(
+        "border-t-2 border-border bg-card",
+        preview
+          ? "rounded-(--radius) border-2"
+          : "fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] in-data-[preset=prosty]:hidden",
+      )}
+    >
+      <ul className="mx-auto flex max-w-2xl">
+        {items.map(({ href, label, icon: Icon }) => {
+          const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+          return (
+            <li key={href} className="min-w-0 flex-1">
+              <Link
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex min-h-[calc(var(--tap)+1rem)] flex-col items-center justify-center gap-0.5 px-0.5 py-1 text-sm",
+                  active ? "font-bold text-primary" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <Icon aria-hidden className="icon" strokeWidth={active ? 2.5 : 2} />
+                <span
+                  className={cn(
+                    "max-w-full text-center leading-tight hyphens-auto in-data-[font=3]:text-xs",
+                    active && "underline underline-offset-4",
+                  )}
+                >
+                  {label}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+/** Big home tile for Prosty (§12.2): icon + title + one-line hint, whole tile is the link. */
+export function HomeTile({
+  href,
+  icon: Icon,
+  title,
+  hint,
+  tone = "primary",
+}: {
+  href: string;
+  icon: LucideIcon;
+  title: string;
+  hint?: string;
+  tone?: "primary" | "warm" | "plain";
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "flex min-h-[7rem] min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-(--radius) border-2 p-5 shadow-(--shadow-card)",
+        tone === "primary" && "border-transparent bg-primary text-primary-foreground",
+        tone === "warm" && "border-transparent bg-(--warm) text-(--on-warm)",
+        tone === "plain" && "border-input bg-card text-foreground hover:bg-muted",
+      )}
+    >
+      <Icon aria-hidden className="size-[2.5rem] shrink-0" />
+      <span className="flex min-w-0 flex-col [overflow-wrap:anywhere] hyphens-auto">
+        <span className="text-2xl font-bold">{title}</span>
+        {hint ? <span className="text-base">{hint}</span> : null}
+      </span>
+    </Link>
+  );
+}
+
+export function Card({
+  className,
+  as: Comp = "div",
+  ...props
+}: React.HTMLAttributes<HTMLElement> & { as?: "div" | "section" | "article" | "li" }) {
+  return (
+    <Comp
+      className={cn(
+        "flex min-w-0 flex-col gap-3 rounded-(--radius) border-2 border-border bg-card p-5 text-card-foreground shadow-(--shadow-card)",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
