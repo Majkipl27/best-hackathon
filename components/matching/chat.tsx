@@ -197,9 +197,9 @@ export function Chat({
               />
             }
           />
-          <Button type="submit" disabled={sending || !text.trim()}>
+          <Button type="submit" pending={sending} disabled={!text.trim()}>
             <Send aria-hidden />
-            <span>{sending ? pl.chat.sending : pl.chat.send}</span>
+            <span>{pl.chat.send}</span>
           </Button>
           <StatusMessage className="text-(--danger)">{sendError}</StatusMessage>
         </form>

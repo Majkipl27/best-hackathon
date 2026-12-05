@@ -88,8 +88,8 @@ export default function AboutYouPage() {
           error={errors.district}
         />
         {saveError ? <ErrorState /> : null}
-        <Button type="submit" size="lg" disabled={busy}>
-          {busy ? o.saving : o.finish}
+        <Button type="submit" size="lg" pending={busy}>
+          {o.finish}
         </Button>
       </form>
     </>

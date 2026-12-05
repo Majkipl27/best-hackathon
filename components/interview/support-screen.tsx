@@ -132,10 +132,9 @@ export function SupportScreen() {
                 size="lg"
                 className="w-auto"
                 onClick={() => void askCallback()}
-                disabled={callback.kind === "sending"}
-                aria-busy={callback.kind === "sending"}
+                pending={callback.kind === "sending"}
               >
-                {callback.kind === "sending" ? pl.support.callbackSending : pl.support.callbackYes}
+                {pl.support.callbackYes}
               </Button>
               <Button
                 size="lg"

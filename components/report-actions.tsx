@@ -117,8 +117,8 @@ export function ReportActions({
             }}
           />
           <div className="flex flex-wrap gap-2 [&>*]:flex-[1_1_10em]">
-            <Button type="submit" disabled={busy}>
-              {busy ? pl.common.loading : t.send}
+            <Button type="submit" pending={busy}>
+              {t.send}
             </Button>
             <Button variant="secondary" onClick={() => setMode("idle")}>
               {pl.common.cancel}
@@ -139,7 +139,7 @@ export function ReportActions({
           <div className="flex flex-wrap gap-2 [&>*]:flex-[1_1_10em]">
             <Button
               variant="danger"
-              disabled={busy}
+              pending={busy}
               aria-describedby={`block-q-${targetId}`}
               onClick={() => void run(() => block(ids), "blocked")}
             >

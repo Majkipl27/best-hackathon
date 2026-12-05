@@ -127,7 +127,7 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
  */
 export function HeaderActions({ help = true }: { help?: boolean }) {
   return (
-    <div className="flex min-w-0 flex-wrap items-center justify-end gap-1">
+    <div className="flex min-w-0 items-center justify-end gap-1 in-data-[font=3]:flex-wrap in-data-[preset=prosty]:flex-wrap">
       <NotificationsBell />
       {help ? <HelpLink /> : null}
     </div>

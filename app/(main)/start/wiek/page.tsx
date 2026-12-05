@@ -146,8 +146,8 @@ export default function AgePage() {
           </p>
         ) : null}
         {saveError ? <ErrorState /> : null}
-        <Button type="submit" size="lg" disabled={busy}>
-          {busy ? o.saving : pl.common.next}
+        <Button type="submit" size="lg" pending={busy}>
+          {pl.common.next}
         </Button>
       </form>
     </>

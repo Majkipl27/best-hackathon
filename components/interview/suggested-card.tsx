@@ -161,13 +161,10 @@ export function SuggestedCard({
               size="lg"
               className="w-auto"
               onClick={() => void publish()}
-              disabled={state === "publishing"}
-              aria-busy={state === "publishing"}
+              pending={state === "publishing"}
             >
               <Send aria-hidden />
-              <span>
-                {state === "publishing" ? pl.announcement.publishing : pl.announcement.publish}
-              </span>
+              <span>{pl.announcement.publish}</span>
             </Button>
             <Button
               ref={editRef}

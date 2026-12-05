@@ -126,9 +126,9 @@ export function ProposeForm() {
               {errorText(error, {})}
             </p>
           ) : null}
-          <Button type="submit" size="lg" disabled={busy}>
+          <Button type="submit" size="lg" pending={busy}>
             <Send aria-hidden />
-            {busy ? pl.common.loading : t.proposeSend}
+            {t.proposeSend}
           </Button>
         </form>
       )}

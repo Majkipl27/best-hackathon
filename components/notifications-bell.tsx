@@ -68,6 +68,28 @@ export function NotificationsBell({ className }: { className?: string }) {
         ref={dialogRef}
         id={DIALOG_ID}
         aria-labelledby={`${DIALOG_ID}-title`}
+        onKeyDown={(e) => {
+          // Keep Tab inside the open dialog (it would otherwise leave for the browser's bar).
+          if (e.key !== "Tab") return;
+          const items = [
+            ...e.currentTarget.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), [tabindex="0"]',
+            ),
+          ];
+          if (items.length === 0) return;
+          const first = items[0];
+          const last = items[items.length - 1];
+          if (
+            e.shiftKey &&
+            (document.activeElement === first || document.activeElement === headingRef.current)
+          ) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }}
         onClose={() => {
           setOpen(false);
           bellRef.current?.focus();

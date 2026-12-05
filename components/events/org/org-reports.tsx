@@ -48,7 +48,7 @@ function ReportCard({
         <Button
           variant="secondary"
           className="self-start"
-          disabled={busy}
+          pending={busy}
           onClick={async () => {
             setBusy(true);
             setError(null);

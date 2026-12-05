@@ -135,8 +135,8 @@ function AboutForm({ me, save }: { me: Profile; save: (patch: ProfilePatch) => P
         ) : null}
         <p className="text-muted-foreground">{p.city(me.city)}</p>
         <div className="flex flex-wrap items-center gap-3">
-          <Button type="submit" disabled={busy}>
-            {busy ? pl.onboarding.saving : p.save}
+          <Button type="submit" pending={busy}>
+            {p.save}
           </Button>
           <StatusMessage className={status?.ok ? "text-(--success)" : "text-(--danger)"}>
             {status?.text ?? ""}

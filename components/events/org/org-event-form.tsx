@@ -328,9 +328,9 @@ function EventForm({
         </p>
       ) : null}
       <StatusMessage>{status}</StatusMessage>
-      <Button type="submit" size="lg" disabled={busy}>
+      <Button type="submit" size="lg" pending={busy}>
         <Save aria-hidden />
-        {busy ? pl.common.loading : t.save}
+        {t.save}
       </Button>
     </form>
   );
