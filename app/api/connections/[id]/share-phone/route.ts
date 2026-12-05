@@ -1,14 +1,13 @@
 import { requireUser } from "@/lib/auth";
 import { matching } from "@/lib/contracts";
 import { handle, ok, parseBody, parseId } from "@/lib/http";
-import { fixtureConnection } from "@/lib/matching/fixtures";
+import { connectionAction } from "@/lib/matching/service";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-// STUB
 export const POST = handle(async (req, ctx: Ctx) => {
   const user = await requireUser(req);
   const id = parseId((await ctx.params).id);
-  await parseBody(req, matching.connectionActionBody);
-  return ok(matching.connectionData, fixtureConnection(user.id, { id, status: "accepted", phone: "+48 600 000 002" }));
+  const body = await parseBody(req, matching.connectionActionBody);
+  return ok(matching.connectionData, await connectionAction(user.id, id, "share-phone", body));
 });
