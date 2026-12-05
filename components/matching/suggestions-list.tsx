@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import useSWR from "swr";
-import { CalendarDays, HandHeart } from "lucide-react";
+import { CalendarDays, ChevronRight, HandHeart } from "lucide-react";
 
 import { EmptyState, ErrorState, LoadingState, StatusMessage } from "@/components/states";
 import { Button } from "@/components/ui/button";
@@ -145,9 +145,10 @@ export function SuggestionsList({
                     <CardH className="text-lg leading-snug font-bold [overflow-wrap:anywhere]">
                       <Link
                         href={`/wydarzenia/${s.event.id}`}
-                        className="inline-flex min-h-(--tap) max-w-full items-center hover:underline"
+                        className="inline-flex min-h-(--tap) max-w-full items-center gap-1 hover:underline active:opacity-75"
                       >
-                        {s.event.title}
+                        <span>{s.event.title}</span>
+                        <ChevronRight aria-hidden className="size-[1.1em] shrink-0 text-muted-foreground" />
                       </Link>
                     </CardH>
                     <p className="text-sm text-muted-foreground">

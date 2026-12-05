@@ -58,7 +58,7 @@ function List({ me }: { me: Profile }) {
                 <li key={c.id} className="min-w-0">
                   <Link
                     href={`/rozmowy/${c.id}`}
-                    className="flex min-h-(--tap) items-center justify-between gap-3 px-(--row-pad-x) py-(--row-pad-y) hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)]"
+                    className="flex min-h-(--tap) items-center justify-between gap-3 px-(--row-pad-x) py-(--row-pad-y) hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)] active:bg-[color-mix(in_oklab,var(--surface),var(--text)_9%)]"
                   >
                     <span className="flex min-w-0 flex-col gap-1">
                       <span className="text-lg font-bold [overflow-wrap:anywhere]">

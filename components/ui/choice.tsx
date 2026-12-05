@@ -43,25 +43,34 @@ const optionClass = (layout: BaseProps<string>["layout"] = "chips") =>
       cn(
         "min-w-[3em] flex-[1_1_auto] justify-center rounded-(--radius-control) px-3 py-1.5 text-center",
         "has-[:focus-visible]:outline-offset-2",
-        "has-[:checked]:bg-card has-[:checked]:[box-shadow:0_0_0_1px_var(--border-card)]",
+        /* WCAG 1.4.11: the chosen part has a 2 px tint ring (≥ 3:1 on the track), plus the check. */
+        "has-[:checked]:bg-card has-[:checked]:[box-shadow:0_0_0_2px_var(--primary)]",
         "contrast:has-[:checked]:bg-foreground contrast:has-[:checked]:text-background",
       ),
     layout === "stack" &&
       cn(
-        "w-full px-(--row-pad-x) py-(--row-pad-y) hover:bg-muted",
+        "w-full px-(--row-pad-x) py-(--row-pad-y) hover:bg-muted active:bg-muted",
         "has-[:focus-visible]:-outline-offset-4",
         "has-[:checked]:bg-(--primary-soft) contrast:has-[:checked]:[box-shadow:inset_6px_0_0_#000]",
       ),
     layout === "chips" &&
       cn(
-        "rounded-full border-2 border-transparent bg-muted px-4 py-1.5 hover:border-input",
+        "rounded-full border-2 border-input bg-card px-4 py-1.5 hover:bg-muted active:bg-muted",
         "has-[:focus-visible]:outline-offset-2",
         "has-[:checked]:border-primary has-[:checked]:bg-(--primary-soft)",
         "contrast:border-foreground contrast:has-[:checked]:bg-foreground contrast:has-[:checked]:text-background",
       ),
   );
 
-function OptionBody<V extends string | number>({ option }: { option: ChoiceOption<V> }) {
+function OptionBody<V extends string | number>({
+  option,
+  layout,
+  kind,
+}: {
+  option: ChoiceOption<V>;
+  layout?: BaseProps<string>["layout"];
+  kind: "radio" | "checkbox";
+}) {
   return (
     <>
       {option.icon}
@@ -72,6 +81,16 @@ function OptionBody<V extends string | number>({ option }: { option: ChoiceOptio
           <span className="text-sm font-normal text-muted-foreground">{option.hint}</span>
         ) : null}
       </span>
+      {/* List rows: an empty circle / square that turns into the check (WCAG 1.4.11 affordance). */}
+      {layout === "stack" ? (
+        <span
+          aria-hidden
+          className={cn(
+            "ml-auto size-[1.35em] shrink-0 border-2 border-input group-has-[:checked]:hidden",
+            kind === "radio" ? "rounded-full" : "rounded-[0.3em]",
+          )}
+        />
+      ) : null}
       <Check
         aria-hidden
         className="icon ml-auto hidden shrink-0 text-primary group-has-[:checked]:block group-[.justify-center]:ml-0 contrast:group-has-[:checked]:text-background"
@@ -127,7 +146,7 @@ export function RadioChoice<V extends string | number>({
             onChange={() => onChange(o.value)}
             className="sr-only"
           />
-          <OptionBody option={o} />
+          <OptionBody option={o} layout={props.layout} kind="radio" />
         </label>
       ))}
     </Group>
@@ -155,7 +174,7 @@ export function CheckboxChoice<V extends string | number>({
               }
               className="sr-only"
             />
-            <OptionBody option={o} />
+            <OptionBody option={o} layout={props.layout} kind="checkbox" />
           </label>
         );
       })}

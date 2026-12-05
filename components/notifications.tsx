@@ -5,6 +5,7 @@ import { cn } from "cn";
 import { useEffect, useRef, useState } from "react";
 import {
   Bell,
+  ChevronRight,
   CalendarDays,
   Check,
   CircleCheck,
@@ -208,7 +209,8 @@ export function NotificationsList({
                   aria-hidden
                   className="icon shrink-0 text-primary max-sm:in-data-[font=3]:hidden"
                 />
-                <span className="min-w-0">{text}</span>
+                <span className="min-w-0 flex-1">{text}</span>
+                <ChevronRight aria-hidden className="icon shrink-0 text-muted-foreground" />
               </Link>
               <Button
                 variant="ghost"

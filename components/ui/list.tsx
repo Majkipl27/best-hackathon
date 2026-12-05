@@ -63,7 +63,7 @@ export function ListRow({
         <Link
           href={href}
           onClick={onClick}
-          className={cn(base, "hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)]")}
+          className={cn(base, "hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)] active:bg-[color-mix(in_oklab,var(--surface),var(--text)_9%)]")}
         >
           {inner}
         </Link>

@@ -219,7 +219,7 @@ export function SupportScreen() {
         <CategoryTiles />
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-border pt-4">
-          <Button variant="link" size="sm" onClick={() => setShowTiles(true)}>
+          <Button variant="ghost" size="sm" onClick={() => setShowTiles(true)}>
             {pl.support.notThis}
           </Button>
           <Button asChild variant="link" size="sm">

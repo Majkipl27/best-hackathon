@@ -254,7 +254,8 @@ function SignupPanel({
         {status}
         {status === t.cancelled && lastCancelled ? (
           <Button
-            variant="link"
+            variant="ghost"
+            size="sm"
             className="ml-2"
             disabled={busy !== null}
             onClick={() =>

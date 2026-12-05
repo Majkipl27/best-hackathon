@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cn } from "cn";
-import { Clock, MapPin, Phone, TriangleExclamationPoint } from "lucide-react";
+import { ChevronRight, Clock, MapPin, Phone, TriangleExclamationPoint } from "lucide-react";
 
 import { CategoryChip } from "@/components/category";
 import { StatusBadge } from "@/components/status-badge";
@@ -133,9 +133,10 @@ export function AnnouncementCard({
           <H className="text-lg leading-snug font-bold [overflow-wrap:anywhere]">
             <Link
               href={href}
-              className="inline-flex min-h-(--tap) max-w-full items-center underline-offset-4 hover:underline"
+              className="inline-flex min-h-(--tap) max-w-full items-center gap-1 underline-offset-4 hover:underline active:opacity-75"
             >
-              {a.title}
+              <span>{a.title}</span>
+              <ChevronRight aria-hidden className="size-[1.1em] shrink-0 text-muted-foreground" />
             </Link>
           </H>
           {viewer === "helper" ? (

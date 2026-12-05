@@ -289,7 +289,7 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
         <p role="status" tabIndex={-1} data-focus>
           {t.problemSaved}
         </p>
-        <Button variant="link" onClick={change}>
+        <Button variant="ghost" onClick={change}>
           {t.changeAnswer}
         </Button>
       </div>
@@ -354,7 +354,7 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
         <p role="status" tabIndex={-1} data-focus className="font-bold">
           {t.waitingForOther(other)}
         </p>
-        <Button variant="link" onClick={change}>
+        <Button variant="ghost" onClick={change}>
           {t.changeAnswer}
         </Button>
       </div>

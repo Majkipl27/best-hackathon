@@ -56,7 +56,7 @@ export function EventRow({
   const H = `h${headingLevel}` as const;
   const full = event.spotsLeft === 0 && !event.mySignup;
   return (
-    <article className="relative flex min-w-0 items-center gap-3 px-(--row-pad-x) py-(--row-pad-y) hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)] max-sm:in-data-[preset=prosty]:flex-col max-sm:in-data-[preset=prosty]:items-start max-sm:in-data-[preset=prosty]:gap-1">
+    <article className="relative flex min-w-0 items-center gap-3 px-(--row-pad-x) py-(--row-pad-y) hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)] active:bg-[color-mix(in_oklab,var(--surface),var(--text)_9%)] max-sm:in-data-[preset=prosty]:flex-col max-sm:in-data-[preset=prosty]:items-start max-sm:in-data-[preset=prosty]:gap-1">
       <DateBlock iso={event.startsAt} />
       <div className="flex w-full min-w-0 flex-1 flex-col gap-0.5">
         <H className="text-lg leading-snug font-bold [hyphens:manual]">

@@ -22,17 +22,25 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /* One tint for every action (Lista); contrast theme: solid black, white text. */
+        /*
+         * Lista + WCAG 1.4.11: every action looks pressable, with a boundary ≥ 3:1 against
+         * the page and the groups. primary = filled tint; secondary = white with a 2 px tint
+         * outline; ghost (tertiary) = outline in the control colour; danger = filled.
+         * link / nav = navigation only (tint text, underline or a chevron), never actions.
+         * Contrast theme: black fill or 2 px black outline, white / black text.
+         */
         primary:
-          "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_15%)]",
-        /* Quiet grey fill with tint text; contrast theme: white with a 2 px black border. */
+          "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_15%)] active:bg-[color-mix(in_oklab,var(--primary),var(--text)_28%)]",
         secondary:
-          "bg-muted text-primary hover:bg-[color-mix(in_oklab,var(--surface-2),var(--text)_8%)] aria-pressed:border-primary aria-pressed:bg-(--primary-soft) contrast:border-foreground contrast:bg-card contrast:text-foreground",
-        warm: "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_15%)]",
-        ghost: "text-primary hover:bg-muted contrast:text-foreground",
+          "border-primary bg-card text-primary hover:bg-(--primary-soft) active:bg-[color-mix(in_oklab,var(--primary-soft),var(--primary)_18%)] aria-pressed:bg-(--primary-soft) contrast:border-foreground contrast:text-foreground",
+        warm: "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_15%)] active:bg-[color-mix(in_oklab,var(--primary),var(--text)_28%)]",
+        ghost:
+          "border-input bg-card text-primary hover:bg-muted active:bg-[color-mix(in_oklab,var(--surface-2),var(--text)_10%)] aria-pressed:border-primary aria-pressed:bg-(--primary-soft) contrast:border-foreground contrast:text-foreground",
         danger:
-          "bg-(--danger) text-(--on-danger) hover:bg-[color-mix(in_oklab,var(--danger),var(--text)_15%)]",
-        link: "min-w-0 px-1 text-primary underline-offset-4 hover:underline contrast:text-foreground contrast:underline",
+          "bg-(--danger) text-(--on-danger) hover:bg-[color-mix(in_oklab,var(--danger),var(--text)_15%)] active:bg-[color-mix(in_oklab,var(--danger),var(--text)_28%)]",
+        link: "min-w-0 px-1 text-primary underline decoration-[1.5px] underline-offset-4 hover:decoration-[3px] active:opacity-75 contrast:text-foreground",
+        /* Header navigation („Wróć”, „Pomoc / Zgłoś problem”): link look with a chevron / icon. */
+        nav: "min-w-0 px-1 text-primary hover:underline hover:underline-offset-4 active:opacity-75 contrast:text-foreground",
       },
       size: {
         default: "",

@@ -25,7 +25,7 @@ export function EventsViewSwitch({ current }: { current: "list" | "calendar" }) 
                 className={cn(
                   "flex min-h-(--tap) items-center justify-center gap-2 rounded-(--radius-control) px-4 py-1.5 font-bold",
                   active
-                    ? "bg-card [box-shadow:0_0_0_1px_var(--border-card)] contrast:bg-foreground contrast:text-background"
+                    ? "bg-card [box-shadow:0_0_0_2px_var(--primary)] contrast:bg-foreground contrast:text-background"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >

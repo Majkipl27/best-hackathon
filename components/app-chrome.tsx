@@ -87,7 +87,7 @@ export function BackButton({ href, className }: { href?: string; className?: str
   const router = useRouter();
   if (href) {
     return (
-      <Button asChild variant="ghost" className={cn("-ml-3 gap-1 px-2", className)}>
+      <Button asChild variant="nav" className={cn("-ml-2 gap-1 px-1", className)}>
         <Link href={href}>
           <ChevronLeft aria-hidden />
           <span>{pl.common.back}</span>
@@ -97,9 +97,9 @@ export function BackButton({ href, className }: { href?: string; className?: str
   }
   return (
     <Button
-      variant="ghost"
+      variant="nav"
       onClick={() => router.back()}
-      className={cn("-ml-3 gap-1 px-2", className)}
+      className={cn("-ml-2 gap-1 px-1", className)}
     >
       <ChevronLeft aria-hidden />
       <span>{pl.common.back}</span>
@@ -112,10 +112,10 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
   return (
     <Button
       asChild
-      variant="ghost"
+      variant="nav"
       size="sm"
       className={cn(
-        "-mr-3 justify-end text-right font-bold [overflow-wrap:normal] max-sm:in-data-[font=3]:[&>svg]:hidden",
+        "-mr-1 justify-end underline decoration-[1.5px] underline-offset-4 text-right font-bold [overflow-wrap:normal] max-sm:in-data-[font=3]:[&>svg]:hidden",
         className,
       )}
     >
@@ -268,7 +268,7 @@ export function HomeTile({
     <Link
       href={href}
       className={cn(
-        "group flex min-h-[6rem] min-w-0 items-center gap-3 rounded-(--radius) bg-card p-4 text-foreground [border:var(--group-border)] hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)]",
+        "group flex min-h-[6rem] min-w-0 items-center gap-3 rounded-(--radius) bg-card p-4 text-foreground [border:var(--group-border)] hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)] active:bg-[color-mix(in_oklab,var(--surface),var(--text)_9%)]",
       )}
     >
       {/* Icon and text wrap inside their own box (icon above at A++ on a phone); the chevron
