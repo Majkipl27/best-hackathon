@@ -48,3 +48,6 @@ next-env.d.ts
 .idea
 .vscode/*
 !.vscode/extensions.json
+
+# agent worktrees created by Claude Code
+/.claude/worktrees/
