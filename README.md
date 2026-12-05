@@ -37,12 +37,49 @@ Everything in containers instead (app on port 3000): `docker compose --profile f
 | `pnpm format` / `format:check` | Prettier with the Tailwind class sorter |
 | `pnpm test` | Vitest (`**/__tests__/**/*.test.ts`) |
 | `pnpm test:a11y` | every screen (signed out, onboarding with a throw-away number, senior Zbigniew, volunteer Kuba, org admin Beata) × Standard light / dark / contrast + Prosty light A++ / dark / contrast A++: axe WCAG 2.2 A/AA, AAA contrast in Prosty and contrast, tap targets ≥ `var(--tap)`, visible focus ring. Needs the app running on seeded data (`A11Y_URL`, default `http://localhost:3000`); `A11Y_ONLY=/start` / `A11Y_VARIANTS=prosty·dark` narrow it. Report in `test-results/a11y.json`. Browser: Playwright's Chromium (`pnpm exec playwright install chromium`) or the installed Chrome / Edge |
+| `pnpm demo:check` | is this machine ready for the demo: Node, `.env`, migrations, demo seed, app up, Halina / Kuba sign in, data present (`DEMO_URL`, default `http://localhost:3000`) |
+| `pnpm secrets:check` | scan the whole git history on origin for keys, tokens, private keys and `.env` files |
 | `pnpm db:generate` | Drizzle migration from `db/schema.ts` |
 | `pnpm db:migrate` | apply migrations (`0000` enables pgvector) |
 | `pnpm db:studio` | Drizzle Studio |
 | `pnpm db:reset-demo` | migrate, then wipe and reload the seed: the demo reset before every rehearsal |
 | `pnpm db:seed` | **wipe the DB** and load `db/seed-data/*.json` (= demo reset); `--check` only validates the files |
 | `pnpm worker` | job runner (`worker/jobs.ts`) |
+
+## Demo check on a fresh laptop
+
+For the M8 fresh-clone test (and before every rehearsal). Needs Node 24, pnpm (`corepack enable`), Docker and Chrome.
+
+1. Clone and set up (no AI keys needed; the app runs on fallbacks):
+
+   ```bash
+   git clone https://github.com/Majkipl27/best-hackathon.git pomozesz && cd pomozesz
+   pnpm install && cp .env.example .env
+   docker compose up -d --wait
+   pnpm db:reset-demo
+   ```
+
+2. Start the app in one terminal (production build, like on stage) and the worker in a second:
+
+   ```bash
+   pnpm build && pnpm start
+   ```
+
+   ```bash
+   WORKER_FAST=1 pnpm worker
+   ```
+
+3. In a third terminal: `pnpm demo:check`. Every line must say `PASS` (it checks Node, `.env`, migrations, the demo seed, the app, Halina and Kuba signing in, nearby announcements, events). A `FAIL` line says what to run.
+4. By hand, in two Chrome profiles (or one normal + one incognito window):
+   - **Senior:** http://localhost:3000/start → „Zaloguj się” → `600 000 001` → code `000000` → Halina's home in **Prosty** (3 big tiles, no bottom bar, „Dzień dobry, Pani Halino!”). „Porozmawiajmy” → answer 2 questions by typing (and once with „Mów” if the mic works) → „Wystarczy” → cards → „Opublikuj”.
+   - **Volunteer:** `600 000 002` (Kuba, **Młody**: bottom bar) → home „Propozycja dla Ciebie” within ~30 s (worker) or „Ogłoszenia w okolicy” → „Chętnie pomogę” → „Wyślij”; Halina's home shows „Kuba chętnie pomoże” → accept → chat both ways.
+   - **Looks:** `/profil/wyglad`: switch A / A+ / A++ and the dark and contrast themes; no sideways scrolling; text stays readable.
+   - **Events:** `/wydarzenia` → „Bingo w bibliotece” → „Zapisz się” with „Potrzebuję kogoś do towarzystwa” → „Pokaż kod QR”.
+5. Write what broke (screen, preset, what you did) in `STATUS.md` → your section → Notes for others, then `pnpm db:reset-demo` to start clean.
+
+## Before going public
+
+`pnpm secrets:check` scans every commit on origin for keys, tokens and `.env` files (values redacted). Steps and the last result: [docs/release-check.md](docs/release-check.md).
 
 ## Seed data
 

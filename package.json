@@ -12,6 +12,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run --passWithNoTests",
     "test:a11y": "tsx tools/a11y.ts",
+    "demo:check": "tsx tools/demo-check.ts",
+    "secrets:check": "python3 tools/secrets_scan.py",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
