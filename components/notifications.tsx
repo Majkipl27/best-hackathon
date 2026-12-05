@@ -210,7 +210,7 @@ export function NotificationsList({
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => onRead([n.id])}
+                onClick={() => onRead([n.id], i)}
                 aria-label={pl.home.markReadFor(text)}
               >
                 <Check aria-hidden />
