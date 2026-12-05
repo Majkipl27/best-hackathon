@@ -106,7 +106,8 @@ suggestions         id, volunteer_id, kind ('announcement'|'event'), announcemen
 
 connections         id, announcement_id, helper_id, senior_id,
                     status ('offered'|'accepted'|'declined'|'done'|'problem'|'cancelled'),
-                    scheduled_for null, phone_shared bool, intro text, created_at
+                    scheduled_for null, helper_phone_shared bool, senior_phone_shared bool, intro text, created_at
+                    -- each side shares only its own number, with its own tap (decision #30)
 messages            id, connection_id, sender_id, body, created_at
 confirmations       connection_id, user_id, outcome ('ok'|'problem'), note, duration_minutes null, created_at
 thanks              id, connection_id unique, from_id, to_id, message, created_at
@@ -127,7 +128,7 @@ support_contacts    id, senior_id, topic, org_id, consent_at, due_at, reminded_a
                     -- only after „Tak"; no transcript; only the chosen foundation sees first name, phone, topic
 
 notifications       id, user_id, kind, payload jsonb, read_at null, created_at
-reports             id, reporter_id, target_id, connection_id null, event_id null, reason, created_at
+reports             id, reporter_id, target_id, connection_id null, event_id null, reason, reviewed_at null, created_at
 blocks              blocker_id, blocked_id, created_at
 ```
 
@@ -135,7 +136,7 @@ All enums are Postgres enums built from the tuples in `lib/contracts/enums.ts`. 
 
 **Volunteer history** = view: connections with both confirmations `ok` (date, category, duration, thank-you) + `event_signups` with role `helper` after the event ended.
 
-**Access rules (server code):** volunteers see announcements without exact place or phone; connections/messages only for the 2 participants; phone only when `phone_shared`; events public; proposals visible to org members; org actions only for org members.
+**Access rules (server code):** volunteers see announcements without exact place or phone; connections/messages only for the 2 participants; the other person's phone only after *they* shared it (`helper_phone_shared` / `senior_phone_shared`); events public; proposals visible to org members; org actions only for org members.
 
 **Seed:** ~30 people in Gliwice (~12 seniors incl. 1–2 who also help, ~15 volunteers with histories), 2 organizations, ~8 events in the next 2 weeks (some with past editions so "you helped there before" works), ~10 open announcements, a few finished helps with thanks, 2 event proposals.
 
@@ -179,7 +180,7 @@ score = 0.4*cat_score + 0.3*place_score + 0.15*time_score + 0.15*history_score +
 **Done when:** fresh clone → 3 commands → sign in with a phone number and `000000` → shell that switches preset, theme and font size.
 
 ## M3 — Senior interview & announcements (→ +8 h) — checkpoint C2 at the end
-- [ ] `[MATCH]` Screens `app/(main)/ogloszenia/` (except `nowe/`) — my announcements, „Ogłoszenia w okolicy", announcement status/details
+- [x] `[MATCH]` Screens `app/(main)/ogloszenia/` (except `nowe/`) — my announcements, „Ogłoszenia w okolicy", announcement status/details
 - [x] `[MATCH]` `/api/announcements` create/list nearby/cancel + embedding on save
 
 **Done when:** Halina talks by voice and publishes a suggested announcement with one tap.
@@ -189,7 +190,7 @@ score = 0.4*cat_score + 0.3*place_score + 0.15*time_score + 0.15*history_score +
 - [x] `[MATCH]` Suggestion job (worker): batches, frequency limits, max 3 volunteers per round, no repeats; `suggestions` table; Haiku reason sentence (template fallback)
 - [x] `[MATCH]` `/api/suggestions` (list, dismiss); „Ogłoszenia w okolicy" list
 - [x] `[MATCH]` offer / accept / decline / cancel / share-phone
-- [ ] `[MATCH]` Screens `app/(main)/rozmowy/` — „Chętnie pomogę" with drafted intro, senior's big accept/decline, chat (polling), „Udostępnij numer telefonu", meeting tips (read aloud in voice mode); suggestions widget in `components/matching/` for the volunteer home
+- [x] `[MATCH]` Screens `app/(main)/rozmowy/` — „Chętnie pomogę" with drafted intro, senior's big accept/decline, chat (polling), „Udostępnij numer telefonu", meeting tips (read aloud in voice mode); suggestions widget in `components/matching/` for the volunteer home
 - [ ] `[ALL]` **Hallway test** with 2–3 people from other teams (one plays a senior in Prosty + voice + A++)
 
 **Done when:** Kuba gets one suggestion with a personal reason and reaches a chat with Halina.
@@ -306,8 +307,9 @@ interface Announcement { id: string; seniorId: string; seniorFirstName: string; 
 interface Suggestion { id: string; kind: 'announcement' | 'event'; announcement?: Announcement;
   event?: EventItem; reasonText: string; reasons: string[]; sentAt: string; }
 interface Connection { id: string; announcementId: string; helperId: string; seniorId: string;
-  helperFirstName: string; seniorFirstName: string; status: ConnectionStatus;
-  scheduledFor: string | null; phone: string | null; /* only when shared */ intro: string | null;
+  helperFirstName: string; seniorFirstName: string; seniorAddressForm: string | null; status: ConnectionStatus;
+  scheduledFor: string | null; phone: string | null; /* the other person's, only after they shared it */
+  myPhoneShared: boolean; intro: string | null;
   myConfirmation: 'ok' | 'problem' | null; otherConfirmation: 'ok' | 'problem' | null;
   thanks: { message: string; createdAt: string } | null; createdAt: string; }
 interface Message { id: string; connectionId: string; senderId: string; body: string; createdAt: string; }
@@ -326,6 +328,25 @@ interface SupportResource { id: string; topic: SupportTopic | 'all'; name: strin
   hoursText: string; is247: boolean; }
 interface Notification { id: string; kind: NotificationKind; params: Record<string, string | number>;
   readAt: string | null; createdAt: string; }
+
+// ---- organization panel & support queue (M7, decision #32) ----
+interface OrgMembership { orgId: string; orgName: string; kind: OrgKind; role: 'admin' | 'member';
+  supportTopics: SupportTopic[]; }
+interface OrgEventInput { title: string; description: string; placeName: string; address: string;
+  startsAt: string; endsAt: string; capacity: number | null; category: string;
+  accessibility: EventItem['accessibility']; isFree: boolean; seniorsTeach: boolean;
+  volunteersNeeded: number; fromProposalId?: string; }   // startsAt < endsAt checked in the route
+interface OrgEvent extends EventItem { goingCount: number; waitlistCount: number; helpersGoing: number;
+  fromProposalId: string | null; }
+interface OrgProposal { id: string; text: string; category: string | null; canLead: boolean;
+  status: 'new' | 'accepted' | 'declined'; createdAt: string; seniorFirstName: string; district: string;
+  orgName: string | null; eventId: string | null; }
+interface OrgSupportContact { id: string; topic: SupportTopic; firstName: string;
+  phone: string | null; /* decrypted phone_enc; never a transcript */ consentAt: string; dueAt: string;
+  status: 'new' | 'contacted' | 'closed'; remindedAt: string | null; escalatedAt: string | null; }
+interface ReportItem { id: string; createdAt: string; reason: string; reporterFirstName: string;
+  targetFirstName: string; targetId: string; connectionId: string | null; eventId: string | null;
+  eventTitle: string | null; reviewedAt: string | null; }
 
 // ---- AI ----
 interface InterviewTurn { role: 'assistant' | 'user'; text: string; }
@@ -371,8 +392,15 @@ type AnnouncementParseResult =
 | `POST /api/events/:id/signup` · `POST /api/events/:id/cancel` | EVT | `{ role, needsCompanion }` | `EventItem` |
 | `POST /api/event-proposals` · `GET /api/event-proposals/mine` | EVT | `{ text, category?, canLead }` | `EventProposal` / `EventProposal[]` |
 | `GET /api/support/resources` | EVT | `?topic` | `SupportResource[]` (24/7 first outside working hours) |
+| `GET /api/support/callback` | EVT | `?topic` | `{ available: boolean }` — a partner foundation handles this topic; no side effects (no contact row). Asked before the call-back question on the support screen |
 | `POST /api/support/contacts` | EVT | `{ topic }` | `{ expectedBy: string, orgName: string } \| { noOrg: true }` |
 | `GET /api/notifications?after` · `POST /api/notifications/read` | FND | `{ ids }` | `Notification[]` / `{ ok }` |
+| `GET /api/org/mine` | EVT | – | `OrgMembership[]` |
+| `GET /api/org/:orgId/events` · `POST /api/org/:orgId/events` | EVT | `OrgEventInput` (with `fromProposalId`: proposal → `accepted`, `org_id`, `event_id`) | `OrgEvent[]` (from 30 days ago, soonest first) / `OrgEvent` |
+| `PATCH /api/org/:orgId/events/:id` | EVT | `Partial<OrgEventInput>` without `fromProposalId` | `OrgEvent` |
+| `GET /api/org/:orgId/proposals` · `POST /api/org/:orgId/proposals/:id/decline` | EVT | – | `OrgProposal[]` (status `new` in the org's city + those this org handled) / `OrgProposal` |
+| `GET /api/org/:orgId/support-contacts` · `POST /api/org/:orgId/support-contacts/:id/status` | EVT | `{ status: 'contacted' \| 'closed' }` | `OrgSupportContact[]` / `OrgSupportContact` |
+| `GET /api/org/:orgId/reports` · `POST /api/org/:orgId/reports/:id/reviewed` | EVT | – | `ReportItem[]` (city org members: all reports; other orgs: reports about their events) / `ReportItem` |
 | `POST /api/reports` · `POST /api/blocks` | FND | `{ targetId, reason, connectionId?, eventId? }` | `{ ok }` |
 
 Worker jobs (registered by Foundation in `worker/jobs.ts`, bodies in `lib/<area>/jobs.ts`): `buildSuggestions` (MATCH, every 15 min), `meetingReminders`, `confirmPrompts`, `thanksReminders`, `eventReminders`, `waitlistPromotion`, `supportContactEscalation` (EVT, every 5–15 min).
@@ -475,3 +503,6 @@ t2   polish, a11y, demo (all)
 | 27 | **Better Auth stays** (phone-number plugin, OTP only), not our own sessions: a known auth library reads better for the technology criterion and swapping login late in the 24 h would risk the demo. `profiles` is Better Auth's user table (UUID ids, fields mapped); the plugin is given the HMAC of the number as its `phoneNumber`, so the plain number is never stored (only the AES-GCM copy for share-phone); the E.164 number reaches `verifyOTP` → `PhoneVerifier` through AsyncLocalStorage. Better Auth's HTTP handler is not mounted: our `/api/auth/phone/*` routes call `auth.api`. Placeholder e-mail `<phone_hash>@phone.pomozesz.invalid` because Better Auth requires one |
 | 28 | §21 clarifications from AI (additive): `draft-intro` `:id` may be an open announcement id; `/api/announcements/parse` may answer `{ draft: null, followUp: null, support: SupportSignal }` for a serious topic instead of a 422 (tell them apart with `"support" in data` or `data.draft === null`) |
 | 29 | **Screens split by area** (20:18): backends were done and UI was the bottleneck, so each agent builds the screens for its own API; UI keeps onboarding, home, profile, layout, nav and shared components. Ownership in §11/§20, task tags in `milestones.md` |
+| 30 | Phone sharing per side (C3 privacy bug): `connections.helper_phone_shared` + `senior_phone_shared` replace `phone_shared`; „Udostępnij numer telefonu” shares only the caller's own number, `Connection.phone` = the other person's number only after they shared it, new `Connection.myPhoneShared`. A senior's number never goes out without the senior's tap (R5) |
+| 31 | Additive after C2/C3: `GET /api/support/callback?topic` → `{ available }` (EVT) so the support screen asks about a call-back only when a foundation handles the topic; `Connection.seniorAddressForm` so the volunteer sees „Zwracaj się: Pani Halino” |
+| 32 | M7 org panel + support queue contracts (EVT request 21:20): types `OrgMembership`, `OrgEventInput`, `OrgEvent`, `OrgProposal`, `OrgSupportContact`, `ReportItem`; routes under `/api/org/` (only for members of that org, `requireOrgMember`); `reports.reviewed_at` so the report queue can be worked down |

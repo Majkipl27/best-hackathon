@@ -102,6 +102,23 @@ export async function setAnnouncementEmbedding(id: string, embedding: number[]) 
   await db.update(announcements).set({ embedding }).where(eq(announcements.id, id));
 }
 
+/** For lib/matching/check-seed.ts (dev check on the seed). */
+export async function profileByFirstName(firstName: string) {
+  const [row] = await db
+    .select({ id: profiles.id, firstName: profiles.firstName, geo: profiles.geo })
+    .from(profiles)
+    .where(eq(profiles.firstName, firstName));
+  return row;
+}
+
+export async function categoryBySlug(slug: string) {
+  const [row] = await db
+    .select({ id: helpCategories.id, namePl: helpCategories.namePl })
+    .from(helpCategories)
+    .where(eq(helpCategories.slug, slug));
+  return row;
+}
+
 export async function categoryIdBySlug(slug: string) {
   const [row] = await db
     .select({ id: helpCategories.id })
@@ -314,13 +331,15 @@ const connectionCols = {
   seniorId: connections.seniorId,
   status: connections.status,
   scheduledFor: connections.scheduledFor,
-  phoneShared: connections.phoneShared,
+  helperPhoneShared: connections.helperPhoneShared,
+  seniorPhoneShared: connections.seniorPhoneShared,
   intro: connections.intro,
   createdAt: connections.createdAt,
   helperFirstName: sql<string>`${helper}.first_name`,
   helperPhoneEnc: sql<string | null>`${helper}.phone_enc`,
   seniorFirstName: sql<string>`${senior}.first_name`,
   seniorPhoneEnc: sql<string | null>`${senior}.phone_enc`,
+  seniorAddressForm: sql<string | null>`${senior}.address_form`,
   thanksMessage: thanks.message,
   thanksAt: thanks.createdAt,
 };
@@ -367,7 +386,8 @@ export async function reofferConnection(id: string, intro: string) {
       status: "offered",
       intro,
       scheduledFor: null,
-      phoneShared: false,
+      helperPhoneShared: false,
+      seniorPhoneShared: false,
       createdAt: new Date(),
     })
     .where(eq(connections.id, id));
@@ -375,7 +395,12 @@ export async function reofferConnection(id: string, intro: string) {
 
 export async function updateConnection(
   id: string,
-  values: Partial<Pick<typeof connections.$inferInsert, "status" | "scheduledFor" | "phoneShared">>,
+  values: Partial<
+    Pick<
+      typeof connections.$inferInsert,
+      "status" | "scheduledFor" | "helperPhoneShared" | "seniorPhoneShared"
+    >
+  >,
 ) {
   await db.update(connections).set(values).where(eq(connections.id, id));
 }

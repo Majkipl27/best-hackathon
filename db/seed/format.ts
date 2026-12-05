@@ -177,6 +177,7 @@ export const connectionsFile = z.array(
     status: z.enum(CONNECTION_STATUSES).default("offered"),
     day: day.optional(),
     time: time.optional(),
+    /** Both people shared their numbers (→ helper_phone_shared and senior_phone_shared). */
     phoneShared: z.boolean().default(false),
     intro: z.string().nullable().default(null),
     createdDaysAgo: z.number().min(0).default(0),

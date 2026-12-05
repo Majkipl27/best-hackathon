@@ -36,9 +36,11 @@ Everything in containers instead (app on port 3000): `docker compose --profile f
 | `pnpm lint` | ESLint (Next + full jsx-a11y recommended set) |
 | `pnpm format` / `format:check` | Prettier with the Tailwind class sorter |
 | `pnpm test` | Vitest (`**/__tests__/**/*.test.ts`) |
+| `pnpm test:a11y` | axe (WCAG 2.2 A/AA) on the main screens × light / dark / contrast + Prosty A++, signed in as a seeded senior and volunteer; needs the app running (`A11Y_URL`, default `http://localhost:3000`) and seeded data; report in `test-results/a11y.json`. Browser: Playwright's Chromium (`pnpm exec playwright install chromium`) or the installed Chrome / Edge |
 | `pnpm db:generate` | Drizzle migration from `db/schema.ts` |
 | `pnpm db:migrate` | apply migrations (`0000` enables pgvector) |
 | `pnpm db:studio` | Drizzle Studio |
+| `pnpm db:reset-demo` | migrate, then wipe and reload the seed: the demo reset before every rehearsal |
 | `pnpm db:seed` | **wipe the DB** and load `db/seed-data/*.json` (= demo reset); `--check` only validates the files |
 | `pnpm worker` | job runner (`worker/jobs.ts`) |
 

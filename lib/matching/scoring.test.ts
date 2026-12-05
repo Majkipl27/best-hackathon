@@ -46,7 +46,7 @@ describe("scoreMatch (§9)", () => {
     const s = scoreMatch(ann(), vol(), 0.6)!;
     // 0.4*1 + 0.3*(1 - 0.6/4) + 0.15*1 + 0.15*0
     expect(s.score).toBeCloseTo(0.4 + 0.3 * 0.85 + 0.15, 3);
-    expect(s.reasons).toEqual(["600 m od ciebie", "masz wolne przedpołudnia"]);
+    expect(s.reasons).toEqual(["600 m od Ciebie", "masz wolne przedpołudnia"]);
   });
 
   it("skips a category the volunteer neither chose nor helped with", () => {
@@ -88,7 +88,7 @@ describe("scoreMatch (§9)", () => {
     const base = scoreMatch(ann(), vol(), 1)!.score;
     const s = scoreMatch(ann({ urgency: "urgent" }), v, 1)!;
     expect(s.score).toBeCloseTo(base + 0.15 + 0.2, 3);
-    expect(s.reasons).toEqual(expect.arrayContaining(["Halina już cię zna", "to pilne"]));
+    expect(s.reasons).toEqual(expect.arrayContaining(["Halina już Cię zna", "to pilne"]));
   });
 
   it("history_score = max cosine with completed announcements", () => {
@@ -147,12 +147,10 @@ describe("helpers", () => {
   });
 
   it("template sentence", () => {
-    expect(
-      templateReasonText("Halina", "Pomoc z telefonem", [
-        "600 m od ciebie",
-        "masz wolne przedpołudnia",
-      ]),
-    ).toBe("Halina prosi o pomoc: „Pomoc z telefonem”. 600 m od ciebie, masz wolne przedpołudnia.");
+    expect(templateReasonText(["600 m od Ciebie", "masz wolne przedpołudnia"])).toBe(
+      "600 m od Ciebie, masz wolne przedpołudnia.",
+    );
+    expect(templateReasonText([])).toBe("");
   });
 });
 
@@ -173,7 +171,7 @@ describe("scoreEventMatch (§9 event invitations)", () => {
     const s = scoreEventMatch(ev({ pastHelperIds: ["kuba"] }), vol(), 0.6, none)!;
     expect(s.parts.cat).toBe(1);
     expect(s.reasons).toEqual([
-      "600 m od ciebie",
+      "600 m od Ciebie",
       "znasz to miejsce: Biblioteka Miejska",
       "masz wolne przedpołudnia",
       "brakuje jeszcze 2 osób",
@@ -200,20 +198,16 @@ describe("scoreEventMatch (§9 event invitations)", () => {
       history: [[0.9, 0.1]],
       wantsEvents: false,
     })!;
-    expect(s.reasons).toContain("podobne do twojej wcześniejszej pomocy");
+    expect(s.reasons).toContain("podobne do Twojej wcześniejszej pomocy");
   });
 
   it("skips venues out of range", () => {
     expect(scoreEventMatch(ev({ pastHelperIds: ["kuba"] }), vol(), 5, none)).toBeNull();
   });
 
-  it("template sentence with Polish date", () => {
-    expect(
-      templateEventText("Bingo", "Biblioteka Miejska", new Date("2026-12-09T16:00:00Z"), [
-        "brakuje jeszcze 1 osoby",
-      ]),
-    ).toBe(
-      "„Bingo” (Biblioteka Miejska), środa, 9 grudnia 17:00. Przyda się pomoc. Brakuje jeszcze 1 osoby.",
+  it("invitation sentence", () => {
+    expect(templateEventText(["brakuje jeszcze 1 osoby"])).toBe(
+      "Brakuje jeszcze 1 osoby. Przyda się Twoja pomoc.",
     );
   });
 });

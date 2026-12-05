@@ -22,7 +22,9 @@ import {
  * - Batches, not one alert per announcement.
  * - Per volunteer: daily = max 1 per 24 h, few_weekly = max 3 per 7 days, urgent_only = urgent only;
  *   urgent announcements may add 1 extra per 24 h if the volunteer accepts urgent ones.
- *   Announcements and event invitations share these limits.
+ * - Event invitations have their own budget (max 1 per 7 days, none for urgent_only), so an
+ *   invitation never uses up the slot for a senior asking for help.
+ * - Per batch a volunteer gets at most 1 announcement and 1 invitation: few, not a flood.
  * - Each announcement / event goes to at most 3 volunteers per round (ROUND_HOURS); no response →
  *   the next best 3 in a later round.
  * - Never the same one twice to the same volunteer (dismissing counts); never to someone who
@@ -37,6 +39,7 @@ export const ROUND_HOURS = 6;
 export const MIN_SCORE = 0.35;
 
 const HOUR = 3600_000;
+const EVENT_LIMIT = { max: 1, windowMs: 7 * 24 * HOUR };
 
 type Limit = { max: number; windowMs: number };
 const LIMITS: Record<"daily" | "few_weekly" | "urgent_only", Limit> = {
@@ -59,7 +62,7 @@ export async function buildSuggestions(): Promise<void> {
 
 type Vol = Awaited<ReturnType<typeof loadScoreVolunteers>>[number];
 type Ann = Awaited<ReturnType<typeof q.listOpenAnnouncements>>[number];
-type Candidate = {
+export type Candidate = {
   vol: Vol;
   score: number;
   reasons: string[];
@@ -74,13 +77,16 @@ async function loadEventsNeedingHelpers(): Promise<EventNeedingHelpers[]> {
   return eventsNeedingHelpers();
 }
 
-/** One batch; returns how many suggestions were created. */
-export async function buildSuggestionBatch(opts: BuildOptions = {}): Promise<number> {
+/**
+ * Plan one batch without writing anything: who would get what, with score and reasons.
+ * buildSuggestionBatch() inserts this plan; lib/matching/check-seed.ts prints it.
+ */
+export async function planSuggestionBatch(opts: BuildOptions = {}): Promise<Candidate[]> {
   const now = opts.now ?? new Date();
   const vols = (await loadScoreVolunteers(opts.volunteerId)).filter((v) => v.canHelp);
-  if (vols.length === 0) return 0;
+  if (vols.length === 0) return [];
   const [open, evs] = await Promise.all([q.listOpenAnnouncements(), loadEventsNeedingHelpers()]);
-  if (open.length === 0 && evs.length === 0) return 0;
+  if (open.length === 0 && evs.length === 0) return [];
 
   const recent = await q.suggestionsSince(new Date(now.getTime() - 7 * 24 * HOUR));
   const suggested = new Set<string>();
@@ -105,19 +111,22 @@ export async function buildSuggestionBatch(opts: BuildOptions = {}): Promise<num
     if (key) roundCount.set(key, (roundCount.get(key) ?? 0) + 1);
   }
 
-  // Remaining quota per volunteer.
-  const quota = new Map<string, { regular: number; urgent: number }>();
+  // Remaining quota per volunteer: announcements and event invitations counted apart.
+  const quota = new Map<string, { regular: number; urgent: number; events: number }>();
   for (const v of vols) {
     const limit = LIMITS[v.suggestFrequency];
+    const since = (ms: number) => (s: (typeof recent)[number]) =>
+      s.sentAt.getTime() >= now.getTime() - ms;
     const mine = recent.filter((s) => s.volunteerId === v.id);
-    const used = mine.filter((s) => s.sentAt.getTime() >= now.getTime() - limit.windowMs).length;
-    const urgentToday = mine.filter(
-      (s) => s.urgent && s.sentAt.getTime() >= now.getTime() - 24 * HOUR,
-    ).length;
+    const anns = mine.filter((s) => s.announcementId);
+    const used = anns.filter(since(limit.windowMs)).length;
+    const urgentToday = anns.filter((s) => s.urgent).filter(since(24 * HOUR)).length;
+    const eventsUsed = mine.filter((s) => s.eventId).filter(since(EVENT_LIMIT.windowMs)).length;
     const takesUrgent = v.acceptsUrgent || v.suggestFrequency === "urgent_only";
     quota.set(v.id, {
       regular: Math.max(0, limit.max - used),
       urgent: takesUrgent && urgentToday === 0 ? 1 : 0,
+      events: v.suggestFrequency === "urgent_only" ? 0 : Math.max(0, EVENT_LIMIT.max - eventsUsed),
     });
   }
 
@@ -138,7 +147,7 @@ export async function buildSuggestionBatch(opts: BuildOptions = {}): Promise<num
   const full = (key: string) => (roundCount.get(key) ?? 0) >= PER_ITEM_PER_ROUND;
   for (const v of vols) {
     const left = quota.get(v.id)!;
-    if (left.regular === 0 && left.urgent === 0) continue;
+    if (left.regular === 0 && left.urgent === 0 && left.events === 0) continue;
     const blocked = await blockedUserIds(v.id);
 
     for (const a of open) {
@@ -157,7 +166,7 @@ export async function buildSuggestionBatch(opts: BuildOptions = {}): Promise<num
       }
     }
 
-    if (left.regular === 0) continue; // urgent extra is for announcements only
+    if (left.events === 0) continue;
     const history = [
       ...v.history.flatMap((h) => (h.embedding ? [h.embedding] : [])),
       ...pastEventEmb
@@ -189,20 +198,33 @@ export async function buildSuggestionBatch(opts: BuildOptions = {}): Promise<num
     }
   }
 
-  // Greedy: best pairs first, within per-volunteer quota and per-item round cap.
+  // Greedy: best pairs first, within quotas, the per-item round cap, and per batch at most
+  // one announcement and one invitation for each volunteer.
   candidates.sort((x, y) => y.score - x.score);
   const picked: Candidate[] = [];
+  const gotThisBatch = new Set<string>();
   for (const c of candidates) {
     const left = quota.get(c.vol.id)!;
     const key = itemKey(c);
-    if (full(key)) continue;
-    if (left.regular > 0) left.regular--;
-    else if (c.kind === "announcement" && c.ann.urgency === "urgent" && left.urgent > 0) {
-      left.urgent--;
-    } else continue;
+    const slot = `${c.vol.id}:${c.kind}`;
+    if (full(key) || gotThisBatch.has(slot)) continue;
+    if (c.kind === "event") {
+      if (left.events === 0) continue;
+      left.events--;
+    } else if (left.regular > 0) left.regular--;
+    else if (c.ann.urgency === "urgent" && left.urgent > 0) left.urgent--;
+    else continue;
+    gotThisBatch.add(slot);
     roundCount.set(key, (roundCount.get(key) ?? 0) + 1);
     picked.push(c);
   }
+  return picked;
+}
+
+/** One batch; returns how many suggestions were created. */
+export async function buildSuggestionBatch(opts: BuildOptions = {}): Promise<number> {
+  const now = opts.now ?? new Date();
+  const picked = await planSuggestionBatch({ ...opts, now });
   if (picked.length === 0) return 0;
 
   const rows = await Promise.all(
@@ -214,7 +236,7 @@ export async function buildSuggestionBatch(opts: BuildOptions = {}): Promise<num
           ...base,
           kind: "event" as const,
           eventId: e.id,
-          text: templateEventText(e.title, e.orgName, new Date(e.startsAt), c.reasons),
+          text: templateEventText(c.reasons),
         };
       }
       const text =
@@ -224,7 +246,7 @@ export async function buildSuggestionBatch(opts: BuildOptions = {}): Promise<num
           addressForm: c.ann.addressForm,
           title: c.ann.title,
           reasons: c.reasons,
-        }).catch(() => null)) ?? templateReasonText(c.ann.seniorFirstName, c.ann.title, c.reasons);
+        }).catch(() => null)) ?? templateReasonText(c.reasons);
       return { ...base, kind: "announcement" as const, announcementId: c.ann.id, text };
     }),
   );
