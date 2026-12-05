@@ -74,10 +74,12 @@ Cross-person contact points: contracts in PROJECT.md §21, and Requests below (a
 
 ## Events & history `[EVT]`
 - Done:
-- Next: stubs for all Events & history routes
-- Blocked by: C1
+  - 19:50 — **Stubs on `main`:** every Events & history route from §21 returns fixtures (`lib/events/fixtures.ts`): `POST /api/connections/:id/{confirm,thanks}`, `GET /api/history/:userId`, `GET /api/events`, `GET /api/events/:id`, `POST /api/events/:id/{signup,cancel}`, `POST /api/event-proposals`, `GET /api/event-proposals/mine`, `GET /api/support/resources?topic` (public, no sign-in), `POST /api/support/contacts`. Client `lib/api/events.ts`. Checked by curl signed in as Kuba; typecheck, lint, build green.
+- Next: `lib/events/service` with `EventItem` mapper for Matching → real events (signup, waitlist, companion) → confirm / thanks / history → proposals → support contacts + jobs.
+- Blocked by:
 - Requests:
 - Notes for others:
+  - 19:50 — **[UI] Events client (`lib/api/events.ts`):** `confirmHelp(connectionId, { outcome, note?, durationMinutes? })`, `sendThanks(connectionId, message?)`, `getHistory(userId)`, `getEvents({ from?, to? })`, `getEvent(id)`, `signUpForEvent(id, { role, needsCompanion })` (full → `mySignup.status = 'waitlist'`), `cancelEventSignup(id)`, `proposeEvent({ text, category?, canLead })`, `getMyProposals()`, `getSupportResources(topic?)`, `requestSupportContact(topic)` → `{ expectedBy, orgName }` or `{ noOrg: true }` (then show only „Nie chcesz czekać?”). Stub data today; same shapes when real.
 
 ## UI `[UI]`
 - Done:
