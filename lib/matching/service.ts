@@ -147,6 +147,30 @@ export async function listSuggestions(userId: string): Promise<Suggestion[]> {
       sentAt: s.sentAt.toISOString(),
     });
   }
+
+  // Event invitations. Dynamic import: lib/events/service imports this file.
+  const eventRows = await q.listActiveEventSuggestions(userId);
+  if (eventRows.length > 0) {
+    const { getEventItems } = await import("@/lib/events/service");
+    const items = await getEventItems(
+      eventRows.flatMap((r) => (r.eventId ? [r.eventId] : [])),
+      userId,
+    );
+    for (const s of eventRows) {
+      const event = items.find((e) => e.id === s.eventId);
+      if (!event || event.mySignup) continue; // already signed up: nothing to invite to
+      out.push({
+        id: s.id,
+        kind: "event",
+        event,
+        reasonText: s.text,
+        reasons: s.reasons,
+        sentAt: s.sentAt.toISOString(),
+      });
+    }
+    out.sort((x, y) => y.sentAt.localeCompare(x.sentAt));
+  }
+
   await q.markSuggestionsSeen(out.map((s) => s.id));
   return out;
 }

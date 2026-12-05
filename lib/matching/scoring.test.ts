@@ -4,10 +4,13 @@ import {
   announcementSlots,
   cosine,
   formatDistance,
+  scoreEventMatch,
   scoreMatch,
+  templateEventText,
   templateReasonText,
   timeScore,
   type ScoreAnnouncement,
+  type ScoreEvent,
   type ScoreVolunteer,
 } from "./scoring";
 
@@ -150,5 +153,67 @@ describe("helpers", () => {
         "masz wolne przedpołudnia",
       ]),
     ).toBe("Halina prosi o pomoc: „Pomoc z telefonem”. 600 m od ciebie, masz wolne przedpołudnia.");
+  });
+});
+
+describe("scoreEventMatch (§9 event invitations)", () => {
+  // Wednesday 2026-12-09 10:00 in Warsaw
+  const ev = (o: Partial<ScoreEvent> = {}): ScoreEvent => ({
+    id: "e1",
+    orgName: "Biblioteka Miejska",
+    startsAt: new Date("2026-12-09T09:00:00Z"),
+    helpersMissing: 2,
+    pastHelperIds: [],
+    embedding: null,
+    ...o,
+  });
+  const none = { history: [], wantsEvents: false };
+
+  it("invites a past helper of the same organization who is free then", () => {
+    const s = scoreEventMatch(ev({ pastHelperIds: ["kuba"] }), vol(), 0.6, none)!;
+    expect(s.parts.cat).toBe(1);
+    expect(s.reasons).toEqual([
+      "600 m od ciebie",
+      "znasz to miejsce: Biblioteka Miejska",
+      "masz wolne przedpołudnia",
+      "brakuje jeszcze 2 osób",
+    ]);
+  });
+
+  it("skips volunteers busy at that time", () => {
+    const evening = ev({ pastHelperIds: ["kuba"], startsAt: new Date("2026-12-09T17:00:00Z") });
+    expect(scoreEventMatch(evening, vol(), 0.6, none)).toBeNull();
+  });
+
+  it("skips strangers with no link to the org, no wish and nothing similar", () => {
+    expect(scoreEventMatch(ev(), vol(), 0.6, none)).toBeNull();
+  });
+
+  it("takes volunteers who chose event help, lower than past helpers", () => {
+    const wants = scoreEventMatch(ev(), vol(), 0.6, { history: [], wantsEvents: true })!;
+    const past = scoreEventMatch(ev({ pastHelperIds: ["kuba"] }), vol(), 0.6, none)!;
+    expect(wants.score).toBeLessThan(past.score);
+  });
+
+  it("takes a similar past help (embedding)", () => {
+    const s = scoreEventMatch(ev({ embedding: [1, 0] }), vol(), 0.6, {
+      history: [[0.9, 0.1]],
+      wantsEvents: false,
+    })!;
+    expect(s.reasons).toContain("podobne do twojej wcześniejszej pomocy");
+  });
+
+  it("skips venues out of range", () => {
+    expect(scoreEventMatch(ev({ pastHelperIds: ["kuba"] }), vol(), 5, none)).toBeNull();
+  });
+
+  it("template sentence with Polish date", () => {
+    expect(
+      templateEventText("Bingo", "Biblioteka Miejska", new Date("2026-12-09T16:00:00Z"), [
+        "brakuje jeszcze 1 osoby",
+      ]),
+    ).toBe(
+      "„Bingo” (Biblioteka Miejska), środa, 9 grudnia 17:00. Przyda się pomoc. Brakuje jeszcze 1 osoby.",
+    );
   });
 });

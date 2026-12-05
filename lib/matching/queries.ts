@@ -1,13 +1,28 @@
 import "server-only";
 
-import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, ne, or, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  gt,
+  gte,
+  inArray,
+  isNotNull,
+  isNull,
+  lte,
+  ne,
+  or,
+  sql,
+} from "drizzle-orm";
 
 import { db } from "@/db";
 import {
   announcements,
-  blocks,
   confirmations,
   connections,
+  eventSignups,
+  events,
   helpCategories,
   messages,
   profiles,
@@ -141,14 +156,6 @@ export async function listHelpHistory(helperIds: string[]) {
     .where(and(inArray(connections.helperId, helperIds), eq(connections.status, "done")));
 }
 
-/**
- * All block pairs, for the worker job. The job can't use lib/safety/service: that imports
- * lib/http → next/navigation, which crashes outside Next (pnpm worker).
- */
-export async function allBlocks() {
-  return db.select({ a: blocks.blockerId, b: blocks.blockedId }).from(blocks);
-}
-
 // ---- suggestions ----
 
 export async function suggestionsSince(since: Date) {
@@ -156,6 +163,7 @@ export async function suggestionsSince(since: Date) {
     .select({
       volunteerId: suggestions.volunteerId,
       announcementId: suggestions.announcementId,
+      eventId: suggestions.eventId,
       urgent: sql<boolean>`coalesce(${announcements.urgency} = 'urgent', false)`,
       sentAt: suggestions.sentAt,
     })
@@ -164,12 +172,66 @@ export async function suggestionsSince(since: Date) {
     .where(gte(suggestions.sentAt, since));
 }
 
-/** Every (volunteer, announcement) pair ever suggested: never the same one twice. */
+/** Every (volunteer, announcement|event) pair ever suggested: never the same one twice. */
 export async function suggestedPairs() {
   return db
-    .select({ volunteerId: suggestions.volunteerId, announcementId: suggestions.announcementId })
+    .select({
+      volunteerId: suggestions.volunteerId,
+      announcementId: suggestions.announcementId,
+      eventId: suggestions.eventId,
+    })
+    .from(suggestions);
+}
+
+// ---- events (read-only, for invitations; event logic lives in lib/events) ----
+
+export async function eventEmbeddings(ids: string[]) {
+  if (ids.length === 0) return [];
+  return db
+    .select({ id: events.id, embedding: events.embedding })
+    .from(events)
+    .where(and(inArray(events.id, ids), isNotNull(events.embedding)));
+}
+
+/** Embeddings of past events the given volunteers helped at (for „similar event”). */
+export async function pastHelperEventEmbeddings(helperIds: string[], now: Date) {
+  if (helperIds.length === 0) return [];
+  return db
+    .select({ helperId: eventSignups.userId, embedding: events.embedding })
+    .from(eventSignups)
+    .innerJoin(events, eq(events.id, eventSignups.eventId))
+    .where(
+      and(
+        inArray(eventSignups.userId, helperIds),
+        eq(eventSignups.role, "helper"),
+        eq(eventSignups.status, "going"),
+        lte(events.endsAt, now),
+        isNotNull(events.embedding),
+      ),
+    );
+}
+
+/** Volunteer's live event invitations: not acted on, event still ahead. */
+export async function listActiveEventSuggestions(volunteerId: string) {
+  return db
+    .select({
+      id: suggestions.id,
+      eventId: suggestions.eventId,
+      reasons: suggestions.reasons,
+      text: suggestions.text,
+      sentAt: suggestions.sentAt,
+    })
     .from(suggestions)
-    .where(isNotNull(suggestions.announcementId));
+    .innerJoin(events, eq(events.id, suggestions.eventId))
+    .where(
+      and(
+        eq(suggestions.volunteerId, volunteerId),
+        eq(suggestions.kind, "event"),
+        isNull(suggestions.acted),
+        gt(events.startsAt, new Date()),
+      ),
+    )
+    .orderBy(desc(suggestions.sentAt));
 }
 
 export async function insertSuggestions(rows: (typeof suggestions.$inferInsert)[]) {
@@ -178,6 +240,7 @@ export async function insertSuggestions(rows: (typeof suggestions.$inferInsert)[
     id: suggestions.id,
     volunteerId: suggestions.volunteerId,
     announcementId: suggestions.announcementId,
+    eventId: suggestions.eventId,
   });
 }
 

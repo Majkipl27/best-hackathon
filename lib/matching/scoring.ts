@@ -208,3 +208,92 @@ export function templateReasonText(
   const tail = reasons.join(", ");
   return `${head} ${tail.charAt(0).toUpperCase()}${tail.slice(1)}.`;
 }
+
+// ---- event invitations (§9: helped at the same organization or a similar event, free then) ----
+
+export type ScoreEvent = {
+  id: string;
+  orgName: string;
+  startsAt: Date;
+  /** Helpers still missing (volunteersNeeded - helpersGoing), > 0. */
+  helpersMissing: number;
+  /** Volunteers who helped at a past event of the same organization. */
+  pastHelperIds: string[];
+  embedding: number[] | null;
+};
+
+/** Embeddings of the volunteer's completed helps and past helper events, for similarity. */
+export type EventHistory = number[][];
+
+/** Category „Towarzystwo na wydarzeniu”: an explicit wish to help at events. */
+export const EVENT_CATEGORY_SLUG = "wydarzenie";
+const EVENT_SIMILAR = 0.5;
+
+export function scoreEventMatch(
+  e: ScoreEvent,
+  v: ScoreVolunteer,
+  distanceKm: number | null,
+  opts: { history: EventHistory; wantsEvents: boolean },
+): ScoreResult | null {
+  const reasons: string[] = [];
+
+  // Free at that time: required (the start time is known).
+  const t = timeScore(v.availability, e.startsAt, "");
+  if (t.score < 1) return null;
+
+  let similar = 0;
+  if (e.embedding) {
+    for (const h of opts.history) similar = Math.max(similar, cosine(e.embedding, h));
+  }
+  similar = Math.max(0, Math.min(1, similar));
+
+  const helpedOrg = e.pastHelperIds.includes(v.id);
+  let cat: number;
+  if (helpedOrg) cat = 1;
+  else if (opts.wantsEvents) cat = 0.6;
+  else if (similar >= EVENT_SIMILAR) cat = 0.5;
+  else return null;
+
+  let place = 0.5;
+  if (distanceKm != null) {
+    place = Math.max(0, 1 - distanceKm / v.maxDistanceKm);
+    if (place === 0) return null;
+    reasons.push(`${formatDistance(distanceKm)} od ciebie`);
+  }
+  if (helpedOrg) reasons.push(`znasz to miejsce: ${e.orgName}`);
+  else if (similar >= EVENT_SIMILAR) reasons.push("podobne do twojej wcześniejszej pomocy");
+  if (t.slot) reasons.push(SLOT_REASON[t.slot]);
+  reasons.push(
+    e.helpersMissing === 1 ? "brakuje jeszcze 1 osoby" : `brakuje jeszcze ${e.helpersMissing} osób`,
+  );
+
+  const score =
+    WEIGHTS.cat * cat + WEIGHTS.place * place + WEIGHTS.time * t.score + WEIGHTS.history * similar;
+  return {
+    score: Math.round(score * 1000) / 1000,
+    parts: { cat, place, time: t.score, history: similar, sameSenior: 0, urgency: 0 },
+    reasons,
+  };
+}
+
+const eventWhen = new Intl.DateTimeFormat("pl-PL", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Europe/Warsaw",
+});
+
+/** Template invitation sentence: „Bingo w bibliotece” (Biblioteka Miejska), środa 9 grudnia 17:00. … */
+export function templateEventText(
+  title: string,
+  orgName: string,
+  startsAt: Date,
+  reasons: string[],
+): string {
+  const head = `„${title}” (${orgName}), ${eventWhen.format(startsAt)}. Przyda się pomoc.`;
+  if (reasons.length === 0) return head;
+  const tail = reasons.join(", ");
+  return `${head} ${tail.charAt(0).toUpperCase()}${tail.slice(1)}.`;
+}
