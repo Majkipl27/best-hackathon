@@ -1,0 +1,5 @@
+# tools/record-demo.ts output: keep only the side-by-side draft in git (small); the
+# per-window files and frames are rebuilt by `pnpm demo:record`.
+halina.mp4
+kuba.mp4
+.tmp/
