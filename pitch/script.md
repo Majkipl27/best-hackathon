@@ -81,8 +81,9 @@ Zobaczcie."
 **Kuba (right window):**
 6. B refreshes Kuba's home. Under **„Propozycja dla Ciebie”**: Halina's announcement, „Prośba od:
    Halina”, and in **„Dlaczego Ty?”**: „600 m od Ciebie, znasz temat: telefon i komputer.”
-   (`lib/matching/check-seed.ts` on the current seed: Kuba is second after Zuzanna, inside the
-   first round of 3, so he gets it.)
+   (checked by EVT on a fresh `pnpm db:reset-demo` and `lib/matching/check-seed.ts`: Kuba ranks
+   **first**, 0.79 vs Zuzanna 0.72. The interview card has no time of day, so the reason has no
+   „masz wolne przedpołudnia”.)
    **B:** „Kuba nie dostaje stu powiadomień. Dostaje jedno, z powodem: blisko, i już pomagał
    w podobnej sprawie."
 7. B taps **„Chętnie pomogę”** → shows the drafted first message → **„Wyślij”**.
@@ -105,9 +106,9 @@ Zobaczcie."
     → ticks **„Potrzebuję kogoś do towarzystwa”** → **„Podaj dalej”** (show the share sheet / QR,
     close it).
 12. Kuba's window: the invitation that has been waiting since the seed, „Bingo w bibliotece”,
-    „Organizuje: Biblioteka Miejska”, **„Dlaczego Ty?”**: „… znasz to miejsce: Biblioteka
-    Miejska, brakuje jeszcze 1 osoby. Przyda się Twoja pomoc.” (distance and free time come from
-    the seed; read them off the screen, check with `lib/matching/check-seed.ts` after the demo-day seed)
+    „Organizuje: Biblioteka Miejska”, **„Dlaczego Ty?”**: „800 m od Ciebie, znasz to miejsce:
+    Biblioteka Miejska, masz wolne przedpołudnia, brakuje jeszcze 1 osoby. Przyda się Twoja pomoc.”
+    (checked by EVT on a fresh demo seed)
     → **„Zobacz wydarzenie”**.
     **B:** „Kuba pomagał tam w zeszłym tygodniu, więc to jego dostaje zaproszenie."
 
