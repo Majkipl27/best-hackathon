@@ -56,6 +56,9 @@ export async function embedOne(text: string, inputType: EmbedInput): Promise<num
   return (await embed([text], inputType))?.[0] ?? null;
 }
 
+/** Matching's name: one stored-row (document) embedding, null when unavailable. */
+export const embedText = (text: string) => embedOne(text, "document");
+
 /** The text an announcement is embedded from; use the same builder everywhere. */
 export function announcementEmbeddingText(a: {
   title: string;

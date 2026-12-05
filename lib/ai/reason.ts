@@ -17,6 +17,8 @@ const SYSTEM = `You write one short, friendly Polish sentence for a volunteer in
 - Max 25 words, no emoji, no phone numbers, no exclamation marks.`;
 
 export async function suggestionReasonSentence(input: {
+  /** Optional: lets the sentence open with the volunteer's name. */
+  volunteerFirstName?: string;
   seniorFirstName: string;
   addressForm: string | null;
   title: string;
@@ -31,6 +33,7 @@ export async function suggestionReasonSentence(input: {
         {
           role: "user",
           content: [
+            `Wolontariusz: ${input.volunteerFirstName || "(imię nieznane)"}.`,
             `Senior: ${input.seniorFirstName}; forma zwracania się: ${input.addressForm ?? "nieznana"}.`,
             `Ogłoszenie: ${input.title}.`,
             `Powody: ${input.reasons.join("; ")}.`,
