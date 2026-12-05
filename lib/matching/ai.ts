@@ -1,22 +1,29 @@
 import "server-only";
 
+import { announcementEmbeddingText, embedOne } from "@/lib/ai/embed";
+import { suggestionReasonSentence } from "@/lib/ai/reason";
+
 /**
- * Matching's only door to AI (PROJECT.md §20: AI only via lib/ai). Until lib/ai/embed.ts and the
- * reason-sentence helper land on main, these return null and callers use the fallbacks
- * (no embedding → history_score 0; template sentence). Swap the bodies, keep the signatures.
+ * Matching's only door to AI (PROJECT.md §20: AI only via lib/ai). Both return null without
+ * keys or on failure: no embedding → history_score 0; no sentence → template in scoring.ts.
+ * Runs in the worker too (lib/ai doesn't import lib/http).
  */
 
-/** Embedding of an announcement (title + description). Null = no key / not available yet. */
-export async function embedAnnouncement(_text: string): Promise<number[] | null> {
-  return null;
+/** Stored embedding of an announcement; same text builder as lib/ai uses everywhere. */
+export async function embedAnnouncement(a: {
+  title: string;
+  description: string;
+  categoryName: string;
+}): Promise<number[] | null> {
+  return embedOne(announcementEmbeddingText(a), "document");
 }
 
 /** One friendly sentence from the reason fragments (Haiku). Null = use the template. */
-export async function reasonSentence(_input: {
+export async function reasonSentence(input: {
   seniorFirstName: string;
   addressForm: string | null;
   title: string;
   reasons: string[];
 }): Promise<string | null> {
-  return null;
+  return suggestionReasonSentence(input);
 }

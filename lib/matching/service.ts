@@ -60,7 +60,6 @@ export async function createAnnouncement(
   const categoryId =
     (await q.categoryIdBySlug(body.categorySlug)) ?? (await q.categoryIdBySlug("inne"));
   if (categoryId == null) throw badRequest("Unknown category", "unknown_category");
-  const embedding = await embedAnnouncement(`${body.title}\n${body.description}`);
   const id = await q.insertAnnouncement({
     seniorId: userId,
     categoryId,
@@ -73,10 +72,12 @@ export async function createAnnouncement(
     urgency: body.urgency,
     source: body.source,
     eventId: body.eventId ?? null,
-    embedding,
   });
-  const row = await q.getAnnouncement(id);
-  return toAnnouncement(row!);
+  const row = (await q.getAnnouncement(id))!;
+  // After insert, so the text includes the category name. Null without a key: scoring skips history.
+  const embedding = await embedAnnouncement(row);
+  if (embedding) await q.setAnnouncementEmbedding(id, embedding);
+  return toAnnouncement(row);
 }
 
 export async function myAnnouncements(userId: string): Promise<Announcement[]> {

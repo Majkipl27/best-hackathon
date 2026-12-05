@@ -83,6 +83,10 @@ export async function setAnnouncementStatus(id: string, status: AnnouncementStat
   await db.update(announcements).set({ status }).where(eq(announcements.id, id));
 }
 
+export async function setAnnouncementEmbedding(id: string, embedding: number[]) {
+  await db.update(announcements).set({ embedding }).where(eq(announcements.id, id));
+}
+
 export async function categoryIdBySlug(slug: string) {
   const [row] = await db
     .select({ id: helpCategories.id })
