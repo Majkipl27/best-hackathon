@@ -232,7 +232,7 @@ export default function ProfilePage() {
             </>
           ) : null}
           {me.canHelp ? (
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col border-t-(length:--line) border-border [&>li:last-child>a]:border-b-0">
               <li>
                 <LinkRow href="/profil/pomagam" icon={HandHeart} title={p.helperSettings} />
               </li>
@@ -244,7 +244,7 @@ export default function ProfilePage() {
         </Card>
       ) : null}
 
-      <ul className="flex flex-col gap-3">
+      <ul className="flex flex-col">
         <li>
           <LinkRow
             href="/profil/wyglad"

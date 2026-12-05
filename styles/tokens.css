@@ -192,9 +192,8 @@ html:root[data-preset] {
   --cat-11-bg: var(--color-surface-quiet);
   --cat-12-bg: var(--color-surface-quiet);
 }
-html:root[data-theme="contrast"] {
-  --cat-border: #000000;
-}
+/* Contrast: the category tag is plain icon + bold name (no box), so it never looks like the
+ * bordered status tag next to it. */
 
 /* shadcn slots that Tailwind utilities read. */
 html:root,

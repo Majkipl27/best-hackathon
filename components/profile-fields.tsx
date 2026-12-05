@@ -41,7 +41,7 @@ export function NameField({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       error={error}
-      voice={<MicButton onText={(t) => onChange(cleanName(t))} />}
+      voice={<MicButton variant="secondary" onText={(t) => onChange(cleanName(t))} />}
     />
   );
 }

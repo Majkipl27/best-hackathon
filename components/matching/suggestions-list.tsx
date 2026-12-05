@@ -112,7 +112,7 @@ export function SuggestionsList({
               >
                 <Reason s={s} />
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <Button asChild className="flex-[1_1_auto] sm:flex-none">
+                  <Button asChild className="flex-none">
                     <Link href={`/ogloszenia/${s.announcement.id}?pomoc=1`}>
                       <HandHeart aria-hidden />
                       <span>{pl.suggestion.helpCta}</span>
@@ -148,7 +148,7 @@ export function SuggestionsList({
                 </p>
                 <Reason s={s} />
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <Button asChild className="flex-[1_1_auto] sm:flex-none">
+                  <Button asChild className="flex-none">
                     <Link href={`/wydarzenia/${s.event.id}`}>{pl.suggestion.eventCta}</Link>
                   </Button>
                   {/* Klarowny: one strong button per row; „Nie tym razem” is a quiet text button. */}
