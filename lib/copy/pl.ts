@@ -255,7 +255,7 @@ export const pl = {
       },
       {
         q: "Kto widzi moje dane?",
-        a: "Inni widzą tylko imię i dzielnicę. Numer telefonu pokazujemy dopiero wtedy, gdy sam(a) go udostępnisz w rozmowie.",
+        a: "Inni widzą tylko imię i dzielnicę. Numer telefonu zobaczy tylko osoba, której go udostępnisz w rozmowie.",
       },
       {
         q: "Jak zwiększyć litery?",
