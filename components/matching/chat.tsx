@@ -8,13 +8,13 @@ import { ErrorState, LoadingState, StatusMessage } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { TextAreaField } from "@/components/ui/field";
 import { getMessages, sendMessage } from "@/lib/api/matching";
+import { appendText, MicButton } from "@/components/voice";
 import { pl } from "@/lib/copy/pl";
 import { formatWhen } from "@/lib/copy/format";
 import type { Message } from "@/lib/types";
 import { speak } from "@/lib/voice";
 
 import { useNow } from "./hooks";
-import { appendText, MicButton } from "./mic-button";
 
 const POLL_MS = 2_500;
 
@@ -189,7 +189,13 @@ export function Chat({
             onKeyDown={(e) => {
               if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) void submit(e);
             }}
-            voice={<MicButton onText={(t) => setText((cur) => appendText(cur, t))} />}
+            voice={
+              <MicButton
+                label={pl.chat.label}
+                variant="secondary"
+                onText={(t) => setText((cur) => appendText(cur, t))}
+              />
+            }
           />
           <Button type="submit" disabled={sending || !text.trim()}>
             <Send aria-hidden />

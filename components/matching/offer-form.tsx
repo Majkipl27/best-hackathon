@@ -11,9 +11,8 @@ import { TextAreaField } from "@/components/ui/field";
 import { draftIntro } from "@/lib/api/ai";
 import { ApiClientError } from "@/lib/api/client";
 import { offerHelp } from "@/lib/api/matching";
+import { appendText, MicButton } from "@/components/voice";
 import { pl } from "@/lib/copy/pl";
-
-import { appendText, MicButton } from "./mic-button";
 
 /**
  * „Chętnie pomogę” (§5.4): an AI-drafted first message the volunteer can change,
@@ -74,7 +73,13 @@ export function OfferForm({ announcementId }: { announcementId: string }) {
             maxLength={1000}
             onChange={(e) => setIntro(e.target.value)}
             error={error === pl.suggestion.introRequired ? error : undefined}
-            voice={<MicButton onText={(t) => setIntro((cur) => appendText(cur ?? "", t))} />}
+            voice={
+              <MicButton
+                label={pl.suggestion.introTitle}
+                variant="secondary"
+                onText={(t) => setIntro((cur) => appendText(cur ?? "", t))}
+              />
+            }
           />
           <Button type="submit" size="lg" disabled={sending}>
             <Send aria-hidden />

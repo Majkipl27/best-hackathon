@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import useSWR from "swr";
 import { CalendarCheck, Phone, X } from "lucide-react";
 
 import { Card, PageHeader } from "@/components/app-chrome";
+import { ReportActions } from "@/components/report-actions";
 import { EmptyState, ErrorState, LoadingState, StatusMessage } from "@/components/states";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
@@ -110,6 +111,7 @@ function ConnectionView({
   set: (c: Connection) => void;
 }) {
   const params = useSearchParams();
+  const router = useRouter();
   const justSent = params.get("wyslano") === "1";
   // After „Tak, zgadzam się” / „Wyślij” the button is gone: focus the new status instead.
   const statusRef = useRef<HTMLDivElement>(null);
@@ -202,6 +204,13 @@ function ConnectionView({
       {c.status === "accepted" || (c.status === "offered" && helper) ? (
         <CancelButton c={c} helper={helper} onChange={set} />
       ) : null}
+      {/* R5: report / block everywhere; /pomoc sends people here to report a person. */}
+      <ReportActions
+        targetId={helper ? c.seniorId : c.helperId}
+        targetName={other}
+        connectionId={c.id}
+        onBlocked={() => router.push("/rozmowy")}
+      />
     </>
   );
 }

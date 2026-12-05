@@ -2,11 +2,12 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import useSWR from "swr";
 import { HandHeart, MessageCircle } from "lucide-react";
 
 import { Card, PageHeader } from "@/components/app-chrome";
+import { ReportActions } from "@/components/report-actions";
 import { CategoryChip } from "@/components/category";
 import { EmptyState, ErrorState, LoadingState, StatusMessage } from "@/components/states";
 import { StatusBadge } from "@/components/status-badge";
@@ -57,6 +58,7 @@ export function AnnouncementDetails({ id }: { id: string }) {
 }
 
 function Details({ id, me }: { id: string; me: Profile }) {
+  const router = useRouter();
   const {
     data: a,
     error,
@@ -125,7 +127,14 @@ function Details({ id, me }: { id: string; me: Profile }) {
           onAnnouncement={(next) => void mutate(next, { revalidate: false })}
         />
       ) : (
-        <HelperPart a={a} mine={related.find((c) => c.helperId === me.id)} />
+        <>
+          <HelperPart a={a} mine={related.find((c) => c.helperId === me.id)} />
+          <ReportActions
+            targetId={a.seniorId}
+            targetName={a.seniorFirstName}
+            onBlocked={() => router.push("/ogloszenia?widok=okolica")}
+          />
+        </>
       )}
     </>
   );
