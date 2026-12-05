@@ -85,10 +85,17 @@ Cross-person contact points: contracts in PROJECT.md §21, and Requests below (a
 
 ## UI `[UI]`
 - Done:
-- Next: design system (§12), `/design-system`, `lib/copy/pl.ts`
-- Blocked by:
+  - 19:30 — (branch `ui/main`, not on `main` yet) Design system M1: `styles/tokens.css` (all §12.3 tokens; `data-preset` / `data-theme` / `data-font` on `<html>`; maps onto shadcn vars + Tailwind type scale; Prosty/contrast at AAA, live-checked in all 9 combos), cookie `pz_display` applied before first paint by an inline script (`components/display/`), `useDisplaySettings()` / `usePreset()`, PostHog in `lib/analytics/` (EU, memory persistence, no identify, recording + autocapture off, flag `default-preset`, no-op without key), `lib/copy/pl.ts` (all texts incl. every `NotificationKind`), base components (Button, TextField, choice chips, Switch, CategoryChip, StatusBadge, voice buttons, loading/empty/error, PageHeader, BottomNav, HomeTile, Card), `/design-system` page with switches + live contrast table, `(main)` shell + `/settings` (Wygląd). Checked: typecheck, lint, no horizontal scroll at 320 px incl. Prosty + A++, targets 44/44/56 px, keyboard + skip link.
+- Next: hook display settings to `PATCH /api/me` once Foundation's client exists; M2 onboarding screens on stubs.
+- Blocked by: C1 (types, contracts, `/api/me`, auth) for real screens.
 - Requests:
+  - 19:30 — [FND] Root layout `app/layout.tsx`: add `suppressHydrationWarning` to `<html>` (the display script sets `data-*` attributes before hydration; without it React logs a hydration mismatch in dev). Optional but nicer: render `<DisplayBootstrap />` (from `components/display/display-bootstrap`) inside `<body>` and add `import "@/styles/tokens.css"` after `./globals.css`, so every route (also `/` and auth pages) gets tokens + switches; `(main)` and `/design-system` already do this themselves.
+  - 19:30 — [FND] A client for `/api/me` in `lib/api/` (e.g. `getMe`, `updateMe`) so the UI can persist preset/theme/fontScale/voiceMode on the profile (`setDisplayPersistHandler` in `components/display/display-store.ts` is ready for it).
+  - 19:30 — [FND] Dev setup note for README: this machine needed Node 24 + corepack pnpm installed and the user in the `docker` group; `docker compose` failed with "permission denied" on the socket.
 - Notes for others:
+  - 19:30 — [ALL backend] Notification `params` keys the UI reads (`lib/copy/pl.ts` → `pl.notifications`): `title`, `helperName`, `seniorName`, `name` (the other person), `when` (already formatted Polish text, e.g. „czwartek 10:00”), `orgName` (genitive, e.g. „Fundacji Razem Gliwice”). Missing keys fall back to neutral text.
+  - 19:30 — [PITCH] `HelpCategory.icon` = Lucide name in kebab-case. Bundled: `shopping-basket`, `stethoscope`, `car`, `smartphone`, `file-text`, `wrench`, `person-walking-cane`, `phone`, `house`, `paw-print`, `users`, `hand-heart` (others fall back to a heart). Category colour = `(id − 1) mod 12`, so keep ids 1–12.
+  - 19:30 — [ALL] Route `/settings` and the `(main)` layout are UI's; `/`, auth and redirects stay with Foundation's shell. Screens never hard-code colours: use `bg-primary`, `text-muted-foreground`, `bg-(--warm)`, `min-h-(--tap)` etc.
 
 ## Pitch & data `[PITCH]`
 - Done:
