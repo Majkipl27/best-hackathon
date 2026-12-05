@@ -20,11 +20,11 @@ same lines from `pitch/script.md` part 3 over it.
 | 1 | 0:10 | Halina's home in Prosty: three tiles. |
 | 2 | 0:45 | „Porozmawiajmy” → the app asks how to address her (heard) → „Pani Halino” → question about her day → the sentence about her grandson and heavy shopping → two cards with „bo Pani powiedziała: …”. |
 | 3 | 0:10 | „Opublikuj” on „Pomoc w ustawieniu rozmów wideo z wnukiem”; status „Szukamy pomocnika”. |
-| 4 | 0:20 | Kuba's home, „Propozycja dla Ciebie”: „Halina prosi o pomoc: «…». 600 m od ciebie, znasz temat: telefon i komputer…” → „Chętnie pomogę” → drafted message → „Wyślij”. |
+| 4 | 0:20 | Kuba's home, „Propozycja dla Ciebie”: „Prośba od: Halina”, „Dlaczego Ty?”: „600 m od Ciebie, znasz temat: telefon i komputer, masz wolne przedpołudnia.” → „Chętnie pomogę” → drafted message → „Wyślij”. |
 | 5 | 0:25 | Halina: „Kuba chce pomóc” → „Tak, zgadzam się” → chat: Kuba „Może w czwartek o 17?”, Halina answers by voice. |
 | 6 | 0:20 | „Czy pomoc się odbyła?” → „Tak” on both sides (Kuba picks „1 godz.”) → Halina „Dziękuję” → Kuba's „Moja historia pomocy”: Pomoce 2, the new entry with its „Podziękowanie”. |
 | 7 | 0:20 | Halina: „Wydarzenia” → bingo (400 m) → „Zapisz się” + „Potrzebuję kogoś do towarzystwa” → „Podaj dalej” (share sheet / QR). |
-| 8 | 0:10 | Kuba's invitation to the bingo: „znasz to miejsce: Biblioteka Miejska, … brakuje jeszcze 1 osoby”. |
+| 8 | 0:10 | Kuba's invitation to the bingo, „Dlaczego Ty?”: „800 m od Ciebie, znasz to miejsce: Biblioteka Miejska, masz wolne przedpołudnia, brakuje jeszcze 1 osoby.” |
 | 9 | 0:15 | Same screen in Młody and Prosty side by side, then high contrast and A++. |
 
 ## Files

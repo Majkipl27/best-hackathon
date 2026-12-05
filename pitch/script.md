@@ -77,8 +77,9 @@ Zobaczcie."
 5. B taps **„Opublikuj”** on the first card → „Opublikowane! Szukamy pomocnika.”
 
 **Kuba (right window):**
-6. B refreshes Kuba's home. Under **„Propozycja dla Ciebie”**: „Halina prosi o pomoc: «…».
-   600 m od ciebie, znasz temat: telefon i komputer…”
+6. B refreshes Kuba's home. Under **„Propozycja dla Ciebie”**: Halina's announcement, „Prośba od:
+   Halina”, and in **„Dlaczego Ty?”**: „600 m od Ciebie, znasz temat: telefon i komputer, masz wolne
+   przedpołudnia.” (checked with `lib/matching/check-seed.ts`: Kuba ranks first)
    **B:** „Kuba nie dostaje stu powiadomień. Dostaje jedno, z powodem: blisko, i już pomagał
    w podobnej sprawie."
 7. B taps **„Chętnie pomogę”** → shows the drafted first message → **„Wyślij”**.
@@ -89,7 +90,7 @@ Zobaczcie."
 9. Skip time: **A:** „Po wizycie oboje potwierdzają, że pomoc się odbyła." „Czy pomoc się
    odbyła?” → **„Tak”** on both sides (Kuba picks **„1 godz.”**). Halina taps **„Dziękuję”**.
 10. B opens Kuba's **„Moja historia pomocy”** (`/historia`; also linked from Profil → „Jak chcę
-    pomagać”): the summary now says **Pomoce 2**, the new entry has the **„Podziękowanie”** box,
+    pomagać”; „Zestawienie do druku” opens the printable statement): the summary now says **Pomoce 2**, the new entry has the **„Podziękowanie”** box,
     under it Pani Stanisława's thank-you from November and the bingo he helped at.
     **B:** „Ta historia to w przyszłości zaświadczenie o wolontariacie — wydawane przez
     fundacje."
@@ -99,8 +100,10 @@ Zobaczcie."
     **„Zapisz się”**
     → ticks **„Potrzebuję kogoś do towarzystwa”** → **„Podaj dalej”** (show the share sheet / QR,
     close it).
-12. Kuba's window: the invitation that has been waiting since the seed („Zaproszenie: Bingo
-    w bibliotece…”), reason „znasz to miejsce: Biblioteka Miejska, … brakuje jeszcze 1 osoby”.
+12. Kuba's window: the invitation that has been waiting since the seed, „Bingo w bibliotece”,
+    „Organizuje: Biblioteka Miejska”, **„Dlaczego Ty?”**: „800 m od Ciebie, znasz to miejsce:
+    Biblioteka Miejska, masz wolne przedpołudnia, brakuje jeszcze 1 osoby. Przyda się Twoja pomoc.”
+    → **„Zobacz wydarzenie”**.
     **B:** „Kuba pomagał tam w zeszłym tygodniu, więc to jego dostaje zaproszenie."
 
 **Age-adaptive switch (last 20 s of the demo):**
