@@ -126,6 +126,13 @@ html:root[data-theme="dark"] {
   color-scheme: dark;
 }
 
+/* Prosty on dark: AAA (7:1) for anything on the soft primary tint (selected choices, voice
+   buttons) and no muted text, as in Prosty light (§12.2). Found by pnpm test:a11y. */
+html:root[data-preset="prosty"][data-theme="dark"] {
+  --primary-soft: #0f3d3a; /* primary on it 8.1, text 11.5 */
+  --text-muted: #fafaf9; /* = text */
+}
+
 /* Prosty needs AAA (7:1) on category chips too: darker text on the same tints.
    Light and dark share the tints; the contrast theme below overrides both. */
 html:root[data-preset="prosty"] {

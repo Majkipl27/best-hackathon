@@ -36,7 +36,7 @@ Everything in containers instead (app on port 3000): `docker compose --profile f
 | `pnpm lint` | ESLint (Next + full jsx-a11y recommended set) |
 | `pnpm format` / `format:check` | Prettier with the Tailwind class sorter |
 | `pnpm test` | Vitest (`**/__tests__/**/*.test.ts`) |
-| `pnpm test:a11y` | axe (WCAG 2.2 A/AA) on the main screens × light / dark / contrast + Prosty A++, signed in as a seeded senior and volunteer; needs the app running (`A11Y_URL`, default `http://localhost:3000`) and seeded data; report in `test-results/a11y.json`. Browser: Playwright's Chromium (`pnpm exec playwright install chromium`) or the installed Chrome / Edge |
+| `pnpm test:a11y` | every screen (signed out, onboarding with a throw-away number, senior Zbigniew, volunteer Kuba, org admin Beata) × Standard light / dark / contrast + Prosty light A++ / dark / contrast A++: axe WCAG 2.2 A/AA, AAA contrast in Prosty and contrast, tap targets ≥ `var(--tap)`, visible focus ring. Needs the app running on seeded data (`A11Y_URL`, default `http://localhost:3000`); `A11Y_ONLY=/start` / `A11Y_VARIANTS=prosty·dark` narrow it. Report in `test-results/a11y.json`. Browser: Playwright's Chromium (`pnpm exec playwright install chromium`) or the installed Chrome / Edge |
 | `pnpm db:generate` | Drizzle migration from `db/schema.ts` |
 | `pnpm db:migrate` | apply migrations (`0000` enables pgvector) |
 | `pnpm db:studio` | Drizzle Studio |
