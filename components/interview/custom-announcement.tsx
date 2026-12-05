@@ -8,15 +8,21 @@ import { CategoryChip } from "@/components/category";
 import { ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { TextAreaField, TextField } from "@/components/ui/field";
-import { SpeakButton } from "@/components/voice";
+import { appendText, MicButton, SpeakButton, speechErrorText } from "@/components/voice";
 import { parseAnnouncement } from "@/lib/api/ai";
 import { pl } from "@/lib/copy/pl";
 import type { HelpCategory, SuggestedAnnouncement } from "@/lib/types";
 import { speak, useSpeechInput } from "@/lib/voice";
 
 import { CategoryTiles } from "./category-tiles";
-import { appendText, FieldMic, speechErrorText } from "./field-mic";
-import { categoryBySlug, rememberSupport, SUPPORT_PATH, useCategories, useMe } from "./hooks";
+import {
+  categoryBySlug,
+  markFlowStart,
+  rememberSupport,
+  SUPPORT_PATH,
+  useCategories,
+  useMe,
+} from "./hooks";
 import { SuggestedCard } from "./suggested-card";
 
 const SLOW_MS = 8_000;
@@ -64,6 +70,14 @@ export function CustomAnnouncement() {
   const summaryKey = useRef(0);
   const nextKey = () => ++summaryKey.current;
 
+  useEffect(() => markFlowStart(), []);
+
+  // Focus the summary heading once React has rendered it.
+  const summaryKeyShown = phase.kind === "summary" ? phase.key : null;
+  useEffect(() => {
+    if (summaryKeyShown != null) document.getElementById("summary-title")?.focus();
+  }, [summaryKeyShown]);
+
   const parsing = phase.kind === "parsing";
   useEffect(() => {
     if (!parsing) return;
@@ -91,7 +105,6 @@ export function CustomAnnouncement() {
             `${pl.announcement.summaryTitle}. ${pl.announcement.readSummary(draft.title, draft.whenText)}`,
         );
       }
-      requestAnimationFrame(() => document.getElementById("summary-title")?.focus());
     } catch {
       setPhase({ kind: "error" });
     }
@@ -170,7 +183,8 @@ export function CustomAnnouncement() {
               onChange={(e) => setFollowAnswer(e.target.value)}
               error={followError ?? undefined}
               voice={
-                <FieldMic
+                <MicButton
+                  variant="secondary"
                   label={pl.announcement.followUpLabel}
                   onText={(t) => setFollowAnswer((a) => appendText(a, t))}
                 />

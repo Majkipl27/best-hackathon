@@ -14,10 +14,42 @@ interface CategoryRule {
   title: string;
   description: string;
   mode: HelpMode[];
+  /** A more specific title from the (normalized) sentence, e.g. who the senior wants to call. */
+  titleFor?: (t: string) => string | null;
 }
+
+/** „z wnukiem” / „z córką”… from the sentence; the demo's „Wnuk jest w Anglii…”. */
+function withWhom(t: string): string {
+  if (/\bwnuczk\w*/.test(t)) return "z wnuczką";
+  if (/\bwnu(k|cz)\w*/.test(t)) return "z wnukiem";
+  if (/\bcork\w*|\bcorce\b/.test(t)) return "z córką";
+  if (/\bsyn(a|em|owi)?\b/.test(t)) return "z synem";
+  return "z rodziną";
+}
+
+/** Video calls with family: the demo announcement („Pomoc w ustawieniu rozmów wideo z wnukiem”). */
+const VIDEO_CALL_RULE: CategoryRule = {
+  slug: "telefon-komputer",
+  re: /\b(wideo|video|kamerk\w*|skype\w*|rozmow\w* (przez|na) (telefon|komputer|tablet)\w*|(nie umiem|nie potrafie|nie wiem jak)\b[^.]*\b(dzwoni\w*|zadzwoni\w*|polaczy\w*)|na (tym )?telefonie\b[^.]*\b(dzwoni\w*|rozmawia\w*))/,
+  title: "Pomoc w ustawieniu rozmów wideo",
+  description:
+    "Chcę rozmawiać z bliskimi przez telefon, widząc się nawzajem. Potrzebuję kogoś, kto to ustawi i cierpliwie pokaże.",
+  mode: ["in_person"],
+  titleFor: (t) => `Pomoc w ustawieniu rozmów wideo ${withWhom(t)}`,
+};
+
+/** Heavy shopping (water, bottles): „…woda jest ciężka” in the demo. */
+const HEAVY_SHOPPING_RULE: CategoryRule = {
+  slug: "zakupy",
+  re: /\b(ciezk\w*|wod[aey]\b|wode\b|butelk\w*|zgrzewk\w*|dzwiga\w*|nosi\w* zakup\w*)/,
+  title: "Pomoc z cięższymi zakupami",
+  description: "Potrzebuję kogoś, kto pomoże przynieść cięższe zakupy, na przykład wodę.",
+  mode: ["in_person"],
+};
 
 /** Order = priority when one sentence matches several. Slugs from db/seed/defaults.ts. */
 const CATEGORY_RULES: CategoryRule[] = [
+  VIDEO_CALL_RULE,
   {
     slug: "zakupy",
     re: /\b(zakup\w*|sklep\w*|siatk\w*|siatek|apte\w*|biedronk\w*|lidl\w*|chleb\w*|recept\w*)\b/,
@@ -102,10 +134,17 @@ function clip(text: string, max: number) {
   return text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`;
 }
 
-/** Category slug for free text, or null when nothing matches. */
+/** Category rule for free text, or null when nothing matches. */
 export function guessCategory(text: string): CategoryRule | null {
   const t = normalizePl(text);
-  return CATEGORY_RULES.find((r) => r.re.test(t)) ?? null;
+  const rule = CATEGORY_RULES.find((r) => r.re.test(t)) ?? null;
+  if (rule?.slug === "zakupy" && HEAVY_SHOPPING_RULE.re.test(t)) return HEAVY_SHOPPING_RULE;
+  if (!rule && /\bwod[aey]\b|\bwode\b|\bzgrzewk\w*/.test(t)) return HEAVY_SHOPPING_RULE;
+  return rule;
+}
+
+function titleOf(rule: CategoryRule, text: string) {
+  return rule.titleFor?.(normalizePl(text)) ?? rule.title;
 }
 
 const DAYS: [RegExp, string][] = [
@@ -159,7 +198,7 @@ export function draftFromText(text: string): {
   return {
     draft: {
       categorySlug: rule?.slug ?? "inne",
-      title: rule?.title ?? clip(clean.replace(/[.!?…]+$/, ""), 60),
+      title: rule ? titleOf(rule, text) : clip(clean.replace(/[.!?…]+$/, ""), 60),
       description: clean,
       whenText: guessWhen(text),
       mode: guessMode(text, rule?.mode ?? ["in_person"]),
@@ -181,7 +220,7 @@ export function announcementsFromAnswers(answers: string[]): SuggestedAnnounceme
     if (!rule || found.has(rule.slug)) continue;
     found.set(rule.slug, {
       categorySlug: rule.slug,
-      title: rule.title,
+      title: titleOf(rule, sentence),
       description: rule.description,
       whenText: guessWhen(sentence),
       mode: guessMode(sentence, rule.mode),

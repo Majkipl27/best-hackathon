@@ -8,12 +8,15 @@ import { ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { TextAreaField } from "@/components/ui/field";
 import {
-  ListeningIndicator,
+  appendText,
+  MicButton,
   MuteButton,
   ReadAloudButton,
   RepeatButton,
+  speechErrorText,
   VoiceControls,
 } from "@/components/voice";
+import { track } from "@/lib/analytics";
 import { interview } from "@/lib/api/ai";
 import { ApiClientError } from "@/lib/api/client";
 import { pl } from "@/lib/copy/pl";
@@ -21,8 +24,7 @@ import type { InterviewResult } from "@/lib/types";
 import { speak, stopSpeaking, useIsSpeaking, useSpeechInput } from "@/lib/voice";
 
 import { CategoryTiles } from "./category-tiles";
-import { appendText, FieldMic, speechErrorText } from "./field-mic";
-import { rememberSupport, SUPPORT_PATH, useMe } from "./hooks";
+import { markFlowStart, rememberSupport, SUPPORT_PATH, useMe } from "./hooks";
 import { InterviewResults } from "./interview-results";
 
 /** Server ends the interview after ~6 answers (lib/ai/interview.ts MAX_ANSWERS). */
@@ -68,12 +70,36 @@ export function InterviewScreen() {
 
   useEffect(() => () => stopSpeaking(), []);
 
+  // Focus follows the conversation once React has rendered it (a rAF could run too early).
+  const askingQuestion = phase.kind === "asking" ? phase.question : null;
+  useEffect(() => {
+    if (askingQuestion) questionRef.current?.focus();
+  }, [askingQuestion]);
+  const showingResults = phase.kind === "done";
+  useEffect(() => {
+    if (showingResults) document.getElementById("results-title")?.focus();
+  }, [showingResults]);
+
+  function repeatQuestion(question: string) {
+    track("voice_used", { action: "repeat", screen: "/rozmowa" });
+    void speak(question);
+  }
+
+  function toggleMute() {
+    if (!muted) {
+      stopSpeaking();
+      track("voice_used", { action: "mute", screen: "/rozmowa" });
+    }
+    setMuted(!muted);
+  }
+
   function read(text: string) {
     if (voiceMode && !muted) void speak(text);
   }
 
-  function onResult(result: InterviewResult, n: number) {
+  function onResult(result: InterviewResult, n: number, stopped: boolean) {
     if (result.status === "support") {
+      track("interview_completed", { outcome: "support", questions: n });
       stopSpeaking();
       rememberSupport({ topic: result.topic, immediateDanger: result.immediateDanger });
       router.replace(SUPPORT_PATH);
@@ -84,9 +110,9 @@ export function InterviewScreen() {
       setAnswerError(null);
       setPhase({ kind: "asking", question: result.question, n: n + 1 });
       read(result.question);
-      requestAnimationFrame(() => questionRef.current?.focus());
       return;
     }
+    track("interview_completed", { outcome: stopped ? "stopped" : "done", questions: n });
     setPhase({ kind: "done", result });
     read(
       [
@@ -97,7 +123,6 @@ export function InterviewScreen() {
         result.announcements.length ? pl.interview.resultsReadNext : "",
       ].join(" "),
     );
-    requestAnimationFrame(() => document.getElementById("results-title")?.focus());
   }
 
   /**
@@ -122,7 +147,7 @@ export function InterviewScreen() {
         pending = {};
         res = await interview({ sessionId: sessionId.current });
       }
-      onResult(res.result, n);
+      onResult(res.result, n, finishAfter);
     } catch (err) {
       // Closed after a serious topic, or gone (e.g. demo reset): offer a fresh conversation.
       if (
@@ -154,6 +179,7 @@ export function InterviewScreen() {
           size="lg"
           onClick={() => {
             sessionId.current = undefined;
+            markFlowStart();
             void send({}, null, 0);
           }}
         >
@@ -221,23 +247,14 @@ export function InterviewScreen() {
             listening={mic.listening}
             muted={muted}
             onSpeak={mic.listening ? mic.stop : mic.start}
-            onRepeat={() => void speak(phase.question)}
-            onMute={() => {
-              if (!muted) stopSpeaking();
-              setMuted(!muted);
-            }}
+            onRepeat={() => repeatQuestion(phase.question)}
+            onMute={toggleMute}
           />
         ) : (
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap gap-3 [&>*]:flex-1">
-              <RepeatButton onClick={() => void speak(phase.question)} />
-              <MuteButton
-                muted={muted}
-                onClick={() => {
-                  if (!muted) stopSpeaking();
-                  setMuted(!muted);
-                }}
-              />
+              <RepeatButton onClick={() => repeatQuestion(phase.question)} />
+              <MuteButton muted={muted} onClick={toggleMute} />
             </div>
             <p>{pl.voice.notSupported}</p>
           </div>
@@ -271,14 +288,14 @@ export function InterviewScreen() {
         error={answerError ?? undefined}
         voice={
           voiceMode ? null : (
-            <FieldMic
+            <MicButton
+              variant="secondary"
               label={pl.interview.answerLabel}
               onText={(t) => setAnswer((a) => appendText(a, t))}
             />
           )
         }
       />
-      {!voiceMode ? <ListeningIndicator listening={mic.listening} /> : null}
 
       <div className="flex flex-col gap-3">
         <Button type="submit" size="lg" aria-disabled={mic.listening || undefined}>

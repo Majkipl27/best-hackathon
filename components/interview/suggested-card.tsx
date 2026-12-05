@@ -1,19 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CircleCheck, Pencil, Send } from "lucide-react";
 
 import { Card } from "@/components/app-chrome";
 import { CategoryChip } from "@/components/category";
 import { ErrorState } from "@/components/states";
 import { Button } from "@/components/ui/button";
-import { createAnnouncement } from "@/lib/api/matching";
+import { track } from "@/lib/analytics";
+import { createAnnouncement, getMyAnnouncements } from "@/lib/api/matching";
 import { pl } from "@/lib/copy/pl";
 import type { Announcement, SuggestedAnnouncement } from "@/lib/types";
 
 import { AnnouncementEditor } from "./announcement-editor";
-import { categoryBySlug, useCategories } from "./hooks";
+import { categoryBySlug, secondsSinceFlowStart, useCategories } from "./hooks";
 
 /**
  * One announcement ready to publish: „Opublikuj” (one tap, §12.6) or „Zmień”.
@@ -36,16 +37,41 @@ export function SuggestedCard({
   const editRef = useRef<HTMLButtonElement>(null);
   const editHeadingRef = useRef<HTMLHeadingElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
+  // Where focus goes after the next render (set in handlers, applied once React has rendered).
+  const focusNext = useRef<"status" | "heading" | "edit" | null>(null);
+  useEffect(() => {
+    const target = focusNext.current;
+    focusNext.current = null;
+    if (target === "status") statusRef.current?.focus();
+    else if (target === "heading") editHeadingRef.current?.focus();
+    else if (target === "edit") editRef.current?.focus();
+  }, [editing, published]);
   const category = categoryBySlug(categories, draft.categorySlug);
   const H = headingLevel === 2 ? "h2" : "h3";
+
+  /** time_to_first_announcement: only for the senior's very first announcement. */
+  async function trackFirstAnnouncement() {
+    const seconds = secondsSinceFlowStart();
+    if (seconds == null) return;
+    try {
+      if ((await getMyAnnouncements()).length === 1) {
+        track("time_to_first_announcement", { seconds });
+      }
+    } catch {
+      // analytics only
+    }
+  }
 
   async function publish() {
     setState("publishing");
     try {
-      setPublished(await createAnnouncement({ ...draft, source }));
+      const created = await createAnnouncement({ ...draft, source });
+      focusNext.current = "status";
+      setPublished(created);
       setState("idle");
-      // The „Opublikuj” button is gone now: keep keyboard / screen-reader users on the card.
-      requestAnimationFrame(() => statusRef.current?.focus());
+      // The „Opublikuj” button is gone now: focus moves to the status message (effect above).
+      track("announcement_published", { source });
+      void trackFirstAnnouncement();
     } catch {
       setState("error");
     }
@@ -62,11 +88,11 @@ export function SuggestedCard({
           onSave={(a) => {
             setDraft(a);
             setEditing(false);
-            requestAnimationFrame(() => editRef.current?.focus());
+            focusNext.current = "edit";
           }}
           onCancel={() => {
             setEditing(false);
-            requestAnimationFrame(() => editRef.current?.focus());
+            focusNext.current = "edit";
           }}
         />
       </Card>
@@ -149,8 +175,8 @@ export function SuggestedCard({
               size="lg"
               className="w-auto"
               onClick={() => {
+                focusNext.current = "heading";
                 setEditing(true);
-                requestAnimationFrame(() => editHeadingRef.current?.focus());
               }}
               disabled={state === "publishing"}
             >

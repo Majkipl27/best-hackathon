@@ -70,3 +70,24 @@ export function useSupportSignal(): SupportSignal | null | undefined {
     }
   }, [raw]);
 }
+
+const FLOW_START_KEY = "pz-flow-start";
+
+/** Start of an „ask for help” flow (interview or custom announcement), for time_to_first_announcement. */
+export function markFlowStart() {
+  try {
+    sessionStorage.setItem(FLOW_START_KEY, String(Date.now()));
+  } catch {
+    // analytics only
+  }
+}
+
+/** Seconds since markFlowStart(), or null when unknown. Called from event handlers only. */
+export function secondsSinceFlowStart(): number | null {
+  try {
+    const start = Number(sessionStorage.getItem(FLOW_START_KEY));
+    return start ? Math.round((Date.now() - start) / 1000) : null;
+  } catch {
+    return null;
+  }
+}

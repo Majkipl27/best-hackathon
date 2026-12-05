@@ -6,11 +6,11 @@ import { CategoryIcon } from "@/components/category";
 import { Button } from "@/components/ui/button";
 import { CheckboxChoice, RadioChoice } from "@/components/ui/choice";
 import { TextAreaField, TextField } from "@/components/ui/field";
+import { appendText, MicButton } from "@/components/voice";
 import { HELP_MODES, URGENCIES } from "@/lib/contracts";
 import { pl } from "@/lib/copy/pl";
 import type { HelpMode, SuggestedAnnouncement, Urgency } from "@/lib/types";
 
-import { appendText, FieldMic } from "./field-mic";
 import { useCategories } from "./hooks";
 
 type Errors = Partial<Record<"title" | "whenText" | "mode", string>>;
@@ -76,7 +76,8 @@ export function AnnouncementEditor({
         onChange={(e) => set("title", e.target.value)}
         error={errors.title}
         voice={
-          <FieldMic
+          <MicButton
+            variant="secondary"
             label={pl.announcement.fieldTitle}
             onText={(t) => set("title", appendText(draft.title, t))}
           />
@@ -90,7 +91,8 @@ export function AnnouncementEditor({
         maxLength={1000}
         onChange={(e) => set("description", e.target.value)}
         voice={
-          <FieldMic
+          <MicButton
+            variant="secondary"
             label={pl.announcement.fieldDescription}
             onText={(t) => set("description", appendText(draft.description, t))}
           />
@@ -104,7 +106,8 @@ export function AnnouncementEditor({
         onChange={(e) => set("whenText", e.target.value)}
         error={errors.whenText}
         voice={
-          <FieldMic
+          <MicButton
+            variant="secondary"
             label={pl.announcement.fieldWhen}
             onText={(t) => set("whenText", appendText(draft.whenText, t))}
           />
