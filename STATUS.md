@@ -47,10 +47,12 @@ Cross-person contact points: contracts in PROJECT.md §21, and Requests below (a
 
 ## Matching `[MATCH]`
 - Done:
-- Next: stubs for all Matching routes
-- Blocked by: C1
+  - 19:45 — **Stubs on `main`:** every Matching route from §21 returns fixtures (`lib/matching/fixtures.ts`), behind `requireUser`, validated by the contracts: `POST /api/announcements`, `GET /api/announcements/{mine,nearby}`, `POST /api/announcements/:id/cancel`, `GET /api/suggestions`, `POST /api/suggestions/:id/dismiss`, `GET/POST /api/connections`, `GET /api/connections/:id`, `POST /api/connections/:id/{accept,decline,cancel,share-phone}`, `GET/POST /api/messages`. Client: `lib/api/matching.ts`.
+- Next: real announcements (create/mine/nearby/cancel + embedding), then scoring §9, `buildSuggestions`, suggestions, connections, chat.
+- Blocked by:
 - Requests:
 - Notes for others:
+  - 19:45 — **[UI]** Use `lib/api/matching.ts` (`createAnnouncement`, `getNearbyAnnouncements`, `getSuggestions`, `offerHelp`, `acceptConnection`, `sharePhone`, `getMessages(connectionId, after)`, …). Stubs ignore the DB: ids are fixed fixture UUIDs, so any id works for connection actions until the real routes land. Chat: poll `getMessages` every 2–3 s with `after` = last `createdAt`.
 
 ## Events & history `[EVT]`
 - Done:
