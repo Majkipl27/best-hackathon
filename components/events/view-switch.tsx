@@ -13,19 +13,20 @@ export function EventsViewSwitch({ current }: { current: "list" | "calendar" }) 
   ] as const;
   return (
     <nav aria-label={t.viewLabel}>
-      <ul className="flex flex-wrap gap-2">
+      {/* Segmented control (Lista): grey track, white thumb on the current view. */}
+      <ul className="flex flex-wrap gap-[3px] rounded-[calc(var(--radius-control)+3px)] bg-muted p-[3px] contrast:[border:2px_solid_#000]">
         {items.map(({ id, href, label, icon: Icon }) => {
           const active = id === current;
           return (
-            <li key={id} className="flex-[1_1_8em]">
+            <li key={id} className="flex-[1_1_7em]">
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-(--tap) items-center justify-center gap-2 rounded-(--radius-button) border-2 px-4 py-2 font-bold",
+                  "flex min-h-(--tap) items-center justify-center gap-2 rounded-(--radius-control) px-4 py-1.5 font-bold",
                   active
-                    ? "[border-width:3px] border-primary bg-(--primary-soft)"
-                    : "border-input bg-card hover:bg-muted",
+                    ? "bg-card [box-shadow:0_0_0_1px_var(--border-card)] contrast:bg-foreground contrast:text-background"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <Icon aria-hidden className="icon" />

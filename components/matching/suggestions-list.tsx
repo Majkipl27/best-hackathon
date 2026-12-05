@@ -5,9 +5,9 @@ import Link from "next/link";
 import useSWR from "swr";
 import { CalendarDays, HandHeart } from "lucide-react";
 
-import { Card } from "@/components/app-chrome";
 import { EmptyState, ErrorState, LoadingState, StatusMessage } from "@/components/states";
 import { Button } from "@/components/ui/button";
+import { RowIcon } from "@/components/ui/list";
 import { ApiClientError } from "@/lib/api/client";
 import { dismissSuggestion, getSuggestions } from "@/lib/api/matching";
 import { pl } from "@/lib/copy/pl";
@@ -99,7 +99,7 @@ export function SuggestionsList({
           </Button>
         </EmptyState>
       ) : (
-        <ul className="flex flex-col gap-(--gap)">
+        <ul className="lista-group flex min-w-0 flex-col divide-y divide-border overflow-hidden rounded-(--radius) bg-card [border:var(--group-border)]">
           {list.map((s) =>
             s.kind === "announcement" && s.announcement ? (
               <AnnouncementCard
@@ -111,16 +111,16 @@ export function SuggestionsList({
                 headingLevel={headingLevel === 2 ? 3 : 4}
               >
                 <Reason s={s} />
-                <div className="flex flex-wrap gap-3">
-                  <Button asChild size="lg" className="flex-[2_1_12rem]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button asChild size="sm">
                     <Link href={`/ogloszenia/${s.announcement.id}?pomoc=1`}>
                       <HandHeart aria-hidden />
                       <span>{pl.suggestion.helpCta}</span>
                     </Link>
                   </Button>
                   <Button
-                    variant="secondary"
-                    className="flex-[1_1_8rem]"
+                    variant="ghost"
+                    size="sm"
                     disabled={busy === s.id}
                     onClick={() => void dismiss(s)}
                   >
@@ -129,37 +129,48 @@ export function SuggestionsList({
                 </div>
               </AnnouncementCard>
             ) : s.kind === "event" && s.event ? (
-              <Card as="li" key={s.id}>
-                <p className="flex items-center gap-2 font-bold text-muted-foreground">
-                  <CalendarDays aria-hidden className="icon" />
-                  {pl.suggestion.eventFrom(s.event.orgName)}
-                </p>
-                <CardH className="text-xl font-bold [overflow-wrap:anywhere]">
-                  <Link
-                    href={`/wydarzenia/${s.event.id}`}
-                    className="inline-flex min-h-(--tap) max-w-full items-center hover:underline"
-                  >
-                    {s.event.title}
-                  </Link>
-                </CardH>
-                <p>
-                  {formatWhen(s.event.startsAt, now)} · {s.event.placeName}
-                </p>
-                <Reason s={s} />
-                <div className="flex flex-wrap gap-3">
-                  <Button asChild size="lg" className="flex-[2_1_12rem]">
-                    <Link href={`/wydarzenia/${s.event.id}`}>{pl.suggestion.eventCta}</Link>
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    className="flex-[1_1_8rem]"
-                    disabled={busy === s.id}
-                    onClick={() => void dismiss(s)}
-                  >
-                    {pl.suggestion.notNow}
-                  </Button>
+              <li
+                key={s.id}
+                className="flex min-w-0 flex-col gap-2 px-(--row-pad-x) py-(--row-pad-y)"
+              >
+                <div className="flex min-w-0 items-start gap-3">
+                  <RowIcon tone="tint" className="mt-1 size-[2.25rem]">
+                    <CalendarDays />
+                  </RowIcon>
+                  <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <p className="text-xs font-bold text-muted-foreground">
+                      {pl.suggestion.eventFrom(s.event.orgName)}
+                    </p>
+                    <CardH className="text-lg leading-snug font-bold [overflow-wrap:anywhere]">
+                      <Link
+                        href={`/wydarzenia/${s.event.id}`}
+                        className="inline-flex min-h-(--tap) max-w-full items-center hover:underline"
+                      >
+                        {s.event.title}
+                      </Link>
+                    </CardH>
+                    <p className="text-sm text-muted-foreground">
+                      {formatWhen(s.event.startsAt, now)} · {s.event.placeName}
+                    </p>
+                  </div>
                 </div>
-              </Card>
+                <div className="flex min-w-0 flex-col gap-2 sm:pl-[3.25rem]">
+                  <Reason s={s} />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button asChild size="sm">
+                      <Link href={`/wydarzenia/${s.event.id}`}>{pl.suggestion.eventCta}</Link>
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      disabled={busy === s.id}
+                      onClick={() => void dismiss(s)}
+                    >
+                      {pl.suggestion.notNow}
+                    </Button>
+                  </div>
+                </div>
+              </li>
             ) : null,
           )}
         </ul>
@@ -173,10 +184,10 @@ export function SuggestionsList({
 function Reason({ s }: { s: Suggestion }) {
   const text = s.reasonText || s.reasons.join(", ");
   if (!text) return null;
+  // Lista: one quiet line (two in Prosty, where text is large), the label stays visible.
   return (
-    <div className="flex flex-col gap-1 rounded-(--radius) bg-(--primary-soft) p-4">
-      <p className="text-sm font-bold">{pl.suggestion.whyTitle}</p>
-      <p>{text}</p>
-    </div>
+    <p className="line-clamp-2 text-sm text-muted-foreground in-data-[preset=prosty]:line-clamp-none">
+      <span className="font-bold text-primary">{pl.suggestion.whyTitle}</span> {text}
+    </p>
   );
 }

@@ -20,10 +20,10 @@ function Group({ id, title, events }: { id: string; title: string; events: Event
   if (events.length === 0) return null;
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
-      <h2 id={id} className="text-2xl font-bold">
+      <h2 id={id} className="text-xl font-bold">
         {title}
       </h2>
-      <ul className="flex flex-col gap-3">
+      <ul className="lista-group flex min-w-0 flex-col divide-y divide-border overflow-hidden rounded-(--radius) bg-card [border:var(--group-border)]">
         {events.map((e) => (
           <li key={e.id}>
             <EventRow event={e} />

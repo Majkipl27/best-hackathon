@@ -108,7 +108,7 @@ function MineList() {
       ) : !data || data.length === 0 ? (
         <EmptyState title={pl.announcement.mineEmpty} />
       ) : (
-        <ul className="flex flex-col gap-(--gap)">
+        <ul className="lista-group flex min-w-0 flex-col divide-y divide-border overflow-hidden rounded-(--radius) bg-card [border:var(--group-border)]">
           {data.map((a) => (
             <AnnouncementCard
               key={a.id}
@@ -182,7 +182,7 @@ function NearbyList({
       ) : !data || data.length === 0 ? (
         <EmptyState title={pl.suggestion.nearbyEmpty}>{pl.suggestion.nearbyEmptyHint}</EmptyState>
       ) : (
-        <ul className="flex flex-col gap-(--gap)">
+        <ul className="lista-group flex min-w-0 flex-col divide-y divide-border overflow-hidden rounded-(--radius) bg-card [border:var(--group-border)]">
           {data.map((a) => (
             <AnnouncementCard
               key={a.id}
@@ -191,7 +191,7 @@ function NearbyList({
               viewer="helper"
               now={now}
             >
-              <Button asChild className="w-full">
+              <Button asChild className="self-start">
                 <Link href={`/ogloszenia/${a.id}?pomoc=1`}>{pl.suggestion.helpCta}</Link>
               </Button>
             </AnnouncementCard>

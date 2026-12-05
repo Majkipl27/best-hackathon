@@ -15,7 +15,6 @@ import {
   PhoneCall,
 } from "lucide-react";
 
-import { Card } from "@/components/app-chrome";
 import { Button } from "@/components/ui/button";
 import { useNotifications } from "@/components/use-notifications";
 import { markNotificationsRead } from "@/lib/api/account";
@@ -177,29 +176,33 @@ export function NotificationsList({
   className?: string;
 }) {
   return (
-    <Card as="section" aria-labelledby="notifications-title" className={className}>
+    <section
+      aria-labelledby="notifications-title"
+      className={cn("flex min-w-0 flex-col gap-2", className)}
+    >
       <h2
         id="notifications-title"
         ref={headingRef}
         tabIndex={-1}
-        className="flex items-center gap-2 text-2xl font-bold outline-none"
+        className="flex items-center gap-2 px-1 text-xl font-bold outline-none"
       >
-        <Bell aria-hidden className="icon shrink-0 text-(--warm) max-sm:in-data-[font=3]:hidden" />
+        <Bell aria-hidden className="icon shrink-0 text-primary max-sm:in-data-[font=3]:hidden" />
         {pl.home.notificationsTitle}
       </h2>
-      <ul ref={listRef} className="flex flex-col gap-2">
+      {/* Lista: one grouped list, a row per notification, „Przeczytane” at the row's end. */}
+      <ul
+        ref={listRef}
+        className="lista-group flex min-w-0 flex-col divide-y divide-border overflow-hidden rounded-(--radius) bg-card [border:var(--group-border)]"
+      >
         {items.map((n, i) => {
           const Icon = ICONS[n.kind];
           const text = pl.notifications[n.kind](n.params, now);
           return (
-            <li
-              key={n.id}
-              className="flex min-w-0 flex-wrap items-center gap-2 border-b border-border pb-2 last:border-0 last:pb-0"
-            >
+            <li key={n.id} className="flex min-w-0 flex-wrap items-center gap-x-2 pr-2">
               <Link
                 href={notificationHref(n)}
                 onClick={() => onRead([n.id])}
-                className="flex min-h-(--tap) min-w-0 flex-[1_1_14em] items-center gap-3 rounded-(--radius) py-1 font-bold text-foreground underline-offset-4 hover:underline"
+                className="flex min-h-(--tap) min-w-0 flex-[1_1_11em] items-center gap-3 px-(--row-pad-x) py-(--row-pad-y) font-bold text-foreground underline-offset-4 hover:underline"
               >
                 <Icon
                   aria-hidden
@@ -210,6 +213,7 @@ export function NotificationsList({
               <Button
                 variant="ghost"
                 size="sm"
+                className="ml-auto"
                 onClick={() => onRead([n.id], i)}
                 aria-label={pl.home.markReadFor(text)}
               >
@@ -222,8 +226,8 @@ export function NotificationsList({
       </ul>
       {items.length > 1 ? (
         <Button
-          variant="secondary"
-          className="self-start"
+          variant="ghost"
+          className="-ml-2 self-start"
           onClick={() =>
             onRead(
               items.map((n) => n.id),
@@ -234,6 +238,6 @@ export function NotificationsList({
           {pl.home.markAllRead}
         </Button>
       ) : null}
-    </Card>
+    </section>
   );
 }

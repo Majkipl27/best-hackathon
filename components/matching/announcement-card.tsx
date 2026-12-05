@@ -2,7 +2,6 @@ import Link from "next/link";
 import { cn } from "cn";
 import { Clock, MapPin, Phone, TriangleExclamationPoint } from "lucide-react";
 
-import { Card } from "@/components/app-chrome";
 import { CategoryChip } from "@/components/category";
 import { StatusBadge } from "@/components/status-badge";
 import { pl } from "@/lib/copy/pl";
@@ -21,15 +20,24 @@ export function AnnouncementFacts({
   a,
   now,
   showDistance,
+  compact = false,
 }: {
   a: Announcement;
   now?: Date;
   showDistance: boolean;
+  /** One quiet line in list rows (Lista); full list with icons on the details screen. */
+  compact?: boolean;
 }) {
   const when = announcementWhen(a, now);
   const phoneOnly = a.mode.length === 1 && a.mode[0] === "phone";
   return (
-    <ul className="flex flex-col gap-1 text-base">
+    <ul
+      className={cn(
+        compact
+          ? "flex flex-wrap gap-x-3 gap-y-0.5 text-sm text-muted-foreground [&_svg]:size-[1.05em] [&>li]:items-center [&>li]:gap-1"
+          : "flex flex-col gap-1 text-base",
+      )}
+    >
       {when ? (
         <li className="flex items-start gap-2">
           <Clock aria-hidden className="icon mt-0.5 text-muted-foreground" />
@@ -92,43 +100,61 @@ export function AnnouncementCard({
   className?: string;
 }) {
   const H = `h${headingLevel}` as const;
+  // Lista: a list row, not a card. Category as a small icon square + caption, the title,
+  // who asks (volunteers) or the status (the senior), then one quiet line of facts.
+  const Comp = as;
   return (
-    <Card as={as} className={cn("gap-3", className)}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <Comp
+      className={cn("flex min-w-0 flex-col gap-2 px-(--row-pad-x) py-(--row-pad-y)", className)}
+    >
+      <div className="flex min-w-0 items-start gap-3">
         {category ? (
           <CategoryChip
             categoryId={a.categoryId}
-            name={category.namePl}
+            name=""
             icon={category.icon}
-            className="max-w-full"
+            size="lg"
+            className="mt-1 shrink-0 max-sm:in-data-[font=3]:hidden"
           />
-        ) : (
-          <span />
-        )}
-        {viewer === "owner" ? (
-          <StatusBadge tone={ANNOUNCEMENT_TONE[a.status]}>
-            {pl.announcement.status[a.status]}
-          </StatusBadge>
         ) : null}
-      </div>
-      <H className="text-xl font-bold [overflow-wrap:anywhere]">
-        <Link
-          href={href}
-          className="inline-flex min-h-(--tap) max-w-full items-center underline-offset-4 hover:underline"
-        >
-          {a.title}
-        </Link>
-      </H>
-      {viewer === "helper" ? (
-        <div>
-          <p className="font-bold">{pl.suggestion.from(a.seniorFirstName)}</p>
-          {a.addressForm ? (
-            <p className="text-muted-foreground">{pl.connection.addressAs(a.addressForm)}</p>
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <div className="flex flex-wrap items-center justify-between gap-x-3">
+            {category ? (
+              <span className="text-xs font-bold text-muted-foreground">{category.namePl}</span>
+            ) : (
+              <span />
+            )}
+            {viewer === "owner" ? (
+              <StatusBadge tone={ANNOUNCEMENT_TONE[a.status]}>
+                {pl.announcement.status[a.status]}
+              </StatusBadge>
+            ) : null}
+          </div>
+          <H className="text-lg leading-snug font-bold [overflow-wrap:anywhere]">
+            <Link
+              href={href}
+              className="inline-flex min-h-(--tap) max-w-full items-center underline-offset-4 hover:underline"
+            >
+              {a.title}
+            </Link>
+          </H>
+          {viewer === "helper" ? (
+            <p className="text-sm">
+              <span className="font-bold">{pl.suggestion.from(a.seniorFirstName)}</span>
+              {a.addressForm ? (
+                <span className="text-muted-foreground">
+                  {" · "}
+                  {pl.connection.addressAs(a.addressForm)}
+                </span>
+              ) : null}
+            </p>
           ) : null}
+          <AnnouncementFacts a={a} now={now} showDistance={viewer === "helper"} compact />
         </div>
+      </div>
+      {children ? (
+        <div className="flex min-w-0 flex-col gap-2 sm:pl-[3.25rem]">{children}</div>
       ) : null}
-      <AnnouncementFacts a={a} now={now} showDistance={viewer === "helper"} />
-      {children}
-    </Card>
+    </Comp>
   );
 }

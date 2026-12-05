@@ -12,7 +12,7 @@ import { Slot } from "radix-ui";
 const buttonVariants = cva(
   [
     "group/button inline-flex max-w-full items-center justify-center gap-2 text-center font-bold",
-    "rounded-(--radius-button) border-2 border-transparent bg-clip-padding",
+    "rounded-(--radius-button) border-2 border-transparent bg-clip-padding [hyphens:manual]",
     "min-h-(--tap) min-w-(--tap) px-5 py-2 text-base",
     "cursor-pointer transition-colors select-none",
     "disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:cursor-not-allowed aria-disabled:opacity-60",
@@ -22,15 +22,17 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        /* One tint for every action (Lista); contrast theme: solid black, white text. */
         primary:
           "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_15%)]",
+        /* Quiet grey fill with tint text; contrast theme: white with a 2 px black border. */
         secondary:
-          "border-input bg-card text-foreground hover:bg-muted aria-pressed:border-primary aria-pressed:bg-(--primary-soft)",
-        warm: "bg-(--warm) text-(--on-warm) hover:bg-[color-mix(in_oklab,var(--warm),var(--text)_15%)]",
-        ghost: "text-foreground hover:bg-muted",
+          "bg-muted text-primary hover:bg-[color-mix(in_oklab,var(--surface-2),var(--text)_8%)] aria-pressed:border-primary aria-pressed:bg-(--primary-soft) contrast:border-foreground contrast:bg-card contrast:text-foreground",
+        warm: "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_15%)]",
+        ghost: "text-primary hover:bg-muted contrast:text-foreground",
         danger:
           "bg-(--danger) text-(--on-danger) hover:bg-[color-mix(in_oklab,var(--danger),var(--text)_15%)]",
-        link: "min-w-0 px-1 text-primary underline underline-offset-4 hover:decoration-2",
+        link: "min-w-0 px-1 text-primary underline-offset-4 hover:underline contrast:text-foreground contrast:underline",
       },
       size: {
         default: "",

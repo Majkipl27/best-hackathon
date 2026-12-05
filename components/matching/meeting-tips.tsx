@@ -29,11 +29,11 @@ export function MeetingTips({ voiceMode }: { voiceMode: boolean }) {
   return (
     <section
       aria-labelledby="meeting-tips"
-      className="flex flex-col gap-3 rounded-(--radius) border-2 border-(--warm) bg-(--warm-soft) p-5"
+      className="flex flex-col gap-3 rounded-(--radius) bg-card p-4 [border:var(--group-border)]"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="meeting-tips" className="flex min-w-0 items-center gap-2 text-xl font-bold">
-          <ShieldCheck aria-hidden className="icon shrink-0" />
+          <ShieldCheck aria-hidden className="icon shrink-0 text-primary" />
           <span className="min-w-0 [overflow-wrap:anywhere] hyphens-auto">
             {pl.connection.tipsTitle}
           </span>

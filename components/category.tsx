@@ -75,23 +75,35 @@ export function CategoryChip({
   className?: string;
 }) {
   const slot = categoryColourSlot(categoryId);
+  // Lista: the colour lives only in a small icon square (as in a settings list); the name
+  // is quiet secondary text. Contrast theme: black outline square, black text.
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center gap-2 rounded-full border-2 font-bold",
-        size === "md" ? "px-3 py-1 text-sm" : "px-4 py-2 text-base",
+        "inline-flex w-fit min-w-0 items-center gap-2 font-bold text-muted-foreground",
+        size === "md" ? "text-sm" : "text-base",
         className,
       )}
-      style={
-        {
-          color: `var(--cat-${slot}-fg)`,
-          backgroundColor: `var(--cat-${slot}-bg)`,
-          borderColor: `var(--cat-border, transparent)`,
-        } as React.CSSProperties
-      }
     >
-      <CategoryIcon icon={icon} />
-      <span>{name}</span>
+      <span
+        aria-hidden
+        className={cn(
+          "flex shrink-0 items-center justify-center rounded-[calc(var(--radius)*0.5)] border-2",
+          size === "md"
+            ? "size-[1.75rem] [&_svg]:size-[1.05rem]"
+            : "size-[2.25rem] [&_svg]:size-[1.3rem]",
+        )}
+        style={
+          {
+            color: `var(--cat-${slot}-fg)`,
+            backgroundColor: `var(--cat-${slot}-bg)`,
+            borderColor: `var(--cat-border, transparent)`,
+          } as React.CSSProperties
+        }
+      >
+        <CategoryIcon icon={icon} />
+      </span>
+      <span className="min-w-0">{name}</span>
     </span>
   );
 }

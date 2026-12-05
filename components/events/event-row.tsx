@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cn } from "cn";
-import { Clock, GraduationCap, MapPin } from "lucide-react";
+import { ChevronRight, GraduationCap } from "lucide-react";
 import { StatusBadge } from "@/components/status-badge";
 import { pl } from "@/lib/copy/pl";
 import type { EventItem } from "@/lib/types";
@@ -17,22 +17,23 @@ export function MySignupBadge({ signup }: { signup: EventItem["mySignup"] }) {
   return <StatusBadge tone="done">{t.signedUp}</StatusBadge>;
 }
 
-/** Torn-off calendar page: weekday, day number, month. Decorative for screen readers. */
+/**
+ * Date at the start of an event row (Lista): weekday and month small, the day number large
+ * in the tint. No filled block. Decorative for screen readers (the row says the time).
+ */
 export function DateBlock({ iso, className }: { iso: string; className?: string }) {
   const d = dateBlock(iso);
   return (
     <div
       aria-hidden
       className={cn(
-        "flex w-[4.5em] shrink-0 flex-col items-center self-start overflow-hidden rounded-(--radius) border-2 border-(--warm) bg-card text-center leading-tight",
+        "flex w-[3.25em] shrink-0 flex-col items-center self-start text-center leading-none",
         className,
       )}
     >
-      <span className="w-full bg-(--warm) px-1 py-0.5 text-sm font-bold text-(--on-warm)">
-        {d.weekday}
-      </span>
-      <span className="pt-1 text-3xl font-bold">{d.day}</span>
-      <span className="pb-1 text-sm">{d.month}</span>
+      <span className="text-xs font-bold text-muted-foreground">{d.weekday}</span>
+      <span className="py-0.5 text-[1.75rem] font-bold text-primary">{d.day}</span>
+      <span className="text-xs text-muted-foreground">{d.month}</span>
     </div>
   );
 }
@@ -51,27 +52,26 @@ export function EventRow({
   const H = `h${headingLevel}` as const;
   const full = event.spotsLeft === 0 && !event.mySignup;
   return (
-    <article className="relative flex min-w-0 flex-wrap gap-4 rounded-(--radius) border-2 border-border bg-card p-4 shadow-(--shadow-card) hover:border-input">
+    <article className="relative flex min-w-0 items-center gap-3 px-(--row-pad-x) py-(--row-pad-y) hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)]">
       <DateBlock iso={event.startsAt} />
-      <div className="flex min-w-0 flex-[1_1_11em] flex-col gap-1">
-        <H className="text-xl font-bold break-words hyphens-auto">
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <H className="text-lg leading-snug font-bold [hyphens:manual]">
           <Link
             href={`/wydarzenia/${event.id}`}
-            className="flex min-h-(--tap) items-center after:absolute after:inset-0 after:rounded-(--radius) hover:underline hover:underline-offset-4"
+            className="flex min-h-(--tap) items-center after:absolute after:inset-0 hover:underline hover:underline-offset-4"
           >
             {event.title}
           </Link>
         </H>
-        <p className="flex items-center gap-2">
-          <Clock aria-hidden className="icon shrink-0 text-muted-foreground" />
-          <span>{timeRange(event.startsAt, event.endsAt)}</span>
-        </p>
-        <p className="flex items-center gap-2">
-          <MapPin aria-hidden className="icon shrink-0 text-muted-foreground" />
-          <span className="min-w-0 break-words">{event.placeName}</span>
+        <p className="text-sm text-muted-foreground">
+          <span className="font-bold text-foreground">
+            {timeRange(event.startsAt, event.endsAt)}
+          </span>
+          {" · "}
+          <span className="break-words">{event.placeName}</span>
         </p>
         {event.mySignup || full || event.seniorsTeach ? (
-          <div className="flex flex-wrap gap-2 pt-1">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
             <MySignupBadge signup={event.mySignup} />
             {full ? <StatusBadge tone="off">{t.spotsLeft(0)}</StatusBadge> : null}
             {event.seniorsTeach ? (
@@ -82,6 +82,7 @@ export function EventRow({
           </div>
         ) : null}
       </div>
+      <ChevronRight aria-hidden className="icon shrink-0 text-muted-foreground" />
     </article>
   );
 }

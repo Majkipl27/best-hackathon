@@ -16,15 +16,13 @@ import type { LucideIcon } from "lucide-react";
  */
 export type StatusTone = "waiting" | "active" | "done" | "problem" | "off";
 
+/* Lista: status is quiet text with an icon, coloured only by meaning, no pill fill. */
 const TONE: Record<StatusTone, { icon: LucideIcon; className: string }> = {
-  waiting: { icon: Search, className: "bg-(--warm-soft) text-foreground border-(--warm)" },
-  active: { icon: Handshake, className: "bg-(--primary-soft) text-foreground border-primary" },
-  done: { icon: CircleCheck, className: "bg-(--success-soft) text-foreground border-(--success)" },
-  problem: {
-    icon: TriangleExclamationPoint,
-    className: "bg-(--danger-soft) text-foreground border-(--danger)",
-  },
-  off: { icon: CircleX, className: "bg-muted text-foreground border-input" },
+  waiting: { icon: Search, className: "text-muted-foreground" },
+  active: { icon: Handshake, className: "text-primary" },
+  done: { icon: CircleCheck, className: "text-(--success)" },
+  problem: { icon: TriangleExclamationPoint, className: "text-(--danger)" },
+  off: { icon: CircleX, className: "text-muted-foreground" },
 };
 
 export function StatusBadge({
@@ -42,11 +40,11 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border-2 px-3 py-1 text-sm font-bold",
+        "inline-flex items-center gap-1.5 text-sm font-bold contrast:text-foreground",
         TONE[tone].className,
       )}
     >
-      <Icon aria-hidden className={cn("icon", className)} />
+      <Icon aria-hidden className={cn("size-[1.15em] shrink-0", className)} />
       <span>{children}</span>
     </span>
   );

@@ -1,58 +1,160 @@
 /*
- * Design tokens (PROJECT.md §12). Three independent switches on <html>:
+ * Design tokens — UI refresh „Lista” (docs/ui-refresh/lista/README.md).
+ * One idea: the app is a set of native-feeling grouped lists on a soft grey page. White
+ * groups with hairline separators, one tint colour for everything you can tap, large bold
+ * left-aligned page titles (the only bold move), everything else quiet. No shadows.
+ *
+ * Three independent switches on <html> (PROJECT.md §12.1):
  *   data-preset = mlody | standard | prosty   (age-adaptive look, §12.2)
  *   data-theme  = light | dark | contrast     (§12.3)
  *   data-font   = 1 | 2 | 3                   (A / A+ / A++ = ×1 / ×1.25 / ×1.5)
+ * Set before first paint from the `pz_prefs` cookie by Foundation's script in app/layout.tsx.
  *
- * The attributes are set before first paint from the `pz_prefs` cookie by
- * Foundation's script in app/layout.tsx (lib/preferences).
- *
- * Plain CSS on purpose: it is imported after app/globals.css and overrides
- * (a) the shadcn variables (--background, --primary, …) that Tailwind colour
- *     utilities already point at, so `bg-primary`, `text-muted-foreground`,
- *     `border-input`, `ring-ring` follow our tokens, and
- * (b) Tailwind's own theme variables (--text-*, line heights), so the type
- *     scale follows the preset and the font switch.
- * Tokens shadcn has no slot for (warm accent, success, category colours, tap
- * size) are used with Tailwind's variable syntax: `bg-(--warm)`, `min-h-(--tap)`.
- *
- * Selectors use `html:root…` (specificity 0,1,1+) so they beat the `:root`,
- * `[data-theme]` and size blocks in globals.css regardless of stylesheet order.
- * Every pair below was checked with the WCAG formula; /design-system shows the
- * live ratios for the active theme.
+ * Layers below: (1) semantic colour tokens per theme, (2) the older token names the screens
+ * use (--bg, --surface, --warm …) as aliases of the semantic ones, (3) shadcn / Tailwind slots,
+ * (4) presets: type scale, spacing, radius, tap size, (5) base rules.
+ * Selectors use `html:root…` (specificity 0,1,1+) so they beat globals.css in any order.
+ * Contrast ratios in comments were computed with the WCAG formula (see README).
  */
 
+/* Digits 0–9 from the system UI font: Atkinson's slashed zero reads as „1Ø:ØØ” in times
+   and dates. Everything else stays Atkinson Hyperlegible Next. */
+@font-face {
+  font-family: "Lista Digits";
+  src: local("Helvetica Neue"), local("HelveticaNeue"), local("Segoe UI"), local("Roboto"),
+    local("Arial");
+  unicode-range: U+0030-0039;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Lista Digits";
+  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("Segoe UI Bold"),
+    local("Roboto Bold"), local("Arial Bold");
+  unicode-range: U+0030-0039;
+  font-weight: 700;
+}
+
 /* ---------------------------------------------------------------------------
- * 1. Colour themes
+ * 1. Semantic colour tokens
  * ------------------------------------------------------------------------ */
 
-/* Light (default; Młody / Standard). */
+/* Light (Młody / Standard). */
 html:root {
-  --bg: #fffbf5;
-  --surface: #ffffff;
-  --surface-2: #f5f5f4; /* quiet panels; muted text on it 7.0 */
-  --text: #1c1917; /* 17.0 on bg */
-  --text-muted: #57534e; /* 7.4 on bg */
-  --primary-base: #0f766e; /* 5.3 on bg */
-  --on-primary: #ffffff; /* 5.5 */
-  --primary-soft: #ccfbf1; /* selected chips; text on it = --text */
-  --warm: #c2410c; /* „Dziękuję”, events; 5.0 on bg */
-  --on-warm: #ffffff; /* 5.2 */
-  --warm-soft: #ffedd5;
-  --danger: #b91c1c; /* 6.3 */
-  --on-danger: #ffffff;
-  --danger-soft: #fee2e2;
-  --success: #166534; /* 6.9 */
-  --on-success: #ffffff;
-  --success-soft: #dcfce7;
-  --border-input: #78716c; /* 4.8 on white, 1.4.11 */
-  --border-card: #e7e5e4; /* decorative only */
-  --focus: #1d4ed8; /* 6.5 */
+  --color-page: #f2f2f6; /* grouped background */
+  --color-group: #ffffff; /* list groups, inputs */
+  --color-fill: #e8e8ed; /* segmented track, quiet buttons */
+  --color-label: #111114; /* 16.9 on page */
+  --color-label-secondary: #5c5c66; /* 6.6 on group, 5.9 on page, 5.4 on fill */
+  --color-separator: #d5d5dc; /* hairlines between rows (decorative) */
+  --color-action-primary: #0f6e64; /* the one tint: 6.1 on group, 5.5 on page */
+  --color-on-action: #ffffff; /* 6.1 on tint */
+  --color-action-soft: #ddefea; /* selected rows / choices; label on it 15.8 */
+  --color-danger: #b42318; /* 6.6 */
+  --color-on-danger: #ffffff;
+  --color-success: #17683a; /* 6.8 */
+  --color-on-success: #ffffff;
+  --color-control-border: #77777f; /* inputs, 4.4 on group (≥ 3, WCAG 1.4.11) */
+  --color-focus: #1d4ed8; /* 6.0 on page */
   --focus-width: 3px;
-  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.06), 0 2px 8px rgb(28 25 23 / 0.06);
-  --overlay: rgb(28 25 23 / 0.5);
+  --group-border: 0px solid transparent;
+  --overlay: rgb(17 17 20 / 0.5);
+  color-scheme: light;
+}
 
-  /* Category colours (§12.3): fg on tint, all ≥ 4.5:1. Index = (category id − 1) mod 12. */
+/* Prosty: AAA (7:1) for the tint and for every text; no secondary grey. */
+html:root[data-preset="prosty"] {
+  --color-label-secondary: #111114;
+  --color-action-primary: #0a524b; /* 9.1 on group, 8.1 on page, 7.4 on fill */
+  --color-action-soft: #ddefea; /* tint on it 7.6 */
+  --color-danger: #8e1b12; /* 9.1 / 8.1 */
+  --color-success: #0f5130; /* 8.4 */
+  --color-control-border: #4a4a52;
+}
+
+/* Dark: true dark greys, no navy. */
+html:root[data-theme="dark"] {
+  --color-page: #0c0c0e;
+  --color-group: #1c1c1f;
+  --color-fill: #2a2a2e;
+  --color-label: #f4f4f6; /* 17.8 on page */
+  --color-label-secondary: #a9a9b2; /* 7.3 on group, 6.1 on fill */
+  --color-separator: #38383d;
+  --color-action-primary: #4fd1be; /* 9.1 on group, 7.6 on fill */
+  --color-on-action: #04302a; /* 7.7 on tint */
+  --color-action-soft: #123a35; /* label on it 11.4, tint 6.7 */
+  --color-danger: #ff9a90; /* 8.3 */
+  --color-on-danger: #3b0906;
+  --color-success: #86e0a6; /* 10.7 */
+  --color-on-success: #052e16;
+  --color-control-border: #8e8e96; /* 5.2 */
+  --color-focus: #8ab4ff; /* 8.1 */
+  --overlay: rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+html:root[data-preset="prosty"][data-theme="dark"] {
+  --color-label-secondary: #f4f4f6;
+  --color-action-soft: #0e2e2a; /* tint on it ≥ 7 */
+  --color-control-border: #a9a9b2;
+}
+
+/* High contrast (any preset): black on white, no tinted surfaces, no shadows, black
+   buttons with white text, 2 px black borders, one 4 px focus ring. */
+html:root[data-theme="contrast"] {
+  --color-page: #ffffff;
+  --color-group: #ffffff;
+  --color-fill: #ffffff;
+  --color-label: #000000; /* 21 */
+  --color-label-secondary: #000000;
+  --color-separator: #000000;
+  --color-action-primary: #000000;
+  --color-on-action: #ffffff;
+  --color-action-soft: #ffffff;
+  --color-danger: #7f1d1d; /* 10.0 */
+  --color-on-danger: #ffffff;
+  --color-success: #000000;
+  --color-on-success: #ffffff;
+  --color-control-border: #000000;
+  --color-focus: #0000c8; /* 11.5 */
+  --focus-width: 4px;
+  --group-border: 2px solid #000000;
+  --overlay: rgb(0 0 0 / 0.8);
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Older names used across the screens → semantic tokens. One tint: the former
+ *    warm accent (rust) and its soft tint now point at the action colour / quiet fill.
+ * ------------------------------------------------------------------------ */
+html:root,
+html:root[data-theme],
+html:root[data-preset] {
+  --bg: var(--color-page);
+  --surface: var(--color-group);
+  --surface-2: var(--color-fill);
+  --text: var(--color-label);
+  --text-muted: var(--color-label-secondary);
+  --primary-base: var(--color-action-primary);
+  --on-primary: var(--color-on-action);
+  --primary-soft: var(--color-action-soft);
+  --warm: var(--color-action-primary);
+  --on-warm: var(--color-on-action);
+  --warm-soft: var(--color-fill);
+  --danger: var(--color-danger);
+  --on-danger: var(--color-on-danger);
+  --danger-soft: var(--color-group);
+  --success: var(--color-success);
+  --on-success: var(--color-on-success);
+  --success-soft: var(--color-group);
+  --border-input: var(--color-control-border);
+  --border-card: var(--color-separator);
+  --focus: var(--color-focus);
+  --shadow-card: none;
+}
+
+/* Category colours: kept for /design-system and the icon squares in light and dark;
+   quiet (grey square, label colour icon) in the contrast theme. fg on bg ≥ 4.5 (Prosty ≥ 7). */
+html:root {
   --cat-1-fg: #6d28d9;
   --cat-1-bg: #ede9fe;
   --cat-2-fg: #4338ca;
@@ -78,108 +180,21 @@ html:root {
   --cat-12-fg: #44403c;
   --cat-12-bg: #f5f5f4;
   --cat-border: transparent;
-
-  color-scheme: light;
 }
-
-/* Prosty on light: pure white, darker primary for AAA (7:1), no muted text. */
 html:root[data-preset="prosty"] {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f5f5f4;
-  --text: #1c1917; /* 17.5 */
-  --text-muted: #1c1917;
-  --primary-base: #115e59; /* 7.6 */
-  --warm: #9a3412; /* 7.3 */
-  --danger: #991b1b;
-  --success: #14532d;
-  --border-input: #57534e;
-  --border-card: #a8a29e;
+  --cat-1-fg: #4c1d95;
+  --cat-2-fg: #312e81;
+  --cat-3-fg: #0c4a6e;
+  --cat-4-fg: #1e293b;
+  --cat-5-fg: #1e3a8a;
+  --cat-6-fg: #14532d;
+  --cat-7-fg: #78350f;
+  --cat-8-fg: #881337;
+  --cat-9-fg: #7c2d12;
+  --cat-10-fg: #164e63;
+  --cat-11-fg: #701a75;
+  --cat-12-fg: #292524;
 }
-
-/* Dark (any preset). */
-html:root[data-theme="dark"] {
-  --bg: #1c1917;
-  --surface: #292524;
-  --surface-2: #3a3532; /* muted text on it 8.1 */
-  --text: #fafaf9; /* 16.7 */
-  --text-muted: #d6d3d1; /* 11.7 */
-  --primary-base: #5eead4; /* 11.8 */
-  --on-primary: #042f2e; /* 9.8 */
-  --primary-soft: #134e4a; /* text on it 9.1 */
-  --warm: #fdba74; /* 10.4 */
-  --on-warm: #431407; /* 9.3 */
-  --warm-soft: #431407;
-  --danger: #fca5a5; /* 8.0 on surface */
-  --on-danger: #450a0a;
-  --danger-soft: #450a0a;
-  --success: #86efac; /* 10.8 on surface */
-  --on-success: #052e16;
-  --success-soft: #052e16;
-  --border-input: #a8a29e; /* 6.0 */
-  --border-card: #44403c;
-  --focus: #93c5fd; /* 9.7 */
-  --shadow-card: none;
-  --overlay: rgb(0 0 0 / 0.7);
-  --cat-border: transparent; /* tinted chips stay light, self-contained contrast */
-
-  color-scheme: dark;
-}
-
-/* Prosty on dark: AAA (7:1) for anything on the soft primary tint (selected choices, voice
-   buttons) and no muted text, as in Prosty light (§12.2). Found by pnpm test:a11y. */
-html:root[data-preset="prosty"][data-theme="dark"] {
-  --primary-soft: #0f3d3a; /* primary on it 8.1, text 11.5 */
-  --text-muted: #fafaf9; /* = text */
-}
-
-/* Prosty needs AAA (7:1) on category chips too: darker text on the same tints.
-   Light and dark share the tints; the contrast theme below overrides both. */
-html:root[data-preset="prosty"] {
-  --cat-1-fg: #4c1d95; /* 9.2 */
-  --cat-2-fg: #312e81; /* 9.3 */
-  --cat-3-fg: #0c4a6e; /* 8.2 */
-  --cat-4-fg: #1e293b; /* 11.9 */
-  --cat-5-fg: #1e3a8a; /* 8.5 */
-  --cat-6-fg: #14532d; /* 8.3 */
-  --cat-7-fg: #78350f; /* 8.2 */
-  --cat-8-fg: #881337; /* 8.0 */
-  --cat-9-fg: #7c2d12; /* 8.2 */
-  --cat-10-fg: #164e63; /* 8.1 */
-  --cat-11-fg: #701a75; /* 8.6 */
-  --cat-12-fg: #292524; /* 13.9 */
-}
-
-/* High contrast (any preset): black on white, no shadows, no tints, black borders. */
-html:root[data-theme="contrast"] {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #ffffff;
-  --text: #000000; /* 21 */
-  --text-muted: #000000;
-  --primary-base: #00443c; /* 11.1 */
-  --on-primary: #ffffff;
-  --primary-soft: #ffffff;
-  --warm: #8a2c00; /* 8.6 */
-  --on-warm: #ffffff;
-  --warm-soft: #ffffff;
-  --danger: #7f1d1d; /* 10.0 */
-  --on-danger: #ffffff;
-  --danger-soft: #ffffff;
-  --success: #14532d; /* 9.1 */
-  --on-success: #ffffff;
-  --success-soft: #ffffff;
-  --border-input: #000000;
-  --border-card: #000000;
-  --focus: #0000c8; /* 11.5 */
-  --focus-width: 4px;
-  --shadow-card: none;
-  --overlay: rgb(0 0 0 / 0.8);
-  --cat-border: #000000;
-
-  color-scheme: light;
-}
-
 html:root[data-theme="contrast"] {
   --cat-1-fg: #000;
   --cat-2-fg: #000;
@@ -205,9 +220,12 @@ html:root[data-theme="contrast"] {
   --cat-10-bg: #fff;
   --cat-11-bg: #fff;
   --cat-12-bg: #fff;
+  --cat-border: #000;
 }
 
-/* Map our tokens onto the shadcn slots that Tailwind utilities read. */
+/* ---------------------------------------------------------------------------
+ * 3. shadcn slots that Tailwind colour utilities read
+ * ------------------------------------------------------------------------ */
 html:root,
 html:root[data-theme] {
   --background: var(--bg);
@@ -222,7 +240,6 @@ html:root[data-theme] {
   --secondary-foreground: var(--text);
   --muted: var(--surface-2);
   --muted-foreground: var(--text-muted);
-  /* shadcn's "accent" is a hover/highlight surface, not our warm accent (--warm). */
   --accent: var(--surface-2);
   --accent-foreground: var(--text);
   --destructive: var(--danger);
@@ -232,88 +249,115 @@ html:root[data-theme] {
 }
 
 /* ---------------------------------------------------------------------------
- * 2. Presets: size, rhythm, shape (§12.2)
+ * 4. Presets: size, rhythm, shape (§12.2). Spacing on a 4 px grid (0.25rem at 16 px).
  * ------------------------------------------------------------------------ */
-
 html:root {
-  /* Standard is the default. Percentages keep the user's browser font setting. */
-  --font-base: 106.25%; /* 17 px */
-  --leading: 1.55;
-  --radius: 12px;
+  --font-base: 106.25%; /* Standard, 17 px; % keeps the browser's own font setting */
+  --leading: 1.5;
+  --radius: 12px; /* list groups, inputs */
   --radius-button: 12px;
+  --radius-control: 9px; /* segmented control thumb */
   --tap: max(44px, 2.75rem);
-  --icon: 1.5rem; /* 24 px at base */
-  --gap: 1rem;
+  --icon: 1.375rem;
+  --gap: 1.75rem; /* between groups on a screen */
+  --row-pad-x: 1rem;
+  --row-pad-y: 0.75rem;
+  --title-base: 2.125rem; /* large page title, the one bold element */
+  --title-scale: 1;
   --bottom-nav-h: calc(var(--tap) + 1.25rem + env(safe-area-inset-bottom, 0px));
   --font-scale: 1;
 }
-
 html:root[data-preset="mlody"] {
   --font-base: 100%; /* 16 px */
-  --leading: 1.5;
-  --radius: 20px;
-  --radius-button: 9999px; /* pill */
-  --gap: 0.75rem;
+  --leading: 1.45;
+  --radius: 14px;
+  --radius-button: 9999px; /* pill buttons stay Młody's mark */
+  --gap: 1.5rem;
+  --title-base: 2.25rem;
 }
-
 html:root[data-preset="prosty"] {
   --font-base: 125%; /* 20 px */
-  --leading: 1.6;
-  --radius: 16px;
-  --radius-button: 16px;
+  --leading: 1.55;
+  --radius: 14px;
+  --radius-button: 14px;
   --tap: max(56px, 2.8rem);
-  --icon: 1.4rem; /* 28 px at base */
-  --gap: 1.25rem;
+  --icon: 1.4rem;
+  --gap: 2rem;
+  --row-pad-y: 0.875rem;
+  --title-base: 1.875rem;
   --bottom-nav-h: 0px; /* no nav bar in Prosty */
 }
-
 html:root[data-font="2"] {
   --font-scale: 1.25;
+  --title-scale: 0.86; /* titles grow less than body text, so they don't dwarf content */
 }
 html:root[data-font="3"] {
   --font-scale: 1.5;
+  --title-scale: 0.74;
 }
 
 html:root {
   font-size: calc(var(--font-base) * var(--font-scale));
-  /* Type scale (§12.3): 0.875 / 1 / 1.25 / 1.5 / 2 rem. Overrides Tailwind's theme vars. */
-  --text-sm: 0.875rem;
+  --title-size: calc(var(--title-base) * var(--title-scale));
+  /* Type scale (rem): 0.8125 caption · 0.9375 footnote · 1 body · 1.125 · 1.25 headline
+     · 1.375 · title (--title-size). Overrides Tailwind's theme vars. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.9375rem;
   --text-sm--line-height: var(--leading);
   --text-base: 1rem;
   --text-base--line-height: var(--leading);
   --text-lg: 1.125rem;
-  --text-lg--line-height: var(--leading);
+  --text-lg--line-height: 1.4;
   --text-xl: 1.25rem;
-  --text-xl--line-height: 1.4;
-  --text-2xl: 1.5rem;
-  --text-2xl--line-height: 1.3;
-  --text-3xl: 2rem;
-  --text-3xl--line-height: 1.2;
-  --default-font-family: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.375rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: var(--title-size);
+  --text-3xl--line-height: 1.1;
+  --default-font-family:
+    "Lista Digits", "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
   /* WCAG 2.4.11: focused elements are never hidden behind the bottom nav. */
   scroll-padding-bottom: var(--bottom-nav-h);
   scroll-padding-top: 1rem;
 }
 
 /* ---------------------------------------------------------------------------
- * 3. Base
+ * 5. Base
  * ------------------------------------------------------------------------ */
-
 html:root body {
   background: var(--bg);
   color: var(--text);
+  font-family: var(--default-font-family);
   font-size: 1rem;
   line-height: var(--leading);
-  /* Long Polish words at A++ wrap instead of overflowing (WCAG 1.4.10). */
+  /* Long Polish words at A++ wrap at the edge instead of overflowing (WCAG 1.4.10),
+     never hyphenated in the middle by default. */
   overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Large title: left-aligned, bold, tight. Titles never break mid-word. */
+.lista-title {
+  font-size: var(--title-size);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  hyphens: manual;
 }
 
 /* One visible focus ring everywhere (WCAG 2.4.7). Unlayered, so it wins over
- * Tailwind's `outline-none` in component classes. */
+   Tailwind's `outline-none` in component classes. */
 html:root :focus-visible {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
   box-shadow: none;
+}
+
+/* Inside rounded list groups the ring is drawn inward, so the group's clipping can't hide it. */
+html:root .lista-group :focus-visible,
+html:root .lista-group:focus-visible {
+  outline-offset: -4px;
 }
 
 /* Skip link (WCAG 2.4.1): first focusable element, visible on focus. */
@@ -333,7 +377,7 @@ html:root :focus-visible {
   top: 0.5rem;
 }
 
-/* Motion: small transitions only in Młody; none in Prosty or with reduced motion. */
+/* Motion: state changes only; none in Prosty or with reduced motion. */
 html:root[data-preset="prosty"] *,
 html:root[data-preset="prosty"] *::before,
 html:root[data-preset="prosty"] *::after {
@@ -352,14 +396,15 @@ html:root[data-preset="prosty"] *::after {
   }
 }
 
-/* Icons follow the preset (24 px, 28 px in Prosty) unless a size class is set. */
+/* Icons follow the preset unless a size class is set. */
 .icon {
   width: var(--icon);
   height: var(--icon);
   flex-shrink: 0;
 }
 
-/* High contrast: no tinted surfaces anywhere, underline links. */
-html:root[data-theme="contrast"] a {
+/* High contrast: underline only links inside running text (not nav, rows or buttons). */
+html:root[data-theme="contrast"] :is(p, dd, li:not([class])) > a:not([data-slot]) {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }

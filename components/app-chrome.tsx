@@ -5,8 +5,9 @@ import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "cn";
 import {
-  ArrowLeft,
   CalendarDays,
+  ChevronLeft,
+  ChevronRight,
   House,
   LifeBuoy,
   type LucideIcon,
@@ -86,17 +87,21 @@ export function BackButton({ href, className }: { href?: string; className?: str
   const router = useRouter();
   if (href) {
     return (
-      <Button asChild variant="ghost" className={cn("-ml-2 px-3", className)}>
+      <Button asChild variant="ghost" className={cn("-ml-3 gap-1 px-2", className)}>
         <Link href={href}>
-          <ArrowLeft aria-hidden />
+          <ChevronLeft aria-hidden />
           <span>{pl.common.back}</span>
         </Link>
       </Button>
     );
   }
   return (
-    <Button variant="ghost" onClick={() => router.back()} className={cn("-ml-2 px-3", className)}>
-      <ArrowLeft aria-hidden />
+    <Button
+      variant="ghost"
+      onClick={() => router.back()}
+      className={cn("-ml-3 gap-1 px-2", className)}
+    >
+      <ChevronLeft aria-hidden />
       <span>{pl.common.back}</span>
     </Button>
   );
@@ -105,7 +110,15 @@ export function BackButton({ href, className }: { href?: string; className?: str
 /** „Pomoc / Zgłoś problem”: same place on every screen (WCAG 3.2.6). */
 export function HelpLink({ href = "/pomoc", className }: { href?: string; className?: string }) {
   return (
-    <Button asChild variant="ghost" size="sm" className={cn("text-primary", className)}>
+    <Button
+      asChild
+      variant="ghost"
+      size="sm"
+      className={cn(
+        "-mr-3 justify-end text-right font-bold [overflow-wrap:normal] max-sm:in-data-[font=3]:[&>svg]:hidden",
+        className,
+      )}
+    >
       <Link href={href}>
         <LifeBuoy aria-hidden />
         <span>{pl.common.helpAndReport}</span>
@@ -129,12 +142,17 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <header className="flex flex-col gap-2 pb-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        {back ? <BackButton href={typeof back === "string" ? back : undefined} /> : <span />}
+    <header className="flex flex-col gap-2 pb-1">
+      {/* Back on the left, help on the right, never wrapped under each other. */}
+      <div className="flex items-start justify-between gap-3">
+        {back ? (
+          <BackButton href={typeof back === "string" ? back : undefined} className="shrink-0" />
+        ) : (
+          <span />
+        )}
         {help ? <HelpLink /> : null}
       </div>
-      <h1 className="text-3xl font-bold">{title}</h1>
+      <h1 className="lista-title mt-1">{title}</h1>
       {children}
     </header>
   );
@@ -177,9 +195,9 @@ export function BottomNav({
     <nav
       aria-label={preview ? pl.nav.labelPreview : pl.nav.label}
       className={cn(
-        "border-t-2 border-border bg-card",
+        "border-t border-border bg-card contrast:border-t-2",
         preview
-          ? "rounded-(--radius) border-2"
+          ? "rounded-(--radius) border"
           : "fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] in-data-[preset=prosty]:hidden",
       )}
     >
@@ -194,7 +212,7 @@ export function BottomNav({
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-[calc(var(--tap)+1rem)] flex-col items-center justify-center gap-0.5 px-0.5 py-1 text-sm",
+                  "flex min-h-[calc(var(--tap)+1rem)] flex-col items-center justify-center gap-1 px-0.5 py-1.5",
                   active ? "font-bold text-primary" : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -203,7 +221,7 @@ export function BottomNav({
                   {badge ? (
                     <span
                       aria-hidden
-                      className="absolute -top-1.5 -right-2.5 flex min-w-[1.4em] items-center justify-center rounded-full border-2 border-card bg-(--warm) px-1 text-xs leading-tight font-bold text-(--on-warm)"
+                      className="absolute -top-1.5 -right-2.5 flex min-w-[1.4em] items-center justify-center rounded-full border-2 border-card bg-primary px-1 text-[min(0.75rem,13px)] leading-tight font-bold text-primary-foreground"
                     >
                       {badge > 9 ? "9+" : badge}
                     </span>
@@ -211,8 +229,9 @@ export function BottomNav({
                 </span>
                 <span
                   className={cn(
-                    "max-w-full text-center leading-tight hyphens-auto in-data-[font=3]:text-xs",
-                    active && "underline underline-offset-4",
+                    /* Tab labels keep one line at every font size (no „Wydarze-nia”). */
+                    "max-w-full truncate text-center text-[min(0.75rem,13px)] leading-tight",
+                    active && "contrast:underline contrast:underline-offset-4",
                   )}
                 >
                   {label}
@@ -227,7 +246,11 @@ export function BottomNav({
   );
 }
 
-/** Big home tile for Prosty (§12.2): icon + title + one-line hint, whole tile is the link. */
+/**
+ * Big home row for Prosty (§12.2): icon square + title + one-line hint + chevron; the whole
+ * row is the link. `tone` picks the icon square: tint for the main action, quiet otherwise.
+ * The title never breaks mid-word; at A++ on a narrow phone the icon moves above it.
+ */
 export function HomeTile({
   href,
   icon: Icon,
@@ -245,17 +268,29 @@ export function HomeTile({
     <Link
       href={href}
       className={cn(
-        "flex min-h-[7rem] min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-(--radius) border-2 p-4 shadow-(--shadow-card) sm:p-5",
-        tone === "primary" && "border-transparent bg-primary text-primary-foreground",
-        tone === "warm" && "border-transparent bg-(--warm) text-(--on-warm)",
-        tone === "plain" && "border-input bg-card text-foreground hover:bg-muted",
+        "group flex min-h-[6rem] min-w-0 items-center gap-3 rounded-(--radius) bg-card p-4 text-foreground [border:var(--group-border)] hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)]",
       )}
     >
-      <Icon aria-hidden className="size-[2.5rem] shrink-0 max-sm:in-data-[font=3]:size-[1.75rem]" />
-      <span className="flex min-w-0 flex-col [overflow-wrap:break-word] hyphens-auto">
-        <span className="text-2xl font-bold max-sm:in-data-[font=3]:text-lg">{title}</span>
-        {hint ? <span className="text-base">{hint}</span> : null}
+      {/* Icon and text wrap inside their own box (icon above at A++ on a phone); the chevron
+          always stays on the right. */}
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2">
+        <span
+          aria-hidden
+          className={cn(
+            "flex size-[3rem] shrink-0 items-center justify-center rounded-[calc(var(--radius)*0.8)] max-sm:in-data-[font=3]:size-[2.25rem]",
+            tone === "plain" ? "bg-muted text-foreground" : "bg-primary text-primary-foreground",
+          )}
+        >
+          <Icon className="size-[1.75rem] max-sm:in-data-[font=3]:size-[1.25rem]" />
+        </span>
+        <span className="flex flex-1 flex-col">
+          <span className="text-xl leading-tight font-bold [overflow-wrap:normal] [hyphens:manual] max-sm:in-data-[font=3]:text-[1.0625rem]">
+            {title}
+          </span>
+          {hint ? <span className="text-base text-muted-foreground">{hint}</span> : null}
+        </span>
       </span>
+      <ChevronRight aria-hidden className="icon shrink-0 text-muted-foreground" />
     </Link>
   );
 }
@@ -268,7 +303,7 @@ export function Card({
   return (
     <Comp
       className={cn(
-        "flex min-w-0 flex-col gap-3 rounded-(--radius) border-2 border-border bg-card p-4 text-card-foreground shadow-(--shadow-card) sm:p-5",
+        "flex min-w-0 flex-col gap-3 rounded-(--radius) bg-card p-4 text-card-foreground [border:var(--group-border)]",
         className,
       )}
       {...props}

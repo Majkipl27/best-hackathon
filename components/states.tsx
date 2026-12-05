@@ -37,7 +37,7 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex min-w-0 flex-col items-start gap-3 rounded-(--radius) border-2 border-dashed border-input p-6",
+        "flex min-w-0 flex-col items-start gap-3 rounded-(--radius) bg-card p-5 [border:var(--group-border)]",
         className,
       )}
     >
@@ -64,7 +64,7 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "flex min-w-0 flex-col items-start gap-3 rounded-(--radius) border-2 border-(--danger) bg-(--danger-soft) p-6",
+        "flex min-w-0 flex-col items-start gap-3 rounded-(--radius) border-2 border-(--danger) bg-card p-5",
         className,
       )}
     >

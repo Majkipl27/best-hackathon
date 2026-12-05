@@ -153,9 +153,10 @@ export function Chat({
                 key={m.id}
                 className={cn(
                   "flex max-w-[85%] flex-col gap-1 rounded-(--radius) border-2 p-3",
+                  /* Lista: my messages filled with the tint, the other person's on white. */
                   mine
-                    ? "self-end border-primary bg-(--primary-soft)"
-                    : "self-start border-border bg-card",
+                    ? "self-end border-transparent bg-primary text-primary-foreground contrast:border-foreground"
+                    : "self-start border-transparent bg-card contrast:border-foreground",
                 )}
               >
                 <span className="text-sm font-bold">

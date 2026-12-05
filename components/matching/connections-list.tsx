@@ -4,7 +4,7 @@ import Link from "next/link";
 import useSWR from "swr";
 import { ChevronRight } from "lucide-react";
 
-import { Card, PageHeader } from "@/components/app-chrome";
+import { PageHeader } from "@/components/app-chrome";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { StatusBadge } from "@/components/status-badge";
 import { getConnections } from "@/lib/api/matching";
@@ -48,20 +48,20 @@ function List({ me }: { me: Profile }) {
       ) : !data || data.length === 0 ? (
         <EmptyState title={pl.connection.listEmpty}>{pl.connection.listEmptyHint}</EmptyState>
       ) : (
-        <ul className="flex flex-col gap-(--gap)">
+        <ul className="lista-group flex min-w-0 flex-col divide-y divide-border overflow-hidden rounded-(--radius) bg-card [border:var(--group-border)]">
           {[...data]
             .sort((a, b) => rank(a, me.id) - rank(b, me.id))
             .map((c) => {
               const helper = c.helperId === me.id;
               const waitingForMe = c.status === "offered" && !helper;
               return (
-                <Card as="li" key={c.id} className={waitingForMe ? "border-primary" : undefined}>
+                <li key={c.id} className="min-w-0">
                   <Link
                     href={`/rozmowy/${c.id}`}
-                    className="flex min-h-(--tap) items-center justify-between gap-3"
+                    className="flex min-h-(--tap) items-center justify-between gap-3 px-(--row-pad-x) py-(--row-pad-y) hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)]"
                   >
-                    <span className="flex min-w-0 flex-col gap-2">
-                      <span className="text-xl font-bold [overflow-wrap:anywhere]">
+                    <span className="flex min-w-0 flex-col gap-1">
+                      <span className="text-lg font-bold [overflow-wrap:anywhere]">
                         {helper
                           ? pl.connection.youHelp(c.seniorFirstName)
                           : waitingForMe
@@ -86,7 +86,7 @@ function List({ me }: { me: Profile }) {
                     </span>
                     <ChevronRight aria-hidden className="icon shrink-0 text-muted-foreground" />
                   </Link>
-                </Card>
+                </li>
               );
             })}
         </ul>

@@ -27,14 +27,38 @@ interface BaseProps<V extends string | number> {
   className?: string;
 }
 
-const optionClass = (layout: BaseProps<string>["layout"]) =>
+/*
+ * Lista look per layout:
+ * - segmented: one grey track with a white thumb on the chosen part (Lista / Kalendarz,
+ *   filters); contrast theme: black outline, chosen part solid black with white text;
+ * - stack: rows of a grouped list, hairlines between, check mark on the right;
+ * - chips: quiet pills on the grey fill, chosen = soft tint + tint border + check.
+ * Selection never relies on colour alone: the check icon and the thumb / border change too.
+ */
+const optionClass = (layout: BaseProps<string>["layout"] = "chips") =>
   cn(
-    "group relative flex min-h-(--tap) min-w-0 cursor-pointer items-center gap-2 rounded-(--radius) border-2 border-input bg-card px-4 py-2 text-base font-bold",
-    "hover:bg-muted",
-    "has-[:checked]:border-primary has-[:checked]:bg-(--primary-soft) has-[:checked]:[border-width:3px]",
-    "has-[:focus-visible]:outline-(length:--focus-width) has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--focus) has-[:focus-visible]:outline-solid",
-    layout === "segmented" && "flex-[1_1_7em] justify-center text-center",
-    layout === "stack" && "w-full",
+    "group relative flex min-h-(--tap) min-w-0 cursor-pointer items-center gap-2 text-base font-bold",
+    "has-[:focus-visible]:outline-(length:--focus-width) has-[:focus-visible]:outline-(--focus) has-[:focus-visible]:outline-solid",
+    layout === "segmented" &&
+      cn(
+        "flex-[1_1_7em] justify-center rounded-(--radius-control) px-3 py-1.5 text-center",
+        "has-[:focus-visible]:outline-offset-2",
+        "has-[:checked]:bg-card has-[:checked]:[box-shadow:0_0_0_1px_var(--border-card)]",
+        "contrast:has-[:checked]:bg-foreground contrast:has-[:checked]:text-background",
+      ),
+    layout === "stack" &&
+      cn(
+        "w-full px-(--row-pad-x) py-(--row-pad-y) hover:bg-muted",
+        "has-[:focus-visible]:-outline-offset-4",
+        "has-[:checked]:bg-(--primary-soft) contrast:has-[:checked]:[box-shadow:inset_6px_0_0_#000]",
+      ),
+    layout === "chips" &&
+      cn(
+        "rounded-full border-2 border-transparent bg-muted px-4 py-1.5 hover:border-input",
+        "has-[:focus-visible]:outline-offset-2",
+        "has-[:checked]:border-primary has-[:checked]:bg-(--primary-soft)",
+        "contrast:border-foreground contrast:has-[:checked]:bg-foreground contrast:has-[:checked]:text-background",
+      ),
   );
 
 function OptionBody<V extends string | number>({ option }: { option: ChoiceOption<V> }) {
@@ -48,7 +72,10 @@ function OptionBody<V extends string | number>({ option }: { option: ChoiceOptio
           <span className="text-sm font-normal text-muted-foreground">{option.hint}</span>
         ) : null}
       </span>
-      <Check aria-hidden className="icon ml-auto hidden text-primary group-has-[:checked]:block" />
+      <Check
+        aria-hidden
+        className="icon ml-auto hidden shrink-0 text-primary group-has-[:checked]:block group-[.justify-center]:ml-0 contrast:group-has-[:checked]:text-background"
+      />
     </>
   );
 }
@@ -69,10 +96,12 @@ function Group<V extends string | number>({
       </legend>
       <div
         className={cn(
-          "flex gap-2",
-          layout === "chips" && "flex-wrap",
-          layout === "segmented" && "flex-wrap",
-          layout === "stack" && "flex-col",
+          "flex",
+          layout === "chips" && "flex-wrap gap-2",
+          layout === "segmented" &&
+            "flex-wrap gap-[3px] rounded-[calc(var(--radius-control)+3px)] bg-muted p-[3px] contrast:[border:2px_solid_#000]",
+          layout === "stack" &&
+            "flex-col divide-y divide-border overflow-hidden rounded-(--radius) bg-card [border:var(--group-border)]",
         )}
       >
         {children}
