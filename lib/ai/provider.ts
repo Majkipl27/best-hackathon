@@ -113,6 +113,13 @@ export function setAiProviderForTests(p: AiProvider | null | undefined) {
 }
 
 /**
+ * After a timeout or API/network error, skip the model for a short while so a dead network
+ * costs the senior one 8 s wait, not 8 s on every turn. Refusals don't trip it.
+ */
+const BREAKER_MS = 60_000;
+let skipUntil = 0;
+
+/**
  * Run a structured call; null when there is no provider or the call failed for any reason.
  * Failures are logged (without the senior's text) so the demo operator can see them.
  */
@@ -122,11 +129,18 @@ export async function tryStructured<S extends z.ZodType>(
 ): Promise<z.output<S> | null> {
   const provider = getAiProvider();
   if (!provider) return null;
+  if (Date.now() < skipUntil) return null;
   try {
     return await provider.structured(req);
   } catch (err) {
     const reason = err instanceof AiUnavailableError ? err.reason : "unknown";
+    if (reason === "timeout" || reason === "api_error") skipUntil = Date.now() + BREAKER_MS;
     console.warn(`[ai] ${label}: falling back (${reason})`);
     return null;
   }
+}
+
+/** Tests only. */
+export function resetAiBreakerForTests() {
+  skipUntil = 0;
 }
