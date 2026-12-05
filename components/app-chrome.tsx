@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "cn";
 import {
@@ -16,6 +17,60 @@ import {
 import { Button } from "@/components/ui/button";
 import { useNotifications } from "@/components/use-notifications";
 import { pl } from "@/lib/copy/pl";
+
+const isVisible = (el: Element | null): el is HTMLElement =>
+  !!el &&
+  el instanceof HTMLElement &&
+  (!!el.offsetParent || getComputedStyle(el).position === "fixed");
+
+/** The screen's visible h1 (Next keeps earlier screens in the DOM, hidden). */
+function visibleH1(): HTMLElement | null {
+  return [...document.querySelectorAll<HTMLElement>("main h1")].find(isVisible) ?? null;
+}
+
+/**
+ * Put keyboard and screen-reader users at the top of the new content: focus the visible h1
+ * (or <main>). Use after a step change inside one screen; RouteFocus does it on route changes.
+ */
+export function focusPageHeading() {
+  const h = visibleH1();
+  const target = h ?? document.getElementById("main");
+  if (!target) return;
+  if (h && !h.hasAttribute("tabindex")) h.tabIndex = -1;
+  target.focus();
+}
+
+/**
+ * Next.js doesn't move focus on client-side navigation, so after „Dalej” or a link the focus
+ * falls to <body> (hidden previous screen) and screen readers say nothing. On each route change
+ * this waits for the new h1 and focuses it, but only when focus was lost (on <body>, on a
+ * hidden element, or still on the link that navigated): screens that focus something on purpose
+ * (a status message, a form field) keep it.
+ */
+export function RouteFocus() {
+  const pathname = usePathname();
+  const lastPath = useRef(pathname);
+  useEffect(() => {
+    // First load (and Strict Mode's second run): the browser starts at the top and the skip
+    // link comes first. Only a real route change moves focus.
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    const startEl = document.activeElement;
+    const startH1 = visibleH1()?.textContent ?? null;
+    let tries = 0;
+    const id = window.setInterval(() => {
+      tries++;
+      const h = visibleH1();
+      if ((!h || h.textContent === startH1) && tries < 40) return; // new screen not rendered yet
+      window.clearInterval(id);
+      const ae = document.activeElement;
+      const lost = !ae || ae === document.body || !isVisible(ae) || ae === startEl;
+      if (lost) focusPageHeading();
+    }, 50);
+    return () => window.clearInterval(id);
+  }, [pathname]);
+  return null;
+}
 
 /** „Przejdź do treści”: first focusable element on every page (WCAG 2.4.1). */
 export function SkipLink({ target = "main" }: { target?: string }) {

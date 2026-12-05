@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { BottomNav, SkipLink } from "@/components/app-chrome";
+import { BottomNav, RouteFocus, SkipLink } from "@/components/app-chrome";
 
 /**
  * Screens shell (UI). Root layout, auth and redirects stay with Foundation.
@@ -20,6 +20,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
       {/* usePathname() inside: Cache Components needs a Suspense boundary, or every dynamic route fails to build. */}
       <Suspense fallback={null}>
         <BottomNav />
+        <RouteFocus />
       </Suspense>
     </>
   );

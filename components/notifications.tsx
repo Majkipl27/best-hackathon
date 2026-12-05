@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { cn } from "cn";
+import { useEffect, useRef, useState } from "react";
 import {
   Bell,
   CalendarDays,
@@ -15,7 +16,6 @@ import {
 } from "lucide-react";
 
 import { Card } from "@/components/app-chrome";
-import { StatusMessage } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { useNotifications } from "@/components/use-notifications";
 import { markNotificationsRead } from "@/lib/api/account";
@@ -90,8 +90,31 @@ export function NotificationsPanel({ className }: { className?: string }) {
   const { unread, mutate } = useNotifications();
   const now = useNow();
   const [status, setStatus] = useState("");
+  // The item (and its focused button) disappears when marked read: keep keyboard users in place.
+  const listRef = useRef<HTMLUListElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const doneRef = useRef<HTMLParagraphElement>(null);
+  const focusAfter = useRef<number | "done" | null>(null);
 
-  async function markRead(ids: string[]) {
+  useEffect(() => {
+    const target = focusAfter.current;
+    if (target === null) return;
+    if (target === "done") {
+      // Wait for „Wszystko przeczytane.” to render (status is set after the list empties).
+      if (!doneRef.current) return;
+      focusAfter.current = null;
+      return doneRef.current.focus();
+    }
+    focusAfter.current = null;
+    const links = listRef.current?.querySelectorAll<HTMLAnchorElement>("a");
+    (links?.[Math.min(target, links.length - 1)] ?? headingRef.current)?.focus();
+  }, [unread.length, status]);
+
+  /** `index`: the item's place, to focus the next one (not for links: they navigate away). */
+  async function markRead(ids: string[], index?: number) {
+    const all = ids.length === unread.length;
+    // Set before the update: the list re-renders as soon as the cache changes.
+    if (index !== undefined) focusAfter.current = all ? "done" : index;
     try {
       await mutate(
         async (cur) => {
@@ -101,20 +124,33 @@ export function NotificationsPanel({ className }: { className?: string }) {
         },
         { revalidate: false },
       );
-      if (ids.length === unread.length) setStatus(pl.home.allRead);
+      if (all) setStatus(pl.home.allRead);
     } catch {
       // Not important enough to interrupt: the item stays and can be tried again.
+      focusAfter.current = null;
     }
   }
 
   if (unread.length === 0) {
-    return status ? <StatusMessage className={className}>{status}</StatusMessage> : null;
+    return status ? (
+      <p
+        ref={doneRef}
+        tabIndex={-1}
+        role="status"
+        aria-live="polite"
+        className={cn("font-bold outline-none", className)}
+      >
+        {status}
+      </p>
+    ) : null;
   }
   return (
     <NotificationsList
       items={unread}
       now={now}
-      onRead={(ids) => void markRead(ids)}
+      onRead={(ids, index) => void markRead(ids, index)}
+      listRef={listRef}
+      headingRef={headingRef}
       className={className}
     />
   );
@@ -128,21 +164,31 @@ export function NotificationsList({
   items,
   now,
   onRead,
+  listRef,
+  headingRef,
   className,
 }: {
   items: Notification[];
   now?: Date;
-  onRead: (ids: string[]) => void;
+  /** `index` = the item's place (focus moves to the next one); omitted when a link navigates. */
+  onRead: (ids: string[], index?: number) => void;
+  listRef?: React.Ref<HTMLUListElement>;
+  headingRef?: React.Ref<HTMLHeadingElement>;
   className?: string;
 }) {
   return (
     <Card as="section" aria-labelledby="notifications-title" className={className}>
-      <h2 id="notifications-title" className="flex items-center gap-2 text-2xl font-bold">
+      <h2
+        id="notifications-title"
+        ref={headingRef}
+        tabIndex={-1}
+        className="flex items-center gap-2 text-2xl font-bold outline-none"
+      >
         <Bell aria-hidden className="icon shrink-0 text-(--warm) max-sm:in-data-[font=3]:hidden" />
         {pl.home.notificationsTitle}
       </h2>
-      <ul className="flex flex-col gap-2">
-        {items.map((n) => {
+      <ul ref={listRef} className="flex flex-col gap-2">
+        {items.map((n, i) => {
           const Icon = ICONS[n.kind];
           const text = pl.notifications[n.kind](n.params, now);
           return (
@@ -178,7 +224,12 @@ export function NotificationsList({
         <Button
           variant="secondary"
           className="self-start"
-          onClick={() => onRead(items.map((n) => n.id))}
+          onClick={() =>
+            onRead(
+              items.map((n) => n.id),
+              0,
+            )
+          }
         >
           {pl.home.markAllRead}
         </Button>

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
-import { PageHeader } from "@/components/app-chrome";
+import { focusPageHeading, PageHeader } from "@/components/app-chrome";
 import { PresetPreview } from "@/components/preset-preview";
 import { ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
@@ -51,9 +51,18 @@ export default function AgePage() {
     }
   }
 
+  // „Dalej” swaps the age question for the Prosty offer on the same route: keep focus on it.
+  const [stepChanged, setStepChanged] = useState(false);
+  useEffect(() => {
+    if (stepChanged) focusPageHeading();
+  }, [offer, stepChanged]);
+
   function next() {
     if (!age) return setFieldError(o.ageRequired);
-    if (OFFER_PROSTY_FOR.includes(age)) return setOffer(true);
+    if (OFFER_PROSTY_FOR.includes(age)) {
+      setStepChanged(true);
+      return setOffer(true);
+    }
     void save(age, defaultPresetFlag() ?? PRESET_FOR_AGE[age]);
   }
 
@@ -91,7 +100,14 @@ export default function AgePage() {
         </ul>
         {saveError ? <ErrorState /> : null}
         <p className="text-muted-foreground">{pl.display.changeLater}</p>
-        <Button variant="ghost" className="self-start" onClick={() => setOffer(false)}>
+        <Button
+          variant="ghost"
+          className="self-start"
+          onClick={() => {
+            setStepChanged(true);
+            setOffer(false);
+          }}
+        >
           {pl.common.back}
         </Button>
       </>
