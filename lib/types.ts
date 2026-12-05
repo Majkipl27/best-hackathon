@@ -102,6 +102,8 @@ export interface Connection {
   seniorId: string;
   helperFirstName: string;
   seniorFirstName: string;
+  /** How the senior wants to be addressed („Pani Halino”), from profiles.address_form. */
+  seniorAddressForm: string | null;
   status: ConnectionStatus;
   scheduledFor: string | null;
   /** The other person's number, only after *they* shared it. */

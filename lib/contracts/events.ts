@@ -54,6 +54,11 @@ export const eventProposalsMineData = z.array(eventProposal);
 export const supportResourcesQuery = z.object({ topic: supportTopic.optional() });
 export const supportResourcesData = z.array(supportResource);
 
+// GET /api/support/callback?topic — can a partner foundation call back about this topic?
+// No side effects: creates no contact row (asked before showing „Czy chce Pani, żeby zadzwonił…”).
+export const supportCallbackQuery = z.object({ topic: supportTopic });
+export const supportCallbackData = z.object({ available: z.boolean() });
+
 // POST /api/support/contacts
 export const supportContactBody = z.object({ topic: supportTopic });
 export const supportContactData = z.union([

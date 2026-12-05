@@ -322,6 +322,7 @@ const connectionCols = {
   helperPhoneEnc: sql<string | null>`${helper}.phone_enc`,
   seniorFirstName: sql<string>`${senior}.first_name`,
   seniorPhoneEnc: sql<string | null>`${senior}.phone_enc`,
+  seniorAddressForm: sql<string | null>`${senior}.address_form`,
   thanksMessage: thanks.message,
   thanksAt: thanks.createdAt,
 };

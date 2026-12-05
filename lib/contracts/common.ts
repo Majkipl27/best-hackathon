@@ -151,6 +151,7 @@ export const connection = z.object({
   seniorId: id,
   helperFirstName: z.string(),
   seniorFirstName: z.string(),
+  seniorAddressForm: z.string().nullable(),
   status: connectionStatus,
   scheduledFor: isoDate.nullable(),
   phone: z.string().nullable(),

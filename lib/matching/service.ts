@@ -208,6 +208,7 @@ async function toConnections(userId: string, rows: q.ConnectionRow[]): Promise<C
       seniorId: r.seniorId,
       helperFirstName: r.helperFirstName,
       seniorFirstName: r.seniorFirstName,
+      seniorAddressForm: r.seniorAddressForm,
       status: r.status,
       scheduledFor: r.scheduledFor ? new Date(r.scheduledFor).toISOString() : null,
       phone,
