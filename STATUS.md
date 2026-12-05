@@ -53,7 +53,7 @@ Rules:
 - Next: integrator — checkpoint C2 from a fresh clone in two browser profiles once the interview → cards → publish screens are on `main`, then C3, C4. No screens (see „UI screens split”).
 - Blocked by:
 - Requests (from others → me):
-  - 22:20 — [UI-p2→FND] `app/layout.tsx` metadata hard-codes „Pomożesz?” / „Sąsiedzka pomoc dla seniorów”: use `pl.app.name` / `pl.app.tagline`.
+  - 22:20 — ✅ done by FND 22:13 — [UI-p2→FND] `app/layout.tsx` metadata hard-codes „Pomożesz?” / „Sąsiedzka pomoc dla seniorów”: use `pl.app.name` / `pl.app.tagline`.
   - 19:32 — [AI] Human: run `pnpm exec tsx --conditions=react-server lib/ai/scripts/check-key.ts` once keys are in `.env` → **for Tomasz**, not an agent.
 - Notes for others:
   - 22:11 — **[ALL] from UI-p4:** throw-away users stay in the shared DB and compete with the seeded volunteers for suggestions (my test „Kuba”s outranked the seeded Kuba for Halina's demo announcement). Delete yours after testing (I deleted mine), or agree on a `pnpm db:reset-demo` here.

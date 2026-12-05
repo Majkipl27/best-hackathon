@@ -8,13 +8,14 @@ import "./globals.css";
 // Design tokens (UI agent, PROJECT.md §12.3), after globals.css so they win.
 import "@/styles/tokens.css";
 
+import { pl } from "@/lib/copy/pl";
 import { PREFERENCES_SCRIPT } from "@/lib/preferences";
 
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: "Pomożesz?",
-  description: "Sąsiedzka pomoc dla seniorów",
+  title: pl.app.name,
+  description: pl.app.tagline,
 };
 
 /**
