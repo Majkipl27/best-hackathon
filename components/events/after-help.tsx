@@ -1,11 +1,11 @@
 "use client";
 
-import { use, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import useSWR from "swr";
 import { Check, Heart, History, TriangleExclamationPoint } from "lucide-react";
 import { PageHeader } from "@/components/app-chrome";
-import { EmptyState, ErrorState, LoadingState, StatusMessage } from "@/components/states";
+import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { RadioChoice } from "@/components/ui/choice";
 import { ReadAloudButton } from "@/components/voice";
@@ -47,6 +47,23 @@ function ConfirmStep({
   onDone: (c: Connection) => void;
 }) {
   const [step, setStep] = useState<Step>("question");
+  const stepRef = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
+  // The button that was pressed disappears with each step: move focus into the new step.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    const root = stepRef.current;
+    const target =
+      step === "duration"
+        ? root?.querySelector<HTMLElement>("input[type=radio]")
+        : step === "problem"
+          ? root?.querySelector<HTMLElement>("textarea")
+          : root?.querySelector<HTMLElement>("button");
+    target?.focus();
+  }, [step]);
   const [minutes, setMinutes] = useState<number | null>(null);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -66,9 +83,9 @@ function ConfirmStep({
   }
 
   return (
-    <section aria-labelledby="confirm-q" className="flex flex-col gap-5">
+    <section aria-labelledby="confirm-q" className="flex flex-col gap-5" ref={stepRef}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="confirm-q" className="text-2xl font-bold">
+        <h2 id="confirm-q" tabIndex={-1} data-focus className="text-2xl font-bold">
           {t.question}
         </h2>
         <ReadAloudButton
@@ -212,6 +229,20 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
   const now = useNow();
   const [justThanked, setJustThanked] = useState(false);
   const [changing, setChanging] = useState(false);
+  // After an answer the pressed button is gone: focus the new message (WCAG 2.4.3).
+  const [focusTick, setFocusTick] = useState(0);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!focusTick) return;
+    const id = requestAnimationFrame(() => {
+      const root = bodyRef.current;
+      (
+        root?.querySelector<HTMLElement>('[data-focus="first"]') ??
+        root?.querySelector<HTMLElement>("[data-focus]")
+      )?.focus();
+    });
+    return () => cancelAnimationFrame(id);
+  }, [focusTick]);
   const {
     data: c,
     error,
@@ -242,6 +273,11 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
   const update = (next: Connection) => {
     setChanging(false);
     void mutate(next, { revalidate: false });
+    setFocusTick((n) => n + 1);
+  };
+  const change = () => {
+    setChanging(true);
+    setFocusTick((n) => n + 1);
   };
 
   let body: React.ReactNode;
@@ -250,8 +286,10 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
   } else if (c.status === "problem" && !changing) {
     body = (
       <div className="flex flex-col items-start gap-3">
-        <p>{t.problemSaved}</p>
-        <Button variant="link" onClick={() => setChanging(true)}>
+        <p role="status" tabIndex={-1} data-focus>
+          {t.problemSaved}
+        </p>
+        <Button variant="link" onClick={change}>
           {t.changeAnswer}
         </Button>
       </div>
@@ -259,7 +297,12 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
   } else if (c.status === "done") {
     body = (
       <div className="flex flex-col gap-5">
-        <p className="flex items-center gap-2 text-lg font-bold">
+        <p
+          role="status"
+          tabIndex={-1}
+          data-focus
+          className="flex items-center gap-2 text-lg font-bold"
+        >
           <Check aria-hidden className="icon text-(--success)" />
           {isHelper ? t.doneHelper : t.doneSenior}
         </p>
@@ -283,7 +326,14 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
         ) : null}
         {!isHelper && c.thanks ? (
           <section className="flex flex-col gap-2">
-            <StatusMessage>{justThanked ? t.thanksSent : null}</StatusMessage>
+            <p
+              role="status"
+              tabIndex={-1}
+              data-focus={justThanked ? "first" : undefined}
+              className="font-bold"
+            >
+              {justThanked ? t.thanksSent : null}
+            </p>
             <p className="font-bold">{t.thanksYouSent}</p>
             <Quote>{c.thanks.message || t.thanksNoWords}</Quote>
           </section>
@@ -301,8 +351,10 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
   } else if (c.myConfirmation && !changing) {
     body = (
       <div className="flex flex-col items-start gap-3">
-        <StatusMessage>{t.waitingForOther(other)}</StatusMessage>
-        <Button variant="link" onClick={() => setChanging(true)}>
+        <p role="status" tabIndex={-1} data-focus className="font-bold">
+          {t.waitingForOther(other)}
+        </p>
+        <Button variant="link" onClick={change}>
           {t.changeAnswer}
         </Button>
       </div>
@@ -321,7 +373,9 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
           </p>
         ) : null}
       </PageHeader>
-      {body}
+      <div ref={bodyRef} className="flex flex-col gap-(--gap)">
+        {body}
+      </div>
     </>
   );
 }

@@ -86,11 +86,16 @@ export function HistoryStatement() {
           <p className="rounded-(--radius) border-2 border-foreground px-4 py-3 text-lg font-bold">
             {t.disclaimer}
           </p>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-            <dt className="font-bold">{t.person}</dt>
-            <dd>{me.data.firstName}</dd>
-            <dt className="font-bold">{t.generated}</dt>
-            <dd>{now ? dateFmt.format(now) : ""}</dd>
+          {/* Rows wrap (label above value) when there's no room side by side: 320 px at A++. */}
+          <dl className="flex flex-col gap-1">
+            <div className="flex flex-wrap gap-x-4">
+              <dt className="font-bold">{t.person}</dt>
+              <dd className="min-w-0 break-words">{me.data.firstName}</dd>
+            </div>
+            <div className="flex flex-wrap gap-x-4">
+              <dt className="font-bold">{t.generated}</dt>
+              <dd>{now ? dateFmt.format(now) : ""}</dd>
+            </div>
           </dl>
         </header>
 
@@ -98,13 +103,19 @@ export function HistoryStatement() {
           <h2 id="totals-title" className="text-xl font-bold">
             {t.totalsTitle}
           </h2>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-            <dt>{t.helps}</dt>
-            <dd className="font-bold">{totals.helps}</dd>
-            <dt>{t.time}</dt>
-            <dd className="font-bold">{formatDuration(totals.minutes)}</dd>
-            <dt>{t.events}</dt>
-            <dd className="font-bold">{totals.eventsHelped}</dd>
+          <dl className="flex flex-col gap-1">
+            <div className="flex flex-wrap gap-x-4">
+              <dt>{t.helps}</dt>
+              <dd className="font-bold">{totals.helps}</dd>
+            </div>
+            <div className="flex flex-wrap gap-x-4">
+              <dt>{t.time}</dt>
+              <dd className="font-bold">{formatDuration(totals.minutes)}</dd>
+            </div>
+            <div className="flex flex-wrap gap-x-4">
+              <dt>{t.events}</dt>
+              <dd className="font-bold">{totals.eventsHelped}</dd>
+            </div>
           </dl>
         </section>
 
@@ -115,49 +126,74 @@ export function HistoryStatement() {
           {entries.length === 0 ? (
             <p>{t.empty}</p>
           ) : (
-            <table className="w-full border-collapse text-left">
-              <thead>
-                <tr className="border-b-2 border-foreground">
-                  <th scope="col" className="py-2 pr-3 align-bottom">
-                    {t.colDate}
-                  </th>
-                  <th scope="col" className="py-2 pr-3 align-bottom">
-                    {t.colWhat}
-                  </th>
-                  <th scope="col" className="py-2 text-right align-bottom">
-                    {t.colTime}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
+            // Wide screens and paper: a table. Narrow screens (phone, large text): the same
+            // entries stacked, so nothing scrolls sideways (WCAG 1.4.10).
+            <div className="@container">
+              <ol className="flex flex-col @min-[34rem]:hidden print:!hidden">
                 {entries.map((e, i) => {
                   const cat = catName(e.categoryId);
                   return (
-                    <tr key={i} className="border-b border-border align-top">
-                      <td className="py-2 pr-3 whitespace-nowrap">
-                        {dateFmt.format(new Date(e.date))}
-                      </td>
-                      <td className="py-2 pr-3 break-words">
-                        <span className="font-bold">{e.title}</span>
-                        <br />
-                        <span className="text-sm">
-                          {e.kind === "help" ? t.kindHelp : t.kindEvent}
-                          {cat ? ` · ${cat}` : ""}
-                        </span>
-                        {withThanks && e.thanks ? (
-                          <span className="mt-1 block text-sm italic">
-                            {t.thanks} „{e.thanks}”
-                          </span>
-                        ) : null}
-                      </td>
-                      <td className="py-2 text-right whitespace-nowrap">
+                    <li key={i} className="flex flex-col gap-0.5 border-b border-border py-2">
+                      <span className="text-sm">{dateFmt.format(new Date(e.date))}</span>
+                      <span className="font-bold break-words hyphens-auto">{e.title}</span>
+                      <span className="text-sm break-words">
+                        {e.kind === "help" ? t.kindHelp : t.kindEvent}
+                        {cat ? ` · ${cat}` : ""}
+                        {" · "}
+                        {t.colTime}:{" "}
                         {e.durationMinutes ? formatDuration(e.durationMinutes) : t.noTime}
-                      </td>
-                    </tr>
+                      </span>
+                      {withThanks && e.thanks ? (
+                        <span className="text-sm break-words italic">
+                          {t.thanks} „{e.thanks}”
+                        </span>
+                      ) : null}
+                    </li>
                   );
                 })}
-              </tbody>
-            </table>
+              </ol>
+              <table className="hidden w-full border-collapse text-left @min-[34rem]:table print:!table">
+                <thead>
+                  <tr className="border-b-2 border-foreground">
+                    <th scope="col" className="py-2 pr-3 align-bottom">
+                      {t.colDate}
+                    </th>
+                    <th scope="col" className="py-2 pr-3 align-bottom">
+                      {t.colWhat}
+                    </th>
+                    <th scope="col" className="py-2 text-right align-bottom">
+                      {t.colTime}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {entries.map((e, i) => {
+                    const cat = catName(e.categoryId);
+                    return (
+                      <tr key={i} className="border-b border-border align-top">
+                        <td className="py-2 pr-3">{dateFmt.format(new Date(e.date))}</td>
+                        <td className="py-2 pr-3 break-words">
+                          <span className="font-bold">{e.title}</span>
+                          <br />
+                          <span className="text-sm">
+                            {e.kind === "help" ? t.kindHelp : t.kindEvent}
+                            {cat ? ` · ${cat}` : ""}
+                          </span>
+                          {withThanks && e.thanks ? (
+                            <span className="mt-1 block text-sm italic">
+                              {t.thanks} „{e.thanks}”
+                            </span>
+                          ) : null}
+                        </td>
+                        <td className="py-2 text-right whitespace-nowrap">
+                          {e.durationMinutes ? formatDuration(e.durationMinutes) : t.noTime}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           )}
         </section>
 

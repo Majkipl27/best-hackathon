@@ -57,7 +57,7 @@ export function EventRow({
         <H className="text-xl font-bold break-words hyphens-auto">
           <Link
             href={`/wydarzenia/${event.id}`}
-            className="after:absolute after:inset-0 after:rounded-(--radius) hover:underline hover:underline-offset-4"
+            className="flex min-h-(--tap) items-center after:absolute after:inset-0 after:rounded-(--radius) hover:underline hover:underline-offset-4"
           >
             {event.title}
           </Link>

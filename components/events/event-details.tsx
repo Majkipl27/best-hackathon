@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import useSWR, { useSWRConfig } from "swr";
 import {
   Accessibility,
@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { PageHeader } from "@/components/app-chrome";
-import { EmptyState, ErrorState, LoadingState, StatusMessage } from "@/components/states";
+import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/choice";
@@ -121,6 +121,16 @@ function SignupPanel({
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [lastCancelled, setLastCancelled] = useState<EventItem["mySignup"]>(null);
+  // The pressed button disappears after sign-up / cancel: focus what replaced it (WCAG 2.4.3).
+  const focusNext = useRef<"status" | "message" | null>(null);
+  const statusRef = useRef<HTMLDivElement>(null);
+  const messageRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    const target = focusNext.current;
+    if (!target) return;
+    focusNext.current = null;
+    (target === "status" ? statusRef : messageRef).current?.focus();
+  }, [event, status]);
 
   async function run(kind: Busy, call: () => Promise<EventItem>, done?: string) {
     setBusy(kind);
@@ -131,6 +141,7 @@ function SignupPanel({
       onChange(updated);
       setCompanion(updated.mySignup?.needsCompanion ?? companion);
       if (done) setStatus(done);
+      if (kind !== "companion") focusNext.current = kind === "cancel" ? "message" : "status";
     } catch (err) {
       setError(errorText(err, t.errors));
     } finally {
@@ -155,10 +166,12 @@ function SignupPanel({
       </h2>
       {mine ? (
         <>
-          <div className="flex flex-wrap items-center gap-2">
-            <MySignupBadge signup={mine} />
+          <div ref={statusRef} tabIndex={-1} role="status" className="flex flex-col gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <MySignupBadge signup={mine} />
+            </div>
+            {mine.status === "waitlist" ? <p>{t.waitlistInfo}</p> : null}
           </div>
-          {mine.status === "waitlist" ? <p>{t.waitlistInfo}</p> : null}
           {mine.role === "participant" ? (
             <Switch
               id="companion"
@@ -234,7 +247,7 @@ function SignupPanel({
           ) : null}
         </>
       )}
-      <StatusMessage>
+      <p ref={messageRef} tabIndex={-1} role="status" aria-live="polite" className="font-bold">
         {status}
         {status === t.cancelled && lastCancelled ? (
           <Button
@@ -253,7 +266,7 @@ function SignupPanel({
             {pl.common.undo}
           </Button>
         ) : null}
-      </StatusMessage>
+      </p>
       {busy ? <p className="text-muted-foreground">{pl.common.loading}</p> : null}
       {error ? (
         <p role="alert" className="font-bold text-(--danger)">
