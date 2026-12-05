@@ -326,19 +326,44 @@ export const pl = {
 
   afterHelp: {
     // 🟡 wording to refine in the M8 copy pass (§5.5)
+    title: "Po spotkaniu",
     question: "Czy pomoc się odbyła?",
+    withHelper: (name: string) => `Kto pomagał: ${name}`,
+    withSenior: (name: string) => `Pomoc dla: ${name}`,
+    scheduled: (when: string) => `Umówione na: ${when}`,
     yes: "Tak",
     problem: "Coś poszło nie tak",
     problemNote: "Co się stało? (nieobowiązkowe)",
+    problemSend: "Wyślij",
     durationTitle: "Ile czasu to zajęło?",
+    durationHint: "Zapiszemy to w Twojej historii pomocy.",
     durations: { 30: "30 min", 60: "1 godz.", 120: "2 godz.", 180: "Dłużej" } as Record<
       number,
       string
     >,
+    durationSend: "Zapisz",
+    waitingForOther: (name: string) =>
+      `Dziękujemy za odpowiedź. Czekamy jeszcze, co powie ${name}.`,
+    changeAnswer: "Zmień odpowiedź",
+    doneHelper: "Gotowe. Ta pomoc jest już w Twojej historii.",
+    doneSenior: "Gotowe. Cieszymy się, że się udało.",
+    historyLink: "Zobacz historię pomocy",
+    problemSaved:
+      "Przykro nam, że tak wyszło. Jeśli chcesz, opisz to w „Zgłoś problem”. Ktoś z naszego zespołu to przeczyta.",
+    notArranged: "Ta pomoc nie została umówiona, więc nie ma czego potwierdzać.",
     thanksCta: "Dziękuję",
     thanksTitle: "Chcesz podziękować?",
+    thanksHint: (name: string) => `${name} dostanie wiadomość. Można bez słów, jednym przyciskiem.`,
     thanksMessageLabel: "Kilka słów od siebie (nieobowiązkowe)",
     thanksSent: "Podziękowanie wysłane.",
+    thanksYouSent: "Twoje podziękowanie:",
+    thanksForYou: (name: string) => `${name} dziękuje Ci za pomoc:`,
+    thanksNoWords: "(bez słów, samo „Dziękuję”)",
+    errors: {
+      not_accepted: "Ta pomoc nie została jeszcze przyjęta.",
+      already_done: "Obie strony już potwierdziły tę pomoc.",
+      not_confirmed: "Podziękować można, gdy obie strony potwierdzą pomoc.",
+    } as Record<string, string>,
   },
 
   history: {
@@ -355,36 +380,88 @@ export const pl = {
 
   events: {
     title: "Wydarzenia",
+    intro: "Spotkania w Gliwicach. Zapis jednym przyciskiem.",
     thisWeek: "Ten tydzień",
     later: "Później",
     empty: "Na razie nie ma wydarzeń. Zaproponuj swoje!",
+    listLabel: (section: string) => `Wydarzenia: ${section}`,
     signUp: "Zapisz się",
     signedUp: "Jesteś na liście",
+    signedUpHelper: "Pomagasz przy tym wydarzeniu",
     waitlist: "Lista rezerwowa",
+    waitlistInfo:
+      "Brak wolnych miejsc. Jesteś na liście rezerwowej: damy znać, gdy coś się zwolni.",
+    joinWaitlist: "Zapisz mnie na listę rezerwową",
     cancelSignup: "Wypisz się",
+    cancelled: "Wypisano Cię z wydarzenia.",
     needCompanion: "Potrzebuję kogoś do towarzystwa",
+    needCompanionHint: "Poszukamy sąsiada, który pójdzie z Tobą. Pojawi się jako Twoje ogłoszenie.",
+    companionOn: "Szukamy dla Ciebie towarzystwa.",
     helperSignUp: "Pomogę przy wydarzeniu",
+    helperHint: (n: number) =>
+      n === 1
+        ? "Organizator szuka jednej osoby do pomocy."
+        : `Organizator szuka osób do pomocy: ${n}.`,
+    started: "To wydarzenie już się zaczęło.",
     share: "Podaj dalej",
     shareText: (title: string, when: string) => `${title}, ${when}. Chodź ze mną!`,
+    shareDone: "Wysłane. Dziękujemy, że podajesz dalej.",
+    copyLink: "Kopiuj link",
+    linkCopied: "Link skopiowany.",
+    showQr: "Pokaż kod QR",
+    hideQr: "Schowaj kod QR",
     qrTitle: "Pokaż ten kod znajomym",
+    qrHint: "Wystarczy, że zrobią zdjęcie aparatem w telefonie.",
+    linkForFriends: "Link do tego wydarzenia:",
+    qrAlt: (title: string) => `Kod QR z linkiem do wydarzenia: ${title}`,
     free: "Bezpłatne",
     paid: "Płatne",
     spotsLeft: (n: number) => (n === 0 ? "Brak miejsc" : `Wolne miejsca: ${n}`),
+    noLimit: "Bez limitu miejsc",
     seniorsTeach: "Seniorzy uczą",
     volunteersNeeded: (n: number) => `Potrzebni pomocnicy: ${n}`,
     accessibility: {
       title: "Dostępność",
       wheelchair: "Dostęp dla wózka",
+      noWheelchair: "Brak dostępu dla wózka",
       toilet: "Toaleta na miejscu",
+      noToilet: "Brak toalety na miejscu",
       quietRoom: "Ciche miejsce do odpoczynku",
+      unknown: "Organizator nie podał informacji o dostępności.",
     },
     organizer: "Organizator",
     place: "Miejsce",
     when: "Kiedy",
+    about: "O wydarzeniu",
+    details: "Szczegóły",
+    seeAll: "Wszystkie wydarzenia",
+    readAloudText: (title: string, when: string, place: string) =>
+      `${title}. ${when}. Miejsce: ${place}.`,
+    notFound: "Nie ma takiego wydarzenia. Może zostało odwołane.",
+    signInFirst: "Zaloguj się, żeby zobaczyć wydarzenia i się zapisać.",
+    signIn: "Zaloguj się",
     proposeCta: "Zaproponuj wydarzenie",
+    proposeTitle: "Zaproponuj wydarzenie",
+    proposeIntro:
+      "Brakuje Ci jakiegoś spotkania w okolicy? Napisz albo powiedz, a przekażemy pomysł bibliotekom, klubom i fundacjom.",
     proposeLabel: "Jakie spotkanie by Ci się przydało?",
+    proposeHint: "Na przykład: klub książki w bibliotece raz w miesiącu.",
+    proposeEmpty: "Napisz albo powiedz kilka słów o pomyśle.",
     proposeCanLead: "Mogę je poprowadzić",
+    proposeCanLeadHint:
+      "Na przykład nauczyć szycia albo gry w szachy. Takie spotkania mają znak „Seniorzy uczą”.",
+    proposeSend: "Wyślij propozycję",
     proposeSent: "Dziękujemy! Przekażemy pomysł organizacjom w mieście.",
+    proposeAnother: "Zaproponuj coś jeszcze",
+    myProposals: "Twoje propozycje",
+    proposalStatus: {
+      new: "Czeka na organizatora",
+      accepted: "Organizator to przygotowuje",
+      declined: "Tym razem się nie uda",
+    },
+    errors: {
+      event_started: "To wydarzenie już się zaczęło. Zapisy są zamknięte.",
+    } as Record<string, string>,
   },
 
   /** Fixed support screen (§5.2). Written by us, never by the AI. Read aloud in voice mode. */
