@@ -150,6 +150,7 @@ export async function buildSuggestionBatch(opts: BuildOptions = {}): Promise<num
       reasons: c.reasons,
       text:
         (await reasonSentence({
+          volunteerFirstName: c.vol.firstName,
           seniorFirstName: c.ann.seniorFirstName,
           addressForm: c.ann.addressForm,
           title: c.ann.title,

@@ -20,6 +20,7 @@ export async function embedAnnouncement(a: {
 
 /** One friendly sentence from the reason fragments (Haiku). Null = use the template. */
 export async function reasonSentence(input: {
+  volunteerFirstName?: string;
   seniorFirstName: string;
   addressForm: string | null;
   title: string;
