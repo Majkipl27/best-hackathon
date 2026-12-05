@@ -92,7 +92,12 @@ function Details({ id, me }: { id: string; me: Profile }) {
       <Card as="article">
         <div className="flex flex-wrap items-center justify-between gap-2">
           {category ? (
-            <CategoryChip categoryId={a.categoryId} name={category.namePl} icon={category.icon} />
+            <CategoryChip
+              categoryId={a.categoryId}
+              name={category.namePl}
+              icon={category.icon}
+              className="max-w-full"
+            />
           ) : (
             <span />
           )}

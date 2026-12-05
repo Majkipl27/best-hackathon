@@ -472,6 +472,7 @@ export const pl = {
     phoneLabel: "Telefon",
     actionFailed: "Nie udało się. Spróbujmy jeszcze raz.",
     confirmCta: "Czy pomoc się odbyła?",
+    afterMeeting: "Gdy pomoc już się odbędzie",
     notFound: "Nie ma takiej rozmowy.",
     addressAs: (form: string) => `Zwracaj się: ${form}`,
     otherPhoneHidden: (name: string) => `Numer telefonu od: ${name} pojawi się po udostępnieniu.`,

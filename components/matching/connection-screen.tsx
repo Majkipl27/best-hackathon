@@ -25,16 +25,16 @@ import { OfferDecision } from "./offer-decision";
 import { CONNECTION_TONE } from "./status";
 
 const CHAT_OPEN = new Set(["accepted", "done", "problem"]);
-const DAY = 86_400_000;
 
 /**
- * „Czy pomoc się odbyła?” only once the meeting could have happened: after the agreed time,
- * or a day after the offer when no time was set.
+ * When to offer „Czy pomoc się odbyła?” (§5.5). With an agreed time: only after it (Events'
+ * job also sends `confirm_prompt` then). Without one we can't know when they met, and nothing
+ * else leads there, so it shows from acceptance on, framed as „after the meeting”.
  */
-function meetingPassed(c: Connection, now: Date | undefined) {
-  if (!now || c.status !== "accepted") return false;
-  if (c.scheduledFor) return now.getTime() >= Date.parse(c.scheduledFor);
-  return now.getTime() - Date.parse(c.createdAt) >= DAY;
+function confirmState(c: Connection, now: Date | undefined): "hidden" | "after" | "now" {
+  if (c.status !== "accepted") return "hidden";
+  if (!c.scheduledFor) return "after";
+  return now && now.getTime() >= Date.parse(c.scheduledFor) ? "now" : "hidden";
 }
 
 /** „+48 600 000 002”: easier to read and to say aloud than one long number. */
@@ -185,10 +185,19 @@ function ConnectionView({
         />
       )}
 
-      {meetingPassed(c, now) ? (
+      {confirmState(c, now) === "now" ? (
         <Button asChild variant="secondary" size="lg">
           <Link href={`/potwierdz/${c.id}`}>{pl.connection.confirmCta}</Link>
         </Button>
+      ) : confirmState(c, now) === "after" ? (
+        <section aria-labelledby="after-meeting" className="flex flex-col gap-2">
+          <h2 id="after-meeting" className="text-lg font-bold">
+            {pl.connection.afterMeeting}
+          </h2>
+          <Button asChild variant="secondary" className="w-fit">
+            <Link href={`/potwierdz/${c.id}`}>{pl.connection.confirmCta}</Link>
+          </Button>
+        </section>
       ) : null}
       {c.status === "accepted" || (c.status === "offered" && helper) ? (
         <CancelButton c={c} helper={helper} onChange={set} />

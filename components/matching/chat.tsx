@@ -99,6 +99,8 @@ export function Chat({
 }) {
   const { messages, error, announce, add } = useMessages(connectionId, myId, otherName, voiceMode);
   const [text, setText] = useState("");
+  // „Wyślij” turns disabled once the box is empty: put focus back in the box for the next message.
+  const boxRef = useRef<HTMLTextAreaElement>(null);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const endRef = useRef<HTMLLIElement>(null);
@@ -123,6 +125,7 @@ export function Chat({
     try {
       add([await sendMessage(connectionId, body)], false);
       setText("");
+      boxRef.current?.focus();
     } catch {
       setSendError(pl.chat.sendFailed);
     } finally {
@@ -176,6 +179,7 @@ export function Chat({
         <form onSubmit={(e) => void submit(e)} className="flex flex-col gap-3">
           <TextAreaField
             id="chat-message"
+            ref={boxRef}
             label={pl.chat.label}
             placeholder={pl.chat.placeholder}
             value={text}

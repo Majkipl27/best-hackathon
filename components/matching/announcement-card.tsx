@@ -96,7 +96,12 @@ export function AnnouncementCard({
     <Card as={as} className={cn("gap-3", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         {category ? (
-          <CategoryChip categoryId={a.categoryId} name={category.namePl} icon={category.icon} />
+          <CategoryChip
+            categoryId={a.categoryId}
+            name={category.namePl}
+            icon={category.icon}
+            className="max-w-full"
+          />
         ) : (
           <span />
         )}
@@ -109,7 +114,7 @@ export function AnnouncementCard({
       <H className="text-xl font-bold [overflow-wrap:anywhere]">
         <Link
           href={href}
-          className="inline-flex min-h-(--tap) items-center underline-offset-4 hover:underline"
+          className="inline-flex min-h-(--tap) max-w-full items-center underline-offset-4 hover:underline"
         >
           {a.title}
         </Link>

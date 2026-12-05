@@ -137,7 +137,7 @@ export function SuggestionsList({
                 <CardH className="text-xl font-bold [overflow-wrap:anywhere]">
                   <Link
                     href={`/wydarzenia/${s.event.id}`}
-                    className="inline-flex min-h-(--tap) items-center hover:underline"
+                    className="inline-flex min-h-(--tap) max-w-full items-center hover:underline"
                   >
                     {s.event.title}
                   </Link>
