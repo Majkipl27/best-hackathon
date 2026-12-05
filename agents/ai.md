@@ -37,7 +37,7 @@
 6. **Events:** organizations create them; seniors sign up with one tap, can tick „Potrzebuję kogoś do towarzystwa", share with „Podaj dalej", and **propose** new events to organizations.
 
 **MVP scope ✅:** seniors' announcements (AI interview + custom), volunteer responses, events, history; one city (Gliwice); free help only; no points or gamification. mObywatel verification, foundation badges and certificates are **future, pitch only** (no mock in the app).
-**Stack ✅:** Next.js (App Router, TS) + Tailwind + shadcn/ui, PostgreSQL + pgvector in Docker, Drizzle, Better Auth (phone number + OTP only), Vercel AI SDK with Claude Sonnet 5.5 / Haiku 5.5, embeddings via `lib/ai/embed.ts`, Web Speech API (speech-to-text + text-to-speech), PostHog (anonymous, no session recording). Runs locally with `docker compose up`; no hosting.
+**Stack ✅:** Next.js (App Router, TS) + Tailwind + shadcn/ui, PostgreSQL + pgvector in Docker, Drizzle, Better Auth (phone number + OTP only), official Anthropic SDK (`@anthropic-ai/sdk`) with Claude Sonnet 5.5 / Haiku 5.5, embeddings via `lib/ai/embed.ts`, Web Speech API (speech-to-text + text-to-speech), PostHog (anonymous, no session recording). Runs locally with `docker compose up`; no hosting.
 **Shared contract:** §21 → `lib/types.ts` + `lib/contracts/` (zod) + `db/schema.ts`, owned by Foundation, frozen after M1; changes only through the request process in §22. **Conventions:** §20. **Progress and hand-offs between agents:** `STATUS.md`.
 **Language:** UI in Polish. Code, comments and docs in English.
 
@@ -74,7 +74,7 @@
 
 ## 8. AI design
 
-- **Models:** **Claude Sonnet 5.5** (`claude-sonnet-5-5`) for the senior interview and turning it into announcements; **Claude Haiku 5.5** (`claude-haiku-5-5`) for short calls. Vercel AI SDK + `@ai-sdk/anthropic`, zod structured output. Keys server-side only.
+- **Models:** **Claude Sonnet 5.5** (`claude-sonnet-5-5`) for the senior interview and turning it into announcements; **Claude Haiku 5.5** (`claude-haiku-5-5`) for short calls. Official `@anthropic-ai/sdk`; structured output via `client.messages.parse()` + `zodOutputFormat` from `@anthropic-ai/sdk/helpers/zod`. On Sonnet/Haiku 5.5 forced `tool_choice` (`any`/`tool`) returns 400 and thinking can't be switched off with `disabled`: use structured outputs and set `output_config.effort` instead. Streaming to the browser: route handler streams text deltas (`client.messages.stream`), small client hook reads them. Keys server-side only (`ANTHROPIC_API_KEY`, billed to the team's Claude Platform credits).
 - **Senior interview (Sonnet):**
   - Persona: warm, patient, respectful; formal-polite Polish („Pani/Pan" once the senior gives a name and gender is clear, otherwise neutral forms); very short sentences (they're read aloud); one question at a time; max ~6 questions.
   - Asks about everyday life, not "needs"; listens for difficulties (phone, shopping, doctor, offices, loneliness, repairs, getting to places) and interests (events, teaching others).
@@ -371,7 +371,7 @@ t2   polish, a11y, demo (all)
 
 | # | Decision |
 |---|---|
-| 1 | Stack: Next.js + Postgres/pgvector in Docker + Drizzle + Better Auth + Vercel AI SDK; no hosting, laptop demo |
+| 1 | Stack: Next.js + Postgres/pgvector in Docker + Drizzle + Better Auth + Anthropic SDK; no hosting, laptop demo |
 | 2 | **Seniors only** (v3). Other groups dropped from scope |
 | 3 | **No points system**, no gamification; „Dziękuję" is a message only |
 | 4 | City/OPS funds upkeep; foundations partner to bring volunteers and seniors; the app is the middleman, no coordinator in the MVP loop |
@@ -393,3 +393,4 @@ t2   polish, a11y, demo (all)
 | 20 | Organizations (foundations, libraries, clubs) are onboarded in person by our team, incl. which crisis topics they handle; no self-service sign-up |
 | 21 | Crisis flow details: fixed warm sentence, threshold (only serious situations end the conversation), „To nie o to chodziło", agreed response time + escalation, 24/7 lines first outside working hours, data processing agreement with foundations |
 | 22 | MVP uses Claude (credits); production plan (pitch): EU-hosted or local models + local speech-to-text behind `lib/ai/provider.ts` |
+| 23 | Official `@anthropic-ai/sdk` instead of Vercel AI SDK: new model features (effort, structured outputs, refusal fallbacks) land there first, one fewer layer to debug in 24 h. Provider swap for the pitch stays our own interface in `lib/ai/provider.ts` |

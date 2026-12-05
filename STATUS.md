@@ -11,11 +11,13 @@
 
 ## Foundation `[FND]`
 - Done:
-  - 18:55 — Base on `main`: Next 16.5 + TS + Tailwind 4 + shadcn (radix-nova, Lucide), deps installed (drizzle-orm, postgres, zod 4, better-auth, ai + @ai-sdk/anthropic, swr, posthog-js, Atkinson font). `docker compose up -d` = pgvector pg17 on host port 5433; migration 0000 enables `vector`. `lib/env.ts` (zod, `serverEnv()` lazy + `clientEnv`), `db/index.ts` client, empty `db/schema.ts`, seed runner, worker loop with empty `worker/jobs.ts`, `/api/health`. typecheck, lint, build, migrate, seed, worker all checked locally.
+  - 19:20 — Swapped Vercel AI SDK (`ai`, `@ai-sdk/anthropic`) for `@anthropic-ai/sdk` (decision #23, PROJECT.md §8/§11 updated, agent specs regenerated).
+  - 18:55 — Base on `main`: Next 16.5 + TS + Tailwind 4 + shadcn (radix-nova, Lucide), deps installed (drizzle-orm, postgres, zod 4, better-auth, ai + @ai-sdk/anthropic (since replaced), swr, posthog-js, Atkinson font). `docker compose up -d` = pgvector pg17 on host port 5433; migration 0000 enables `vector`. `lib/env.ts` (zod, `serverEnv()` lazy + `clientEnv`), `db/index.ts` client, empty `db/schema.ts`, seed runner, worker loop with empty `worker/jobs.ts`, `/api/health`. typecheck, lint, build, migrate, seed, worker all checked locally.
 - Next: M1 rest: schema §7, `lib/types.ts` + `lib/contracts/` from §21, Better Auth phone OTP, `requireUser`, response helpers, job registry entries, app shell.
 - Blocked by:
 - Requests (from others → me):
 - Notes for others:
+  - 19:20 — [AI] Use `@anthropic-ai/sdk` only, inside `lib/ai/provider.ts`. Structured output: `client.messages.parse()` + `zodOutputFormat` (`@anthropic-ai/sdk/helpers/zod`). No forced `tool_choice` on 5.5 models (400).
   - 18:55 — Cache Components is on (Next 16 default). A GET route handler that reads the DB must call `await connection()` from `next/server` first, otherwise Next tries to prerender it at build. Server env: `serverEnv().X`, never `process.env` directly.
 
 ## AI & voice `[AI]`

@@ -36,6 +36,6 @@ Everything in containers instead (app on port 3000): `docker compose --profile f
 
 ## Stack
 
-Next.js 16 (App Router, Cache Components on) · TypeScript · Tailwind 4 · shadcn/ui (Radix, Lucide) · PostgreSQL 17 + pgvector in Docker (host port 5433) · Drizzle · Better Auth · Vercel AI SDK + `@ai-sdk/anthropic` · zod · SWR · PostHog · Atkinson Hyperlegible Next.
+Next.js 16 (App Router, Cache Components on) · TypeScript · Tailwind 4 · shadcn/ui (Radix, Lucide) · PostgreSQL 17 + pgvector in Docker (host port 5433) · Drizzle · Better Auth · Anthropic SDK (`@anthropic-ai/sdk`) · zod · SWR · PostHog · Atkinson Hyperlegible Next.
 
 Rules for who owns which folder: PROJECT.md §20 and §11.
