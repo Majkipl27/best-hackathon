@@ -89,10 +89,7 @@ export function SupportScreen() {
     <div className="flex flex-col gap-(--gap)">
       {danger ? (
         <section aria-labelledby="danger-title" className="flex flex-col gap-3">
-          <p
-            id="danger-title"
-            className="text-xl font-bold [overflow-wrap:break-word] hyphens-auto"
-          >
+          <p id="danger-title" className="text-xl font-bold [overflow-wrap:break-word]">
             {pl.support.dangerLead}
           </p>
           <Button asChild variant="danger" size="lg" className="text-2xl">
@@ -107,7 +104,7 @@ export function SupportScreen() {
       <Card as="section" aria-labelledby="support-warm" className="bg-(--primary-soft)">
         <p
           id="support-warm"
-          className="text-xl leading-snug font-bold [overflow-wrap:break-word] hyphens-auto sm:text-2xl"
+          className="text-xl leading-snug font-bold [overflow-wrap:break-word] sm:text-2xl"
         >
           {warm}
         </p>
@@ -120,10 +117,7 @@ export function SupportScreen() {
 
       {topic && canCallBack ? (
         <section aria-labelledby="callback-q" className="flex flex-col gap-3">
-          <h2
-            id="callback-q"
-            className="text-xl font-bold [overflow-wrap:break-word] hyphens-auto sm:text-2xl"
-          >
+          <h2 id="callback-q" className="text-xl font-bold [overflow-wrap:break-word] sm:text-2xl">
             {question}
           </h2>
           {callback.kind === "ask" || callback.kind === "sending" ? (
@@ -189,7 +183,7 @@ export function SupportScreen() {
           </Button>
         ) : null}
         {resources.data?.length ? (
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col border-t-(length:--line) border-border">
             {resources.data.map((r) => (
               <Card as="li" key={r.id}>
                 <p className="text-xl font-bold">{r.name}</p>

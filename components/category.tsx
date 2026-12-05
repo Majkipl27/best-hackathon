@@ -78,8 +78,9 @@ export function CategoryChip({
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center gap-2 rounded-full border-2 font-bold",
-        size === "md" ? "px-3 py-1 text-sm" : "px-4 py-2 text-base",
+        // Klarowny: a quiet square tag (icon + name), the same for every category.
+        "inline-flex w-fit items-center gap-2 rounded-(--radius) border-(length:--line) font-bold",
+        size === "md" ? "px-2 py-0.5 text-sm" : "px-3 py-1.5 text-base",
         className,
       )}
       style={

@@ -196,9 +196,9 @@ function ThanksStep({
   return (
     <section
       aria-labelledby="thanks-title"
-      className="flex flex-col gap-4 rounded-(--radius) border-2 border-(--warm) bg-(--warm-soft) p-5"
+      className="flex flex-col gap-4 border-l-[6px] border-(--warm) bg-(--warm-soft) p-5"
     >
-      <h2 id="thanks-title" className="text-2xl font-bold break-words hyphens-auto">
+      <h2 id="thanks-title" className="text-2xl font-bold break-words">
         <Heart aria-hidden className="icon mr-2 inline align-[-0.15em] text-(--warm)" />
         {t.thanksTitle}
       </h2>
@@ -210,7 +210,7 @@ function ThanksStep({
         onChange={setMessage}
         rows={3}
       />
-      <Button variant="warm" size="lg" disabled={busy} onClick={() => void send()}>
+      <Button variant="primary" size="lg" disabled={busy} onClick={() => void send()}>
         <Heart aria-hidden />
         {busy ? pl.common.loading : t.thanksCta}
       </Button>
@@ -307,7 +307,7 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
           {isHelper ? t.doneHelper : t.doneSenior}
         </p>
         {isHelper && c.thanks ? (
-          <section className="flex flex-col gap-2 rounded-(--radius) border-2 border-(--warm) p-5">
+          <section className="flex flex-col gap-2 border-l-[6px] border-(--warm) py-2 pl-5">
             <p className="flex items-center gap-2 font-bold">
               <Heart aria-hidden className="icon text-(--warm)" />
               {t.thanksForYou(c.seniorFirstName)}

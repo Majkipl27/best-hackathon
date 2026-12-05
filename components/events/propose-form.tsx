@@ -38,7 +38,7 @@ function MyProposals() {
         {data.map((p) => (
           <li
             key={p.id}
-            className="flex flex-col gap-2 rounded-(--radius) border-2 border-border bg-card p-4"
+            className="flex flex-col gap-2 border-b-(length:--line) border-border py-4"
           >
             <p className="break-words whitespace-pre-line">{p.text}</p>
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
@@ -95,7 +95,7 @@ export function ProposeForm() {
   return (
     <>
       {sent ? (
-        <div className="flex flex-col items-start gap-3 rounded-(--radius) border-2 border-(--success) bg-(--success-soft) p-5">
+        <div className="flex flex-col items-start gap-3 border-l-[6px] border-(--success) bg-(--success-soft) p-5">
           <StatusMessage>{t.proposeSent}</StatusMessage>
           <Button variant="secondary" onClick={() => setSent(false)}>
             {t.proposeAnother}

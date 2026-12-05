@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarDays, FolderOpen, Megaphone, MessageCircle, PencilLine, UserRound } from "lucide-react";
+import {
+  CalendarDays,
+  FolderOpen,
+  Megaphone,
+  MessageCircle,
+  PencilLine,
+  UserRound,
+} from "lucide-react";
 import { SuggestionsList } from "@/components/matching/suggestions-list";
 import { EventsTeaser } from "@/components/events/events-teaser";
 import { Card, HelpLink, HomeTile } from "@/components/app-chrome";
@@ -17,7 +24,8 @@ import type { Profile } from "@/lib/types";
  * Home `/` (§5, §12.2). Signed-out → /start, unfinished onboarding → its next step.
  * Prosty: three big tiles + events, one thing at a time. Standard / Młody: „Porozmawiajmy”
  * for seniors, suggestions for people who help (both for a senior who also helps), events.
- * New notifications sit on top in every preset (request C3).
+ * New notifications come right after the main action (Klarowny: the action first, then
+ * what's new), in every preset.
  */
 export default function HomePage() {
   const { me, error, mutate } = useRequireProfile();
@@ -36,7 +44,6 @@ export default function HomePage() {
           {name ? pl.home.greeting(name) : pl.home.greetingPlain}
         </h1>
       </header>
-      <NotificationsPanel />
       {preset === "prosty" ? <ProstyHome me={me} /> : <ListHome me={me} />}
     </div>
   );
@@ -49,7 +56,12 @@ function ProstyHome({ me }: { me: Profile }) {
       <nav aria-label={pl.nav.label}>
         <ul className="flex flex-col gap-4">
           <li>
-            <HomeTile href="/rozmowa" icon={MessageCircle} title={n.tileTalk} hint={n.tileTalkHint} />
+            <HomeTile
+              href="/rozmowa"
+              icon={MessageCircle}
+              title={n.tileTalk}
+              hint={n.tileTalkHint}
+            />
           </li>
           <li>
             <HomeTile
@@ -71,6 +83,7 @@ function ProstyHome({ me }: { me: Profile }) {
           </li>
         </ul>
       </nav>
+      <NotificationsPanel />
       {me.canHelp ? <SuggestionsList limit={1} /> : null}
       <EventsTeaser limit={3} />
       {/* Prosty has no bottom nav: the profile (and „Wygląd”) stays one tap away. */}
@@ -90,7 +103,7 @@ function ListHome({ me }: { me: Profile }) {
   return (
     <>
       {asksForHelp ? (
-        <Card as="section" aria-labelledby="home-talk" className="bg-(--primary-soft)">
+        <Card as="section" aria-labelledby="home-talk">
           <h2 id="home-talk" className="text-2xl font-bold">
             {h.seniorTitle}
           </h2>
@@ -118,6 +131,7 @@ function ListHome({ me }: { me: Profile }) {
         </Card>
       ) : null}
 
+      {asksForHelp ? <NotificationsPanel /> : null}
       {me.canHelp ? (
         <div className="flex flex-col gap-3">
           <SuggestionsList limit={3} />
@@ -129,6 +143,7 @@ function ListHome({ me }: { me: Profile }) {
           </Button>
         </div>
       ) : null}
+      {asksForHelp ? null : <NotificationsPanel />}
 
       <EventsTeaser limit={3} />
     </>

@@ -18,24 +18,16 @@ export function EventsTeaser({ limit = 3 }: { limit?: number }) {
   const { data, error, isLoading, mutate } = useSWR("/api/events", () => getEvents());
   return (
     <section aria-labelledby="events-teaser-title" className="flex min-w-0 flex-col gap-3">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="events-teaser-title" className="text-2xl font-bold">
-          {pl.events.title}
-        </h2>
-        <Button asChild variant="link">
-          <Link href="/wydarzenia">
-            {pl.events.seeAll}
-            <ArrowRight aria-hidden />
-          </Link>
-        </Button>
-      </div>
+      <h2 id="events-teaser-title" className="text-2xl font-bold">
+        {pl.events.title}
+      </h2>
       {isLoading ? <LoadingState /> : null}
       {error ? <ErrorState onRetry={() => mutate()} /> : null}
       {data && data.length === 0 ? (
         <p className="text-muted-foreground">{pl.events.empty}</p>
       ) : null}
       {data && data.length > 0 ? (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col border-t-(length:--line) border-border">
           {data.slice(0, limit).map((e) => (
             <li key={e.id}>
               <EventRow event={e} />
@@ -43,6 +35,13 @@ export function EventsTeaser({ limit = 3 }: { limit?: number }) {
           ))}
         </ul>
       ) : null}
+      {/* „Wszystkie wydarzenia” after the list, left-aligned: read the list, then go further. */}
+      <Button asChild variant="link" className="justify-start self-start text-left">
+        <Link href="/wydarzenia">
+          {pl.events.seeAll}
+          <ArrowRight aria-hidden />
+        </Link>
+      </Button>
     </section>
   );
 }

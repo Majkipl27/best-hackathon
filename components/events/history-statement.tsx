@@ -83,7 +83,7 @@ export function HistoryStatement() {
           <h1 id="statement-title" className="text-3xl font-bold">
             {t.title}
           </h1>
-          <p className="rounded-(--radius) border-2 border-foreground px-4 py-3 text-lg font-bold">
+          <p className="rounded-(--radius) border-(length:--line-strong) border-foreground px-4 py-3 text-lg font-bold">
             {t.disclaimer}
           </p>
           {/* Rows wrap (label above value) when there's no room side by side: 320 px at A++. */}
@@ -135,7 +135,7 @@ export function HistoryStatement() {
                   return (
                     <li key={i} className="flex flex-col gap-0.5 border-b border-border py-2">
                       <span className="text-sm">{dateFmt.format(new Date(e.date))}</span>
-                      <span className="font-bold break-words hyphens-auto">{e.title}</span>
+                      <span className="font-bold break-words">{e.title}</span>
                       <span className="text-sm break-words">
                         {e.kind === "help" ? t.kindHelp : t.kindEvent}
                         {cat ? ` · ${cat}` : ""}
@@ -200,7 +200,7 @@ export function HistoryStatement() {
         <p className="statement-keep text-sm">{t.disclaimerLong}</p>
       </article>
 
-      <div className="flex flex-col gap-4 rounded-(--radius) border-2 border-border p-5 print:hidden">
+      <div className="flex flex-col gap-4 border-(length:--line) border-border p-5 print:hidden">
         <Switch
           id="with-thanks"
           label={t.showThanks}

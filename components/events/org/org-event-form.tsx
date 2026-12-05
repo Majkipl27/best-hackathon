@@ -294,7 +294,7 @@ function EventForm({
         checked={f.seniorsTeach}
         onChange={set("seniorsTeach")}
       />
-      <fieldset className="flex flex-col gap-4 rounded-(--radius) border-2 border-border p-4">
+      <fieldset className="flex flex-col gap-4 border-(length:--line) border-border p-4">
         <legend className="px-1 text-lg font-bold">{t.fAccessibility}</legend>
         <TriChoice
           name="ev-wheelchair"

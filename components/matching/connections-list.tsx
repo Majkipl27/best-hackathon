@@ -48,7 +48,7 @@ function List({ me }: { me: Profile }) {
       ) : !data || data.length === 0 ? (
         <EmptyState title={pl.connection.listEmpty}>{pl.connection.listEmptyHint}</EmptyState>
       ) : (
-        <ul className="flex flex-col gap-(--gap)">
+        <ul className="flex flex-col border-t-(length:--line) border-border">
           {[...data]
             .sort((a, b) => rank(a, me.id) - rank(b, me.id))
             .map((c) => {

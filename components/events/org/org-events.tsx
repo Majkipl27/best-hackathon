@@ -26,7 +26,7 @@ export function OrgEvents({ org, many }: { org: OrgMembership; many: boolean }) 
     getOrgEvents(org.orgId),
   );
   const add = (
-    <Button asChild variant="warm" className="self-start">
+    <Button asChild variant="primary" className="self-start">
       <Link href={orgHref("/organizacja/wydarzenia/nowe", org, many)}>
         <Plus aria-hidden />
         {t.addEvent}
@@ -48,7 +48,7 @@ export function OrgEvents({ org, many }: { org: OrgMembership; many: boolean }) 
           return (
             <li
               key={e.id}
-              className="flex min-w-0 flex-wrap gap-4 rounded-(--radius) border-2 border-border bg-card p-4"
+              className="flex min-w-0 flex-wrap gap-4 border-b-(length:--line) border-border py-4"
             >
               <DateBlock iso={e.startsAt} />
               <div className="flex min-w-0 flex-[1_1_14em] flex-col gap-1">

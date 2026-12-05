@@ -17,7 +17,7 @@ export function PresetPreview({ preset, className }: { preset: Preset; className
       role="img"
       aria-label={o.previewLabel(pl.display.presets[preset].name)}
       className={cn(
-        "flex aspect-[9/14] w-full flex-col overflow-hidden rounded-(--radius) border-2 border-input bg-background text-foreground",
+        "flex aspect-[9/14] w-full flex-col overflow-hidden rounded-(--radius) border-(length:--line-strong) border-input bg-background text-foreground",
         className,
       )}
       style={{ fontSize: prosty ? "0.8rem" : "0.6rem" }}
@@ -32,7 +32,7 @@ export function PresetPreview({ preset, className }: { preset: Preset; className
                   "flex min-h-[3.2em] items-center rounded-[0.6em] px-[0.8em] text-[1.15em] font-bold",
                   i === 0 && "bg-primary text-primary-foreground",
                   i === 1 && "bg-(--warm) text-(--on-warm)",
-                  i === 2 && "border-2 border-input",
+                  i === 2 && "border-(length:--line-strong) border-input",
                 )}
               >
                 {t}

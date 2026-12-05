@@ -104,12 +104,12 @@ export function SuggestedCard({
       {category ? (
         <CategoryChip categoryId={category.id} name={category.namePl} icon={category.icon} />
       ) : null}
-      <H className="text-xl font-bold [overflow-wrap:break-word] hyphens-auto in-data-[font=3]:text-xl sm:text-2xl">
+      <H className="text-xl font-bold [overflow-wrap:break-word] in-data-[font=3]:text-xl sm:text-2xl">
         {draft.title}
       </H>
       {draft.description ? <p>{draft.description}</p> : null}
       {/* Label and value wrap as one line of text: no grid column to overflow at A++ / 320 px. */}
-      <dl className="flex min-w-0 flex-col gap-1 [overflow-wrap:break-word] hyphens-auto">
+      <dl className="flex min-w-0 flex-col gap-1 [overflow-wrap:break-word]">
         <div className="flex flex-wrap gap-x-2">
           <dt className="font-bold">{pl.announcement.fieldWhen}:</dt>
           <dd>{draft.whenText}</dd>

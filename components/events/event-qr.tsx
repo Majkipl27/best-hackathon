@@ -25,7 +25,7 @@ export function EventQr({ url, title }: { url: string; title: string }) {
   }, [url]);
 
   return (
-    <figure className="flex flex-col items-center gap-4 rounded-(--radius) border-2 border-input bg-card p-6 text-center">
+    <figure className="flex flex-col items-center gap-4 rounded-(--radius) border-(length:--line-strong) border-input bg-card p-6 text-center">
       <figcaption className="flex flex-col gap-1">
         <span className="text-xl font-bold">{t.qrTitle}</span>
         <span className="text-muted-foreground">{t.qrHint}</span>

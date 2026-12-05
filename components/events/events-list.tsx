@@ -23,7 +23,7 @@ function Group({ id, title, events }: { id: string; title: string; events: Event
       <h2 id={id} className="text-2xl font-bold">
         {title}
       </h2>
-      <ul className="flex flex-col gap-3">
+      <ul className="flex flex-col border-t-(length:--line) border-border">
         {events.map((e) => (
           <li key={e.id}>
             <EventRow event={e} />

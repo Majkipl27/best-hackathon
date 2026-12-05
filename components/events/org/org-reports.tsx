@@ -30,7 +30,7 @@ function ReportCard({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   return (
-    <li className="flex flex-col gap-2 rounded-(--radius) border-2 border-border bg-card p-4">
+    <li className="flex flex-col gap-2 border-b-(length:--line) border-border py-4">
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge tone={r.reviewedAt ? "off" : "waiting"}>
           {r.reviewedAt ? t.reviewed : t.unreviewed}
@@ -87,7 +87,7 @@ export function OrgReports({ org }: { org: OrgMembership }) {
       {data.length === 0 ? (
         <EmptyState title={t.noReports} />
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col border-t-(length:--line) border-border">
           {data.map((r) => (
             <ReportCard
               key={r.id}

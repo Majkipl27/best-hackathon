@@ -235,7 +235,7 @@ export function InterviewScreen() {
         <h2
           ref={questionRef}
           tabIndex={-1}
-          className="text-2xl leading-snug font-bold [overflow-wrap:break-word] hyphens-auto outline-none in-data-[font=3]:text-2xl sm:text-3xl"
+          className="text-2xl leading-snug font-bold [overflow-wrap:break-word] outline-none in-data-[font=3]:text-2xl sm:text-3xl"
         >
           {phase.question}
         </h2>

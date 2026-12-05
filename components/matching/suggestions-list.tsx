@@ -99,7 +99,7 @@ export function SuggestionsList({
           </Button>
         </EmptyState>
       ) : (
-        <ul className="flex flex-col gap-(--gap)">
+        <ul className="flex flex-col border-t-(length:--line) border-border">
           {list.map((s) =>
             s.kind === "announcement" && s.announcement ? (
               <AnnouncementCard
@@ -111,16 +111,17 @@ export function SuggestionsList({
                 headingLevel={headingLevel === 2 ? 3 : 4}
               >
                 <Reason s={s} />
-                <div className="flex flex-wrap gap-3">
-                  <Button asChild size="lg" className="flex-[2_1_12rem]">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <Button asChild className="flex-[1_1_auto] sm:flex-none">
                     <Link href={`/ogloszenia/${s.announcement.id}?pomoc=1`}>
                       <HandHeart aria-hidden />
                       <span>{pl.suggestion.helpCta}</span>
                     </Link>
                   </Button>
+                  {/* Klarowny: one strong button per row; „Nie tym razem” is a quiet text button. */}
                   <Button
-                    variant="secondary"
-                    className="flex-[1_1_8rem]"
+                    variant="ghost"
+                    className="underline"
                     disabled={busy === s.id}
                     onClick={() => void dismiss(s)}
                   >
@@ -146,13 +147,14 @@ export function SuggestionsList({
                   {formatWhen(s.event.startsAt, now)} · {s.event.placeName}
                 </p>
                 <Reason s={s} />
-                <div className="flex flex-wrap gap-3">
-                  <Button asChild size="lg" className="flex-[2_1_12rem]">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <Button asChild className="flex-[1_1_auto] sm:flex-none">
                     <Link href={`/wydarzenia/${s.event.id}`}>{pl.suggestion.eventCta}</Link>
                   </Button>
+                  {/* Klarowny: one strong button per row; „Nie tym razem” is a quiet text button. */}
                   <Button
-                    variant="secondary"
-                    className="flex-[1_1_8rem]"
+                    variant="ghost"
+                    className="underline"
                     disabled={busy === s.id}
                     onClick={() => void dismiss(s)}
                   >
@@ -174,7 +176,7 @@ function Reason({ s }: { s: Suggestion }) {
   const text = s.reasonText || s.reasons.join(", ");
   if (!text) return null;
   return (
-    <div className="flex flex-col gap-1 rounded-(--radius) bg-(--primary-soft) p-4">
+    <div className="flex flex-col gap-1 border-l-[5px] border-border py-1 pl-4">
       <p className="text-sm font-bold">{pl.suggestion.whyTitle}</p>
       <p>{text}</p>
     </div>

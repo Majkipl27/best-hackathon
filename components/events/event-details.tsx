@@ -73,7 +73,7 @@ function AccessibilityList({ a }: { a: EventItem["accessibility"] }) {
   if (a.quietRoom) items.push({ ok: true, text: t.accessibility.quietRoom });
   return (
     <section aria-labelledby="a11y-title" className="flex flex-col gap-3">
-      <h2 id="a11y-title" className="text-2xl font-bold break-words hyphens-auto">
+      <h2 id="a11y-title" className="text-2xl font-bold break-words">
         <Accessibility aria-hidden className="icon mr-2 inline align-[-0.15em]" />
         {t.accessibility.title}
       </h2>
@@ -159,7 +159,7 @@ function SignupPanel({
   return (
     <section
       aria-labelledby="signup-title"
-      className="flex flex-col gap-4 rounded-(--radius) border-2 border-(--warm) bg-(--warm-soft) p-5"
+      className="flex flex-col gap-4 border-l-[6px] border-(--warm) bg-(--warm-soft) p-5"
     >
       <h2 id="signup-title" className="sr-only">
         {t.signUp}
@@ -207,7 +207,7 @@ function SignupPanel({
             onChange={setCompanion}
           />
           <Button
-            variant="warm"
+            variant="primary"
             size="lg"
             disabled={busy !== null}
             onClick={() =>

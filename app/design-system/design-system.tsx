@@ -575,7 +575,7 @@ export function DesignSystem() {
             {Object.entries(pl.notifications).map(([kind, render]) => (
               <li
                 key={kind}
-                className="flex flex-col gap-1 rounded-(--radius) border-2 border-border bg-card p-3 sm:flex-row sm:items-baseline sm:gap-4"
+                className="flex flex-col gap-1 border-b-(length:--line) border-border py-3 sm:flex-row sm:items-baseline sm:gap-4"
               >
                 <code className="shrink-0 text-sm break-all text-muted-foreground sm:w-56">
                   {kind}

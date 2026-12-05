@@ -93,7 +93,7 @@ export function ReportActions({
       {mode === "report" ? (
         <form
           noValidate
-          className="flex flex-col gap-3 rounded-(--radius) border-2 border-input p-4"
+          className="flex flex-col gap-3 rounded-(--radius) border-(length:--line-strong) border-input p-4"
           onSubmit={(e) => {
             e.preventDefault();
             if (!reason.trim()) {
@@ -131,7 +131,7 @@ export function ReportActions({
         <div
           role="group"
           aria-labelledby={`block-q-${targetId}`}
-          className="flex flex-col gap-3 rounded-(--radius) border-2 border-(--danger) p-4"
+          className="flex flex-col gap-3 rounded-(--radius) border-(length:--line-strong) border-(--danger) p-4"
         >
           <p id={`block-q-${targetId}`} className="font-bold">
             {t.blockQuestion(targetName)}

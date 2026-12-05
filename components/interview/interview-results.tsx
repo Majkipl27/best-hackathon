@@ -89,7 +89,7 @@ export function InterviewResults({ result, onRestart }: { result: Done; onRestar
             {pl.interview.resultsTitle}
           </h2>
           <p className="text-muted-foreground">{pl.interview.resultsHint}</p>
-          <ul className="flex flex-col gap-(--gap)">
+          <ul className="flex flex-col border-t-(length:--line) border-border">
             {result.announcements.map((a, i) => (
               <li key={`${a.categorySlug}-${i}`}>
                 <SuggestedCard suggestion={a} source="interview" />

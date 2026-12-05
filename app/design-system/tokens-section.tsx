@@ -25,6 +25,7 @@ const COLOUR_TOKENS = [
   "--border-input",
   "--border-card",
   "--focus",
+  "--focus-edge",
 ] as const;
 
 type Kind = "text" | "ui";
@@ -44,7 +45,8 @@ const PAIRS: {
   { fg: "--danger", bg: "--surface", kind: "text" },
   { fg: "--success", bg: "--surface", kind: "text" },
   { fg: "--border-input", bg: "--surface", kind: "ui" },
-  { fg: "--focus", bg: "--bg", kind: "ui" },
+  // The focus ring is yellow + black; the pair that must stand out from the page is its edge.
+  { fg: "--focus-edge", bg: "--bg", kind: "ui" },
 ];
 
 export function ColourSwatches() {
@@ -52,13 +54,10 @@ export function ColourSwatches() {
   return (
     <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(11rem,100%),1fr))] gap-3">
       {COLOUR_TOKENS.map((t) => (
-        <li
-          key={t}
-          className="flex items-center gap-3 rounded-(--radius) border-2 border-border bg-card p-3"
-        >
+        <li key={t} className="flex items-center gap-3 border-b-(length:--line) border-border py-3">
           <span
             aria-hidden
-            className="size-12 shrink-0 rounded-(--radius) border-2 border-input"
+            className="size-12 shrink-0 rounded-(--radius) border-(length:--line-strong) border-input"
             style={{ background: `var(${t})` }}
           />
           <span className="flex min-w-0 flex-col">

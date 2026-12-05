@@ -43,7 +43,7 @@ function LinkRow({
   return (
     <Link
       href={href}
-      className="flex min-h-(--tap) min-w-0 items-center gap-3 rounded-(--radius) border-2 border-border bg-card p-4 text-foreground hover:bg-muted"
+      className="flex min-h-(--tap) min-w-0 items-center gap-3 border-b-(length:--line) border-border py-4 text-foreground hover:bg-muted"
     >
       <Icon aria-hidden className="icon shrink-0 text-primary max-sm:in-data-[font=3]:hidden" />
       <span className="flex min-w-0 flex-1 flex-col [overflow-wrap:break-word]">

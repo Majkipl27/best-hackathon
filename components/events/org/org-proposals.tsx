@@ -51,7 +51,7 @@ function ProposalCard({
   }
 
   return (
-    <li className="flex flex-col gap-3 rounded-(--radius) border-2 border-border bg-card p-4">
+    <li className="flex flex-col gap-3 border-b-(length:--line) border-border py-4">
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge tone={TONE[p.status]}>{t.proposalStatus[p.status]}</StatusBadge>
         {p.canLead ? (
@@ -80,7 +80,7 @@ function ProposalCard({
           </div>
         ) : (
           <div className="flex flex-wrap gap-2 [&>*]:flex-[1_1_11em]">
-            <Button asChild variant="warm">
+            <Button asChild variant="primary">
               <Link href={orgHref(`/organizacja/wydarzenia/nowe?propozycja=${p.id}`, org, many)}>
                 <CalendarPlus aria-hidden />
                 {t.makeEvent}
@@ -120,7 +120,7 @@ export function OrgProposals({ org, many }: { org: OrgMembership; many: boolean 
   if (data.length === 0) return <EmptyState title={t.noProposals} />;
   const sorted = [...data].sort((a, b) => Number(b.status === "new") - Number(a.status === "new"));
   return (
-    <ul className="flex flex-col gap-3">
+    <ul className="flex flex-col border-t-(length:--line) border-border">
       {sorted.map((p) => (
         <ProposalCard key={p.id} p={p} org={org} many={many} onChange={() => void mutate()} />
       ))}

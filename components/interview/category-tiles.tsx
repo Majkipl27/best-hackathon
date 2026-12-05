@@ -10,7 +10,7 @@ import type { HelpCategory } from "@/lib/types";
 import { useCategories } from "./hooks";
 
 const tileClass =
-  "flex min-h-[calc(var(--tap)+1.5rem)] w-full min-w-0 items-center gap-3 rounded-(--radius) border-2 border-input bg-card p-4 text-left text-lg font-bold text-foreground hover:bg-muted [overflow-wrap:break-word] hyphens-auto";
+  "flex min-h-[calc(var(--tap)+1.5rem)] w-full min-w-0 items-center gap-3 rounded-(--radius) border-(length:--line-strong) border-input bg-card p-4 text-left text-lg font-bold text-foreground hover:bg-muted [overflow-wrap:break-word] hyphens-auto";
 
 /**
  * „W czym możemy pomóc?” — the no-AI fallback (§8 latency guard, „To nie o to chodziło”).

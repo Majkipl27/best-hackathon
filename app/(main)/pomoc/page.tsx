@@ -51,7 +51,7 @@ export default function HelpPage() {
         <ul className="flex flex-col gap-3">
           {h.faq.map((f) => (
             <li key={f.q}>
-              <details className="group rounded-(--radius) border-2 border-border bg-card">
+              <details className="group border-b-(length:--line) border-border">
                 <summary className="flex min-h-(--tap) cursor-pointer items-center px-4 py-2 text-lg font-bold">
                   {f.q}
                 </summary>
@@ -97,13 +97,17 @@ export default function HelpPage() {
         {resources.error ? (
           <div className="flex flex-col gap-3">
             <p role="alert">{pl.support.resourcesError}</p>
-            <Button variant="secondary" className="self-start" onClick={() => void resources.mutate()}>
+            <Button
+              variant="secondary"
+              className="self-start"
+              onClick={() => void resources.mutate()}
+            >
               {pl.common.retry}
             </Button>
           </div>
         ) : null}
         {resources.data?.length ? (
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col border-t-(length:--line) border-border">
             {resources.data.map((r) => (
               <Card as="li" key={r.id}>
                 <p className="text-xl font-bold">{r.name}</p>

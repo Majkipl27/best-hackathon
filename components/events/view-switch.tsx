@@ -22,7 +22,7 @@ export function EventsViewSwitch({ current }: { current: "list" | "calendar" }) 
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-(--tap) items-center justify-center gap-2 rounded-(--radius-button) border-2 px-4 py-2 font-bold",
+                  "flex min-h-(--tap) items-center justify-center gap-2 rounded-(--radius-button) border-(length:--line-strong) px-4 py-2 font-bold",
                   active
                     ? "[border-width:3px] border-primary bg-(--primary-soft)"
                     : "border-input bg-card hover:bg-muted",

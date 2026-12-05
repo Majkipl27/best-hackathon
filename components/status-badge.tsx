@@ -16,15 +16,17 @@ import type { LucideIcon } from "lucide-react";
  */
 export type StatusTone = "waiting" | "active" | "done" | "problem" | "off";
 
+/* Klarowny tags: square, tinted, bold text in the text colour; in the contrast theme every
+ * tint is white and the 2 px border carries the shape. */
 const TONE: Record<StatusTone, { icon: LucideIcon; className: string }> = {
-  waiting: { icon: Search, className: "bg-(--warm-soft) text-foreground border-(--warm)" },
-  active: { icon: Handshake, className: "bg-(--primary-soft) text-foreground border-primary" },
-  done: { icon: CircleCheck, className: "bg-(--success-soft) text-foreground border-(--success)" },
+  waiting: { icon: Search, className: "bg-muted text-foreground border-transparent" },
+  active: { icon: Handshake, className: "bg-(--primary-soft) text-foreground border-transparent" },
+  done: { icon: CircleCheck, className: "bg-(--success-soft) text-foreground border-transparent" },
   problem: {
     icon: TriangleExclamationPoint,
     className: "bg-(--danger-soft) text-foreground border-(--danger)",
   },
-  off: { icon: CircleX, className: "bg-muted text-foreground border-input" },
+  off: { icon: CircleX, className: "bg-transparent text-foreground border-input" },
 };
 
 export function StatusBadge({
@@ -42,7 +44,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border-2 px-3 py-1 text-sm font-bold",
+        "inline-flex w-fit items-center gap-2 rounded-(--radius) border-(length:--line-strong) px-2 py-0.5 text-sm font-bold contrast:border-black",
         TONE[tone].className,
       )}
     >
