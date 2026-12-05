@@ -1,11 +1,11 @@
 import "@/styles/tokens.css";
-import { DisplayBootstrap } from "@/components/display/display-bootstrap";
+import { AnalyticsBootstrap } from "@/components/analytics-bootstrap";
 import { SkipLink } from "@/components/app-chrome";
 
 export default function DesignSystemLayout({ children }: LayoutProps<"/design-system">) {
   return (
     <>
-      <DisplayBootstrap />
+      <AnalyticsBootstrap />
       <SkipLink />
       {children}
     </>

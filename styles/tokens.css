@@ -4,6 +4,9 @@
  *   data-theme  = light | dark | contrast     (§12.3)
  *   data-font   = 1 | 2 | 3                   (A / A+ / A++ = ×1 / ×1.25 / ×1.5)
  *
+ * The attributes are set before first paint from the `pz_prefs` cookie by
+ * Foundation's script in app/layout.tsx (lib/preferences).
+ *
  * Plain CSS on purpose: it is imported after app/globals.css and overrides
  * (a) the shadcn variables (--background, --primary, …) that Tailwind colour
  *     utilities already point at, so `bg-primary`, `text-muted-foreground`,
@@ -13,8 +16,8 @@
  * Tokens shadcn has no slot for (warm accent, success, category colours, tap
  * size) are used with Tailwind's variable syntax: `bg-(--warm)`, `min-h-(--tap)`.
  *
- * Selectors use `html:root…` (specificity 0,1,1+) so they beat the `:root` and
- * `.dark` blocks in globals.css regardless of stylesheet order.
+ * Selectors use `html:root…` (specificity 0,1,1+) so they beat the `:root`,
+ * `[data-theme]` and size blocks in globals.css regardless of stylesheet order.
  * Every pair below was checked with the WCAG formula; /design-system shows the
  * live ratios for the active theme.
  */

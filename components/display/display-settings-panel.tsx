@@ -1,20 +1,21 @@
 "use client";
 
 import { cn } from "cn";
-import { Contrast, Moon, MonitorSmartphone, Sun } from "lucide-react";
+import { Contrast, Moon, Sun } from "lucide-react";
 import { RadioChoice, Switch } from "@/components/ui/choice";
 import { Button } from "@/components/ui/button";
-import { FONT_MULTIPLIER, FONT_SCALES, PRESETS, type FontScale, type Theme } from "@/lib/brand";
+import { FONT_MULTIPLIER } from "@/lib/brand";
+import { FONT_SCALES, PRESETS, THEMES } from "@/lib/contracts/enums";
 import { pl } from "@/lib/copy/pl";
+import type { FontScale } from "@/lib/types";
 import { useDisplaySettings } from "./use-display-settings";
 
-type ThemeChoice = Theme | "system";
-
-const THEME_ICONS = { system: MonitorSmartphone, light: Sun, dark: Moon, contrast: Contrast };
+const THEME_ICONS = { light: Sun, dark: Moon, contrast: Contrast };
 
 /**
- * The three switches (+ voice mode). Used in Profil → Wygląd, in onboarding,
- * and at the top of /design-system. `compact` puts everything in one row.
+ * The three switches (+ voice mode when signed in). Used in Profil → Wygląd,
+ * in onboarding, and at the top of /design-system. `compact` = denser layout.
+ * Without a saved choice the theme follows the system (Foundation's head script).
  */
 export function DisplaySettingsPanel({
   where = "settings",
@@ -29,17 +30,8 @@ export function DisplaySettingsPanel({
   idPrefix?: string;
   className?: string;
 }) {
-  const { settings, setPreset, setTheme, setFontScale, setVoiceMode } = useDisplaySettings();
+  const s = useDisplaySettings();
   const d = pl.display;
-
-  const themeOptions = (["system", "light", "dark", "contrast"] as const).map((t) => {
-    const Icon = THEME_ICONS[t];
-    return {
-      value: t as ThemeChoice,
-      label: t === "system" ? d.themeSystem : d.themes[t],
-      icon: <Icon aria-hidden className="icon" />,
-    };
-  });
 
   return (
     <div
@@ -53,8 +45,8 @@ export function DisplaySettingsPanel({
         name={`${idPrefix}-preset`}
         legend={d.presetLabel}
         layout={compact ? "segmented" : "stack"}
-        value={settings.preset}
-        onChange={(p) => setPreset(p, where)}
+        value={s.preset}
+        onChange={(p) => s.setPreset(p, where)}
         options={PRESETS.map((p) => ({
           value: p,
           label: d.presets[p].name,
@@ -65,16 +57,19 @@ export function DisplaySettingsPanel({
         name={`${idPrefix}-theme`}
         legend={d.themeLabel}
         layout={compact ? "segmented" : "chips"}
-        value={settings.theme ?? "system"}
-        onChange={(t) => setTheme(t === "system" ? null : t)}
-        options={themeOptions}
+        value={s.theme}
+        onChange={s.setTheme}
+        options={THEMES.map((t) => {
+          const Icon = THEME_ICONS[t];
+          return { value: t, label: d.themes[t], icon: <Icon aria-hidden className="icon" /> };
+        })}
       />
       <RadioChoice
         name={`${idPrefix}-font`}
         legend={d.fontLabel}
         layout="segmented"
-        value={settings.fontScale}
-        onChange={(f) => setFontScale(f)}
+        value={s.fontScale}
+        onChange={s.setFontScale}
         options={FONT_SCALES.map((f) => ({
           value: f,
           // Each option previews its own size.
@@ -82,13 +77,13 @@ export function DisplaySettingsPanel({
           hint: <span className="sr-only">{d.fontNames[f]}</span>,
         }))}
       />
-      {showVoice ? (
+      {showVoice && s.voiceMode !== null ? (
         <Switch
           id={`${idPrefix}-voice`}
           label={d.voiceLabel}
           hint={compact ? undefined : d.voiceHint}
-          checked={settings.voiceMode}
-          onChange={setVoiceMode}
+          checked={s.voiceMode}
+          onChange={s.setVoiceMode}
           className={cn(compact && "lg:min-w-64")}
         />
       ) : null}
@@ -101,21 +96,21 @@ export function DisplaySettingsPanel({
  * Each tap steps A → A+ → A++ → A.
  */
 export function BiggerTextButton({ className }: { className?: string }) {
-  const { settings, setFontScale } = useDisplaySettings();
-  const next = ((settings.fontScale % 3) + 1) as FontScale;
+  const { fontScale, setFontScale } = useDisplaySettings();
+  const next = ((fontScale % 3) + 1) as FontScale;
   return (
     <Button
       variant="secondary"
       onClick={() => setFontScale(next)}
       className={className}
-      aria-label={`${pl.display.biggerText}: ${pl.display.fontNames[settings.fontScale]}`}
+      aria-label={`${pl.display.biggerText}: ${pl.display.fontNames[fontScale]}`}
     >
       <span aria-hidden className="text-xl leading-none">
         {pl.display.biggerTextShort}
       </span>
       <span aria-hidden>{pl.display.biggerText}</span>
       <span aria-hidden className="rounded-full bg-muted px-2 text-sm">
-        {pl.display.fonts[settings.fontScale]}
+        {pl.display.fonts[fontScale]}
       </span>
     </Button>
   );

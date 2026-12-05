@@ -27,7 +27,21 @@ import { pl } from "@/lib/copy/pl";
 import { ColourSwatches, ContrastTable, SpacingScale, TypeScale } from "./tokens-section";
 
 const ds = pl.designSystem;
-const ICON_NAMES = Object.keys(CATEGORY_ICONS).slice(0, 12);
+/** Same order as db/seed/defaults.ts (category ids 1–12). */
+const ICON_NAMES = [
+  "shopping-basket",
+  "stethoscope",
+  "car",
+  "smartphone",
+  "file-text",
+  "wrench",
+  "footprints",
+  "phone",
+  "house",
+  "paw-print",
+  "users",
+  "circle-help",
+];
 
 function Section({
   id,
@@ -58,12 +72,10 @@ function Sub({ title, children }: { title: string; children: React.ReactNode }) 
 }
 
 const SAMPLE_NOTIFICATION_PARAMS: Record<string, string | number> = {
+  firstName: "Kuba",
   title: "Pomoc z rozmowami wideo",
-  helperName: "Kuba",
-  seniorName: "Pani Halina",
-  name: "Kuba",
-  when: "czwartek 10:00",
-  orgName: "Fundacji Razem Gliwice",
+  startsAt: "2026-12-10T09:00:00.000Z",
+  orgName: "Fundacja Razem Gliwice",
 };
 
 export function DesignSystem() {
@@ -374,7 +386,7 @@ export function DesignSystem() {
             <Card as="article" aria-labelledby="ds-card-thanks" className="border-(--warm)">
               <h3 id="ds-card-thanks" className="flex items-center gap-2 text-xl font-bold">
                 <Heart aria-hidden className="icon text-(--warm)" />
-                {pl.notifications.thanks_received({ name: "Pani Halina" })}
+                {pl.notifications.thanks_received({ firstName: "Pani Halina" })}
               </h3>
               <p className="text-muted-foreground">{ds.sampleThanks}</p>
             </Card>

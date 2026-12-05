@@ -7,31 +7,22 @@
  * gendered past tense where a neutral form exists. Texts that are read aloud
  * (voice mode) must make sense without the screen.
  */
-import type { AgeRange, FontScale, Preset, Theme } from "@/lib/brand";
-
-// TODO(UI): import from lib/types.ts once Foundation lands it (C1). Mirrors §21.
-type NotificationKind =
-  | "suggestion_new"
-  | "connection_offered"
-  | "connection_accepted"
-  | "connection_declined"
-  | "connection_cancelled"
-  | "message_new"
-  | "meeting_reminder"
-  | "confirm_prompt"
-  | "thanks_received"
-  | "thanks_reminder"
-  | "event_reminder"
-  | "event_waitlist_promoted"
-  | "event_invitation"
-  | "support_contact_reminder";
-type AnnouncementStatus = "open" | "matched" | "done" | "cancelled";
-type ConnectionStatus = "offered" | "accepted" | "declined" | "done" | "problem" | "cancelled";
-type HelpMode = "in_person" | "phone";
-type Urgency = "normal" | "soon" | "urgent";
-type SuggestFrequency = "daily" | "few_weekly" | "urgent_only";
+import type {
+  AgeRange,
+  AnnouncementStatus,
+  ConnectionStatus,
+  FontScale,
+  HelpMode,
+  NotificationKind,
+  Preset,
+  SuggestFrequency,
+  Theme,
+  Urgency,
+} from "@/lib/types";
+import { formatDistance, formatWhen } from "./format";
 
 type Params = Record<string, string | number>;
+const when = (p: Params) => (typeof p.startsAt === "string" ? formatWhen(p.startsAt) : "");
 const s = (p: Params, key: string, fallback = "") => {
   const v = p[key];
   return v === undefined || v === null || v === "" ? fallback : String(v);
@@ -68,10 +59,7 @@ export const pl = {
     helpAndReport: "Pomoc / Zgłoś problem",
     required: "To pole jest potrzebne.",
     optional: "(nieobowiązkowe)",
-    km: (km: number) =>
-      km < 1
-        ? `${Math.round(km * 1000)} m od Ciebie`
-        : `${km.toFixed(1).replace(".", ",")} km od Ciebie`,
+    km: formatDistance,
   },
 
   states: {
@@ -115,7 +103,6 @@ export const pl = {
       dark: "Ciemne",
       contrast: "Wysoki kontrast",
     } satisfies Record<Theme, string>,
-    themeSystem: "Jak w telefonie",
     fontLabel: "Wielkość liter",
     fonts: { 1: "A", 2: "A+", 3: "A++" } satisfies Record<FontScale, string>,
     fontNames: { 1: "Zwykłe", 2: "Większe", 3: "Największe" } satisfies Record<FontScale, string>,
@@ -395,33 +382,42 @@ export const pl = {
     sent: "Dziękujemy. Ktoś z naszego zespołu to sprawdzi.",
   },
 
-  /** Notification texts. Params are set by the backend job that creates the notification. */
+  /**
+   * Notification texts. Params (set by the backend job that notifies):
+   * `firstName` = the other person, `title` = announcement/event title,
+   * `startsAt` = ISO time (formatted here), `orgName` = organization name.
+   */
   notifications: {
     suggestion_new: (p: Params) =>
-      `Mamy propozycję dla Ciebie: ${s(p, "title", "ktoś w okolicy potrzebuje pomocy")}`,
+      p.firstName
+        ? `${s(p, "firstName")} potrzebuje pomocy: ${s(p, "title")}`.trim()
+        : `Mamy propozycję dla Ciebie: ${s(p, "title", "ktoś w okolicy potrzebuje pomocy")}`,
     connection_offered: (p: Params) =>
-      `${s(p, "helperName", "Ktoś")} chętnie pomoże: ${s(p, "title")}`.trim(),
+      `${s(p, "firstName", "Ktoś")} chętnie pomoże: ${s(p, "title")}`.trim(),
     connection_accepted: (p: Params) =>
-      `${s(p, "seniorName", "Senior")} zgadza się na pomoc: ${s(p, "title")}`.trim(),
+      `${s(p, "firstName", "Senior")} zgadza się na pomoc: ${s(p, "title")}`.trim(),
     connection_declined: (p: Params) =>
       `Tym razem pomoc przy „${s(p, "title", "ogłoszeniu")}” nie jest potrzebna. Dziękujemy za chęci!`,
     connection_cancelled: (p: Params) =>
       `Spotkanie „${s(p, "title", "pomoc")}” zostało odwołane. Nic się nie stało.`,
-    message_new: (p: Params) => `Nowa wiadomość od: ${s(p, "name", "Twojego rozmówcy")}`,
+    message_new: (p: Params) => `Nowa wiadomość od: ${s(p, "firstName", "Twojego rozmówcy")}`,
     meeting_reminder: (p: Params) =>
-      `Przypomnienie: ${s(p, "when", "wkrótce")} spotkanie z: ${s(p, "name", "Twoim rozmówcą")}`,
+      `Przypomnienie: ${when(p) || "wkrótce"} spotkanie z: ${s(p, "firstName", "Twoim rozmówcą")}`,
     confirm_prompt: (p: Params) =>
-      `Czy pomoc się odbyła? (${s(p, "name", "spotkanie")}) Daj nam znać.`,
-    thanks_received: (p: Params) => `${s(p, "name", "Ktoś")} dziękuje Ci za pomoc!`,
-    thanks_reminder: (p: Params) => `Możesz jeszcze podziękować: ${s(p, "name", "pomocnikowi")}`,
+      `Czy pomoc się odbyła? (${s(p, "firstName", "spotkanie")}) Daj nam znać.`,
+    thanks_received: (p: Params) => `${s(p, "firstName", "Ktoś")} dziękuje Ci za pomoc!`,
+    thanks_reminder: (p: Params) =>
+      `Możesz jeszcze podziękować: ${s(p, "firstName", "pomocnikowi")}`,
     event_reminder: (p: Params) =>
-      `Jutro: ${s(p, "title", "wydarzenie")}${p.when ? `, ${s(p, "when")}` : ""}`,
+      `Przypomnienie: ${s(p, "title", "wydarzenie")}${when(p) ? `, ${when(p)}` : ""}`,
     event_waitlist_promoted: (p: Params) =>
       `Zwolniło się miejsce na „${s(p, "title", "wydarzenie")}”. Masz zapis.`,
     event_invitation: (p: Params) =>
-      `Zaproszenie: ${s(p, "title", "wydarzenie")}${p.when ? `, ${s(p, "when")}` : ""}`,
+      `Zaproszenie: ${s(p, "title", "wydarzenie")}${when(p) ? `, ${when(p)}` : ""}`,
     support_contact_reminder: (p: Params) =>
-      `Pamiętamy o Twojej prośbie. Ktoś z ${s(p, "orgName", "fundacji")} zadzwoni wkrótce.`,
+      p.orgName
+        ? `Pamiętamy o Twojej prośbie. Ktoś z organizacji „${s(p, "orgName")}” zadzwoni wkrótce.`
+        : "Pamiętamy o Twojej prośbie. Ktoś z fundacji zadzwoni wkrótce.",
   } satisfies Record<NotificationKind, (p: Params) => string>,
 
   designSystem: {
@@ -478,7 +474,7 @@ export const pl = {
     sampleNameError: "Wpisz imię, np. Halina.",
     sampleCategories: [
       "Zakupy i apteka",
-      "Lekarz",
+      "Lekarz (towarzyszenie)",
       "Transport",
       "Telefon i komputer",
       "Urzędy i papiery",

@@ -3,7 +3,7 @@
 import { cn } from "cn";
 import { Check, X } from "lucide-react";
 import { contrastRatio, useCssTokens } from "@/components/display/use-css-tokens";
-import { usePreset, useResolvedTheme } from "@/components/display/use-display-settings";
+import { usePreferences } from "@/lib/preferences/client";
 import { pl } from "@/lib/copy/pl";
 
 const ds = pl.designSystem;
@@ -73,8 +73,7 @@ export function ColourSwatches() {
 
 export function ContrastTable() {
   const tokens = useCssTokens(COLOUR_TOKENS);
-  const preset = usePreset();
-  const theme = useResolvedTheme();
+  const { preset, theme } = usePreferences();
   const aaa = preset === "prosty" || theme === "contrast";
   return (
     <div className="flex flex-col gap-3">

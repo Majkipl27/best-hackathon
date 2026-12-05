@@ -47,7 +47,7 @@ export function BackButton({ href, className }: { href?: string; className?: str
 }
 
 /** „Pomoc / Zgłoś problem”: same place on every screen (WCAG 3.2.6). */
-export function HelpLink({ href = "/help", className }: { href?: string; className?: string }) {
+export function HelpLink({ href = "/pomoc", className }: { href?: string; className?: string }) {
   return (
     <Button asChild variant="ghost" size="sm" className={cn("text-primary", className)}>
       <Link href={href}>
@@ -89,10 +89,10 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { href: "/", label: pl.nav.home, icon: House },
-  { href: "/announcements", label: pl.nav.announcements, icon: Megaphone },
-  { href: "/events", label: pl.nav.events, icon: CalendarDays },
-  { href: "/messages", label: pl.nav.messages, icon: MessageCircle },
-  { href: "/profile", label: pl.nav.profile, icon: UserRound },
+  { href: "/ogloszenia", label: pl.nav.announcements, icon: Megaphone },
+  { href: "/wydarzenia", label: pl.nav.events, icon: CalendarDays },
+  { href: "/rozmowy", label: pl.nav.messages, icon: MessageCircle },
+  { href: "/profil", label: pl.nav.profile, icon: UserRound },
 ];
 
 /**

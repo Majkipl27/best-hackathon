@@ -3,6 +3,8 @@ import { cn } from "cn";
 import {
   Armchair,
   Car,
+  CircleQuestionMark,
+  Footprints,
   FileText,
   HandHeart,
   House,
@@ -22,7 +24,7 @@ import { categoryColourSlot } from "@/lib/brand";
 /**
  * Help categories come from the DB (HelpCategory.icon = Lucide icon name in
  * kebab-case). Only the names below are bundled; anything else falls back to
- * a heart. Pitch & data: use these names in db/seed-data.
+ * a heart. Matches db/seed/defaults.ts; Pitch & data: use these names.
  */
 export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   "shopping-basket": ShoppingBasket, // zakupy i apteka
@@ -31,12 +33,15 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   smartphone: Smartphone, // telefon i komputer
   "file-text": FileText, // urzędy i papiery
   wrench: Wrench, // drobne naprawy
-  "person-walking-cane": PersonWalkingCane, // spacer i rozmowa
+  footprints: Footprints, // spacer i rozmowa
+  "person-walking-cane": PersonWalkingCane,
   phone: Phone, // rozmowa telefoniczna
   house: House, // pomoc w domu
   "paw-print": PawPrint, // zwierzęta
   users: Users, // towarzystwo na wydarzeniu
-  "hand-heart": HandHeart, // inne
+  "circle-help": CircleQuestionMark, // inne (Lucide ≤0.x name)
+  "circle-question-mark": CircleQuestionMark,
+  "hand-heart": HandHeart,
   armchair: Armchair,
   "message-circle": MessageCircle,
 };

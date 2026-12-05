@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { subscribeDisplay } from "./display-store";
 
 /**
  * Live values of CSS custom properties on <html> for the active preset/theme/font.
@@ -10,10 +9,17 @@ import { subscribeDisplay } from "./display-store";
 export function useCssTokens<T extends string>(names: readonly T[]): Record<T, string> | null {
   const key = names.join(",");
   const getSnapshot = useCallback(() => readTokens(key), [key]);
-  return useSyncExternalStore(subscribeDisplay, getSnapshot, () => null) as Record<
-    T,
-    string
-  > | null;
+  return useSyncExternalStore(subscribeHtml, getSnapshot, () => null) as Record<T, string> | null;
+}
+
+/** Re-read when the switches on <html> change (Foundation's lib/preferences writes them). */
+function subscribeHtml(cb: () => void): () => void {
+  const obs = new MutationObserver(cb);
+  obs.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-preset", "data-theme", "data-font"],
+  });
+  return () => obs.disconnect();
 }
 
 const cache = new Map<string, { attrs: string; value: Record<string, string> }>();

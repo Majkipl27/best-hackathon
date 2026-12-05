@@ -10,13 +10,14 @@
  */
 import posthog from "posthog-js";
 import { clientEnv } from "@/lib/env";
-import { isPreset, type FontScale, type Preset, type Theme } from "@/lib/brand";
+import { isPreset } from "@/lib/brand";
+import type { FontScale, Preset, Theme } from "@/lib/types";
 
 /** The only events we send (§11). Properties never contain personal data. */
 export interface AnalyticsEvents {
   onboarding_completed: { role: "senior" | "volunteer"; preset: Preset };
   preset_changed: { from: Preset; to: Preset; where: "onboarding" | "settings" | "design_system" };
-  theme_changed: { to: Theme | "system" };
+  theme_changed: { to: Theme };
   font_changed: { from: FontScale; to: FontScale };
   voice_used: { action: "listen" | "speak" | "repeat" | "mute"; screen: string };
   interview_completed: { outcome: "done" | "support" | "stopped"; questions: number };

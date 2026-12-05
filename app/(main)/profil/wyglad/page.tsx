@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: `${pl.display.title} · ${pl.app.name
 export default function SettingsPage() {
   return (
     <>
-      <PageHeader title={pl.display.title} back="/profile">
+      <PageHeader title={pl.display.title} back="/profil">
         <p className="text-muted-foreground">{pl.display.changeLater}</p>
       </PageHeader>
       <DisplaySettingsPanel where="settings" />
