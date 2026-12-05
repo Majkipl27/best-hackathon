@@ -34,6 +34,8 @@ export function SuggestedCard({
   const [state, setState] = useState<"idle" | "publishing" | "error">("idle");
   const [published, setPublished] = useState<Announcement | null>(null);
   const editRef = useRef<HTMLButtonElement>(null);
+  const editHeadingRef = useRef<HTMLHeadingElement>(null);
+  const statusRef = useRef<HTMLParagraphElement>(null);
   const category = categoryBySlug(categories, draft.categorySlug);
   const H = headingLevel === 2 ? "h2" : "h3";
 
@@ -42,6 +44,8 @@ export function SuggestedCard({
     try {
       setPublished(await createAnnouncement({ ...draft, source }));
       setState("idle");
+      // The „Opublikuj” button is gone now: keep keyboard / screen-reader users on the card.
+      requestAnimationFrame(() => statusRef.current?.focus());
     } catch {
       setState("error");
     }
@@ -50,7 +54,9 @@ export function SuggestedCard({
   if (editing) {
     return (
       <Card as="article">
-        <H className="text-xl font-bold">{pl.announcement.edit}</H>
+        <H ref={editHeadingRef} tabIndex={-1} className="text-xl font-bold">
+          {pl.announcement.edit}
+        </H>
         <AnnouncementEditor
           initial={draft}
           onSave={(a) => {
@@ -90,16 +96,26 @@ export function SuggestedCard({
         <p className="text-sm text-muted-foreground">{pl.interview.evidence(draft.evidence)}</p>
       ) : null}
 
-      {published ? (
-        <div className="flex flex-col gap-3">
-          <p role="status" className="flex items-center gap-2 text-lg font-bold text-(--success)">
+      {/* Live region exists before publishing, so the message is announced when it appears. */}
+      <p
+        ref={statusRef}
+        role="status"
+        tabIndex={-1}
+        className={
+          published ? "flex items-center gap-2 text-lg font-bold text-(--success)" : "sr-only"
+        }
+      >
+        {published ? (
+          <>
             <CircleCheck aria-hidden className="icon" />
             {pl.announcement.published}
-          </p>
-          <Button asChild variant="secondary">
-            <Link href="/ogloszenia">{pl.announcement.seeMine}</Link>
-          </Button>
-        </div>
+          </>
+        ) : null}
+      </p>
+      {published ? (
+        <Button asChild variant="secondary">
+          <Link href="/ogloszenia">{pl.announcement.seeMine}</Link>
+        </Button>
       ) : (
         <>
           {state === "error" ? (
@@ -125,7 +141,10 @@ export function SuggestedCard({
               variant="secondary"
               size="lg"
               className="w-auto"
-              onClick={() => setEditing(true)}
+              onClick={() => {
+                setEditing(true);
+                requestAnimationFrame(() => editHeadingRef.current?.focus());
+              }}
               disabled={state === "publishing"}
             >
               <Pencil aria-hidden />

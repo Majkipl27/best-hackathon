@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import useSWR from "swr";
 import { Clock, Phone, Siren } from "lucide-react";
@@ -11,14 +10,12 @@ import { LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { ReadAloudButton } from "@/components/voice";
 import { getSupportResources, requestSupportContact } from "@/lib/api/events";
-import { SUPPORT_TOPICS } from "@/lib/contracts";
 import { formatWhen } from "@/lib/copy/format";
 import { pl } from "@/lib/copy/pl";
-import type { SupportTopic } from "@/lib/types";
 import { speak, stopSpeaking, useIsSpeaking } from "@/lib/voice";
 
 import { CategoryTiles } from "./category-tiles";
-import { genderOf, useMe } from "./hooks";
+import { genderOf, useMe, useSupportSignal } from "./hooks";
 
 type Callback =
   | { kind: "ask" }
@@ -27,24 +24,20 @@ type Callback =
   | { kind: "declined" }
   | { kind: "error" };
 
-function readTopic(value: string | null): SupportTopic | undefined {
-  return (SUPPORT_TOPICS as readonly string[]).includes(value ?? "")
-    ? (value as SupportTopic)
-    : undefined;
-}
-
 const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
 /**
  * Fixed support screen (§5.2, milestone M3). Everything here is written by us, never by the AI:
- * the warm sentence (read aloud in voice mode), the call-back question with an honest time,
+ * the warm sentence (read aloud in voice mode), the call-back question with an honest time
+ * (or a plain „we can't arrange a call-back” when no foundation handles the topic),
  * „Nie chcesz czekać?” with verified numbers, 112 on top for immediate danger, and
- * „To nie o to chodziło” → plain category tiles. Volunteers never see this.
+ * „To nie o to chodziło” → plain category tiles. Volunteers never see this. The topic comes
+ * from sessionStorage (rememberSupport), never from the URL.
  */
 export function SupportScreen() {
-  const params = useSearchParams();
-  const topic = readTopic(params.get("temat"));
-  const danger = params.get("pilne") === "1";
+  const signal = useSupportSignal();
+  const topic = signal?.topic;
+  const danger = signal?.immediateDanger === true;
   const { data: me } = useMe();
   const gender = genderOf(me?.addressForm);
   const warm = pl.support.warmFor(gender);
@@ -52,15 +45,18 @@ export function SupportScreen() {
   const speaking = useIsSpeaking();
   const [callback, setCallback] = useState<Callback>({ kind: "ask" });
   const [showTiles, setShowTiles] = useState(false);
-  const resources = useSWR(["/api/support/resources", topic], () => getSupportResources(topic));
+  // Wait for the stored topic (client only) so the list is fetched once, for the right topic.
+  const resources = useSWR(signal === undefined ? null : ["/api/support/resources", topic], () =>
+    getSupportResources(topic),
+  );
 
   // Voice mode: read the fixed sentence and the question once the profile is known.
   const voiceMode = me?.voiceMode ?? false;
   useEffect(() => {
-    if (!voiceMode) return;
+    if (!voiceMode || signal === undefined) return;
     void speak(`${danger ? `${pl.support.dangerLead} ` : ""}${warm} ${question}`);
     return () => stopSpeaking();
-  }, [voiceMode, danger, warm, question]);
+  }, [voiceMode, signal, danger, warm, question]);
 
   async function askCallback() {
     if (!topic) return;
@@ -147,7 +143,7 @@ export function SupportScreen() {
         <h2 id="dont-wait" className="text-2xl font-bold">
           {pl.support.dontWait}
         </h2>
-        {resources.isLoading ? <LoadingState /> : null}
+        {resources.isLoading || signal === undefined ? <LoadingState /> : null}
         {resources.error ? (
           <div role="alert" className="flex flex-col gap-3">
             <p className="font-bold">{pl.support.resourcesError}</p>

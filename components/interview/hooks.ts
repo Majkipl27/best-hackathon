@@ -1,9 +1,11 @@
 "use client";
 
+import { useMemo, useSyncExternalStore } from "react";
 import useSWR from "swr";
 
 import { getCategories, getMe } from "@/lib/api/account";
-import type { HelpCategory } from "@/lib/types";
+import { SUPPORT_TOPICS } from "@/lib/contracts";
+import type { HelpCategory, SupportSignal, SupportTopic } from "@/lib/types";
 
 /** Same SWR key as useDisplaySettings(), so the profile is fetched once. */
 export function useMe() {
@@ -26,7 +28,45 @@ export function genderOf(addressForm: string | null | undefined): "f" | "m" | nu
   return null;
 }
 
-/** The fixed support screen for a topic (§5.2); `pilne=1` puts „Zadzwoń 112” on top. */
-export function supportHref(topic: string, immediateDanger: boolean) {
-  return `/rozmowa/wsparcie?temat=${encodeURIComponent(topic)}${immediateDanger ? "&pilne=1" : ""}`;
+export const SUPPORT_PATH = "/rozmowa/wsparcie";
+const SUPPORT_KEY = "pz-support";
+
+/**
+ * The topic travels to the support screen in sessionStorage, not in the URL, so it never
+ * lands in the browser history of a shared phone (C2 note). Gone when the tab closes.
+ */
+export function rememberSupport(signal: SupportSignal) {
+  try {
+    sessionStorage.setItem(SUPPORT_KEY, JSON.stringify(signal));
+  } catch {
+    // storage blocked: the screen still shows the general numbers and 112
+  }
+}
+
+function readSupportRaw(): string | null {
+  try {
+    return sessionStorage.getItem(SUPPORT_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/** undefined while rendering on the server / hydrating; then the signal or null. */
+export function useSupportSignal(): SupportSignal | null | undefined {
+  const raw = useSyncExternalStore(
+    () => () => {},
+    readSupportRaw,
+    () => undefined,
+  );
+  return useMemo(() => {
+    if (raw === undefined) return undefined;
+    if (!raw) return null;
+    try {
+      const v = JSON.parse(raw) as Partial<SupportSignal>;
+      if (!(SUPPORT_TOPICS as readonly string[]).includes(v.topic ?? "")) return null;
+      return { topic: v.topic as SupportTopic, immediateDanger: v.immediateDanger === true };
+    } catch {
+      return null;
+    }
+  }, [raw]);
 }

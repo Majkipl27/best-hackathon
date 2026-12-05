@@ -1,13 +1,14 @@
 import "server-only";
 
 import { getProfile } from "@/lib/account/service";
-import { ApiError, notFound } from "@/lib/http";
-import type { SuggestedAnnouncement, SupportTopic } from "@/lib/types";
+import { notFound } from "@/lib/http";
+import type { AnnouncementParseResult } from "@/lib/types";
 
 import { draftFromText } from "./heuristics";
 import { tryStructured } from "./provider";
 import { INTRO_SYSTEM, PARSE_SYSTEM } from "./prompts";
 import * as q from "./queries";
+import { politeAddress } from "./polish";
 import { detectSeriousTopic } from "./safety";
 import { clip, stripPhoneNumbers, toSuggested } from "./sanitize";
 import { introOutput, parseOutput } from "./schemas";
@@ -18,21 +19,12 @@ import { introOutput, parseOutput } from "./schemas";
  */
 
 /**
- * A custom announcement that describes a serious situation must not reach volunteers.
- * §21 has no field for it, so the route answers 422 `support` with message
- * "<topic>" or "<topic>:danger"; lib/api/ai.ts turns it into `{ support }` for the UI.
+ * A sentence describing a serious situation never becomes an announcement: the answer is
+ * `{ draft: null, followUp: null, support }` (§21, decision #28) → the fixed support screen.
  */
-export class SupportNeededError extends ApiError {
-  constructor(topic: SupportTopic, immediateDanger: boolean) {
-    super(422, "support", immediateDanger ? `${topic}:danger` : topic);
-  }
-}
-
-export async function parseAnnouncement(
-  text: string,
-): Promise<{ draft: SuggestedAnnouncement; followUp: string | null }> {
+export async function parseAnnouncement(text: string): Promise<AnnouncementParseResult> {
   const hit = detectSeriousTopic(text);
-  if (hit) throw new SupportNeededError(hit.topic, hit.immediateDanger);
+  if (hit) return { draft: null, followUp: null, support: hit };
 
   const categories = await q.categorySlugs();
   const slugs = new Set(categories.map((c) => c.slug));
@@ -53,7 +45,13 @@ export async function parseAnnouncement(
     "announcement parse",
   );
 
-  if (out?.support_topic) throw new SupportNeededError(out.support_topic, out.immediate_danger);
+  if (out?.support_topic) {
+    return {
+      draft: null,
+      followUp: null,
+      support: { topic: out.support_topic, immediateDanger: out.immediate_danger },
+    };
+  }
 
   const draft = out ? toSuggested({ ...out, evidence: text }, slugs) : null;
   if (!draft) {
@@ -67,8 +65,14 @@ export async function parseAnnouncement(
   };
 }
 
+/** The senior's address form, or a polite one from the first name („Pani Halino”). */
+function addressOf(ctx: q.IntroContextRow) {
+  return ctx.addressForm ?? politeAddress(ctx.seniorFirstName);
+}
+
 function introTemplate(ctx: q.IntroContextRow, helperName: string) {
-  const greeting = ctx.addressForm ? `Dzień dobry, ${ctx.addressForm}!` : "Dzień dobry!";
+  const form = addressOf(ctx);
+  const greeting = form ? `Dzień dobry, ${form}!` : "Dzień dobry!";
   const me = helperName ? ` Mam na imię ${helperName} i mieszkam niedaleko.` : "";
   return `${greeting}${me} Chętnie pomogę: ${ctx.title.toLowerCase()}. Kiedy będzie wygodnie?`;
 }
@@ -92,7 +96,7 @@ export async function draftIntro(userId: string, id: string): Promise<{ intro: s
           role: "user",
           content: [
             `Wolontariusz: ${helper.firstName || "(imię nieznane)"}.`,
-            `Senior: ${ctx.seniorFirstName}; forma zwracania się: ${ctx.addressForm ?? "nieznana"}.`,
+            `Senior: ${ctx.seniorFirstName}; forma zwracania się: ${addressOf(ctx) ?? "nieznana"}.`,
             `Ogłoszenie: ${ctx.title} (${ctx.categoryName}), ${ctx.whenText}.`,
             `Opis: ${ctx.description}`,
           ].join("\n"),

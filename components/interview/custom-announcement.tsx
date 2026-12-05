@@ -16,7 +16,7 @@ import { speak, useSpeechInput } from "@/lib/voice";
 
 import { CategoryTiles } from "./category-tiles";
 import { appendText, FieldMic, speechErrorText } from "./field-mic";
-import { categoryBySlug, supportHref, useCategories, useMe } from "./hooks";
+import { categoryBySlug, rememberSupport, SUPPORT_PATH, useCategories, useMe } from "./hooks";
 import { SuggestedCard } from "./suggested-card";
 
 const SLOW_MS = 8_000;
@@ -77,7 +77,8 @@ export function CustomAnnouncement() {
     try {
       const res = await parseAnnouncement(sentence);
       if (res.support) {
-        router.replace(supportHref(res.support.topic, res.support.immediateDanger));
+        rememberSupport(res.support);
+        router.replace(SUPPORT_PATH);
         return;
       }
       const draft = chosen ? { ...res.draft, categorySlug: chosen.slug } : res.draft;

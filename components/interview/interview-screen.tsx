@@ -22,7 +22,7 @@ import { speak, stopSpeaking, useIsSpeaking, useSpeechInput } from "@/lib/voice"
 
 import { CategoryTiles } from "./category-tiles";
 import { appendText, FieldMic, speechErrorText } from "./field-mic";
-import { supportHref, useMe } from "./hooks";
+import { rememberSupport, SUPPORT_PATH, useMe } from "./hooks";
 import { InterviewResults } from "./interview-results";
 
 /** Server ends the interview after ~6 answers (lib/ai/interview.ts MAX_ANSWERS). */
@@ -74,7 +74,8 @@ export function InterviewScreen() {
   function onResult(result: InterviewResult, n: number) {
     if (result.status === "support") {
       stopSpeaking();
-      router.replace(supportHref(result.topic, result.immediateDanger));
+      rememberSupport({ topic: result.topic, immediateDanger: result.immediateDanger });
+      router.replace(SUPPORT_PATH);
       return;
     }
     if (result.status === "continue") {
