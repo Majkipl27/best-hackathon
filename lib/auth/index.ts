@@ -36,7 +36,11 @@ export async function signInWithPhone(e164: string, code: string): Promise<Sessi
     );
     userId = res.user.id;
   } catch (err) {
-    if (err instanceof APIError && err.status === "BAD_REQUEST") {
+    // Only a wrong code is the user's fault; anything else is ours and must show up as a 500.
+    if (
+      err instanceof APIError &&
+      (err.body as { code?: string } | undefined)?.code === "INVALID_OTP"
+    ) {
       throw badRequest("The code is not right", "invalid_code");
     }
     throw err;

@@ -27,8 +27,16 @@ import { phoneVerifier } from "./verifier";
  * `auth.api`, from our own routes in app/api/auth/phone/* (contracts in PROJECT.md §21).
  */
 
-/** E.164 number of the sign-in being verified right now. */
-export const phoneContext = new AsyncLocalStorage<{ e164: string }>();
+type PhoneStore = AsyncLocalStorage<{ e164: string }>;
+const globalForAuth = globalThis as unknown as { betterAuth?: Auth; phoneContext?: PhoneStore };
+
+/**
+ * E.164 number of the sign-in being verified right now. Kept on globalThis like the auth
+ * instance: after a dev hot reload a fresh module-level store would no longer be the one the
+ * cached auth's verifyOTP reads, and every sign-in would fail with invalid_code.
+ */
+globalForAuth.phoneContext ??= new AsyncLocalStorage();
+export const phoneContext: PhoneStore = globalForAuth.phoneContext;
 
 function createAuth() {
   const env = serverEnv();
@@ -71,7 +79,6 @@ function createAuth() {
 }
 
 type Auth = ReturnType<typeof createAuth>;
-const globalForAuth = globalThis as unknown as { betterAuth?: Auth };
 
 /** Lazily created, so importing this file never reads env at build time. */
 export function getAuth(): Auth {
