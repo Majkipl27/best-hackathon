@@ -525,6 +525,7 @@ export const pl = {
     unsaved: "Masz niezapisane zmiany.",
     saveError: "Nie udało się zapisać. Sprawdź internet i spróbuj jeszcze raz.",
     historyLink: "Moja historia pomocy",
+    statementLink: "Zestawienie do druku",
   },
 
   events: {

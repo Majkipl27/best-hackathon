@@ -3,7 +3,7 @@
 import { useId } from "react";
 import Link from "next/link";
 import useSWR from "swr";
-import { CalendarDays, Clock, Heart, Users } from "lucide-react";
+import { CalendarDays, Clock, Heart, Printer, Users } from "lucide-react";
 import { Card } from "@/components/app-chrome";
 import { CategoryChip } from "@/components/category";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
@@ -61,6 +61,12 @@ function HistoryBody({ history, categories }: { history: History; categories: He
             <Total icon={Users} label={t.eventsLabel} value={String(history.totals.eventsHelped)} />
           </dl>
           <p className="text-muted-foreground">{t.note}</p>
+          <Button asChild variant="secondary" className="self-start">
+            <Link href="/zestawienie">
+              <Printer aria-hidden />
+              <span>{t.statementLink}</span>
+            </Link>
+          </Button>
         </section>
       ) : null}
 
