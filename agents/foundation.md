@@ -219,7 +219,8 @@ Screens (decision #29): every agent builds the screens for its own API. `lib/cop
 **Done when:** Kuba gets one suggestion with a personal reason and reaches a chat with Halina.
 
 ## M8 — Polish & hardening (→ +22 h)
-- [ ] `[FND]` Reset-demo script (`pnpm db:reset-demo`); fresh-clone test on a second laptop
+- [x] `[FND]` Reset-demo script (`pnpm db:reset-demo`)
+- [ ] `[FND]` Fresh-clone test on a second laptop
 - [ ] `[ALL]` Bug bash, blockers only
 
 **Done when:** the demo runs 3× in a row without a glitch.

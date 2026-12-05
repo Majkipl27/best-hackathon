@@ -101,7 +101,8 @@
 - [ ] `[UI]` Accessibility pass (§12.5): axe on main screens × 3 themes + Prosty, keyboard-only core loop, screen-reader check, A++ + 200 % zoom at 320 px
 - [ ] `[UI]` Fix everything from the hallway test
 - [ ] `[AI]` Remove the API key and check the demo survives on fallbacks; test speech in the venue noise with the headset
-- [ ] `[FND]` Reset-demo script (`pnpm db:reset-demo`); fresh-clone test on a second laptop
+- [x] `[FND]` Reset-demo script (`pnpm db:reset-demo`)
+- [ ] `[FND]` Fresh-clone test on a second laptop
 - [ ] `[ALL]` Bug bash, blockers only
 
 **Done when:** the demo runs 3× in a row without a glitch.
