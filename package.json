@@ -15,7 +15,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx --conditions=react-server db/seed/index.ts",
-    "worker": "tsx --conditions=react-server worker/index.ts"
+    "worker": "tsx --conditions=react-server worker/index.ts",
+    "org:add": "tsx --conditions=react-server lib/support/scripts/org-add.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

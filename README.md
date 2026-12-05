@@ -17,6 +17,12 @@ App: http://localhost:3000, DB check: http://localhost:3000/api/health. Worker: 
 
 Sign in at http://localhost:3000/logowanie with any phone number and the demo code **000000**. Seeded people sign in with the phone numbers in `db/seed-data/people.json`.
 
+### Setup problems
+
+- **No Node / pnpm:** install Node 24 (e.g. `nvm install 24`, or the tarball from nodejs.org unpacked to `~/.local/node` and added to `PATH`), then `corepack enable` for pnpm.
+- **`docker compose` says "permission denied" on `/var/run/docker.sock` (Linux):** your user is not in the `docker` group. Run `sudo usermod -aG docker $USER`, then log out and back in (or `newgrp docker`). Without Docker, any Postgres 17 with the `vector` extension works: point `DATABASE_URL` at it.
+- **Times:** seed dates are computed in Europe/Warsaw whatever the machine's time zone; the app and worker containers run with `TZ=Europe/Warsaw`.
+
 The values in `.env.example` are for local development only. AI and PostHog keys are optional: the app starts without them.
 
 Everything in containers instead (app on port 3000): `docker compose --profile full up -d --build`.
