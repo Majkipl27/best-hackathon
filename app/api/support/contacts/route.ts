@@ -1,15 +1,12 @@
 import { requireUser } from "@/lib/auth";
 import { events } from "@/lib/contracts";
 import { handle, ok, parseBody } from "@/lib/http";
+import { requestSupportContact } from "@/lib/support/service";
 
-/** „Tak” on the fixed support screen → call-back request to a competent foundation. STUB. */
+/** „Tak” on the fixed support screen → call-back request to a competent foundation only. */
 export const POST = handle(async (req) => {
-  await requireUser(req);
+  const user = await requireUser(req);
   const body = await parseBody(req, events.supportContactBody);
-  const expectedBy = new Date(Date.now() + 24 * 3600_000).toISOString();
-  const data =
-    body.topic === "oszustwo"
-      ? { noOrg: true as const }
-      : { expectedBy, orgName: "Fundacja Sąsiedzka" };
-  return ok(events.supportContactData, data, { status: 201 });
+  const data = await requestSupportContact({ id: user.id, city: user.city }, body.topic);
+  return ok(events.supportContactData, data, { status: "noOrg" in data ? 200 : 201 });
 });

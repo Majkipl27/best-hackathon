@@ -7,7 +7,7 @@ import type { events as contracts } from "@/lib/contracts";
 import { conflict, notFound } from "@/lib/http";
 import { cancelAnnouncement, createAnnouncement } from "@/lib/matching/service";
 import { notify } from "@/lib/notifications/service";
-import type { EventItem } from "@/lib/types";
+import type { EventItem, EventProposal } from "@/lib/types";
 
 import * as q from "./queries";
 
@@ -266,4 +266,35 @@ export async function cancelSignup(userId: string, eventId: string) {
   await dropCompanionAnnouncement(userId, signup);
   await afterPromotion(eventId, promoted);
   return getEventItem(userId, eventId);
+}
+
+// ---- proposals (§5.6: „Zaproponuj wydarzenie”, „Seniorzy uczą” when canLead) ----
+
+function toProposal(row: Awaited<ReturnType<typeof q.insertProposal>>): EventProposal {
+  return {
+    id: row.id,
+    text: row.text,
+    category: row.category,
+    canLead: row.canLead,
+    status: row.status,
+    createdAt: row.createdAt.toISOString(),
+  };
+}
+
+export async function proposeEvent(
+  userId: string,
+  body: z.output<typeof contracts.eventProposalBody>,
+): Promise<EventProposal> {
+  return toProposal(
+    await q.insertProposal({
+      seniorId: userId,
+      text: body.text,
+      category: body.category || null,
+      canLead: body.canLead,
+    }),
+  );
+}
+
+export async function myProposals(userId: string): Promise<EventProposal[]> {
+  return (await q.listProposalsBySenior(userId)).map(toProposal);
 }
