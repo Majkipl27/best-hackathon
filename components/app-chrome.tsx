@@ -86,7 +86,7 @@ export function BackButton({ href, className }: { href?: string; className?: str
   const router = useRouter();
   if (href) {
     return (
-      <Button asChild variant="ghost" className={cn("-ml-2 px-3", className)}>
+      <Button asChild variant="ghost" className={cn("-ml-2 px-2", className)}>
         <Link href={href}>
           <ArrowLeft aria-hidden />
           <span>{pl.common.back}</span>
@@ -95,7 +95,7 @@ export function BackButton({ href, className }: { href?: string; className?: str
     );
   }
   return (
-    <Button variant="ghost" onClick={() => router.back()} className={cn("-ml-2 px-3", className)}>
+    <Button variant="ghost" onClick={() => router.back()} className={cn("-ml-2 px-2", className)}>
       <ArrowLeft aria-hidden />
       <span>{pl.common.back}</span>
     </Button>
@@ -109,10 +109,11 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
       asChild
       variant="ghost"
       size="sm"
-      className={cn("min-w-0 shrink text-primary", className)}
+      className={cn("-mr-2 min-w-0 shrink px-2 text-primary", className)}
     >
       <Link href={href}>
-        <LifeBuoy aria-hidden />
+        {/* Below 352 px the text alone keeps the row from overflowing at A++. */}
+        <LifeBuoy aria-hidden className="max-[22rem]:hidden" />
         <span className="text-left leading-tight">{pl.common.helpAndReport}</span>
       </Link>
     </Button>
@@ -136,7 +137,7 @@ export function PageHeader({
   return (
     <header className="flex flex-col gap-2 pb-4">
       {/* Top bar: „Wróć” left, help right, always on one row (help wraps inside itself). */}
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-1">
         {back ? (
           <BackButton className="shrink-0" href={typeof back === "string" ? back : undefined} />
         ) : (
