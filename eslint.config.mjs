@@ -1,0 +1,23 @@
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+import jsxA11y from "eslint-plugin-jsx-a11y";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  // eslint-config-next already registers the jsx-a11y plugin with a few rules;
+  // turn on the full recommended set (seniors are the main users, PROJECT.md §12.5).
+  { rules: jsxA11y.flatConfigs.recommended.rules },
+  {
+    rules: {
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+      ],
+    },
+  },
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "db/migrations/**"]),
+]);
+
+export default eslintConfig;
