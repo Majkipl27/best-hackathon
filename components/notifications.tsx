@@ -194,7 +194,7 @@ export function NotificationsList({
           return (
             <li
               key={n.id}
-              className="flex min-w-0 flex-wrap items-center gap-2 border-b border-border pb-2 last:border-0 last:pb-0"
+              className="flex min-w-0 flex-wrap items-center gap-2 border-b border-(--color-outline-variant) pb-2 last:border-0 last:pb-0"
             >
               <Link
                 href={notificationHref(n)}

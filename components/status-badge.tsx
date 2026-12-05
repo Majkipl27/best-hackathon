@@ -16,15 +16,22 @@ import type { LucideIcon } from "lucide-react";
  */
 export type StatusTone = "waiting" | "active" | "done" | "problem" | "off";
 
+/** Tonal fills, no coloured edges (an edge appears only in the contrast theme). */
 const TONE: Record<StatusTone, { icon: LucideIcon; className: string }> = {
-  waiting: { icon: Search, className: "bg-(--warm-soft) text-foreground border-(--warm)" },
-  active: { icon: Handshake, className: "bg-(--primary-soft) text-foreground border-primary" },
-  done: { icon: CircleCheck, className: "bg-(--success-soft) text-foreground border-(--success)" },
+  waiting: {
+    icon: Search,
+    className: "bg-(--color-container-accent) text-(--color-on-container-accent)",
+  },
+  active: {
+    icon: Handshake,
+    className: "bg-(--color-action-tonal) text-(--color-on-action-tonal)",
+  },
+  done: { icon: CircleCheck, className: "bg-(--color-success-container) text-foreground" },
   problem: {
     icon: TriangleExclamationPoint,
-    className: "bg-(--danger-soft) text-foreground border-(--danger)",
+    className: "bg-(--color-danger-container) text-foreground",
   },
-  off: { icon: CircleX, className: "bg-muted text-foreground border-input" },
+  off: { icon: CircleX, className: "bg-(--color-surface-container-high) text-foreground" },
 };
 
 export function StatusBadge({
@@ -42,7 +49,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border-2 px-3 py-1 text-sm font-bold",
+        "inline-flex items-center gap-1.5 rounded-full border-2 border-(--color-control-border) px-3 py-0.5 text-sm font-bold",
         TONE[tone].className,
       )}
     >

@@ -68,7 +68,7 @@ function SectionNav({
                 className={cn(
                   "flex min-h-(--tap) items-center justify-center rounded-(--radius-button) border-2 px-3 py-2 text-center font-bold",
                   active
-                    ? "[border-width:3px] border-primary bg-(--primary-soft)"
+                    ? "[border-width:3px] border-(--color-on-action-tonal) bg-(--color-action-tonal) text-(--color-on-action-tonal)"
                     : "border-input bg-card hover:bg-muted",
                 )}
               >
@@ -127,7 +127,7 @@ export function OrgShell({
                 key={o.orgId}
                 href={`?org=${o.orgId}`}
                 aria-current={o.orgId === current.orgId ? "true" : undefined}
-                className="rounded-(--radius-button) border-2 border-input px-3 py-1 font-bold aria-[current=true]:border-primary aria-[current=true]:bg-(--primary-soft)"
+                className="rounded-(--radius-button) border-2 border-input px-3 py-1 font-bold aria-[current=true]:border-(--color-on-action-tonal) aria-[current=true]:bg-(--color-action-tonal)"
               >
                 {o.orgName}
               </Link>

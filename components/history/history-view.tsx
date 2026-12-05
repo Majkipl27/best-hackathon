@@ -103,7 +103,7 @@ function HistoryBody({ history, categories }: { history: History; categories: He
 
 function Total({ icon: Icon, label, value }: { icon: typeof Heart; label: string; value: string }) {
   return (
-    <div className="flex min-w-0 flex-[1_1_7rem] flex-col gap-1 rounded-(--radius) border-2 border-border bg-card p-3 shadow-(--shadow-card) in-data-[preset=prosty]:basis-full">
+    <div className="flex min-w-0 flex-[1_1_7rem] flex-col gap-1 rounded-(--radius) border-2 border-border bg-card p-3 in-data-[preset=prosty]:basis-full">
       {/* One wrapper per dt/dd group, nothing else inside it (axe definition-list / dlitem). */}
       <dt className="flex flex-col gap-1 text-sm text-muted-foreground">
         <Icon aria-hidden className="icon shrink-0 text-primary" />
@@ -143,7 +143,7 @@ function Entry({ entry, category }: { entry: HistoryEntry; category?: HelpCatego
         </span>
       </p>
       {entry.thanks !== null ? (
-        <figure className="flex flex-col gap-1 rounded-(--radius) border-2 border-(--success) bg-(--success-soft) p-3">
+        <figure className="flex flex-col gap-1 rounded-(--radius) border-2 border-border bg-(--color-success-container) p-3">
           <figcaption className="flex min-w-0 flex-wrap items-center gap-2 text-sm font-bold hyphens-auto">
             <Heart aria-hidden className="icon" />
             {t.thanksFrom}

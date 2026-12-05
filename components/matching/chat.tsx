@@ -154,8 +154,8 @@ export function Chat({
                 className={cn(
                   "flex max-w-[85%] flex-col gap-1 rounded-(--radius) border-2 p-3",
                   mine
-                    ? "self-end border-primary bg-(--primary-soft)"
-                    : "self-start border-border bg-card",
+                    ? "self-end rounded-br-md border-(--color-control-border) bg-(--color-action-tonal) text-(--color-on-action-tonal)"
+                    : "self-start rounded-bl-md border-border bg-card",
                 )}
               >
                 <span className="text-sm font-bold">

@@ -105,7 +105,7 @@ export function ContrastTable() {
               const need = kind === "ui" ? 3 : aaa ? 7 : 4.5;
               const ok = ratio !== null && ratio >= need;
               return (
-                <tr key={`${fg}-${bg}`} className="border-b border-border">
+                <tr key={`${fg}-${bg}`} className="border-b border-(--color-outline-variant)">
                   <th scope="row" className="py-2 pr-3 font-normal">
                     <span
                       className="mr-2 inline-flex min-w-10 justify-center rounded-md border border-border px-2 font-bold"
@@ -174,7 +174,7 @@ export function TypeScale() {
         {TYPE_STEPS.map(({ cls, rem }) => (
           <li
             key={cls}
-            className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-border pb-3"
+            className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-(--color-outline-variant) pb-3"
           >
             <code className="text-sm text-muted-foreground sm:w-40 sm:shrink-0">
               {cls} · {rem} rem{rootPx ? ` = ${Math.round(rem * rootPx)} px` : ""}

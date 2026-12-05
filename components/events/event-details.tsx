@@ -159,7 +159,7 @@ function SignupPanel({
   return (
     <section
       aria-labelledby="signup-title"
-      className="flex flex-col gap-4 rounded-(--radius) border-2 border-(--warm) bg-(--warm-soft) p-5"
+      className="flex flex-col gap-4 rounded-(--radius) border-2 border-border bg-(--color-container-accent) p-5"
     >
       <h2 id="signup-title" className="sr-only">
         {t.signUp}
@@ -224,7 +224,7 @@ function SignupPanel({
             {full ? t.joinWaitlist : t.signUp}
           </Button>
           {helpersWanted ? (
-            <div className="flex flex-col gap-2 border-t-2 border-(--warm) pt-4">
+            <div className="flex flex-col gap-2 border-t-2 border-(--color-outline-variant) pt-4">
               <p>{t.helperHint(event.volunteersNeeded)}</p>
               <Button
                 variant="secondary"

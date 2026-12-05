@@ -105,10 +105,15 @@ export function BackButton({ href, className }: { href?: string; className?: str
 /** „Pomoc / Zgłoś problem”: same place on every screen (WCAG 3.2.6). */
 export function HelpLink({ href = "/pomoc", className }: { href?: string; className?: string }) {
   return (
-    <Button asChild variant="ghost" size="sm" className={cn("text-primary", className)}>
+    <Button
+      asChild
+      variant="ghost"
+      size="sm"
+      className={cn("min-w-0 shrink text-primary", className)}
+    >
       <Link href={href}>
         <LifeBuoy aria-hidden />
-        <span>{pl.common.helpAndReport}</span>
+        <span className="text-left leading-tight">{pl.common.helpAndReport}</span>
       </Link>
     </Button>
   );
@@ -130,8 +135,13 @@ export function PageHeader({
 }) {
   return (
     <header className="flex flex-col gap-2 pb-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        {back ? <BackButton href={typeof back === "string" ? back : undefined} /> : <span />}
+      {/* Top bar: „Wróć” left, help right, always on one row (help wraps inside itself). */}
+      <div className="flex items-center justify-between gap-2">
+        {back ? (
+          <BackButton className="shrink-0" href={typeof back === "string" ? back : undefined} />
+        ) : (
+          <span />
+        )}
         {help ? <HelpLink /> : null}
       </div>
       <h1 className="text-3xl font-bold">{title}</h1>
@@ -177,7 +187,7 @@ export function BottomNav({
     <nav
       aria-label={preview ? pl.nav.labelPreview : pl.nav.label}
       className={cn(
-        "border-t-2 border-border bg-card",
+        "border-t-2 border-border bg-(--color-surface-container)",
         preview
           ? "rounded-(--radius) border-2"
           : "fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] in-data-[preset=prosty]:hidden",
@@ -194,27 +204,33 @@ export function BottomNav({
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-[calc(var(--tap)+1rem)] flex-col items-center justify-center gap-0.5 px-0.5 py-1 text-sm",
-                  active ? "font-bold text-primary" : "text-muted-foreground hover:text-foreground",
+                  "group/nav flex min-h-[calc(var(--tap)+1rem)] flex-col items-center justify-center gap-1 px-0 py-1.5",
+                  active
+                    ? "font-bold text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <span className="relative">
+                {/* Active = a tonal pill behind the icon + bold label (shape, not colour alone). */}
+                <span
+                  className={cn(
+                    "relative flex h-8 w-14 items-center justify-center rounded-full border-2",
+                    active
+                      ? "border-(--color-control-border) bg-(--color-action-tonal) text-(--color-on-action-tonal)"
+                      : "border-transparent group-hover/nav:bg-(--color-surface-container-high)",
+                  )}
+                >
                   <Icon aria-hidden className="icon" strokeWidth={active ? 2.5 : 2} />
                   {badge ? (
                     <span
                       aria-hidden
-                      className="absolute -top-1.5 -right-2.5 flex min-w-[1.4em] items-center justify-center rounded-full border-2 border-card bg-(--warm) px-1 text-xs leading-tight font-bold text-(--on-warm)"
+                      className="absolute -top-1 right-1 flex min-w-[1.4em] items-center justify-center rounded-full border-2 border-(--color-surface-container) bg-(--color-action-primary) px-1 text-xs leading-tight font-bold text-(--color-on-action-primary)"
                     >
                       {badge > 9 ? "9+" : badge}
                     </span>
                   ) : null}
                 </span>
-                <span
-                  className={cn(
-                    "max-w-full text-center leading-tight hyphens-auto in-data-[font=3]:text-xs",
-                    active && "underline underline-offset-4",
-                  )}
-                >
+                {/* No hyphenation: one-word labels fit at A and A+; only A++ may break them. */}
+                <span className="max-w-full text-center text-[0.78rem] leading-tight tracking-[-0.01em] [overflow-wrap:normal] in-data-[font=3]:text-[0.7rem] in-data-[font=3]:[overflow-wrap:anywhere]">
                   {label}
                   {badge ? <span className="sr-only">{pl.nav.unread(badge)}</span> : null}
                 </span>
@@ -227,7 +243,11 @@ export function BottomNav({
   );
 }
 
-/** Big home tile for Prosty (§12.2): icon + title + one-line hint, whole tile is the link. */
+/**
+ * Big home tile for Prosty (§12.2): icon, title, one-line hint; the whole tile is the link.
+ * „primary” is the one prominent extended action (filled); the others are tonal and quiet.
+ * Icon sits above the title so the title gets the full width and never splits mid-word.
+ */
 export function HomeTile({
   href,
   icon: Icon,
@@ -239,21 +259,28 @@ export function HomeTile({
   icon: LucideIcon;
   title: string;
   hint?: string;
-  tone?: "primary" | "warm" | "plain";
+  /** "warm" is kept for older markup and renders as tonal. */
+  tone?: "primary" | "warm" | "tonal" | "plain";
 }) {
+  const filled = tone === "primary";
   return (
     <Link
       href={href}
       className={cn(
-        "flex min-h-[7rem] min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-(--radius) border-2 p-4 shadow-(--shadow-card) sm:p-5",
-        tone === "primary" && "border-transparent bg-primary text-primary-foreground",
-        tone === "warm" && "border-transparent bg-(--warm) text-(--on-warm)",
-        tone === "plain" && "border-input bg-card text-foreground hover:bg-muted",
+        "flex min-w-0 flex-col items-start gap-2 rounded-[1.75rem] border-2 border-(--color-control-border)",
+        filled
+          ? "min-h-[8.5rem] bg-primary p-5 text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_12%)]"
+          : "min-h-[5.5rem] p-4",
+        (tone === "warm" || tone === "tonal") &&
+          "bg-(--color-action-tonal) text-(--color-on-action-tonal) hover:bg-[color-mix(in_oklab,var(--color-action-tonal),var(--text)_8%)]",
+        tone === "plain" &&
+          "bg-(--color-surface-container) text-foreground hover:bg-(--color-surface-container-high)",
+        filled && "contrast:border-[3px]",
       )}
     >
-      <Icon aria-hidden className="size-[2.5rem] shrink-0 max-sm:in-data-[font=3]:size-[1.75rem]" />
-      <span className="flex min-w-0 flex-col [overflow-wrap:break-word] hyphens-auto">
-        <span className="text-2xl font-bold max-sm:in-data-[font=3]:text-lg">{title}</span>
+      <Icon aria-hidden className={cn("shrink-0", filled ? "size-[2.25rem]" : "size-[1.75rem]")} />
+      <span className="flex w-full min-w-0 flex-col">
+        <span className="text-2xl font-bold">{title}</span>
         {hint ? <span className="text-base">{hint}</span> : null}
       </span>
     </Link>
@@ -268,7 +295,7 @@ export function Card({
   return (
     <Comp
       className={cn(
-        "flex min-w-0 flex-col gap-3 rounded-(--radius) border-2 border-border bg-card p-4 text-card-foreground shadow-(--shadow-card) sm:p-5",
+        "flex min-w-0 flex-col gap-3 rounded-(--radius) border-2 border-border bg-card p-4 text-card-foreground sm:p-5",
         className,
       )}
       {...props}

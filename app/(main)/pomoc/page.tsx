@@ -36,7 +36,7 @@ export default function HelpPage() {
         <p className="text-lg">{h.intro}</p>
       </PageHeader>
 
-      <Card as="section" aria-labelledby="help-emergency" className="border-(--danger)">
+      <Card as="section" aria-labelledby="help-emergency" className="bg-(--color-danger-container)">
         <h2 id="help-emergency" className="text-2xl font-bold">
           {h.emergencyTitle}
         </h2>
@@ -81,7 +81,7 @@ export default function HelpPage() {
         </Button>
       </Card>
 
-      <Card as="section" aria-labelledby="help-scam" className="bg-(--warm-soft)">
+      <Card as="section" aria-labelledby="help-scam" className="bg-(--color-container-accent)">
         <h2 id="help-scam" className="flex items-center gap-2 text-2xl font-bold">
           <ShieldAlert aria-hidden className="icon shrink-0" />
           {h.scamTitle}
@@ -97,7 +97,11 @@ export default function HelpPage() {
         {resources.error ? (
           <div className="flex flex-col gap-3">
             <p role="alert">{pl.support.resourcesError}</p>
-            <Button variant="secondary" className="self-start" onClick={() => void resources.mutate()}>
+            <Button
+              variant="secondary"
+              className="self-start"
+              onClick={() => void resources.mutate()}
+            >
               {pl.common.retry}
             </Button>
           </div>

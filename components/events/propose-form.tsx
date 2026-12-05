@@ -95,7 +95,7 @@ export function ProposeForm() {
   return (
     <>
       {sent ? (
-        <div className="flex flex-col items-start gap-3 rounded-(--radius) border-2 border-(--success) bg-(--success-soft) p-5">
+        <div className="flex flex-col items-start gap-3 rounded-(--radius) border-2 border-border bg-(--color-success-container) p-5">
           <StatusMessage>{t.proposeSent}</StatusMessage>
           <Button variant="secondary" onClick={() => setSent(false)}>
             {t.proposeAnother}

@@ -31,7 +31,7 @@ export function PresetPreview({ preset, className }: { preset: Preset; className
                 className={cn(
                   "flex min-h-[3.2em] items-center rounded-[0.6em] px-[0.8em] text-[1.15em] font-bold",
                   i === 0 && "bg-primary text-primary-foreground",
-                  i === 1 && "bg-(--warm) text-(--on-warm)",
+                  i === 1 && "bg-(--color-action-tonal) text-(--color-on-action-tonal)",
                   i === 2 && "border-2 border-input",
                 )}
               >
@@ -50,7 +50,10 @@ export function PresetPreview({ preset, className }: { preset: Preset; className
             ))}
       </div>
       {prosty ? null : (
-        <div aria-hidden className="flex justify-around border-t border-border bg-card py-[0.5em]">
+        <div
+          aria-hidden
+          className="flex justify-around border-t border-(--color-outline-variant) bg-card py-[0.5em]"
+        >
           {[House, Megaphone, CalendarDays, MessageCircle, UserRound].map((Icon, i) => (
             <Icon key={i} className="size-[1.3em]" />
           ))}

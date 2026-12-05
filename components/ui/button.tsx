@@ -22,14 +22,18 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        /** The one filled action on a screen. */
         primary:
-          "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_15%)]",
+          "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_14%)]",
+        /** Filled tonal: every other action. Edge only in the contrast theme. */
         secondary:
-          "border-input bg-card text-foreground hover:bg-muted aria-pressed:border-primary aria-pressed:bg-(--primary-soft)",
-        warm: "bg-(--warm) text-(--on-warm) hover:bg-[color-mix(in_oklab,var(--warm),var(--text)_15%)]",
-        ghost: "text-foreground hover:bg-muted",
+          "border-(--color-control-border) bg-(--color-action-tonal) text-(--color-on-action-tonal) hover:bg-[color-mix(in_oklab,var(--color-action-tonal),var(--text)_8%)] aria-pressed:bg-(--color-container-accent) aria-pressed:text-(--color-on-container-accent) contrast:aria-pressed:border-[3px]",
+        /** Same as primary: kept for „Dziękuję” and event sign-up (one seed, one action colour). */
+        warm: "bg-(--warm) text-(--on-warm) hover:bg-[color-mix(in_oklab,var(--warm),var(--text)_14%)]",
+        ghost:
+          "text-foreground hover:bg-(--color-surface-container-high) aria-pressed:bg-(--color-action-tonal)",
         danger:
-          "bg-(--danger) text-(--on-danger) hover:bg-[color-mix(in_oklab,var(--danger),var(--text)_15%)]",
+          "bg-(--danger) text-(--on-danger) hover:bg-[color-mix(in_oklab,var(--danger),var(--text)_14%)]",
         link: "min-w-0 px-1 text-primary underline underline-offset-4 hover:decoration-2",
       },
       size: {

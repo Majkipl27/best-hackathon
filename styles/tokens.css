@@ -23,188 +23,205 @@
  */
 
 /* ---------------------------------------------------------------------------
- * 1. Colour themes
+ * 1. Colour themes — „Tonalny”: one warm seed, tonal surfaces
+ *
+ * Seed: terracotta, OKLCH hue 45. Every colour is a tone (OKLCH lightness) of
+ * that seed or of a near-neutral derived from it, so a screen never shows more
+ * than one hue besides the status colours. Surfaces and containers differ by
+ * tone only: no borders, no shadows (except inputs, which keep an outline so
+ * their edge stays visible, WCAG 1.4.11). The contrast theme is the exception:
+ * pure black on white with real borders.
+ *
+ * Semantic roles (use these in new code):
+ *   --color-surface                page background
+ *   --color-surface-container-low  cards, list rows
+ *   --color-surface-container      grouped panels
+ *   --color-surface-container-high quiet fills (hover, chips, muted panels)
+ *   --color-on-surface / -variant  text / secondary text
+ *   --color-action-primary         the one filled action per screen (+ on-)
+ *   --color-action-tonal           filled-tonal buttons, selected chips (+ on-)
+ *   --color-container-accent       warm container: sign-up, „Dziękuję” (+ on-)
+ *   --color-outline                input edges (3:1)
+ *   --color-outline-variant        dividers (decorative)
+ *   --color-control-border         button / chip / card edge: transparent, black in contrast
+ * The older names (--bg, --surface, --primary-base, --warm, …) stay as aliases
+ * so every screen keeps working.
  * ------------------------------------------------------------------------ */
 
-/* Light (default; Młody / Standard). */
+/* Light (Młody / Standard). AA (4.5:1) for text, ratios in comments. */
 html:root {
-  --bg: #fffbf5;
-  --surface: #ffffff;
-  --surface-2: #f5f5f4; /* quiet panels; muted text on it 7.0 */
-  --text: #1c1917; /* 17.0 on bg */
-  --text-muted: #57534e; /* 7.4 on bg */
-  --primary-base: #0f766e; /* 5.3 on bg */
-  --on-primary: #ffffff; /* 5.5 */
-  --primary-soft: #ccfbf1; /* selected chips; text on it = --text */
-  --warm: #c2410c; /* „Dziękuję”, events; 5.0 on bg */
-  --on-warm: #ffffff; /* 5.2 */
-  --warm-soft: #ffedd5;
-  --danger: #b91c1c; /* 6.3 */
-  --on-danger: #ffffff;
-  --danger-soft: #fee2e2;
-  --success: #166534; /* 6.9 */
-  --on-success: #ffffff;
-  --success-soft: #dcfce7;
-  --border-input: #78716c; /* 4.8 on white, 1.4.11 */
-  --border-card: #e7e5e4; /* decorative only */
-  --focus: #1d4ed8; /* 6.5 */
-  --focus-width: 3px;
-  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.06), 0 2px 8px rgb(28 25 23 / 0.06);
-  --overlay: rgb(28 25 23 / 0.5);
+  --color-surface: #fef9f4;
+  --color-surface-container-low: #f7f3ee;
+  --color-surface-container: #f0ece7;
+  --color-surface-container-high: #eae5e1;
+  --color-surface-container-highest: #e3dfda;
+  --color-on-surface: #1d1a17; /* 16.6 on surface, 13.1 on highest */
+  --color-on-surface-variant: #554b43; /* 8.1 on surface, 6.4 on highest */
+  --color-action-primary: #9d4616; /* 6.0 on surface */
+  --color-on-action-primary: #ffffff; /* 6.3 */
+  --color-action-tonal: #f6dbcf;
+  --color-on-action-tonal: #301c13; /* 12.3 */
+  --color-container-accent: #ffd7bf;
+  --color-on-container-accent: #4a200c; /* 10.5 */
+  --color-outline: #7d726a; /* 4.5 on surface, 1.4.11 */
+  --color-outline-variant: #dacfc6;
+  --color-control-border: transparent;
+  --color-danger: #a83630; /* 6.2 */
+  --color-on-danger: #ffffff;
+  --color-danger-container: #ffd9d2;
+  --color-success: #236436; /* 5.9 on its container */
+  --color-on-success: #ffffff;
+  --color-success-container: #d1f2d7;
+  --color-focus: #1d4ed8; /* 6.4, deliberately not the seed hue */
 
-  /* Category colours (§12.3): fg on tint, all ≥ 4.5:1. Index = (category id − 1) mod 12. */
-  --cat-1-fg: #6d28d9;
-  --cat-1-bg: #ede9fe;
-  --cat-2-fg: #4338ca;
-  --cat-2-bg: #e0e7ff;
-  --cat-3-fg: #0369a1;
-  --cat-3-bg: #e0f2fe;
-  --cat-4-fg: #334155;
-  --cat-4-bg: #e2e8f0;
-  --cat-5-fg: #1d4ed8;
-  --cat-5-bg: #dbeafe;
-  --cat-6-fg: #166534;
-  --cat-6-bg: #dcfce7;
-  --cat-7-fg: #92400e;
-  --cat-7-bg: #fef3c7;
-  --cat-8-fg: #be123c;
-  --cat-8-bg: #ffe4e6;
-  --cat-9-fg: #9a3412;
-  --cat-9-bg: #ffedd5;
-  --cat-10-fg: #155e75;
-  --cat-10-bg: #cffafe;
-  --cat-11-fg: #a21caf;
-  --cat-11-bg: #fae8ff;
-  --cat-12-fg: #44403c;
-  --cat-12-bg: #f5f5f4;
-  --cat-border: transparent;
+  /* Aliases used by the screens. */
+  --bg: var(--color-surface);
+  --surface: var(--color-surface-container);
+  --surface-2: var(--color-surface-container-high);
+  --text: var(--color-on-surface);
+  --text-muted: var(--color-on-surface-variant);
+  --primary-base: var(--color-action-primary);
+  --on-primary: var(--color-on-action-primary);
+  --primary-soft: var(--color-action-tonal);
+  --warm: var(--color-action-primary);
+  --on-warm: var(--color-on-action-primary);
+  --warm-soft: var(--color-container-accent);
+  --danger: var(--color-danger);
+  --on-danger: var(--color-on-danger);
+  --danger-soft: var(--color-danger-container);
+  --success: var(--color-success);
+  --on-success: var(--color-on-success);
+  --success-soft: var(--color-success-container);
+  --border-input: var(--color-outline);
+  --border-card: var(--color-control-border);
+  --focus: var(--color-focus);
+  --focus-width: 3px;
+  --shadow-card: none;
+  --overlay: rgb(29 26 23 / 0.5);
+
+  /* Categories: icon + name carry the meaning (§12.3), so chips are one quiet tone. */
+  --cat-fg: var(--color-on-action-tonal);
+  --cat-bg: var(--color-surface-container-high);
+  --cat-border: var(--color-control-border);
 
   color-scheme: light;
 }
 
-/* Prosty on light: pure white, darker primary for AAA (7:1), no muted text. */
+/* Prosty on light: AAA (7:1) everywhere, white page, no muted text. */
 html:root[data-preset="prosty"] {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f5f5f4;
-  --text: #1c1917; /* 17.5 */
-  --text-muted: #1c1917;
-  --primary-base: #115e59; /* 7.6 */
-  --warm: #9a3412; /* 7.3 */
-  --danger: #991b1b;
-  --success: #14532d;
-  --border-input: #57534e;
-  --border-card: #a8a29e;
+  --color-surface: #fffef9;
+  --color-surface-container-low: #f7f3ee;
+  --color-surface-container: #f0ece7;
+  --color-surface-container-high: #e8e4df;
+  --color-surface-container-highest: #e1ddd8;
+  --color-on-surface: #14110e; /* 18.6 */
+  --color-on-surface-variant: #14110e;
+  --color-action-primary: #7d2800; /* 9.6 on surface, white on it 9.7 */
+  --color-action-tonal: #f6dbcf;
+  --color-on-action-tonal: #28150c; /* 13.3 */
+  --color-on-container-accent: #441b06; /* 11.2 */
+  --color-outline: #5d534b; /* 7.4 */
+  --color-outline-variant: #c7bbb2;
+  --color-danger: #861213; /* 9.9 */
+  --color-success: #085023; /* 8.0 on its container */
 }
 
-/* Dark (any preset). */
+/* Dark (any preset), from the same seed. */
 html:root[data-theme="dark"] {
-  --bg: #1c1917;
-  --surface: #292524;
-  --surface-2: #3a3532; /* muted text on it 8.1 */
-  --text: #fafaf9; /* 16.7 */
-  --text-muted: #d6d3d1; /* 11.7 */
-  --primary-base: #5eead4; /* 11.8 */
-  --on-primary: #042f2e; /* 9.8 */
-  --primary-soft: #134e4a; /* text on it 9.1 */
-  --warm: #fdba74; /* 10.4 */
-  --on-warm: #431407; /* 9.3 */
-  --warm-soft: #431407;
-  --danger: #fca5a5; /* 8.0 on surface */
-  --on-danger: #450a0a;
-  --danger-soft: #450a0a;
-  --success: #86efac; /* 10.8 on surface */
-  --on-success: #052e16;
-  --success-soft: #052e16;
-  --border-input: #a8a29e; /* 6.0 */
-  --border-card: #44403c;
-  --focus: #93c5fd; /* 9.7 */
-  --shadow-card: none;
+  --color-surface: #120f0c;
+  --color-surface-container-low: #1b1814;
+  --color-surface-container: #211d1a;
+  --color-surface-container-high: #292622;
+  --color-surface-container-highest: #322e2b;
+  --color-on-surface: #ebe7e2; /* 15.5 */
+  --color-on-surface-variant: #cdc2b9; /* 10.9, 7.7 on highest */
+  --color-action-primary: #f2a07c; /* 8.5 on container-low */
+  --color-on-action-primary: #3c1401; /* 7.8 */
+  --color-action-tonal: #433129;
+  --color-on-action-tonal: #f7e3da; /* 9.9 */
+  --color-container-accent: #572913;
+  --color-on-container-accent: #ffdbca; /* 9.4 */
+  --color-outline: #9b9087; /* 6.1 */
+  --color-outline-variant: #4a4039;
+  --color-danger: #f2a89e;
+  --color-on-danger: #3c0a06;
+  --color-danger-container: #57221e;
+  --color-success: #9fd3a9;
+  --color-on-success: #0b2913;
+  --color-success-container: #1c3e24;
+  --color-focus: #93c5fd; /* 10.6 */
   --overlay: rgb(0 0 0 / 0.7);
-  --cat-border: transparent; /* tinted chips stay light, self-contained contrast */
 
   color-scheme: dark;
 }
 
-/* Prosty on dark: AAA (7:1) for anything on the soft primary tint (selected choices, voice
-   buttons) and no muted text, as in Prosty light (§12.2). Found by pnpm test:a11y. */
+/* Prosty on dark: no muted text, AAA. */
 html:root[data-preset="prosty"][data-theme="dark"] {
-  --primary-soft: #0f3d3a; /* primary on it 8.1, text 11.5 */
-  --text-muted: #fafaf9; /* = text */
+  --color-surface: #120f0c;
+  --color-on-surface: #f4f1ec;
+  --color-on-surface-variant: #f4f1ec;
+  --color-action-primary: #f6b293;
+  --color-outline: #b3a89e;
 }
 
-/* Prosty needs AAA (7:1) on category chips too: darker text on the same tints.
-   Light and dark share the tints; the contrast theme below overrides both. */
-html:root[data-preset="prosty"] {
-  --cat-1-fg: #4c1d95; /* 9.2 */
-  --cat-2-fg: #312e81; /* 9.3 */
-  --cat-3-fg: #0c4a6e; /* 8.2 */
-  --cat-4-fg: #1e293b; /* 11.9 */
-  --cat-5-fg: #1e3a8a; /* 8.5 */
-  --cat-6-fg: #14532d; /* 8.3 */
-  --cat-7-fg: #78350f; /* 8.2 */
-  --cat-8-fg: #881337; /* 8.0 */
-  --cat-9-fg: #7c2d12; /* 8.2 */
-  --cat-10-fg: #164e63; /* 8.1 */
-  --cat-11-fg: #701a75; /* 8.6 */
-  --cat-12-fg: #292524; /* 13.9 */
-}
-
-/* High contrast (any preset): black on white, no shadows, no tints, black borders. */
+/* High contrast (any preset): black on white. No tints, no tonal surfaces, real
+   2–3 px black edges, solid black actions with white text, one 4 px focus ring. */
 html:root[data-theme="contrast"] {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #ffffff;
-  --text: #000000; /* 21 */
-  --text-muted: #000000;
-  --primary-base: #00443c; /* 11.1 */
-  --on-primary: #ffffff;
-  --primary-soft: #ffffff;
-  --warm: #8a2c00; /* 8.6 */
-  --on-warm: #ffffff;
-  --warm-soft: #ffffff;
-  --danger: #7f1d1d; /* 10.0 */
-  --on-danger: #ffffff;
-  --danger-soft: #ffffff;
-  --success: #14532d; /* 9.1 */
-  --on-success: #ffffff;
-  --success-soft: #ffffff;
-  --border-input: #000000;
-  --border-card: #000000;
-  --focus: #0000c8; /* 11.5 */
+  --color-surface: #ffffff;
+  --color-surface-container-low: #ffffff;
+  --color-surface-container: #ffffff;
+  --color-surface-container-high: #ffffff;
+  --color-surface-container-highest: #ffffff;
+  --color-on-surface: #000000; /* 21 */
+  --color-on-surface-variant: #000000;
+  --color-action-primary: #000000;
+  --color-on-action-primary: #ffffff;
+  --color-action-tonal: #ffffff;
+  --color-on-action-tonal: #000000;
+  --color-container-accent: #ffffff;
+  --color-on-container-accent: #000000;
+  --color-outline: #000000;
+  --color-outline-variant: #000000;
+  --color-control-border: #000000;
+  --color-danger: #8b0000; /* 10.6, always with an icon */
+  --color-on-danger: #ffffff;
+  --color-danger-container: #ffffff;
+  --color-success: #000000;
+  --color-on-success: #ffffff;
+  --color-success-container: #ffffff;
+  --color-focus: #0000c8; /* 11.5 */
   --focus-width: 4px;
-  --shadow-card: none;
   --overlay: rgb(0 0 0 / 0.8);
-  --cat-border: #000000;
 
   color-scheme: light;
 }
 
-html:root[data-theme="contrast"] {
-  --cat-1-fg: #000;
-  --cat-2-fg: #000;
-  --cat-3-fg: #000;
-  --cat-4-fg: #000;
-  --cat-5-fg: #000;
-  --cat-6-fg: #000;
-  --cat-7-fg: #000;
-  --cat-8-fg: #000;
-  --cat-9-fg: #000;
-  --cat-10-fg: #000;
-  --cat-11-fg: #000;
-  --cat-12-fg: #000;
-  --cat-1-bg: #fff;
-  --cat-2-bg: #fff;
-  --cat-3-bg: #fff;
-  --cat-4-bg: #fff;
-  --cat-5-bg: #fff;
-  --cat-6-bg: #fff;
-  --cat-7-bg: #fff;
-  --cat-8-bg: #fff;
-  --cat-9-bg: #fff;
-  --cat-10-bg: #fff;
-  --cat-11-bg: #fff;
-  --cat-12-bg: #fff;
+/* Category chip tokens per id (kept for existing markup): all the same quiet tone. */
+html:root {
+  --cat-1-fg: var(--cat-fg);
+  --cat-2-fg: var(--cat-fg);
+  --cat-3-fg: var(--cat-fg);
+  --cat-4-fg: var(--cat-fg);
+  --cat-5-fg: var(--cat-fg);
+  --cat-6-fg: var(--cat-fg);
+  --cat-7-fg: var(--cat-fg);
+  --cat-8-fg: var(--cat-fg);
+  --cat-9-fg: var(--cat-fg);
+  --cat-10-fg: var(--cat-fg);
+  --cat-11-fg: var(--cat-fg);
+  --cat-12-fg: var(--cat-fg);
+  --cat-1-bg: var(--cat-bg);
+  --cat-2-bg: var(--cat-bg);
+  --cat-3-bg: var(--cat-bg);
+  --cat-4-bg: var(--cat-bg);
+  --cat-5-bg: var(--cat-bg);
+  --cat-6-bg: var(--cat-bg);
+  --cat-7-bg: var(--cat-bg);
+  --cat-8-bg: var(--cat-bg);
+  --cat-9-bg: var(--cat-bg);
+  --cat-10-bg: var(--cat-bg);
+  --cat-11-bg: var(--cat-bg);
+  --cat-12-bg: var(--cat-bg);
 }
 
 /* Map our tokens onto the shadcn slots that Tailwind utilities read. */
@@ -239,8 +256,14 @@ html:root {
   /* Standard is the default. Percentages keep the user's browser font setting. */
   --font-base: 106.25%; /* 17 px */
   --leading: 1.55;
-  --radius: 12px;
-  --radius-button: 12px;
+  /* Shape: containers medium-rounded, only buttons and chips are pills. */
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-button: 9999px;
+  --radius-chip: 9999px;
+  /* Headings shrink a little as the font switch grows, so A++ doesn't turn
+     a title into a wall of 60 px words (see the type scale below). */
+  --heading-damp: 1;
   --tap: max(44px, 2.75rem);
   --icon: 1.5rem; /* 24 px at base */
   --gap: 1rem;
@@ -251,16 +274,13 @@ html:root {
 html:root[data-preset="mlody"] {
   --font-base: 100%; /* 16 px */
   --leading: 1.5;
-  --radius: 20px;
-  --radius-button: 9999px; /* pill */
   --gap: 0.75rem;
 }
 
 html:root[data-preset="prosty"] {
   --font-base: 125%; /* 20 px */
   --leading: 1.6;
-  --radius: 16px;
-  --radius-button: 16px;
+  --heading-damp: 0.9;
   --tap: max(56px, 2.8rem);
   --icon: 1.4rem; /* 28 px at base */
   --gap: 1.25rem;
@@ -269,9 +289,17 @@ html:root[data-preset="prosty"] {
 
 html:root[data-font="2"] {
   --font-scale: 1.25;
+  --heading-damp: 0.88;
 }
 html:root[data-font="3"] {
   --font-scale: 1.5;
+  --heading-damp: 0.76;
+}
+html:root[data-preset="prosty"][data-font="2"] {
+  --heading-damp: 0.8;
+}
+html:root[data-preset="prosty"][data-font="3"] {
+  --heading-damp: 0.68;
 }
 
 html:root {
@@ -283,13 +311,16 @@ html:root {
   --text-base--line-height: var(--leading);
   --text-lg: 1.125rem;
   --text-lg--line-height: var(--leading);
-  --text-xl: 1.25rem;
-  --text-xl--line-height: 1.4;
-  --text-2xl: 1.5rem;
-  --text-2xl--line-height: 1.3;
-  --text-3xl: 2rem;
-  --text-3xl--line-height: 1.2;
-  --default-font-family: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --text-xl: calc(1.25rem * (0.5 + var(--heading-damp) / 2));
+  --text-xl--line-height: 1.35;
+  --text-2xl: calc(1.5rem * var(--heading-damp));
+  --text-2xl--line-height: 1.25;
+  --text-3xl: calc(1.875rem * var(--heading-damp));
+  --text-3xl--line-height: 1.15;
+  /* Digits come from the system sans (see @font-face „Pz Digits”): Atkinson only has
+     a slashed zero, which read as „1Ø:ØØ” in times and dates. */
+  --default-font-family:
+    "Pz Digits", "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
   /* WCAG 2.4.11: focused elements are never hidden behind the bottom nav. */
   scroll-padding-bottom: var(--bottom-nav-h);
   scroll-padding-top: 1rem;
@@ -299,9 +330,27 @@ html:root {
  * 3. Base
  * ------------------------------------------------------------------------ */
 
+@font-face {
+  font-family: "Pz Digits";
+  font-weight: 400;
+  src:
+    local("Helvetica Neue"), local("HelveticaNeue"), local("Segoe UI"), local("Roboto"),
+    local("Arial");
+  unicode-range: U+0030-0039;
+}
+@font-face {
+  font-family: "Pz Digits";
+  font-weight: 700;
+  src:
+    local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("Segoe UI Bold"),
+    local("Roboto Bold"), local("Arial Bold"), local("Arial-BoldMT");
+  unicode-range: U+0030-0039;
+}
+
 html:root body {
   background: var(--bg);
   color: var(--text);
+  font-variant-numeric: tabular-nums;
   font-size: 1rem;
   line-height: var(--leading);
   /* Long Polish words at A++ wrap instead of overflowing (WCAG 1.4.10). */
@@ -359,7 +408,15 @@ html:root[data-preset="prosty"] *::after {
   flex-shrink: 0;
 }
 
-/* High contrast: no tinted surfaces anywhere, underline links. */
-html:root[data-theme="contrast"] a {
+/* High contrast: underline only links inside running text (not buttons, nav or cards). */
+html:root[data-theme="contrast"] :is(p, li, dd, td, blockquote) > a:not([data-slot="button"]) {
   text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Long words never hyphenate mid-word on their own; they wrap at spaces and only
+   break inside a word when it cannot fit at all. */
+html:root :is(h1, h2, h3, h4) {
+  hyphens: manual;
+  text-wrap: balance;
 }

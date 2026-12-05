@@ -104,7 +104,7 @@ export function SupportScreen() {
         </section>
       ) : null}
 
-      <Card as="section" aria-labelledby="support-warm" className="bg-(--primary-soft)">
+      <Card as="section" aria-labelledby="support-warm" className="bg-(--color-container-accent)">
         <p
           id="support-warm"
           className="text-xl leading-snug font-bold [overflow-wrap:break-word] hyphens-auto sm:text-2xl"
@@ -218,7 +218,7 @@ export function SupportScreen() {
       {showTiles ? (
         <CategoryTiles />
       ) : (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-border pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-(--color-outline-variant) pt-4">
           <Button variant="link" size="sm" onClick={() => setShowTiles(true)}>
             {pl.support.notThis}
           </Button>

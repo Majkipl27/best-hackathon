@@ -59,7 +59,7 @@ function FieldShell({ id, label, hint, error, voice, className, children }: Fiel
 }
 
 const inputClass = [
-  "block w-full min-h-(--tap) rounded-(--radius) border-2 border-input bg-card px-4 py-2",
+  "block w-full min-h-(--tap) rounded-(--radius-sm) border-2 border-input bg-(--color-surface) px-4 py-2",
   "text-base text-foreground placeholder:text-muted-foreground",
   "aria-invalid:border-(--danger)",
 ].join(" ");

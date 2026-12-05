@@ -100,7 +100,7 @@ export function SuggestedCard({
   }
 
   return (
-    <Card as="article" className={published ? "border-(--success)" : undefined}>
+    <Card as="article" className={published ? "bg-(--color-success-container)" : undefined}>
       {category ? (
         <CategoryChip categoryId={category.id} name={category.namePl} icon={category.icon} />
       ) : null}

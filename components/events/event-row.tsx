@@ -17,22 +17,28 @@ export function MySignupBadge({ signup }: { signup: EventItem["mySignup"] }) {
   return <StatusBadge tone="done">{t.signedUp}</StatusBadge>;
 }
 
-/** Torn-off calendar page: weekday, day number, month. Decorative for screen readers. */
+/**
+ * Agenda date label: weekday over the day number over the month, a narrow column at the
+ * start of the row (calendar-agenda style). No box, no fill. Decorative for screen readers:
+ * the time line next to it carries the date in words.
+ */
 export function DateBlock({ iso, className }: { iso: string; className?: string }) {
   const d = dateBlock(iso);
   return (
     <div
       aria-hidden
       className={cn(
-        "flex w-[4.5em] shrink-0 flex-col items-center self-start overflow-hidden rounded-(--radius) border-2 border-(--warm) bg-card text-center leading-tight",
+        "flex w-[3.25em] shrink-0 flex-col items-center self-start text-center leading-none",
+        // In a narrow row (large text) the date becomes one line above the title.
+        "@max-[15rem]:w-auto @max-[15rem]:flex-row @max-[15rem]:items-baseline @max-[15rem]:gap-1.5",
         className,
       )}
     >
-      <span className="w-full bg-(--warm) px-1 py-0.5 text-sm font-bold text-(--on-warm)">
-        {d.weekday}
+      <span className="text-sm text-muted-foreground">{d.weekday}</span>
+      <span className="pt-1 text-2xl font-bold text-(--color-action-primary) @max-[15rem]:pt-0 @max-[15rem]:text-xl">
+        {d.day}
       </span>
-      <span className="pt-1 text-3xl font-bold">{d.day}</span>
-      <span className="pb-1 text-sm">{d.month}</span>
+      <span className="text-sm text-muted-foreground">{d.month}</span>
     </div>
   );
 }
@@ -51,36 +57,38 @@ export function EventRow({
   const H = `h${headingLevel}` as const;
   const full = event.spotsLeft === 0 && !event.mySignup;
   return (
-    <article className="relative flex min-w-0 flex-wrap gap-4 rounded-(--radius) border-2 border-border bg-card p-4 shadow-(--shadow-card) hover:border-input">
-      <DateBlock iso={event.startsAt} />
-      <div className="flex min-w-0 flex-[1_1_11em] flex-col gap-1">
-        <H className="text-xl font-bold break-words hyphens-auto">
-          <Link
-            href={`/wydarzenia/${event.id}`}
-            className="flex min-h-(--tap) items-center after:absolute after:inset-0 after:rounded-(--radius) hover:underline hover:underline-offset-4"
-          >
-            {event.title}
-          </Link>
-        </H>
-        <p className="flex items-center gap-2">
-          <Clock aria-hidden className="icon shrink-0 text-muted-foreground" />
-          <span>{timeRange(event.startsAt, event.endsAt)}</span>
-        </p>
-        <p className="flex items-center gap-2">
-          <MapPin aria-hidden className="icon shrink-0 text-muted-foreground" />
-          <span className="min-w-0 break-words">{event.placeName}</span>
-        </p>
-        {event.mySignup || full || event.seniorsTeach ? (
-          <div className="flex flex-wrap gap-2 pt-1">
-            <MySignupBadge signup={event.mySignup} />
-            {full ? <StatusBadge tone="off">{t.spotsLeft(0)}</StatusBadge> : null}
-            {event.seniorsTeach ? (
-              <StatusBadge tone="active" icon={GraduationCap}>
-                {t.seniorsTeach}
-              </StatusBadge>
-            ) : null}
-          </div>
-        ) : null}
+    <article className="@container relative min-w-0 rounded-(--radius) border-2 border-border bg-card p-4 hover:bg-(--color-surface-container-high)">
+      <div className="flex min-w-0 gap-3 @max-[15rem]:flex-col @max-[15rem]:gap-1">
+        <DateBlock iso={event.startsAt} />
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <H className="text-xl font-bold break-words">
+            <Link
+              href={`/wydarzenia/${event.id}`}
+              className="flex min-h-(--tap) items-center after:absolute after:inset-0 after:rounded-(--radius) hover:underline hover:underline-offset-4"
+            >
+              {event.title}
+            </Link>
+          </H>
+          <p className="flex items-center gap-2">
+            <Clock aria-hidden className="icon shrink-0 text-muted-foreground" />
+            <span>{timeRange(event.startsAt, event.endsAt)}</span>
+          </p>
+          <p className="flex items-center gap-2">
+            <MapPin aria-hidden className="icon shrink-0 text-muted-foreground" />
+            <span className="min-w-0 break-words">{event.placeName}</span>
+          </p>
+          {event.mySignup || full || event.seniorsTeach ? (
+            <div className="flex flex-wrap gap-2 pt-1">
+              <MySignupBadge signup={event.mySignup} />
+              {full ? <StatusBadge tone="off">{t.spotsLeft(0)}</StatusBadge> : null}
+              {event.seniorsTeach ? (
+                <StatusBadge tone="active" icon={GraduationCap}>
+                  {t.seniorsTeach}
+                </StatusBadge>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
       </div>
     </article>
   );

@@ -58,7 +58,10 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-4 border-t-2 border-border pt-8">
+    <section
+      aria-labelledby={id}
+      className="flex flex-col gap-4 border-t-2 border-(--color-outline-variant) pt-8"
+    >
       <h2 id={id} className="text-2xl font-bold">
         {title}
       </h2>
@@ -139,7 +142,7 @@ export function DesignSystem() {
 
       <section
         aria-labelledby="ds-switches"
-        className="-mx-4 flex flex-col gap-3 border-b-2 border-border bg-background px-4 py-4 sm:-mx-6 sm:px-6 lg:sticky lg:top-0 lg:z-30"
+        className="-mx-4 flex flex-col gap-3 border-b-2 border-(--color-outline-variant) bg-background px-4 py-4 sm:-mx-6 sm:px-6 lg:sticky lg:top-0 lg:z-30"
       >
         <h2 id="ds-switches" className="sr-only">
           {ds.sections.switches}
@@ -423,7 +426,11 @@ export function DesignSystem() {
                 </Button>
               </div>
             </Card>
-            <Card as="article" aria-labelledby="ds-card-thanks" className="border-(--warm)">
+            <Card
+              as="article"
+              aria-labelledby="ds-card-thanks"
+              className="bg-(--color-container-accent)"
+            >
               <h3 id="ds-card-thanks" className="flex items-center gap-2 text-xl font-bold">
                 <Heart aria-hidden className="icon text-(--warm)" />
                 {pl.notifications.thanks_received({ firstName: "Pani Halina" })}
