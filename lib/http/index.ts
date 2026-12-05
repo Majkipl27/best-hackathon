@@ -1,6 +1,5 @@
 import "server-only";
 
-import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 
 import type { ApiError as ApiErrorBody } from "../types";
@@ -14,6 +13,8 @@ import type { ApiError as ApiErrorBody } from "../types";
  *     const body = await parseBody(req, matching.messageCreateBody);
  *     return ok(matching.messageData, await sendMessage(user.id, body));
  *   });
+ *
+ * Safe to import from the worker (no Next.js module is loaded at import time).
  */
 
 export class ApiError extends Error {
@@ -94,6 +95,9 @@ export function handle<C>(fn: (req: Request, ctx: C) => Promise<Response>) {
       return await fn(req, ctx);
     } catch (err) {
       // Next.js control flow (connection() during prerender, redirect, notFound) must propagate.
+      // Imported lazily: a top-level next/navigation import breaks the worker (tsx, no Next runtime),
+      // and services shared with the worker import this file for ApiError & co.
+      const { unstable_rethrow } = await import("next/navigation");
       unstable_rethrow(err);
       if (err instanceof ApiError) return fail(err.status, err.code, err.message);
       if (err instanceof z.ZodError) {
