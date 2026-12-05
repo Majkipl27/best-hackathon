@@ -548,6 +548,8 @@ export const reports = pgTable("reports", {
   connectionId: uuid().references(() => connections.id, { onDelete: "set null" }),
   eventId: uuid().references(() => events.id, { onDelete: "set null" }),
   reason: text().notNull(),
+  /** Set when an org member (city coordinator) marked the report as handled. */
+  reviewedAt: ts(),
   createdAt: createdAt(),
 });
 
