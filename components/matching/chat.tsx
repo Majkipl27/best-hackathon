@@ -157,7 +157,8 @@ export function Chat({
               >
                 <span className="text-sm font-bold">
                   {mine ? pl.chat.you : otherName}
-                  <span className="font-normal text-muted-foreground">
+                  {/* On the tinted bubble muted text drops below 7:1 in Prosty dark. */}
+                  <span className={cn("font-normal", !mine && "text-muted-foreground")}>
                     {" · "}
                     <time dateTime={m.createdAt}>{formatWhen(m.createdAt, now)}</time>
                   </span>

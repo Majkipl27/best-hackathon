@@ -10,9 +10,10 @@ import { StatusBadge } from "@/components/status-badge";
 import { getConnections } from "@/lib/api/matching";
 import { pl } from "@/lib/copy/pl";
 import { formatWhen } from "@/lib/copy/format";
-import type { Connection } from "@/lib/types";
+import type { Connection, Profile } from "@/lib/types";
 
-import { useMe, useNow } from "./hooks";
+import { useNow } from "./hooks";
+import { MeGate } from "./me-gate";
 import { CONNECTION_TONE } from "./status";
 
 /** Waiting for my answer first, then active, then the rest (newest first within each). */
@@ -24,7 +25,15 @@ const rank = (c: Connection, myId: string) =>
       : 2;
 
 export function ConnectionsList() {
-  const { data: me } = useMe();
+  return (
+    <>
+      <PageHeader title={pl.connection.listTitle} back="/" />
+      <MeGate>{(me) => <List me={me} />}</MeGate>
+    </>
+  );
+}
+
+function List({ me }: { me: Profile }) {
   const { data, error, isLoading, mutate } = useSWR("/api/connections", getConnections, {
     refreshInterval: 10_000,
   });
@@ -32,8 +41,7 @@ export function ConnectionsList() {
 
   return (
     <>
-      <PageHeader title={pl.connection.listTitle} back="/" />
-      {isLoading || !me ? (
+      {isLoading ? (
         <LoadingState />
       ) : error ? (
         <ErrorState onRetry={() => void mutate()} />

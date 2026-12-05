@@ -11,22 +11,28 @@ import { Button } from "@/components/ui/button";
 import { RadioChoice } from "@/components/ui/choice";
 import { getMyAnnouncements, getNearbyAnnouncements } from "@/lib/api/matching";
 import { pl } from "@/lib/copy/pl";
+import type { Profile } from "@/lib/types";
 
 import { AnnouncementCard } from "./announcement-card";
-import { useCategories, useMe, useNow } from "./hooks";
+import { useCategories, useNow } from "./hooks";
+import { MeGate } from "./me-gate";
 import { SuggestionsList } from "./suggestions-list";
 
 type View = "moje" | "okolica";
 const DISTANCES = [1, 3, 5, 10] as const;
 
 export function AnnouncementsScreen() {
-  const { data: me, error: meError, isLoading, mutate } = useMe();
+  return (
+    <MeGate header={<PageHeader title={pl.nav.announcements} back="/" />}>
+      {(me) => <Screen me={me} />}
+    </MeGate>
+  );
+}
+
+function Screen({ me }: { me: Profile }) {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-
-  if (isLoading) return <LoadingState />;
-  if (meError || !me) return <ErrorState onRetry={() => void mutate()} />;
 
   const canMine = me.isSenior || !me.canHelp;
   const canNearby = me.canHelp;
@@ -110,6 +116,7 @@ function MineList() {
               category={byId.get(a.categoryId)}
               viewer="owner"
               now={now}
+              headingLevel={2}
             />
           ))}
         </ul>

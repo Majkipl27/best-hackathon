@@ -8,6 +8,7 @@ import { CalendarDays, HandHeart } from "lucide-react";
 import { Card } from "@/components/app-chrome";
 import { EmptyState, ErrorState, LoadingState, StatusMessage } from "@/components/states";
 import { Button } from "@/components/ui/button";
+import { ApiClientError } from "@/lib/api/client";
 import { dismissSuggestion, getSuggestions } from "@/lib/api/matching";
 import { pl } from "@/lib/copy/pl";
 import { formatWhen } from "@/lib/copy/format";
@@ -15,6 +16,7 @@ import type { Suggestion } from "@/lib/types";
 
 import { AnnouncementCard } from "./announcement-card";
 import { useCategories, useNow } from "./hooks";
+import { SignedOut } from "./me-gate";
 
 export const SUGGESTIONS_KEY = "/api/suggestions";
 
@@ -44,6 +46,7 @@ export function SuggestionsList({
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const H = headingLevel === 2 ? "h2" : "h3";
+  const CardH = headingLevel === 2 ? "h3" : "h4";
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   async function dismiss(s: Suggestion) {
@@ -85,6 +88,8 @@ export function SuggestionsList({
       </H>
       {isLoading ? (
         <LoadingState />
+      ) : error instanceof ApiClientError && error.status === 401 ? (
+        <SignedOut />
       ) : error ? (
         <ErrorState onRetry={() => void mutate()} />
       ) : !list || list.length === 0 ? (
@@ -103,6 +108,7 @@ export function SuggestionsList({
                 category={byId.get(s.announcement.categoryId)}
                 viewer="helper"
                 now={now}
+                headingLevel={headingLevel === 2 ? 3 : 4}
               >
                 <Reason s={s} />
                 <div className="flex flex-wrap gap-3">
@@ -128,14 +134,14 @@ export function SuggestionsList({
                   <CalendarDays aria-hidden className="icon" />
                   {pl.suggestion.eventFrom(s.event.orgName)}
                 </p>
-                <h3 className="text-xl font-bold [overflow-wrap:anywhere]">
+                <CardH className="text-xl font-bold [overflow-wrap:anywhere]">
                   <Link
                     href={`/wydarzenia/${s.event.id}`}
                     className="inline-flex min-h-(--tap) items-center hover:underline"
                   >
                     {s.event.title}
                   </Link>
-                </h3>
+                </CardH>
                 <p>
                   {formatWhen(s.event.startsAt, now)} · {s.event.placeName}
                 </p>

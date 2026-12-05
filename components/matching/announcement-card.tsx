@@ -77,6 +77,7 @@ export function AnnouncementCard({
   href = `/ogloszenia/${a.id}`,
   children,
   as = "li",
+  headingLevel = 3,
   className,
 }: {
   a: Announcement;
@@ -86,8 +87,11 @@ export function AnnouncementCard({
   href?: string;
   children?: React.ReactNode;
   as?: "li" | "article" | "div";
+  /** Card title level under the surrounding heading (3 under an h2 section). */
+  headingLevel?: 2 | 3 | 4;
   className?: string;
 }) {
+  const H = `h${headingLevel}` as const;
   return (
     <Card as={as} className={cn("gap-3", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -102,14 +106,14 @@ export function AnnouncementCard({
           </StatusBadge>
         ) : null}
       </div>
-      <h3 className="text-xl font-bold [overflow-wrap:anywhere]">
+      <H className="text-xl font-bold [overflow-wrap:anywhere]">
         <Link
           href={href}
           className="inline-flex min-h-(--tap) items-center underline-offset-4 hover:underline"
         >
           {a.title}
         </Link>
-      </h3>
+      </H>
       {viewer === "helper" ? (
         <div>
           <p className="font-bold">{pl.suggestion.from(a.seniorFirstName)}</p>

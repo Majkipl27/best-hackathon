@@ -14,10 +14,11 @@ import { ApiClientError } from "@/lib/api/client";
 import { cancelConnection, getConnection, sharePhone } from "@/lib/api/matching";
 import { pl } from "@/lib/copy/pl";
 import { formatWhen } from "@/lib/copy/format";
-import type { Connection } from "@/lib/types";
+import type { Connection, Profile } from "@/lib/types";
 
 import { Chat } from "./chat";
-import { useMe, useNow } from "./hooks";
+import { useNow } from "./hooks";
+import { MeGate } from "./me-gate";
 import { InlineConfirm } from "./inline-confirm";
 import { MeetingTips } from "./meeting-tips";
 import { OfferDecision } from "./offer-decision";
@@ -43,17 +44,28 @@ const formatPhone = (p: string) => {
 };
 
 export function ConnectionScreen({ id }: { id: string }) {
-  const { data: me } = useMe();
+  return (
+    <MeGate header={<PageHeader title={pl.nav.messages} back="/rozmowy" />}>
+      {(me) => <Screen id={id} me={me} />}
+    </MeGate>
+  );
+}
+
+function Screen({ id, me }: { id: string; me: Profile }) {
   // Status changes (accepted, cancelled) show up without a reload.
   const {
     data: c,
     error,
     isLoading,
     mutate,
-  } = useSWR(["/api/connections", id], () => getConnection(id), { refreshInterval: 5_000 });
+  } = useSWR(["/api/connections", id], () => getConnection(id), {
+    // Poll for status changes; stop once it's gone (404) instead of asking every 5 s.
+    refreshInterval: (latest) => (latest ? 5_000 : 0),
+    shouldRetryOnError: false,
+  });
   const now = useNow();
 
-  if (isLoading || !me) return <LoadingState />;
+  if (isLoading) return <LoadingState />;
   if (error || !c) {
     const missing = error instanceof ApiClientError && error.status === 404;
     return (
@@ -112,7 +124,7 @@ function ConnectionView({
   const title = helper
     ? pl.connection.youHelp(other)
     : offerForMe
-      ? pl.connection.offerTitle(other)
+      ? pl.connection.waitingForYou
       : pl.connection.helpsYou(other);
 
   return (
@@ -123,7 +135,7 @@ function ConnectionView({
         ) : null}
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge tone={CONNECTION_TONE[c.status]}>
-            {offerForMe ? pl.connection.waitingForYou : pl.connection.status[c.status]}
+            {pl.connection.status[c.status]}
           </StatusBadge>
           {c.scheduledFor && c.status === "accepted" ? (
             <span className="flex items-center gap-2 font-bold">

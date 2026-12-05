@@ -19,10 +19,11 @@ import {
   getSuggestions,
 } from "@/lib/api/matching";
 import { pl } from "@/lib/copy/pl";
-import type { Announcement, Connection } from "@/lib/types";
+import type { Announcement, Connection, Profile } from "@/lib/types";
 
 import { AnnouncementFacts } from "./announcement-card";
-import { useCategories, useMe, useNow } from "./hooks";
+import { useCategories, useNow } from "./hooks";
+import { MeGate } from "./me-gate";
 import { InlineConfirm } from "./inline-confirm";
 import { OfferDecision } from "./offer-decision";
 import { OfferForm } from "./offer-form";
@@ -48,7 +49,14 @@ async function findAnnouncement(id: string): Promise<Announcement | null> {
 }
 
 export function AnnouncementDetails({ id }: { id: string }) {
-  const { data: me } = useMe();
+  return (
+    <MeGate header={<PageHeader title={pl.suggestion.details} back="/ogloszenia" />}>
+      {(me) => <Details id={id} me={me} />}
+    </MeGate>
+  );
+}
+
+function Details({ id, me }: { id: string; me: Profile }) {
   const {
     data: a,
     error,
@@ -59,7 +67,7 @@ export function AnnouncementDetails({ id }: { id: string }) {
   const { byId } = useCategories();
   const now = useNow();
 
-  if (isLoading || !me) return <LoadingState />;
+  if (isLoading) return <LoadingState />;
   if (error) return <ErrorState onRetry={() => void mutate()} />;
   if (!a) {
     return (

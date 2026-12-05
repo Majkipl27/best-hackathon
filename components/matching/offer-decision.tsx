@@ -13,14 +13,14 @@ import { pl } from "@/lib/copy/pl";
 import type { Connection } from "@/lib/types";
 import { speak, stopSpeaking, useIsSpeaking } from "@/lib/voice";
 
+import { sentences } from "./spoken";
+
 const spoken = (c: Connection) =>
-  [
+  sentences([
     pl.connection.offerTitle(c.helperFirstName),
-    c.intro ?? "",
+    c.intro,
     pl.connection.acceptQuestion(c.helperFirstName),
-  ]
-    .filter(Boolean)
-    .join(". ");
+  ]);
 
 /**
  * Senior's answer to „Chętnie pomogę” (§5.4): the helper's first message and two big

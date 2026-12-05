@@ -7,7 +7,9 @@ import { ReadAloudButton } from "@/components/voice";
 import { pl } from "@/lib/copy/pl";
 import { speak, stopSpeaking, useIsSpeaking } from "@/lib/voice";
 
-const tipsText = () => [pl.connection.tipsTitle, ...pl.connection.tips].join(". ");
+import { sentences } from "./spoken";
+
+const tipsText = () => sentences([pl.connection.tipsTitle, ...pl.connection.tips]);
 
 /**
  * Meeting tips on the meeting screen (§5.7), read aloud in voice mode:

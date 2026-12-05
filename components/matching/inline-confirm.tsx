@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 
 /**
  * Plain-language confirmation in place of the button that opened it (§12.2: no popups,
- * nothing auto-dismissing). Focus moves to the safe answer, so it isn't lost.
+ * nothing auto-dismissing). Focus moves to the safe answer, so it isn't lost; both buttons
+ * are described by the question, so a screen reader reads it with the focused button.
  */
 export function InlineConfirm({
   question,
@@ -27,15 +28,15 @@ export function InlineConfirm({
   const safe = useRef<HTMLButtonElement>(null);
   useEffect(() => safe.current?.focus(), []);
   return (
-    <div role="alertdialog" aria-labelledby={id} className="flex flex-col gap-3">
+    <div role="group" aria-labelledby={id} className="flex flex-col gap-3">
       <p id={id} className="font-bold">
         {question}
       </p>
       <div className="flex flex-wrap gap-3 [&>*]:flex-1">
-        <Button variant={danger ? "danger" : "primary"} onClick={onConfirm}>
+        <Button variant={danger ? "danger" : "primary"} aria-describedby={id} onClick={onConfirm}>
           {confirmLabel}
         </Button>
-        <Button ref={safe} variant="secondary" onClick={onCancel}>
+        <Button ref={safe} variant="secondary" aria-describedby={id} onClick={onCancel}>
           {cancelLabel}
         </Button>
       </div>
