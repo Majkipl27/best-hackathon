@@ -188,9 +188,13 @@ async function toConnections(userId: string, rows: q.ConnectionRow[]): Promise<C
   return rows.map((r) => {
     const mine = confs.find((c) => c.connectionId === r.id && c.userId === userId);
     const other = confs.find((c) => c.connectionId === r.id && c.userId !== userId);
-    const otherPhoneEnc = r.helperId === userId ? r.seniorPhoneEnc : r.helperPhoneEnc;
+    const iAmHelper = r.helperId === userId;
+    const otherPhoneEnc = iAmHelper ? r.seniorPhoneEnc : r.helperPhoneEnc;
+    // Each side shares only its own number (decision #30): show theirs only if *they* shared.
+    const otherShared = iAmHelper ? r.seniorPhoneShared : r.helperPhoneShared;
+    const myPhoneShared = iAmHelper ? r.helperPhoneShared : r.seniorPhoneShared;
     let phone: string | null = null;
-    if (r.phoneShared && otherPhoneEnc) {
+    if (otherShared && otherPhoneEnc) {
       try {
         phone = decrypt(otherPhoneEnc);
       } catch {
@@ -207,6 +211,7 @@ async function toConnections(userId: string, rows: q.ConnectionRow[]): Promise<C
       status: r.status,
       scheduledFor: r.scheduledFor ? new Date(r.scheduledFor).toISOString() : null,
       phone,
+      myPhoneShared,
       intro: r.intro,
       myConfirmation: mine?.outcome ?? null,
       otherConfirmation: other?.outcome ?? null,
@@ -338,7 +343,9 @@ export async function connectionAction(
       if (c.status !== "accepted" && c.status !== "done") {
         throw conflict("Phone is shared only after both accept", "not_accepted");
       }
-      if (!c.phoneShared) await q.updateConnection(id, { phoneShared: true });
+      // Shares only the caller's own number (decision #30).
+      const mine = c.helperId === userId ? "helperPhoneShared" : "seniorPhoneShared";
+      if (!c[mine]) await q.updateConnection(id, { [mine]: true });
       break;
     }
   }

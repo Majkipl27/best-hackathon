@@ -314,7 +314,8 @@ const connectionCols = {
   seniorId: connections.seniorId,
   status: connections.status,
   scheduledFor: connections.scheduledFor,
-  phoneShared: connections.phoneShared,
+  helperPhoneShared: connections.helperPhoneShared,
+  seniorPhoneShared: connections.seniorPhoneShared,
   intro: connections.intro,
   createdAt: connections.createdAt,
   helperFirstName: sql<string>`${helper}.first_name`,
@@ -367,7 +368,8 @@ export async function reofferConnection(id: string, intro: string) {
       status: "offered",
       intro,
       scheduledFor: null,
-      phoneShared: false,
+      helperPhoneShared: false,
+      seniorPhoneShared: false,
       createdAt: new Date(),
     })
     .where(eq(connections.id, id));
@@ -375,7 +377,12 @@ export async function reofferConnection(id: string, intro: string) {
 
 export async function updateConnection(
   id: string,
-  values: Partial<Pick<typeof connections.$inferInsert, "status" | "scheduledFor" | "phoneShared">>,
+  values: Partial<
+    Pick<
+      typeof connections.$inferInsert,
+      "status" | "scheduledFor" | "helperPhoneShared" | "seniorPhoneShared"
+    >
+  >,
 ) {
   await db.update(connections).set(values).where(eq(connections.id, id));
 }
