@@ -27,7 +27,8 @@ export default function StartPage() {
       <BiggerTextButton className="self-start" />
 
       <div className="flex flex-col gap-3">
-        <p className="text-xl font-bold text-primary">{pl.app.name}</p>
+        {/* Masthead: the app's name set like a newspaper title. */}
+        <p className="rule-strong font-serif text-2xl font-bold tracking-tight">{pl.app.name}</p>
         <h1 className="text-3xl font-bold">{pl.auth.welcomeTitle}</h1>
         <p className="text-lg">{pl.auth.welcomeBody}</p>
       </div>

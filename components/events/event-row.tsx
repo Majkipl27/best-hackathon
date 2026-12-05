@@ -17,22 +17,24 @@ export function MySignupBadge({ signup }: { signup: EventItem["mySignup"] }) {
   return <StatusBadge tone="done">{t.signedUp}</StatusBadge>;
 }
 
-/** Torn-off calendar page: weekday, day number, month. Decorative for screen readers. */
+/** Dateline column: weekday kicker, the day set large in the serif, month. Decorative for
+ * screen readers (the time line below says it in words). */
 export function DateBlock({ iso, className }: { iso: string; className?: string }) {
   const d = dateBlock(iso);
   return (
     <div
       aria-hidden
       className={cn(
-        "flex w-[4.5em] shrink-0 flex-col items-center self-start overflow-hidden rounded-(--radius) border-2 border-(--warm) bg-card text-center leading-tight",
+        // Narrow screen at A++: one line above the title („PON. 7 gru”) instead of a column.
+        "flex w-[3.25em] shrink-0 flex-col items-start self-start leading-none max-sm:in-data-[font=3]:w-auto max-sm:in-data-[font=3]:flex-row max-sm:in-data-[font=3]:items-baseline max-sm:in-data-[font=3]:gap-2",
         className,
       )}
     >
-      <span className="w-full bg-(--warm) px-1 py-0.5 text-sm font-bold text-(--on-warm)">
-        {d.weekday}
+      <span className="kicker">{d.weekday}</span>
+      <span className="dateline pt-1 text-3xl font-bold max-sm:in-data-[font=3]:pt-0 max-sm:in-data-[font=3]:text-xl">
+        {d.day}
       </span>
-      <span className="pt-1 text-3xl font-bold">{d.day}</span>
-      <span className="pb-1 text-sm">{d.month}</span>
+      <span className="pt-1 text-sm text-muted-foreground">{d.month}</span>
     </div>
   );
 }
@@ -51,23 +53,29 @@ export function EventRow({
   const H = `h${headingLevel}` as const;
   const full = event.spotsLeft === 0 && !event.mySignup;
   return (
-    <article className="relative flex min-w-0 flex-wrap gap-4 rounded-(--radius) border-2 border-border bg-card p-4 shadow-(--shadow-card) hover:border-input">
+    <article className="group rule-top relative flex min-w-0 gap-4 pt-4 pb-2 max-sm:in-data-[font=3]:flex-col max-sm:in-data-[font=3]:gap-1">
       <DateBlock iso={event.startsAt} />
-      <div className="flex min-w-0 flex-[1_1_11em] flex-col gap-1">
-        <H className="text-xl font-bold break-words hyphens-auto">
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <H className="text-xl leading-snug">
           <Link
             href={`/wydarzenia/${event.id}`}
-            className="flex min-h-(--tap) items-center after:absolute after:inset-0 after:rounded-(--radius) hover:underline hover:underline-offset-4"
+            className="flex min-h-(--tap) items-center decoration-(--warm) decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0"
           >
             {event.title}
           </Link>
         </H>
         <p className="flex items-center gap-2">
-          <Clock aria-hidden className="icon shrink-0 text-muted-foreground" />
-          <span>{timeRange(event.startsAt, event.endsAt)}</span>
+          <Clock
+            aria-hidden
+            className="icon shrink-0 text-muted-foreground max-sm:in-data-[font=3]:hidden"
+          />
+          <span className="dateline">{timeRange(event.startsAt, event.endsAt)}</span>
         </p>
         <p className="flex items-center gap-2">
-          <MapPin aria-hidden className="icon shrink-0 text-muted-foreground" />
+          <MapPin
+            aria-hidden
+            className="icon shrink-0 text-muted-foreground max-sm:in-data-[font=3]:hidden"
+          />
           <span className="min-w-0 break-words">{event.placeName}</span>
         </p>
         {event.mySignup || full || event.seniorsTeach ? (

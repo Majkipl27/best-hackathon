@@ -103,7 +103,7 @@ function HistoryBody({ history, categories }: { history: History; categories: He
 
 function Total({ icon: Icon, label, value }: { icon: typeof Heart; label: string; value: string }) {
   return (
-    <div className="flex min-w-0 flex-[1_1_7rem] flex-col gap-1 rounded-(--radius) border-2 border-border bg-card p-3 shadow-(--shadow-card) in-data-[preset=prosty]:basis-full">
+    <div className="rule-top flex min-w-0 flex-[1_1_7rem] flex-col gap-1 pt-3 in-data-[preset=prosty]:basis-full">
       {/* One wrapper per dt/dd group, nothing else inside it (axe definition-list / dlitem). */}
       <dt className="flex flex-col gap-1 text-sm text-muted-foreground">
         <Icon aria-hidden className="icon shrink-0 text-primary" />
@@ -122,11 +122,13 @@ function Entry({ entry, category }: { entry: HistoryEntry; category?: HelpCatego
 
   return (
     <Card as="li" aria-labelledby={titleId}>
-      <p className="flex items-center gap-2 text-sm font-bold text-primary">
-        {entry.kind === "event_helper" ? <Users aria-hidden className="icon" /> : null}
+      <p className="kicker flex items-center gap-1.5">
+        {entry.kind === "event_helper" ? (
+          <Users aria-hidden className="size-[1.25em] shrink-0" />
+        ) : null}
         {kind}
       </p>
-      <h3 id={titleId} className="text-xl font-bold [overflow-wrap:anywhere]">
+      <h3 id={titleId} className="text-xl leading-snug">
         {entry.title}
       </h3>
       {category ? (
@@ -143,7 +145,7 @@ function Entry({ entry, category }: { entry: HistoryEntry; category?: HelpCatego
         </span>
       </p>
       {entry.thanks !== null ? (
-        <figure className="flex flex-col gap-1 rounded-(--radius) border-2 border-(--success) bg-(--success-soft) p-3">
+        <figure className="flex flex-col gap-1 border-l-[3px] border-(--warm) py-1 pl-4">
           <figcaption className="flex min-w-0 flex-wrap items-center gap-2 text-sm font-bold hyphens-auto">
             <Heart aria-hidden className="icon" />
             {t.thanksFrom}

@@ -7,6 +7,7 @@ import { cn } from "cn";
 import {
   ArrowLeft,
   CalendarDays,
+  ChevronRight,
   House,
   LifeBuoy,
   type LucideIcon,
@@ -105,9 +106,14 @@ export function BackButton({ href, className }: { href?: string; className?: str
 /** „Pomoc / Zgłoś problem”: same place on every screen (WCAG 3.2.6). */
 export function HelpLink({ href = "/pomoc", className }: { href?: string; className?: string }) {
   return (
-    <Button asChild variant="ghost" size="sm" className={cn("text-primary", className)}>
+    <Button
+      asChild
+      variant="ghost"
+      size="sm"
+      className={cn("ml-auto px-2 text-sm font-bold whitespace-nowrap text-foreground", className)}
+    >
       <Link href={href}>
-        <LifeBuoy aria-hidden />
+        <LifeBuoy aria-hidden className="size-[1.15em]" />
         <span>{pl.common.helpAndReport}</span>
       </Link>
     </Button>
@@ -129,12 +135,14 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <header className="flex flex-col gap-2 pb-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        {back ? <BackButton href={typeof back === "string" ? back : undefined} /> : <span />}
+    <header className="flex flex-col gap-3 pb-2">
+      {/* Top strip: back on the left, help on the right; the help moves to its own line
+          (still right-aligned) when both don't fit, never under the back link. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+        {back ? <BackButton href={typeof back === "string" ? back : undefined} /> : null}
         {help ? <HelpLink /> : null}
       </div>
-      <h1 className="text-3xl font-bold">{title}</h1>
+      <h1 className="rule-strong pb-3 text-3xl">{title}</h1>
       {children}
     </header>
   );
@@ -177,9 +185,9 @@ export function BottomNav({
     <nav
       aria-label={preview ? pl.nav.labelPreview : pl.nav.label}
       className={cn(
-        "border-t-2 border-border bg-card",
+        "border-t-(length:--rule-width) border-(--rule-strong) bg-background",
         preview
-          ? "rounded-(--radius) border-2"
+          ? "border-2"
           : "fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] in-data-[preset=prosty]:hidden",
       )}
     >
@@ -194,8 +202,10 @@ export function BottomNav({
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-[calc(var(--tap)+1rem)] flex-col items-center justify-center gap-0.5 px-0.5 py-1 text-sm",
-                  active ? "font-bold text-primary" : "text-muted-foreground hover:text-foreground",
+                  "flex min-h-[calc(var(--tap)+1rem)] flex-col items-center justify-center gap-0.5 border-t-[3px] px-0.5 py-1 text-[0.8125rem] in-data-[font=3]:text-[0.6875rem]",
+                  active
+                    ? "border-(--warm) font-bold text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground",
                 )}
               >
                 <span className="relative">
@@ -203,7 +213,7 @@ export function BottomNav({
                   {badge ? (
                     <span
                       aria-hidden
-                      className="absolute -top-1.5 -right-2.5 flex min-w-[1.4em] items-center justify-center rounded-full border-2 border-card bg-(--warm) px-1 text-xs leading-tight font-bold text-(--on-warm)"
+                      className="absolute -top-1.5 -right-2.5 flex min-w-[1.4em] items-center justify-center rounded-full border-2 border-background bg-(--warm) px-1 text-xs leading-tight font-bold text-(--on-warm)"
                     >
                       {badge > 9 ? "9+" : badge}
                     </span>
@@ -211,8 +221,8 @@ export function BottomNav({
                 </span>
                 <span
                   className={cn(
-                    "max-w-full text-center leading-tight hyphens-auto in-data-[font=3]:text-xs",
-                    active && "underline underline-offset-4",
+                    // One word per label: never hyphenate („Wydarze-nia”), shrink instead.
+                    "max-w-full overflow-hidden text-center leading-tight whitespace-nowrap",
                   )}
                 >
                   {label}
@@ -227,7 +237,11 @@ export function BottomNav({
   );
 }
 
-/** Big home tile for Prosty (§12.2): icon + title + one-line hint, whole tile is the link. */
+/**
+ * Big home tile for Prosty (§12.2): a front-page index entry. The main one is set in ink
+ * (one bold block per screen), the others are ruled entries with a serif headline.
+ * Icon + title + one-line hint; the whole tile is the link.
+ */
 export function HomeTile({
   href,
   icon: Icon,
@@ -245,17 +259,29 @@ export function HomeTile({
     <Link
       href={href}
       className={cn(
-        "flex min-h-[7rem] min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-(--radius) border-2 p-4 shadow-(--shadow-card) sm:p-5",
-        tone === "primary" && "border-transparent bg-primary text-primary-foreground",
-        tone === "warm" && "border-transparent bg-(--warm) text-(--on-warm)",
-        tone === "plain" && "border-input bg-card text-foreground hover:bg-muted",
+        "group flex min-h-[6.5rem] min-w-0 items-center gap-4 rounded-(--radius) px-4 py-4 max-sm:in-data-[font=3]:gap-2 max-sm:in-data-[font=3]:px-3 sm:px-5",
+        tone === "primary"
+          ? "bg-primary text-primary-foreground"
+          : "border-(length:--rule-width) border-(--rule-strong) text-foreground hover:bg-muted",
       )}
     >
-      <Icon aria-hidden className="size-[2.5rem] shrink-0 max-sm:in-data-[font=3]:size-[1.75rem]" />
-      <span className="flex min-w-0 flex-col [overflow-wrap:break-word] hyphens-auto">
-        <span className="text-2xl font-bold max-sm:in-data-[font=3]:text-lg">{title}</span>
+      <Icon
+        aria-hidden
+        className={cn(
+          "size-[2.25rem] shrink-0 max-sm:in-data-[font=3]:hidden",
+          tone === "warm" && "text-(--warm)",
+        )}
+      />
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="font-serif text-2xl leading-tight font-bold max-sm:in-data-[font=3]:text-xl">
+          {title}
+        </span>
         {hint ? <span className="text-base">{hint}</span> : null}
       </span>
+      <ChevronRight
+        aria-hidden
+        className="icon shrink-0 opacity-80 max-sm:in-data-[font=3]:hidden"
+      />
     </Link>
   );
 }
@@ -268,7 +294,8 @@ export function Card({
   return (
     <Comp
       className={cn(
-        "flex min-w-0 flex-col gap-3 rounded-(--radius) border-2 border-border bg-card p-4 text-card-foreground shadow-(--shadow-card) sm:p-5",
+        // An item on the page, not a box: a hairline above, the text aligned with the page.
+        "rule-top flex min-w-0 flex-col gap-3 pt-4 pb-2 text-foreground",
         className,
       )}
       {...props}

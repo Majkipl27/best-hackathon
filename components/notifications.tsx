@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { cn } from "cn";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   Bell,
   CalendarDays,
@@ -235,5 +235,84 @@ export function NotificationsList({
         </Button>
       ) : null}
     </Card>
+  );
+}
+
+/**
+ * The corner bell (home header): unread count on the button, the list opens only when asked.
+ * A disclosure, not a modal: Escape or a click outside closes it and focus returns to the
+ * bell. Inside is the same `NotificationsPanel` (mark read, links, „Wszystko przeczytane.”).
+ */
+export function NotificationsBell({ className }: { className?: string }) {
+  const { unread } = useNotifications();
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const sheetId = useId();
+  const count = unread.length;
+
+  useEffect(() => {
+    if (!open) return;
+    const sheet = sheetRef.current;
+    (sheet?.querySelector<HTMLElement>("#notifications-title") ?? sheet)?.focus();
+    const close = (refocus: boolean) => {
+      setOpen(false);
+      if (refocus) buttonRef.current?.focus();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close(true);
+    };
+    const onPointer = (e: PointerEvent) => {
+      const t = e.target as Node;
+      if (!sheet?.contains(t) && !buttonRef.current?.contains(t)) close(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  return (
+    <div className={cn("relative", className)}>
+      <Button
+        ref={buttonRef}
+        variant={open ? "secondary" : "ghost"}
+        size="sm"
+        aria-expanded={open}
+        aria-controls={sheetId}
+        onClick={() => setOpen((v) => !v)}
+        className="relative px-2"
+      >
+        <Bell aria-hidden />
+        <span className="sr-only in-data-[preset=prosty]:not-sr-only">
+          {pl.home.notificationsTitle}
+        </span>
+        {count ? (
+          <span
+            aria-hidden
+            className="flex min-w-[1.5em] items-center justify-center rounded-full bg-(--warm) px-1 text-xs leading-snug font-bold text-(--on-warm)"
+          >
+            {count > 9 ? "9+" : count}
+          </span>
+        ) : null}
+        {count ? <span className="sr-only">{pl.nav.unread(count)}</span> : null}
+      </Button>
+      {open ? (
+        <div
+          ref={sheetRef}
+          id={sheetId}
+          tabIndex={-1}
+          className="absolute top-full right-0 z-50 mt-2 max-h-[70vh] w-[min(24rem,calc(100vw-2rem))] overflow-auto border-(length:--rule-width) border-(--rule-strong) bg-(--surface) px-4 pb-4 shadow-(--shadow-sheet) outline-none"
+        >
+          {count ? (
+            <NotificationsPanel className="border-t-0" />
+          ) : (
+            <p className="pt-4 font-bold">{pl.home.allRead}</p>
+          )}
+        </div>
+      ) : null}
+    </div>
   );
 }

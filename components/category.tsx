@@ -19,7 +19,6 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
-import { categoryColourSlot } from "@/lib/brand";
 
 /**
  * Help categories come from the DB (HelpCategory.icon = Lucide icon name in
@@ -58,11 +57,12 @@ export function CategoryIcon({
 }
 
 /**
- * Category chip: icon + name on the category tint (never colour alone, §12.3).
- * Pass `categoryId` for the stable colour slot.
+ * Category as a newspaper kicker: small icon + small-caps name in the accent ink, above the
+ * headline (never colour alone: the name is always there, §12.3). `categoryId` is kept for
+ * callers; Gazeta uses one accent for every category.
  */
 export function CategoryChip({
-  categoryId,
+  categoryId: _categoryId,
   name,
   icon,
   size = "md",
@@ -74,23 +74,15 @@ export function CategoryChip({
   size?: "md" | "lg";
   className?: string;
 }) {
-  const slot = categoryColourSlot(categoryId);
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center gap-2 rounded-full border-2 font-bold",
-        size === "md" ? "px-3 py-1 text-sm" : "px-4 py-2 text-base",
+        "kicker inline-flex w-fit items-center gap-1.5",
+        size === "lg" && "text-base",
         className,
       )}
-      style={
-        {
-          color: `var(--cat-${slot}-fg)`,
-          backgroundColor: `var(--cat-${slot}-bg)`,
-          borderColor: `var(--cat-border, transparent)`,
-        } as React.CSSProperties
-      }
     >
-      <CategoryIcon icon={icon} />
+      <CategoryIcon icon={icon} className="size-[1.25em]" />
       <span>{name}</span>
     </span>
   );

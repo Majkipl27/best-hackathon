@@ -104,10 +104,14 @@ export function SupportScreen() {
         </section>
       ) : null}
 
-      <Card as="section" aria-labelledby="support-warm" className="bg-(--primary-soft)">
+      <Card
+        as="section"
+        aria-labelledby="support-warm"
+        className="border-t-0 border-l-[3px] border-(--warm) pt-1 pl-4"
+      >
         <p
           id="support-warm"
-          className="text-xl leading-snug font-bold [overflow-wrap:break-word] hyphens-auto sm:text-2xl"
+          className="font-serif text-xl leading-snug [overflow-wrap:break-word] sm:text-2xl"
         >
           {warm}
         </p>
@@ -193,8 +197,8 @@ export function SupportScreen() {
             {resources.data.map((r) => (
               <Card as="li" key={r.id}>
                 <p className="text-xl font-bold">{r.name}</p>
-                <p className="flex flex-wrap items-center gap-2 text-muted-foreground">
-                  <Clock aria-hidden className="icon" />
+                <p className="flex items-start gap-2 text-muted-foreground">
+                  <Clock aria-hidden className="icon mt-0.5" />
                   {r.is247 && !/dob/i.test(r.hoursText) ? (
                     <span className="font-bold">{pl.support.open247}</span>
                   ) : null}
@@ -204,7 +208,7 @@ export function SupportScreen() {
                   <a href={telHref(r.phone)}>
                     <Phone aria-hidden />
                     <span>
-                      {pl.support.call} {r.phone}
+                      {pl.support.call} <span className="dateline">{r.phone}</span>
                       <span className="sr-only">{pl.support.callToHidden(r.name)}</span>
                     </span>
                   </a>

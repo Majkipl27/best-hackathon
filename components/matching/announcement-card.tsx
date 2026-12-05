@@ -33,7 +33,7 @@ export function AnnouncementFacts({
       {when ? (
         <li className="flex items-start gap-2">
           <Clock aria-hidden className="icon mt-0.5 text-muted-foreground" />
-          <span>{when}</span>
+          <span className="dateline">{when}</span>
         </li>
       ) : null}
       {showDistance && !phoneOnly && a.distanceKm != null ? (
@@ -111,10 +111,10 @@ export function AnnouncementCard({
           </StatusBadge>
         ) : null}
       </div>
-      <H className="text-xl font-bold [overflow-wrap:anywhere]">
+      <H className="-mt-1 text-xl leading-snug">
         <Link
           href={href}
-          className="inline-flex min-h-(--tap) max-w-full items-center underline-offset-4 hover:underline"
+          className="inline-flex min-h-(--tap) max-w-full items-center decoration-(--warm) decoration-2 underline-offset-4 hover:underline"
         >
           {a.title}
         </Link>

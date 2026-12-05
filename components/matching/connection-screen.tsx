@@ -142,7 +142,9 @@ function ConnectionView({
           {c.scheduledFor && c.status === "accepted" ? (
             <span className="flex items-center gap-2 font-bold">
               <CalendarCheck aria-hidden className="icon" />
-              {pl.connection.scheduled(formatWhen(c.scheduledFor, now))}
+              <span className="dateline">
+                {pl.connection.scheduled(formatWhen(c.scheduledFor, now))}
+              </span>
             </span>
           ) : null}
         </div>

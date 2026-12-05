@@ -82,7 +82,7 @@ export function SuggestionsList({
         id="suggestions-heading"
         ref={headingRef}
         tabIndex={-1}
-        className={showHeading ? "text-2xl font-bold outline-none" : "sr-only"}
+        className={showHeading ? "text-2xl outline-none" : "sr-only"}
       >
         {pl.home.suggestionsTitle}
       </H>
@@ -99,7 +99,7 @@ export function SuggestionsList({
           </Button>
         </EmptyState>
       ) : (
-        <ul className="flex flex-col gap-(--gap)">
+        <ul className="flex flex-col gap-2">
           {list.map((s) =>
             s.kind === "announcement" && s.announcement ? (
               <AnnouncementCard
@@ -111,16 +111,16 @@ export function SuggestionsList({
                 headingLevel={headingLevel === 2 ? 3 : 4}
               >
                 <Reason s={s} />
-                <div className="flex flex-wrap gap-3">
-                  <Button asChild size="lg" className="flex-[2_1_12rem]">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
+                  <Button asChild>
                     <Link href={`/ogloszenia/${s.announcement.id}?pomoc=1`}>
                       <HandHeart aria-hidden />
                       <span>{pl.suggestion.helpCta}</span>
                     </Link>
                   </Button>
                   <Button
-                    variant="secondary"
-                    className="flex-[1_1_8rem]"
+                    variant="ghost"
+                    className="underline decoration-(--rule) underline-offset-4"
                     disabled={busy === s.id}
                     onClick={() => void dismiss(s)}
                   >
@@ -130,11 +130,11 @@ export function SuggestionsList({
               </AnnouncementCard>
             ) : s.kind === "event" && s.event ? (
               <Card as="li" key={s.id}>
-                <p className="flex items-center gap-2 font-bold text-muted-foreground">
-                  <CalendarDays aria-hidden className="icon" />
+                <p className="kicker flex items-center gap-1.5">
+                  <CalendarDays aria-hidden className="size-[1.25em] shrink-0" />
                   {pl.suggestion.eventFrom(s.event.orgName)}
                 </p>
-                <CardH className="text-xl font-bold [overflow-wrap:anywhere]">
+                <CardH className="text-xl leading-snug">
                   <Link
                     href={`/wydarzenia/${s.event.id}`}
                     className="inline-flex min-h-(--tap) max-w-full items-center hover:underline"
@@ -143,16 +143,17 @@ export function SuggestionsList({
                   </Link>
                 </CardH>
                 <p>
-                  {formatWhen(s.event.startsAt, now)} · {s.event.placeName}
+                  <span className="dateline">{formatWhen(s.event.startsAt, now)}</span> ·{" "}
+                  {s.event.placeName}
                 </p>
                 <Reason s={s} />
-                <div className="flex flex-wrap gap-3">
-                  <Button asChild size="lg" className="flex-[2_1_12rem]">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
+                  <Button asChild>
                     <Link href={`/wydarzenia/${s.event.id}`}>{pl.suggestion.eventCta}</Link>
                   </Button>
                   <Button
-                    variant="secondary"
-                    className="flex-[1_1_8rem]"
+                    variant="ghost"
+                    className="underline decoration-(--rule) underline-offset-4"
                     disabled={busy === s.id}
                     onClick={() => void dismiss(s)}
                   >
@@ -174,9 +175,10 @@ function Reason({ s }: { s: Suggestion }) {
   const text = s.reasonText || s.reasons.join(", ");
   if (!text) return null;
   return (
-    <div className="flex flex-col gap-1 rounded-(--radius) bg-(--primary-soft) p-4">
-      <p className="text-sm font-bold">{pl.suggestion.whyTitle}</p>
-      <p>{text}</p>
+    // A pull quote, not a panel: accent rule on the left, kicker, the reason in the serif.
+    <div className="flex flex-col gap-1 border-l-[3px] border-(--warm) py-1 pl-4">
+      <p className="kicker">{pl.suggestion.whyTitle}</p>
+      <p className="font-serif text-lg leading-snug">{text}</p>
     </div>
   );
 }

@@ -23,14 +23,14 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_15%)]",
+          "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--bg)_18%)]",
         secondary:
-          "border-input bg-card text-foreground hover:bg-muted aria-pressed:border-primary aria-pressed:bg-(--primary-soft)",
-        warm: "bg-(--warm) text-(--on-warm) hover:bg-[color-mix(in_oklab,var(--warm),var(--text)_15%)]",
+          "border-input bg-transparent text-foreground hover:bg-muted aria-pressed:border-primary aria-pressed:bg-(--primary-soft)",
+        warm: "bg-(--warm) text-(--on-warm) hover:bg-[color-mix(in_oklab,var(--warm),var(--bg)_15%)]",
         ghost: "text-foreground hover:bg-muted",
         danger:
-          "bg-(--danger) text-(--on-danger) hover:bg-[color-mix(in_oklab,var(--danger),var(--text)_15%)]",
-        link: "min-w-0 px-1 text-primary underline underline-offset-4 hover:decoration-2",
+          "bg-(--danger) text-(--on-danger) hover:bg-[color-mix(in_oklab,var(--danger),var(--bg)_15%)]",
+        link: "min-w-0 px-1 text-foreground underline decoration-(--warm) decoration-2 underline-offset-4 hover:decoration-[3px]",
       },
       size: {
         default: "",

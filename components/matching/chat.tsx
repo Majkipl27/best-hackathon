@@ -163,7 +163,9 @@ export function Chat({
                   {/* On the tinted bubble muted text drops below 7:1 in Prosty dark. */}
                   <span className={cn("font-normal", !mine && "text-muted-foreground")}>
                     {" · "}
-                    <time dateTime={m.createdAt}>{formatWhen(m.createdAt, now)}</time>
+                    <time dateTime={m.createdAt} className="dateline">
+                      {formatWhen(m.createdAt, now)}
+                    </time>
                   </span>
                 </span>
                 <span className="[overflow-wrap:anywhere] whitespace-pre-wrap">{m.body}</span>

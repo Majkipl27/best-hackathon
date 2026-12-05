@@ -36,10 +36,7 @@ function MyProposals() {
       </h2>
       <ul className="flex flex-col gap-3">
         {data.map((p) => (
-          <li
-            key={p.id}
-            className="flex flex-col gap-2 rounded-(--radius) border-2 border-border bg-card p-4"
-          >
+          <li key={p.id} className="rule-top flex flex-col gap-2 pt-3">
             <p className="break-words whitespace-pre-line">{p.text}</p>
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               <StatusBadge tone={TONE[p.status]} icon={p.status === "new" ? Hourglass : undefined}>
@@ -95,7 +92,7 @@ export function ProposeForm() {
   return (
     <>
       {sent ? (
-        <div className="flex flex-col items-start gap-3 rounded-(--radius) border-2 border-(--success) bg-(--success-soft) p-5">
+        <div className="panel-rule flex flex-col items-start gap-3">
           <StatusMessage>{t.proposeSent}</StatusMessage>
           <Button variant="secondary" onClick={() => setSent(false)}>
             {t.proposeAnother}

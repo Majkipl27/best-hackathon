@@ -194,10 +194,7 @@ function ThanksStep({
   }
 
   return (
-    <section
-      aria-labelledby="thanks-title"
-      className="flex flex-col gap-4 rounded-(--radius) border-2 border-(--warm) bg-(--warm-soft) p-5"
-    >
+    <section aria-labelledby="thanks-title" className="panel-rule flex flex-col gap-4">
       <h2 id="thanks-title" className="text-2xl font-bold break-words hyphens-auto">
         <Heart aria-hidden className="icon mr-2 inline align-[-0.15em] text-(--warm)" />
         {t.thanksTitle}
@@ -307,7 +304,7 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
           {isHelper ? t.doneHelper : t.doneSenior}
         </p>
         {isHelper && c.thanks ? (
-          <section className="flex flex-col gap-2 rounded-(--radius) border-2 border-(--warm) p-5">
+          <section className="panel-rule flex flex-col gap-2">
             <p className="flex items-center gap-2 font-bold">
               <Heart aria-hidden className="icon text-(--warm)" />
               {t.thanksForYou(c.seniorFirstName)}
@@ -368,7 +365,7 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
       <PageHeader title={t.title} back>
         <p className="text-lg">{isHelper ? t.withSenior(other) : t.withHelper(other)}</p>
         {c.scheduledFor ? (
-          <p className="text-muted-foreground">
+          <p className="dateline text-muted-foreground">
             {t.scheduled(formatWhen(c.scheduledFor, now ?? undefined))}
           </p>
         ) : null}

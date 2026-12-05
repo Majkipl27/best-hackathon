@@ -157,10 +157,7 @@ function SignupPanel({
   const helpersWanted = canHelp && event.volunteersNeeded > 0;
 
   return (
-    <section
-      aria-labelledby="signup-title"
-      className="flex flex-col gap-4 rounded-(--radius) border-2 border-(--warm) bg-(--warm-soft) p-5"
-    >
+    <section aria-labelledby="signup-title" className="panel-rule flex flex-col gap-4">
       <h2 id="signup-title" className="sr-only">
         {t.signUp}
       </h2>

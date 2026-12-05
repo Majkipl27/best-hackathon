@@ -103,7 +103,7 @@ function MonthGrid({
                       onClick={() => onSelect(k)}
                       className={cn(
                         "flex min-h-(--tap) w-full flex-col items-center justify-center rounded-(--radius) border-2 font-bold",
-                        "border-(--warm) bg-(--warm-soft) hover:bg-[color-mix(in_oklab,var(--warm-soft),var(--warm)_15%)]",
+                        "border-(--warm) hover:bg-muted",
                         "aria-pressed:bg-(--warm) aria-pressed:text-(--on-warm)",
                       )}
                     >

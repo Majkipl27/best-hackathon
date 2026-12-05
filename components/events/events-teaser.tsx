@@ -18,11 +18,11 @@ export function EventsTeaser({ limit = 3 }: { limit?: number }) {
   const { data, error, isLoading, mutate } = useSWR("/api/events", () => getEvents());
   return (
     <section aria-labelledby="events-teaser-title" className="flex min-w-0 flex-col gap-3">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="events-teaser-title" className="text-2xl font-bold">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h2 id="events-teaser-title" className="text-2xl">
           {pl.events.title}
         </h2>
-        <Button asChild variant="link">
+        <Button asChild variant="link" className="whitespace-nowrap">
           <Link href="/wydarzenia">
             {pl.events.seeAll}
             <ArrowRight aria-hidden />
@@ -35,7 +35,7 @@ export function EventsTeaser({ limit = 3 }: { limit?: number }) {
         <p className="text-muted-foreground">{pl.events.empty}</p>
       ) : null}
       {data && data.length > 0 ? (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col">
           {data.slice(0, limit).map((e) => (
             <li key={e.id}>
               <EventRow event={e} />
