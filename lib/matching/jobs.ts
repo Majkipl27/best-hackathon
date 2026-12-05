@@ -214,7 +214,7 @@ export async function buildSuggestionBatch(opts: BuildOptions = {}): Promise<num
           ...base,
           kind: "event" as const,
           eventId: e.id,
-          text: templateEventText(e.title, e.orgName, new Date(e.startsAt), c.reasons),
+          text: templateEventText(c.reasons),
         };
       }
       const text =
@@ -224,7 +224,7 @@ export async function buildSuggestionBatch(opts: BuildOptions = {}): Promise<num
           addressForm: c.ann.addressForm,
           title: c.ann.title,
           reasons: c.reasons,
-        }).catch(() => null)) ?? templateReasonText(c.ann.seniorFirstName, c.ann.title, c.reasons);
+        }).catch(() => null)) ?? templateReasonText(c.reasons);
       return { ...base, kind: "announcement" as const, announcementId: c.ann.id, text };
     }),
   );
