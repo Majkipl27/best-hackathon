@@ -2,7 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Theme switch lives on <html data-theme> (PROJECT.md §12.1); `dark:` utilities follow it. */
+@custom-variant dark (&:is([data-theme="dark"] *));
+@custom-variant contrast (&:is([data-theme="contrast"] *));
 
 @theme inline {
   --color-background: var(--background);
@@ -83,7 +85,7 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-.dark {
+[data-theme="dark"] {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -115,6 +117,52 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+/*
+ * Placeholder high-contrast values (Foundation app shell). The UI agent replaces all colour
+ * tokens with PROJECT.md §12.3.
+ */
+[data-theme="contrast"] {
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #00443c;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #000000;
+  --muted: #ffffff;
+  --muted-foreground: #000000;
+  --accent: #ffffff;
+  --accent-foreground: #000000;
+  --border: #000000;
+  --input: #000000;
+  --ring: #0000c8;
+}
+
+/*
+ * Size switches (PROJECT.md §12.1–12.2): base size per preset × A / A+ / A++.
+ * Everything sized in rem scales with it.
+ */
+html {
+  --preset-base: 17px;
+  --font-mult: 1;
+  font-size: calc(var(--preset-base) * var(--font-mult));
+}
+html[data-preset="mlody"] {
+  --preset-base: 16px;
+}
+html[data-preset="prosty"] {
+  --preset-base: 20px;
+}
+html[data-font="2"] {
+  --font-mult: 1.25;
+}
+html[data-font="3"] {
+  --font-mult: 1.5;
 }
 
 @layer base {

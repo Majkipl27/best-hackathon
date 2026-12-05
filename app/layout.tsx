@@ -6,15 +6,36 @@ import "@fontsource/atkinson-hyperlegible-next/400.css";
 import "@fontsource/atkinson-hyperlegible-next/700.css";
 import "./globals.css";
 
+import { PREFERENCES_SCRIPT } from "@/lib/preferences";
+
+import { Providers } from "./providers";
+
 export const metadata: Metadata = {
   title: "Pomożesz?",
   description: "Sąsiedzka pomoc dla seniorów",
 };
 
+/**
+ * App shell (Foundation). The three display switches live on <html> (PROJECT.md §12.1);
+ * the inline script applies the saved ones before the first paint, so the server renders
+ * defaults and the attributes may differ on the client (hence suppressHydrationWarning).
+ */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pl" className="h-full antialiased">
-      <body className="flex min-h-full flex-col">{children}</body>
+    <html
+      lang="pl"
+      data-preset="standard"
+      data-theme="light"
+      data-font="1"
+      className="h-full antialiased"
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PREFERENCES_SCRIPT }} />
+      </head>
+      <body className="flex min-h-full flex-col">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
