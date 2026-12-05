@@ -102,6 +102,23 @@ export async function setAnnouncementEmbedding(id: string, embedding: number[]) 
   await db.update(announcements).set({ embedding }).where(eq(announcements.id, id));
 }
 
+/** For lib/matching/check-seed.ts (dev check on the seed). */
+export async function profileByFirstName(firstName: string) {
+  const [row] = await db
+    .select({ id: profiles.id, firstName: profiles.firstName, geo: profiles.geo })
+    .from(profiles)
+    .where(eq(profiles.firstName, firstName));
+  return row;
+}
+
+export async function categoryBySlug(slug: string) {
+  const [row] = await db
+    .select({ id: helpCategories.id, namePl: helpCategories.namePl })
+    .from(helpCategories)
+    .where(eq(helpCategories.slug, slug));
+  return row;
+}
+
 export async function categoryIdBySlug(slug: string) {
   const [row] = await db
     .select({ id: helpCategories.id })
