@@ -1,11 +1,14 @@
 import { requireUser } from "@/lib/auth";
 import { ai } from "@/lib/contracts";
-import { FIXTURE_INTRO } from "@/lib/ai/fixtures";
+import { draftIntro } from "@/lib/ai/announcements";
 import { handle, ok, parseId } from "@/lib/http";
 
-/** STUB (fixtures). POST /api/connections/:id/draft-intro — §21. */
+/**
+ * POST /api/connections/:id/draft-intro — §21. Editable first message for the volunteer.
+ * `:id` = the helper's connection id, or an open announcement id before the connection exists.
+ */
 export const POST = handle(async (req, ctx: RouteContext<"/api/connections/[id]/draft-intro">) => {
-  await requireUser(req);
-  parseId((await ctx.params).id);
-  return ok(ai.draftIntroData, { intro: FIXTURE_INTRO });
+  const user = await requireUser(req);
+  const id = parseId((await ctx.params).id);
+  return ok(ai.draftIntroData, await draftIntro(user.id, id));
 });
