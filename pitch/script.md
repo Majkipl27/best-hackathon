@@ -68,18 +68,21 @@ Zobaczcie."
    **A (into the mic, as Halina):** „Pani Halino."
 3. App asks about her day. **A:** „Wnuk jest w Anglii, a ja nie umiem na tym telefonie do niego
    dzwonić… No i zakupy, woda jest ciężka."
-4. One more question (or B taps **„Wystarczy”**). Under **„Oto co mogę ogłosić”** two cards
-   appear, e.g. „Pomoc w ustawieniu rozmów wideo z wnukiem” and „Pomoc z cięższymi zakupami raz
-   w tygodniu”, each quoting what she said (the AI writes the titles: point at the quote, not the
-   exact words).
+4. The app asks one more question; B taps **„Wystarczy”** (it also sends anything still in the
+   text box). Under **„Oto co mogę ogłosić”** two cards appear, each quoting what she said
+   („Z rozmowy: …”): **„Pomoc w ustawieniu rozmów wideo z wnukiem”** and **„Pomoc z cięższymi
+   zakupami”**. Without an API key these are the exact titles (the no-key rules are tested with
+   these sentences, `lib/ai/__tests__/demo-script.test.ts`); with a key the AI may word them
+   differently, so point at the quote.
    **A:** „Pani Halina nie wypełniła ani jednego pola. Aplikacja z rozmowy zrobiła gotowe
    ogłoszenia. Nic nie jest publikowane bez jej zgody."
 5. B taps **„Opublikuj”** on the first card → „Opublikowane! Szukamy pomocnika.”
 
 **Kuba (right window):**
 6. B refreshes Kuba's home. Under **„Propozycja dla Ciebie”**: Halina's announcement, „Prośba od:
-   Halina”, and in **„Dlaczego Ty?”**: „600 m od Ciebie, znasz temat: telefon i komputer, masz wolne
-   przedpołudnia.” (checked with `lib/matching/check-seed.ts`: Kuba ranks first)
+   Halina”, and in **„Dlaczego Ty?”**: „600 m od Ciebie, znasz temat: telefon i komputer.”
+   (`lib/matching/check-seed.ts` on the current seed: Kuba is second after Zuzanna, inside the
+   first round of 3, so he gets it.)
    **B:** „Kuba nie dostaje stu powiadomień. Dostaje jedno, z powodem: blisko, i już pomagał
    w podobnej sprawie."
 7. B taps **„Chętnie pomogę”** → shows the drafted first message → **„Wyślij”**.
@@ -87,8 +90,9 @@ Zobaczcie."
 **Back to Halina:**
 8. Halina sees „Kuba chce pomóc” → B taps **„Tak, zgadzam się”** → chat opens.
    B sends one message as Kuba („Może w czwartek o 17?”), Halina answers with the voice button.
-9. Skip time: **A:** „Po wizycie oboje potwierdzają, że pomoc się odbyła." „Czy pomoc się
-   odbyła?” → **„Tak”** on both sides (Kuba picks **„1 godz.”**). Halina taps **„Dziękuję”**.
+9. No waiting needed: on the conversation screen, under **„Gdy pomoc już się odbędzie”**, tap
+   **„Czy pomoc się odbyła?”**. **A:** „Po wizycie oboje potwierdzają, że pomoc się odbyła."
+   → **„Tak, odbyła się”** on both sides (Kuba picks **„1 godz.”**). Halina taps **„Dziękuję”**.
 10. B opens Kuba's **„Moja historia pomocy”** (`/historia`; also linked from Profil → „Jak chcę
     pomagać”; „Zestawienie do druku” opens the printable statement): the summary now says **Pomoce 2**, the new entry has the **„Podziękowanie”** box,
     under it Pani Stanisława's thank-you from November and the bingo he helped at.
@@ -101,8 +105,9 @@ Zobaczcie."
     → ticks **„Potrzebuję kogoś do towarzystwa”** → **„Podaj dalej”** (show the share sheet / QR,
     close it).
 12. Kuba's window: the invitation that has been waiting since the seed, „Bingo w bibliotece”,
-    „Organizuje: Biblioteka Miejska”, **„Dlaczego Ty?”**: „800 m od Ciebie, znasz to miejsce:
-    Biblioteka Miejska, masz wolne przedpołudnia, brakuje jeszcze 1 osoby. Przyda się Twoja pomoc.”
+    „Organizuje: Biblioteka Miejska”, **„Dlaczego Ty?”**: „… znasz to miejsce: Biblioteka
+    Miejska, brakuje jeszcze 1 osoby. Przyda się Twoja pomoc.” (distance and free time come from
+    the seed; read them off the screen, check with `lib/matching/check-seed.ts` after the demo-day seed)
     → **„Zobacz wydarzenie”**.
     **B:** „Kuba pomagał tam w zeszłym tygodniu, więc to jego dostaje zaproszenie."
 
