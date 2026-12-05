@@ -106,10 +106,13 @@ export const NAV_ITEMS: NavItem[] = [
 export function BottomNav({
   items = NAV_ITEMS,
   preview = false,
+  previewBadge = 0,
 }: {
   items?: NavItem[];
   /** Static, labelled copy for /design-system (not fixed, not hidden in Prosty). */
   preview?: boolean;
+  /** Preview only: unread count to show on „Start” (the real one comes from notifications). */
+  previewBadge?: number;
 }) {
   const pathname = usePathname();
   const { unread } = useNotifications();
@@ -129,7 +132,7 @@ export function BottomNav({
         {items.map(({ href, label, icon: Icon }) => {
           const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
           // New notifications are listed on the home page, so the count sits on „Start”.
-          const badge = href === "/" && !preview ? unread.length : 0;
+          const badge = href === "/" ? (preview ? previewBadge : unread.length) : 0;
           return (
             <li key={href} className="min-w-0 flex-1">
               <Link
@@ -210,7 +213,7 @@ export function Card({
   return (
     <Comp
       className={cn(
-        "flex min-w-0 flex-col gap-3 rounded-(--radius) border-2 border-border bg-card p-4 sm:p-5 text-card-foreground shadow-(--shadow-card)",
+        "flex min-w-0 flex-col gap-3 rounded-(--radius) border-2 border-border bg-card p-4 text-card-foreground shadow-(--shadow-card) sm:p-5",
         className,
       )}
       {...props}

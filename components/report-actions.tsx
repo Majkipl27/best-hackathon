@@ -28,6 +28,7 @@ export function ReportActions({
   eventId,
   canBlock = true,
   onBlocked,
+  dryRun = false,
   className,
 }: {
   targetId: string;
@@ -39,6 +40,8 @@ export function ReportActions({
   canBlock?: boolean;
   /** After a successful block, e.g. leave the chat. */
   onBlocked?: () => void;
+  /** /design-system: every state works, nothing is sent. */
+  dryRun?: boolean;
   className?: string;
 }) {
   const [mode, setMode] = useState<Mode>("idle");
@@ -58,7 +61,7 @@ export function ReportActions({
     setBusy(true);
     setError(null);
     try {
-      await call();
+      if (!dryRun) await call();
       setMode(done);
       if (done === "blocked") onBlocked?.();
     } catch {
@@ -72,7 +75,7 @@ export function ReportActions({
 
   return (
     <div className={cn("flex flex-col gap-3", className)} ref={focusRef}>
-      {mode === "idle" ? (
+      {mode === "idle" || mode === "reported" ? (
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" size="sm" onClick={() => setMode("report")}>
             <Flag aria-hidden />

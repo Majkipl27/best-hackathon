@@ -22,7 +22,12 @@ import { StatusBadge, STATUS_ICONS, type StatusTone } from "@/components/status-
 import { Button } from "@/components/ui/button";
 import { CheckboxChoice, RadioChoice, Switch } from "@/components/ui/choice";
 import { TextAreaField, TextField } from "@/components/ui/field";
-import { ReadAloudButton, SpeakButton, VoiceControls } from "@/components/voice";
+import { NotificationsList } from "@/components/notifications";
+import { PresetPreview } from "@/components/preset-preview";
+import { ReportActions } from "@/components/report-actions";
+import { MicButton, ReadAloudButton, SpeakButton, VoiceControls } from "@/components/voice";
+import { VoiceTextAreaField } from "@/components/voice-field";
+import type { Notification } from "@/lib/types";
 import { pl } from "@/lib/copy/pl";
 import { ColourSwatches, ContrastTable, SpacingScale, TypeScale } from "./tokens-section";
 
@@ -78,6 +83,38 @@ const SAMPLE_NOTIFICATION_PARAMS: Record<string, string | number> = {
   orgName: "Fundacja Razem Gliwice",
 };
 
+const FIXTURE_NOTIFICATIONS: Notification[] = [
+  {
+    id: "00000000-0000-4000-8000-000000000001",
+    kind: "connection_offered",
+    params: {
+      connectionId: "00000000-0000-4000-8000-0000000000c1",
+      firstName: "Kuba",
+      title: "Pomoc z rozmowami wideo",
+    },
+    readAt: null,
+    createdAt: "2026-12-05T09:00:00.000Z",
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000002",
+    kind: "event_reminder",
+    params: {
+      eventId: "00000000-0000-4000-8000-0000000000e1",
+      title: "Bingo w bibliotece",
+      startsAt: "2026-12-10T09:00:00.000Z",
+    },
+    readAt: null,
+    createdAt: "2026-12-05T09:00:00.000Z",
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000003",
+    kind: "thanks_received",
+    params: { connectionId: "00000000-0000-4000-8000-0000000000c2", firstName: "Halina" },
+    readAt: null,
+    createdAt: "2026-12-05T09:00:00.000Z",
+  },
+];
+
 export function DesignSystem() {
   const [name, setName] = useState("");
   const [nameTouched, setNameTouched] = useState(false);
@@ -88,6 +125,9 @@ export function DesignSystem() {
   const [listening, setListening] = useState(false);
   const [muted, setMuted] = useState(false);
   const [status, setStatus] = useState("");
+  const [voiceText, setVoiceText] = useState<string>(ds.sampleVoiceValue);
+  const [micText, setMicText] = useState("");
+  const [fixtures, setFixtures] = useState(FIXTURE_NOTIFICATIONS);
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-8 sm:px-6">
@@ -423,6 +463,33 @@ export function DesignSystem() {
               <StatusMessage className="text-primary">{status}</StatusMessage>
             </Card>
           </div>
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card>
+              <Sub title={ds.sub.speakStates}>
+                <div className="flex flex-wrap gap-3">
+                  <SpeakButton listening={false} onClick={() => setStatus(pl.voice.speak)} />
+                  <SpeakButton listening onClick={() => setStatus(pl.voice.stop)} />
+                </div>
+              </Sub>
+              <Sub title={ds.sub.micButton}>
+                <p className="text-sm text-muted-foreground">{ds.micNote}</p>
+                <MicButton label={pl.voice.transcriptLabel} onText={setMicText} />
+                <StatusMessage>{micText}</StatusMessage>
+              </Sub>
+            </Card>
+            <Card>
+              <Sub title={ds.sub.voiceField}>
+                <VoiceTextAreaField
+                  id="ds-voice-field"
+                  label={pl.report.reasonLabel}
+                  hint={pl.voice.transcriptHint}
+                  value={voiceText}
+                  onChange={setVoiceText}
+                  rows={3}
+                />
+              </Sub>
+            </Card>
+          </div>
         </Section>
 
         <Section id="ds-feedback" title={ds.sections.feedback}>
@@ -439,6 +506,11 @@ export function DesignSystem() {
           <Sub title={ds.sub.header}>
             <Card>
               <PageHeader title={pl.events.title} back="/design-system" />
+            </Card>
+          </Sub>
+          <Sub title={ds.sub.headerNoHelp}>
+            <Card>
+              <PageHeader title={pl.common.help} back="/design-system" help={false} />
             </Card>
           </Sub>
           <Sub title={ds.sub.prostyHome}>
@@ -471,9 +543,31 @@ export function DesignSystem() {
               <BottomNav preview />
             </div>
           </Sub>
+          <Sub title={ds.sub.bottomNavBadge}>
+            <div className="max-w-xl">
+              <BottomNav preview previewBadge={3} />
+            </div>
+          </Sub>
         </Section>
 
         <Section id="ds-notifications" title={ds.sections.notifications}>
+          <Sub title={ds.sub.panel}>
+            {fixtures.length ? (
+              <NotificationsList
+                items={fixtures}
+                onRead={(ids) => setFixtures((f) => f.filter((n) => !ids.includes(n.id)))}
+              />
+            ) : (
+              <Button
+                variant="secondary"
+                className="self-start"
+                onClick={() => setFixtures(FIXTURE_NOTIFICATIONS)}
+              >
+                {pl.common.retry}
+              </Button>
+            )}
+          </Sub>
+          <h3 className="text-lg font-bold text-muted-foreground">{ds.sub.kinds}</h3>
           <p className="text-sm text-muted-foreground">
             {ds.sampleParams}: <code>{JSON.stringify(SAMPLE_NOTIFICATION_PARAMS)}</code>
           </p>
@@ -490,6 +584,24 @@ export function DesignSystem() {
               </li>
             ))}
           </ul>
+        </Section>
+        <Section id="ds-report" title={ds.sections.report}>
+          <p className="text-sm text-muted-foreground">{ds.reportNote}</p>
+          <Card className="max-w-xl">
+            <ReportActions
+              targetId="00000000-0000-4000-8000-0000000000d2"
+              targetName="Kuba"
+              dryRun
+            />
+          </Card>
+        </Section>
+
+        <Section id="ds-presets" title={ds.sections.presets}>
+          <p className="text-sm text-muted-foreground">{ds.presetsNote}</p>
+          <div className="grid max-w-xl grid-cols-2 gap-4">
+            <PresetPreview preset="standard" />
+            <PresetPreview preset="prosty" />
+          </div>
         </Section>
       </main>
     </div>

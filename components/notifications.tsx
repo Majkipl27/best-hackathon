@@ -110,7 +110,31 @@ export function NotificationsPanel({ className }: { className?: string }) {
   if (unread.length === 0) {
     return status ? <StatusMessage className={className}>{status}</StatusMessage> : null;
   }
+  return (
+    <NotificationsList
+      items={unread}
+      now={now}
+      onRead={(ids) => void markRead(ids)}
+      className={className}
+    />
+  );
+}
 
+/**
+ * The list itself, without data fetching: used by `NotificationsPanel` and, with fixture
+ * notifications, by /design-system.
+ */
+export function NotificationsList({
+  items,
+  now,
+  onRead,
+  className,
+}: {
+  items: Notification[];
+  now?: Date;
+  onRead: (ids: string[]) => void;
+  className?: string;
+}) {
   return (
     <Card as="section" aria-labelledby="notifications-title" className={className}>
       <h2 id="notifications-title" className="flex items-center gap-2 text-2xl font-bold">
@@ -118,7 +142,7 @@ export function NotificationsPanel({ className }: { className?: string }) {
         {pl.home.notificationsTitle}
       </h2>
       <ul className="flex flex-col gap-2">
-        {unread.map((n) => {
+        {items.map((n) => {
           const Icon = ICONS[n.kind];
           const text = pl.notifications[n.kind](n.params, now);
           return (
@@ -128,7 +152,7 @@ export function NotificationsPanel({ className }: { className?: string }) {
             >
               <Link
                 href={notificationHref(n)}
-                onClick={() => void markRead([n.id])}
+                onClick={() => onRead([n.id])}
                 className="flex min-h-(--tap) min-w-0 flex-[1_1_14em] items-center gap-3 rounded-(--radius) py-1 font-bold text-foreground underline-offset-4 hover:underline"
               >
                 <Icon
@@ -140,7 +164,7 @@ export function NotificationsPanel({ className }: { className?: string }) {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => void markRead([n.id])}
+                onClick={() => onRead([n.id])}
                 aria-label={pl.home.markReadFor(text)}
               >
                 <Check aria-hidden />
@@ -150,11 +174,11 @@ export function NotificationsPanel({ className }: { className?: string }) {
           );
         })}
       </ul>
-      {unread.length > 1 ? (
+      {items.length > 1 ? (
         <Button
           variant="secondary"
           className="self-start"
-          onClick={() => void markRead(unread.map((n) => n.id))}
+          onClick={() => onRead(items.map((n) => n.id))}
         >
           {pl.home.markAllRead}
         </Button>
