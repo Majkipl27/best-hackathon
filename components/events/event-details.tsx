@@ -47,9 +47,12 @@ function Fact({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative min-w-0 pl-9">
+    <div className="relative min-w-0 py-(--row-pad-y) pr-(--row-pad-x) pl-[calc(var(--row-pad-x)+2.25rem)]">
       <dt className="text-sm font-bold text-muted-foreground">
-        <Icon aria-hidden className="icon absolute top-1 left-0 text-muted-foreground" />
+        <Icon
+          aria-hidden
+          className="icon absolute top-[calc(var(--row-pad-y)+0.25rem)] left-(--row-pad-x) text-primary"
+        />
         {label}
       </dt>
       <dd className="break-words">{children}</dd>
@@ -159,7 +162,7 @@ function SignupPanel({
   return (
     <section
       aria-labelledby="signup-title"
-      className="flex flex-col gap-4 rounded-(--radius) border-2 border-(--warm) bg-(--warm-soft) p-5"
+      className="flex flex-col gap-4 rounded-(--radius) bg-card p-5 [border:var(--group-border)]"
     >
       <h2 id="signup-title" className="sr-only">
         {t.signUp}
@@ -224,7 +227,7 @@ function SignupPanel({
             {full ? t.joinWaitlist : t.signUp}
           </Button>
           {helpersWanted ? (
-            <div className="flex flex-col gap-2 border-t-2 border-(--warm) pt-4">
+            <div className="flex flex-col gap-2 border-t border-border pt-4">
               <p>{t.helperHint(event.volunteersNeeded)}</p>
               <Button
                 variant="secondary"
@@ -322,7 +325,8 @@ export function EventDetails({ params }: { params: Promise<{ id: string }> }) {
         </div>
       </PageHeader>
 
-      <dl className="flex flex-col gap-4">
+      {/* Lista: the facts as one grouped list. */}
+      <dl className="lista-group flex min-w-0 flex-col divide-y divide-border overflow-hidden rounded-(--radius) bg-card [border:var(--group-border)]">
         <Fact icon={CalendarDays} label={t.when}>
           {when}
         </Fact>

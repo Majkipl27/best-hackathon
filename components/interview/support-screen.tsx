@@ -104,7 +104,7 @@ export function SupportScreen() {
         </section>
       ) : null}
 
-      <Card as="section" aria-labelledby="support-warm" className="bg-(--primary-soft)">
+      <Card as="section" aria-labelledby="support-warm">
         <p
           id="support-warm"
           className="text-xl leading-snug font-bold [overflow-wrap:break-word] hyphens-auto sm:text-2xl"

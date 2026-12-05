@@ -93,7 +93,7 @@ export function ReportActions({
       {mode === "report" ? (
         <form
           noValidate
-          className="flex flex-col gap-3 rounded-(--radius) border-2 border-input p-4"
+          className="flex flex-col gap-3 rounded-(--radius) bg-card p-4 [border:var(--group-border)]"
           onSubmit={(e) => {
             e.preventDefault();
             if (!reason.trim()) {

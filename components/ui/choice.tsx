@@ -41,7 +41,7 @@ const optionClass = (layout: BaseProps<string>["layout"] = "chips") =>
     "has-[:focus-visible]:outline-(length:--focus-width) has-[:focus-visible]:outline-(--focus) has-[:focus-visible]:outline-solid",
     layout === "segmented" &&
       cn(
-        "flex-[1_1_7em] justify-center rounded-(--radius-control) px-3 py-1.5 text-center",
+        "min-w-[3em] flex-[1_1_auto] justify-center rounded-(--radius-control) px-3 py-1.5 text-center",
         "has-[:focus-visible]:outline-offset-2",
         "has-[:checked]:bg-card has-[:checked]:[box-shadow:0_0_0_1px_var(--border-card)]",
         "contrast:has-[:checked]:bg-foreground contrast:has-[:checked]:text-background",

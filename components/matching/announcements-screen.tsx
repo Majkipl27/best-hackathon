@@ -147,7 +147,7 @@ function NearbyList({
         {pl.suggestion.nearbyTitle}
       </h2>
       <p className="text-muted-foreground">{pl.suggestion.nearbyHint}</p>
-      <details className="rounded-(--radius) border-2 border-border bg-card p-4">
+      <details className="rounded-(--radius) bg-card p-4 [border:var(--group-border)]">
         <summary className="min-h-(--tap) cursor-pointer content-center font-bold">
           {pl.suggestion.filters.category} · {pl.suggestion.filters.distance}
         </summary>

@@ -102,9 +102,9 @@ function MonthGrid({
                       aria-pressed={selected === k}
                       onClick={() => onSelect(k)}
                       className={cn(
-                        "flex min-h-(--tap) w-full flex-col items-center justify-center rounded-(--radius) border-2 font-bold",
-                        "border-(--warm) bg-(--warm-soft) hover:bg-[color-mix(in_oklab,var(--warm-soft),var(--warm)_15%)]",
-                        "aria-pressed:bg-(--warm) aria-pressed:text-(--on-warm)",
+                        "flex min-h-(--tap) w-full flex-col items-center justify-center rounded-(--radius-control) border-2 border-transparent font-bold",
+                        "bg-(--primary-soft) text-primary hover:bg-[color-mix(in_oklab,var(--primary-soft),var(--primary)_12%)] contrast:border-foreground",
+                        "aria-pressed:bg-primary aria-pressed:text-primary-foreground",
                       )}
                     >
                       <span className={cn(isToday && "underline decoration-2 underline-offset-4")}>

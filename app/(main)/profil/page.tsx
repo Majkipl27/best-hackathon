@@ -43,7 +43,7 @@ function LinkRow({
   return (
     <Link
       href={href}
-      className="flex min-h-(--tap) min-w-0 items-center gap-3 rounded-(--radius) border-2 border-border bg-card p-4 text-foreground hover:bg-muted"
+      className="flex min-h-(--tap) min-w-0 items-center gap-3 px-(--row-pad-x) py-(--row-pad-y) text-foreground hover:bg-muted"
     >
       <Icon aria-hidden className="icon shrink-0 text-primary max-sm:in-data-[font=3]:hidden" />
       <span className="flex min-w-0 flex-1 flex-col [overflow-wrap:break-word]">
@@ -232,7 +232,7 @@ export default function ProfilePage() {
             </>
           ) : null}
           {me.canHelp ? (
-            <ul className="flex flex-col gap-3">
+            <ul className="lista-group -mx-4 flex min-w-0 flex-col divide-y divide-border border-y border-border">
               <li>
                 <LinkRow href="/profil/pomagam" icon={HandHeart} title={p.helperSettings} />
               </li>
@@ -244,7 +244,7 @@ export default function ProfilePage() {
         </Card>
       ) : null}
 
-      <ul className="flex flex-col gap-3">
+      <ul className="lista-group flex min-w-0 flex-col divide-y divide-border overflow-hidden rounded-(--radius) bg-card [border:var(--group-border)]">
         <li>
           <LinkRow
             href="/profil/wyglad"

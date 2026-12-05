@@ -111,7 +111,7 @@ export function SuggestionsList({
                 headingLevel={headingLevel === 2 ? 3 : 4}
               >
                 <Reason s={s} />
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1">
                   <Button asChild size="sm">
                     <Link href={`/ogloszenia/${s.announcement.id}?pomoc=1`}>
                       <HandHeart aria-hidden />
@@ -121,6 +121,7 @@ export function SuggestionsList({
                   <Button
                     variant="ghost"
                     size="sm"
+                    className="px-1.5"
                     disabled={busy === s.id}
                     onClick={() => void dismiss(s)}
                   >
@@ -156,13 +157,14 @@ export function SuggestionsList({
                 </div>
                 <div className="flex min-w-0 flex-col gap-2 sm:pl-[3.25rem]">
                   <Reason s={s} />
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-1">
                     <Button asChild size="sm">
                       <Link href={`/wydarzenia/${s.event.id}`}>{pl.suggestion.eventCta}</Link>
                     </Button>
                     <Button
                       variant="ghost"
                       size="sm"
+                      className="px-1.5"
                       disabled={busy === s.id}
                       onClick={() => void dismiss(s)}
                     >

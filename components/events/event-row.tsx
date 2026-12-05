@@ -28,11 +28,15 @@ export function DateBlock({ iso, className }: { iso: string; className?: string 
       aria-hidden
       className={cn(
         "flex w-[3.25em] shrink-0 flex-col items-center self-start text-center leading-none",
+        /* Prosty on a phone: one line „pon. 7 gru” above the title, the row gets full width. */
+        "max-sm:in-data-[preset=prosty]:w-auto max-sm:in-data-[preset=prosty]:flex-row max-sm:in-data-[preset=prosty]:items-baseline max-sm:in-data-[preset=prosty]:gap-1.5",
         className,
       )}
     >
       <span className="text-xs font-bold text-muted-foreground">{d.weekday}</span>
-      <span className="py-0.5 text-[1.75rem] font-bold text-primary">{d.day}</span>
+      <span className="py-0.5 text-[1.75rem] font-bold text-primary max-sm:in-data-[preset=prosty]:text-xl">
+        {d.day}
+      </span>
       <span className="text-xs text-muted-foreground">{d.month}</span>
     </div>
   );
@@ -52,9 +56,9 @@ export function EventRow({
   const H = `h${headingLevel}` as const;
   const full = event.spotsLeft === 0 && !event.mySignup;
   return (
-    <article className="relative flex min-w-0 items-center gap-3 px-(--row-pad-x) py-(--row-pad-y) hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)]">
+    <article className="relative flex min-w-0 items-center gap-3 px-(--row-pad-x) py-(--row-pad-y) hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)] max-sm:in-data-[preset=prosty]:flex-col max-sm:in-data-[preset=prosty]:items-start max-sm:in-data-[preset=prosty]:gap-1">
       <DateBlock iso={event.startsAt} />
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <div className="flex w-full min-w-0 flex-1 flex-col gap-0.5">
         <H className="text-lg leading-snug font-bold [hyphens:manual]">
           <Link
             href={`/wydarzenia/${event.id}`}
@@ -82,7 +86,10 @@ export function EventRow({
           </div>
         ) : null}
       </div>
-      <ChevronRight aria-hidden className="icon shrink-0 text-muted-foreground" />
+      <ChevronRight
+        aria-hidden
+        className="icon shrink-0 text-muted-foreground max-sm:in-data-[preset=prosty]:hidden"
+      />
     </article>
   );
 }

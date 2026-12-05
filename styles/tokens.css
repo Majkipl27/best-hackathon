@@ -21,14 +21,16 @@
    and dates. Everything else stays Atkinson Hyperlegible Next. */
 @font-face {
   font-family: "Lista Digits";
-  src: local("Helvetica Neue"), local("HelveticaNeue"), local("Segoe UI"), local("Roboto"),
+  src:
+    local("Helvetica Neue"), local("HelveticaNeue"), local("Segoe UI"), local("Roboto"),
     local("Arial");
   unicode-range: U+0030-0039;
   font-weight: 400;
 }
 @font-face {
   font-family: "Lista Digits";
-  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("Segoe UI Bold"),
+  src:
+    local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("Segoe UI Bold"),
     local("Roboto Bold"), local("Arial Bold");
   unicode-range: U+0030-0039;
   font-weight: 700;
@@ -53,7 +55,7 @@ html:root {
   --color-on-danger: #ffffff;
   --color-success: #17683a; /* 6.8 */
   --color-on-success: #ffffff;
-  --color-control-border: #77777f; /* inputs, 4.4 on group (≥ 3, WCAG 1.4.11) */
+  --color-control-border: #6c6c74; /* inputs, 5.0 on group, 4.6 on page (≥ 3, WCAG 1.4.11) */
   --color-focus: #1d4ed8; /* 6.0 on page */
   --focus-width: 3px;
   --group-border: 0px solid transparent;
@@ -69,6 +71,7 @@ html:root[data-preset="prosty"] {
   --color-danger: #8e1b12; /* 9.1 / 8.1 */
   --color-success: #0f5130; /* 8.4 */
   --color-control-border: #4a4a52;
+  --color-focus: #1e3a8a; /* 9.3 on page */
 }
 
 /* Dark: true dark greys, no navy. */
@@ -325,6 +328,7 @@ html:root {
 /* ---------------------------------------------------------------------------
  * 5. Base
  * ------------------------------------------------------------------------ */
+html:root,
 html:root body {
   background: var(--bg);
   color: var(--text);
@@ -404,7 +408,7 @@ html:root[data-preset="prosty"] *::after {
 }
 
 /* High contrast: underline only links inside running text (not nav, rows or buttons). */
-html:root[data-theme="contrast"] :is(p, dd, li:not([class])) > a:not([data-slot]) {
+html:root[data-theme="contrast"] :is(p, dd) > a:not([data-slot]) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
