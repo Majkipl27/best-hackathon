@@ -8,6 +8,7 @@ import { PgTable } from "drizzle-orm/pg-core";
 import type { z } from "zod";
 
 import { districtCenter, fuzzPoint } from "../../lib/account/districts";
+import { loadSeedEmbeddings } from "../../lib/ai/seed-embeddings";
 import { normalizePhone, tempEmail } from "../../lib/auth/phone";
 import { encrypt, hmacPhone } from "../../lib/crypto";
 import * as schema from "../schema";
@@ -136,6 +137,7 @@ async function insertAll(d: SeedData) {
     .filter((t): t is PgTable => t instanceof PgTable)
     .map((t) => `"${getTableName(t)}"`);
 
+  let embedded = 0;
   await db.transaction(async (tx) => {
     await tx.execute(sql.raw(`TRUNCATE ${tables.join(", ")} RESTART IDENTITY CASCADE`));
 
@@ -266,6 +268,23 @@ async function insertAll(d: SeedData) {
       );
     }
 
+    // pre-computed embeddings (lib/ai/seed-embeddings.json, made once with the key by a human):
+    // the demo reset keeps history_score working without any AI call. No file → nothing.
+    const emb = await loadSeedEmbeddings(DATA_DIR);
+    for (const [k, v] of emb.announcements) {
+      await tx
+        .update(schema.announcements)
+        .set({ embedding: v })
+        .where(eq(schema.announcements.id, ann(k)));
+    }
+    for (const [k, v] of emb.events) {
+      await tx
+        .update(schema.events)
+        .set({ embedding: v })
+        .where(eq(schema.events.id, event(k)));
+    }
+    embedded = emb.announcements.size + emb.events.size;
+
     // event sign-ups (after announcements, so companion requests can link to theirs)
     const signups = events.flatMap((e) =>
       e.signups.map((s) => {
@@ -386,6 +405,7 @@ async function insertAll(d: SeedData) {
     connections: d["connections.json"].length,
     proposals: d["event-proposals.json"].length,
     supportResources: d["support-resources.json"].length,
+    embeddings: embedded,
   };
   console.log(
     "seed: done —",

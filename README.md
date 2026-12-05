@@ -39,6 +39,8 @@ Everything in containers instead (app on port 3000): `docker compose --profile f
 | `pnpm test:a11y` | every screen (signed out, onboarding with a throw-away number, senior Zbigniew, volunteer Kuba, org admin Beata) × Standard light / dark / contrast + Prosty light A++ / dark / contrast A++: axe WCAG 2.2 A/AA, AAA contrast in Prosty and contrast, tap targets ≥ `var(--tap)`, visible focus ring. Needs the app running on seeded data (`A11Y_URL`, default `http://localhost:3000`); `A11Y_ONLY=/start` / `A11Y_VARIANTS=prosty·dark` narrow it. Report in `test-results/a11y.json`. Browser: Playwright's Chromium (`pnpm exec playwright install chromium`) or the installed Chrome / Edge |
 | `pnpm demo:check` | is this machine ready for the demo: Node, `.env`, migrations, demo seed, app up, Halina / Kuba sign in, data present (`DEMO_URL`, default `http://localhost:3000`) |
 | `pnpm secrets:check` | scan the whole git history on origin for keys, tokens, private keys and `.env` files |
+| `pnpm demo:record` | record the backup demo video with Playwright into `pitch/video/` (app running **without** AI keys; needs `ffmpeg` on PATH, e.g. `brew install ffmpeg`) |
+| `pnpm ai:check-key` · `pnpm ai:smoke` · `pnpm ai:seed-embeddings` | **humans only, real AI calls with the keys in `.env`:** one tiny call per model; the shared sentence set through the real prompts (`docs/real-ai-test.md`); embed the seed into `lib/ai/seed-embeddings.json` (commit it, then `pnpm db:reset-demo` loads it with no key) |
 | `pnpm db:generate` | Drizzle migration from `db/schema.ts` |
 | `pnpm db:migrate` | apply migrations (`0000` enables pgvector) |
 | `pnpm db:studio` | Drizzle Studio |
