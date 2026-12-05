@@ -1,0 +1,520 @@
+/**
+ * All UI texts, plain Polish (PROJECT.md §12 brand voice: warm, short
+ * sentences, neutral forms). Backend never sends display text except AI
+ * output; notifications arrive as { kind, params } and are rendered here.
+ *
+ * Rules for writers: no jargon, no English, one idea per sentence, avoid
+ * gendered past tense where a neutral form exists. Texts that are read aloud
+ * (voice mode) must make sense without the screen.
+ */
+import type { AgeRange, FontScale, Preset, Theme } from "@/lib/brand";
+
+// TODO(UI): import from lib/types.ts once Foundation lands it (C1). Mirrors §21.
+type NotificationKind =
+  | "suggestion_new"
+  | "connection_offered"
+  | "connection_accepted"
+  | "connection_declined"
+  | "connection_cancelled"
+  | "message_new"
+  | "meeting_reminder"
+  | "confirm_prompt"
+  | "thanks_received"
+  | "thanks_reminder"
+  | "event_reminder"
+  | "event_waitlist_promoted"
+  | "event_invitation"
+  | "support_contact_reminder";
+type AnnouncementStatus = "open" | "matched" | "done" | "cancelled";
+type ConnectionStatus = "offered" | "accepted" | "declined" | "done" | "problem" | "cancelled";
+type HelpMode = "in_person" | "phone";
+type Urgency = "normal" | "soon" | "urgent";
+type SuggestFrequency = "daily" | "few_weekly" | "urgent_only";
+
+type Params = Record<string, string | number>;
+const s = (p: Params, key: string, fallback = "") => {
+  const v = p[key];
+  return v === undefined || v === null || v === "" ? fallback : String(v);
+};
+
+export const pl = {
+  app: {
+    name: "Pomożesz?",
+    tagline: "Sąsiedzka pomoc dla seniorów",
+    pitch:
+      "Nie musisz wiedzieć, o co poprosić. Wystarczy porozmawiać — znajdziemy sąsiada, który chętnie pomoże.",
+  },
+
+  common: {
+    skipToContent: "Przejdź do treści",
+    back: "Wróć",
+    next: "Dalej",
+    cancel: "Anuluj",
+    close: "Zamknij",
+    save: "Zapisz",
+    saved: "Zapisano",
+    sent: "Wysłano",
+    edit: "Zmień",
+    done: "Gotowe",
+    yes: "Tak",
+    no: "Nie",
+    noThanks: "Nie, dziękuję",
+    undo: "Cofnij",
+    retry: "Spróbuj jeszcze raz",
+    loading: "Wczytuję…",
+    more: "Więcej",
+    help: "Pomoc",
+    reportProblem: "Zgłoś problem",
+    helpAndReport: "Pomoc / Zgłoś problem",
+    required: "To pole jest potrzebne.",
+    optional: "(nieobowiązkowe)",
+    km: (km: number) =>
+      km < 1
+        ? `${Math.round(km * 1000)} m od Ciebie`
+        : `${km.toFixed(1).replace(".", ",")} km od Ciebie`,
+  },
+
+  states: {
+    loading: "Chwileczkę, wczytuję…",
+    errorTitle: "Coś poszło nie tak",
+    errorBody: "To nie Twoja wina. Sprawdź internet i spróbuj jeszcze raz.",
+    offline: "Brak internetu. Spróbujemy ponownie, gdy wróci.",
+    emptyTitle: "Na razie nic tu nie ma",
+  },
+
+  nav: {
+    label: "Główne menu",
+    labelPreview: "Główne menu (podgląd)",
+    home: "Start",
+    announcements: "Ogłoszenia",
+    events: "Wydarzenia",
+    messages: "Rozmowy",
+    profile: "Profil",
+    // Prosty home tiles (§12.2)
+    tileTalk: "Porozmawiajmy",
+    tileTalkHint: "Potrzebuję pomocy",
+    tileEvents: "Wydarzenia",
+    tileEventsHint: "Spotkania w okolicy",
+    tileMine: "Moje sprawy",
+    tileMineHint: "Ogłoszenia i rozmowy",
+  },
+
+  display: {
+    title: "Wygląd",
+    biggerText: "Większe litery",
+    biggerTextShort: "Aa",
+    presetLabel: "Widok",
+    presets: {
+      mlody: { name: "Młody", hint: "Zwarty, więcej na ekranie" },
+      standard: { name: "Standard", hint: "Zrównoważony" },
+      prosty: { name: "Prosty", hint: "Duże przyciski, jedna rzecz naraz" },
+    } satisfies Record<Preset, { name: string; hint: string }>,
+    themeLabel: "Kolory",
+    themes: {
+      light: "Jasne",
+      dark: "Ciemne",
+      contrast: "Wysoki kontrast",
+    } satisfies Record<Theme, string>,
+    themeSystem: "Jak w telefonie",
+    fontLabel: "Wielkość liter",
+    fonts: { 1: "A", 2: "A+", 3: "A++" } satisfies Record<FontScale, string>,
+    fontNames: { 1: "Zwykłe", 2: "Większe", 3: "Największe" } satisfies Record<FontScale, string>,
+    voiceLabel: "Tryb głosowy",
+    voiceHint: "Aplikacja czyta na głos, a Ty możesz mówić zamiast pisać.",
+    changeLater: "Możesz to zmienić w każdej chwili w Profilu.",
+  },
+
+  voice: {
+    speak: "Mów",
+    listening: "Słucham…",
+    stop: "Zakończ mówienie",
+    repeat: "Powtórz",
+    mute: "Wycisz",
+    unmute: "Włącz głos",
+    readAloud: "Przeczytaj na głos",
+    transcriptLabel: "Twoja odpowiedź",
+    transcriptHint: "Możesz poprawić tekst przed wysłaniem.",
+    notSupported: "Ta przeglądarka nie rozpoznaje mowy. Wpisz odpowiedź w polu poniżej.",
+    micDenied: "Brak dostępu do mikrofonu. Wpisz odpowiedź albo zezwól na mikrofon w przeglądarce.",
+    didNotHear: "Nie usłyszałam odpowiedzi. Spróbuj jeszcze raz albo wpisz ją.",
+  },
+
+  auth: {
+    welcomeTitle: "Dzień dobry!",
+    welcomeBody: "Tu sąsiedzi pomagają sobie nawzajem.",
+    iNeedHelp: "Potrzebuję pomocy",
+    iWantToHelp: "Chcę pomagać",
+    phoneTitle: "Podaj numer telefonu",
+    phoneLabel: "Numer telefonu",
+    phoneHint: "Wyślemy SMS z kodem. Nie potrzebujesz hasła ani e-maila.",
+    phoneInvalid: "To nie wygląda na numer telefonu. Wpisz 9 cyfr, np. 600 100 200.",
+    sendCode: "Wyślij kod",
+    codeTitle: "Wpisz kod z SMS-a",
+    codeLabel: "Kod z SMS-a",
+    codeHint: (phone: string) => `Wysłaliśmy go na numer ${phone}. Nie ma pośpiechu.`,
+    codeDemo: "W wersji pokazowej kod to 000000.",
+    codeInvalid: "Ten kod się nie zgadza. Sprawdź SMS i wpisz go jeszcze raz.",
+    resend: "Wyślij kod ponownie",
+    changeNumber: "Zmień numer",
+    confirm: "Potwierdź",
+  },
+
+  onboarding: {
+    ageTitle: "Ile masz lat?",
+    ageHint: "Dopasujemy wygląd aplikacji. Zapisujemy tylko przedział, nie wiek.",
+    ageRanges: { "18-34": "18–34", "35-64": "35–64", "65+": "65 i więcej" } satisfies Record<
+      AgeRange,
+      string
+    >,
+    simplerTitle: "Chcesz prostszy widok?",
+    simplerBody:
+      "Większe litery i przyciski, jedna rzecz na ekranie. Wybierz, który Ci bardziej pasuje.",
+    chooseThis: "Wybieram ten",
+    nameTitle: "Jak masz na imię?",
+    nameLabel: "Imię",
+    nameHint: "Tylko imię. Zobaczą je osoby, z którymi się umówisz.",
+    districtTitle: "Gdzie mieszkasz?",
+    districtLabel: "Dzielnica",
+    districtHint: "Tylko dzielnica, nie adres. Dzięki temu znajdziemy kogoś blisko.",
+    finish: "Zaczynamy",
+    // Volunteer setup (§5.1, no AI)
+    volunteerTitle: "W czym chcesz pomagać?",
+    volunteerCategoriesHint: "Zaznacz wszystko, co Ci pasuje.",
+    availabilityTitle: "Kiedy masz czas?",
+    availability: {
+      morning: "Rano",
+      afternoon: "Po południu",
+      evening: "Wieczorem",
+      weekend: "W weekend",
+    },
+    distanceTitle: "Jak daleko możesz dojść lub dojechać?",
+    distanceKm: (km: number) => `do ${km} km`,
+    frequencyTitle: "Jak często chcesz dostawać propozycje?",
+    frequency: {
+      daily: "Raz dziennie",
+      few_weekly: "Kilka razy w tygodniu",
+      urgent_only: "Tylko pilne",
+    } satisfies Record<SuggestFrequency, string>,
+    acceptsUrgent: "Chcę też dostawać pilne prośby",
+    acceptsPhoneHelp: "Mogę pomagać przez telefon",
+  },
+
+  home: {
+    greeting: (name: string) => `Dzień dobry, ${name}!`,
+    talkCta: "Porozmawiajmy",
+    talkCtaHint: "Opowiedz o swoim dniu, a my podpowiemy, w czym ktoś może pomóc.",
+    customCta: "Napisz albo powiedz, w czym pomóc",
+    suggestionsTitle: "Propozycja dla Ciebie",
+    nearbyTitle: "Ogłoszenia w okolicy",
+    eventsTitle: "Wydarzenia",
+    noSuggestions: "Dziś nie mamy dla Ciebie propozycji. Zajrzyj do ogłoszeń w okolicy.",
+  },
+
+  interview: {
+    title: "Porozmawiajmy",
+    intro: "Zadam kilka krótkich pytań. Możesz mówić albo pisać. W każdej chwili możesz skończyć.",
+    enough: "Wystarczy",
+    send: "Wyślij",
+    answerLabel: "Twoja odpowiedź",
+    thinking: "Zastanawiam się…",
+    slow: "To trwa dłużej niż zwykle. Możesz wybrać od razu, w czym pomóc:",
+    questionOf: (n: number, total: number) => `Pytanie ${n} z około ${total}`,
+    resultsTitle: "Oto co mogę ogłosić",
+    resultsHint: "Nic nie zostanie opublikowane bez Twojej zgody.",
+    eventMatchesTitle: "Może to Panią/Pana zainteresuje",
+    proposalTitle: "Pomysł na spotkanie",
+    proposalCta: "Zaproponuj to",
+    nothingFound: "Nie znalazłam nic do ogłoszenia. Zawsze możesz napisać, w czym pomóc.",
+  },
+
+  announcement: {
+    publish: "Opublikuj",
+    published: "Opublikowane! Szukamy pomocnika.",
+    edit: "Zmień",
+    customTitle: "W czym pomóc?",
+    customLabel: "Napisz albo powiedz jednym zdaniem",
+    customPlaceholder: "Np. potrzebuję pomocy z zakupami w czwartek",
+    summaryTitle: "Sprawdź, czy dobrze rozumiem",
+    fieldTitle: "Co trzeba zrobić",
+    fieldWhen: "Kiedy",
+    fieldMode: "Jak",
+    modes: { in_person: "Na miejscu", phone: "Przez telefon" } satisfies Record<HelpMode, string>,
+    urgency: { normal: "Bez pośpiechu", soon: "W tym tygodniu", urgent: "Pilne" } satisfies Record<
+      Urgency,
+      string
+    >,
+    status: {
+      open: "Szukamy pomocnika",
+      matched: "Pomocnik znaleziony",
+      done: "Zrobione",
+      cancelled: "Odwołane",
+    } satisfies Record<AnnouncementStatus, string>,
+    statusMatchedWith: (name: string) => `${name} chętnie pomoże`,
+    statusScheduled: (when: string) => `Umówione: ${when}`,
+    cancel: "Odwołaj ogłoszenie",
+    cancelConfirm: "Na pewno odwołać? Pomocnik dostanie wiadomość.",
+    mineTitle: "Moje ogłoszenia",
+    mineEmpty: "Nie masz jeszcze ogłoszeń.",
+    addressAs: (form: string) => `Zwracaj się: ${form}`,
+    sourceEventCompanion: "Towarzystwo na wydarzenie",
+  },
+
+  suggestion: {
+    helpCta: "Chętnie pomogę",
+    notNow: "Nie tym razem",
+    whyTitle: "Dlaczego Ty?",
+    introTitle: "Pierwsza wiadomość",
+    introHint: "Możesz ją zmienić przed wysłaniem.",
+    sendOffer: "Wyślij",
+    offerSent: "Wysłano. Damy znać, gdy będzie odpowiedź.",
+    filters: { category: "Rodzaj pomocy", distance: "Odległość", all: "Wszystkie" },
+  },
+
+  connection: {
+    status: {
+      offered: "Czeka na odpowiedź",
+      accepted: "Umówione",
+      declined: "Niepotrzebne",
+      done: "Zrobione",
+      problem: "Zgłoszony problem",
+      cancelled: "Odwołane",
+    } satisfies Record<ConnectionStatus, string>,
+    offerTitle: (name: string) => `${name} chce pomóc`,
+    accept: "Tak, zgadzam się",
+    decline: "Nie, dziękuję",
+    cancel: "Odwołaj spotkanie",
+    cancelledKind: "Spotkanie odwołane. Ogłoszenie znowu czeka na pomocnika.",
+    sharePhone: "Udostępnij numer telefonu",
+    phoneShared: "Numer telefonu udostępniony",
+    call: "Zadzwoń",
+    schedule: "Ustal termin",
+    tipsTitle: "Kilka rad przed spotkaniem",
+    tips: [
+      "Spotkajcie się najpierw w miejscu publicznym.",
+      "Nie przekazuj pieniędzy ani kart płatniczych.",
+      "Coś Cię niepokoi? Zgłoś to — sprawdzimy.",
+    ],
+    block: "Zablokuj tę osobę",
+  },
+
+  chat: {
+    title: (name: string) => `Rozmowa: ${name}`,
+    label: "Wiadomość",
+    placeholder: "Napisz wiadomość",
+    send: "Wyślij",
+    empty: "Napiszcie pierwszą wiadomość.",
+    newMessages: (n: number) => (n === 1 ? "Nowa wiadomość" : `Nowe wiadomości: ${n}`),
+  },
+
+  afterHelp: {
+    // 🟡 wording to refine in the M8 copy pass (§5.5)
+    question: "Czy pomoc się odbyła?",
+    yes: "Tak",
+    problem: "Coś poszło nie tak",
+    problemNote: "Co się stało? (nieobowiązkowe)",
+    durationTitle: "Ile czasu to zajęło?",
+    durations: { 30: "30 min", 60: "1 godz.", 120: "2 godz.", 180: "Dłużej" } as Record<
+      number,
+      string
+    >,
+    thanksCta: "Dziękuję",
+    thanksTitle: "Chcesz podziękować?",
+    thanksMessageLabel: "Kilka słów od siebie (nieobowiązkowe)",
+    thanksSent: "Podziękowanie wysłane.",
+  },
+
+  history: {
+    title: "Moja historia pomocy",
+    totals: (helps: number, hours: string, events: number) =>
+      `Pomoce: ${helps} · Czas: ${hours} · Wydarzenia: ${events}`,
+    helpsLabel: "Pomoce",
+    timeLabel: "Czas",
+    eventsLabel: "Wydarzenia",
+    empty: "Tu pojawi się każda pomoc, którą potwierdzicie.",
+    thanksFrom: "Podziękowanie",
+    note: "To Twoja historia pomocy. W przyszłości fundacje będą mogły na jej podstawie wystawić zaświadczenie.",
+  },
+
+  events: {
+    title: "Wydarzenia",
+    thisWeek: "Ten tydzień",
+    later: "Później",
+    empty: "Na razie nie ma wydarzeń. Zaproponuj swoje!",
+    signUp: "Zapisz się",
+    signedUp: "Jesteś na liście",
+    waitlist: "Lista rezerwowa",
+    cancelSignup: "Wypisz się",
+    needCompanion: "Potrzebuję kogoś do towarzystwa",
+    helperSignUp: "Pomogę przy wydarzeniu",
+    share: "Podaj dalej",
+    shareText: (title: string, when: string) => `${title}, ${when}. Chodź ze mną!`,
+    qrTitle: "Pokaż ten kod znajomym",
+    free: "Bezpłatne",
+    paid: "Płatne",
+    spotsLeft: (n: number) => (n === 0 ? "Brak miejsc" : `Wolne miejsca: ${n}`),
+    seniorsTeach: "Seniorzy uczą",
+    volunteersNeeded: (n: number) => `Potrzebni pomocnicy: ${n}`,
+    accessibility: {
+      title: "Dostępność",
+      wheelchair: "Dostęp dla wózka",
+      toilet: "Toaleta na miejscu",
+      quietRoom: "Ciche miejsce do odpoczynku",
+    },
+    organizer: "Organizator",
+    place: "Miejsce",
+    when: "Kiedy",
+    proposeCta: "Zaproponuj wydarzenie",
+    proposeLabel: "Jakie spotkanie by Ci się przydało?",
+    proposeCanLead: "Mogę je poprowadzić",
+    proposeSent: "Dziękujemy! Przekażemy pomysł organizacjom w mieście.",
+  },
+
+  /** Fixed support screen (§5.2). Written by us, never by the AI. Read aloud in voice mode. */
+  support: {
+    warm: "Dziękuję, że Pani/Pan o tym powiedział(a). To ważne. Są ludzie, którzy pomogą w tym lepiej niż ja.",
+    callbackQuestion:
+      "Czy chcesz, żeby zadzwonił do Pani/Pana ktoś z fundacji, która pomaga w takich sprawach?",
+    callbackYes: "Tak",
+    callbackNo: "Nie, dziękuję",
+    callbackPromise: (when: string) =>
+      `Ktoś zadzwoni najpóźniej ${when}. Jeśli to pilne, zadzwoń teraz:`,
+    callbackNoOrg: "Teraz nie ma dyżuru fundacji. Jeśli to pilne, zadzwoń:",
+    dontWait: "Nie chcesz czekać?",
+    call: "Zadzwoń",
+    call112: "Zadzwoń 112",
+    open247: "Całą dobę",
+    notThis: "To nie o to chodziło",
+    tilesTitle: "W czym możemy pomóc?",
+    whereTitle: "Gdzie szukać wsparcia",
+  },
+
+  report: {
+    title: "Zgłoś problem",
+    reasonLabel: "Co się stało?",
+    send: "Wyślij zgłoszenie",
+    sent: "Dziękujemy. Ktoś z naszego zespołu to sprawdzi.",
+  },
+
+  /** Notification texts. Params are set by the backend job that creates the notification. */
+  notifications: {
+    suggestion_new: (p: Params) =>
+      `Mamy propozycję dla Ciebie: ${s(p, "title", "ktoś w okolicy potrzebuje pomocy")}`,
+    connection_offered: (p: Params) =>
+      `${s(p, "helperName", "Ktoś")} chętnie pomoże: ${s(p, "title")}`.trim(),
+    connection_accepted: (p: Params) =>
+      `${s(p, "seniorName", "Senior")} zgadza się na pomoc: ${s(p, "title")}`.trim(),
+    connection_declined: (p: Params) =>
+      `Tym razem pomoc przy „${s(p, "title", "ogłoszeniu")}” nie jest potrzebna. Dziękujemy za chęci!`,
+    connection_cancelled: (p: Params) =>
+      `Spotkanie „${s(p, "title", "pomoc")}” zostało odwołane. Nic się nie stało.`,
+    message_new: (p: Params) => `Nowa wiadomość od: ${s(p, "name", "Twojego rozmówcy")}`,
+    meeting_reminder: (p: Params) =>
+      `Przypomnienie: ${s(p, "when", "wkrótce")} spotkanie z: ${s(p, "name", "Twoim rozmówcą")}`,
+    confirm_prompt: (p: Params) =>
+      `Czy pomoc się odbyła? (${s(p, "name", "spotkanie")}) Daj nam znać.`,
+    thanks_received: (p: Params) => `${s(p, "name", "Ktoś")} dziękuje Ci za pomoc!`,
+    thanks_reminder: (p: Params) => `Możesz jeszcze podziękować: ${s(p, "name", "pomocnikowi")}`,
+    event_reminder: (p: Params) =>
+      `Jutro: ${s(p, "title", "wydarzenie")}${p.when ? `, ${s(p, "when")}` : ""}`,
+    event_waitlist_promoted: (p: Params) =>
+      `Zwolniło się miejsce na „${s(p, "title", "wydarzenie")}”. Masz zapis.`,
+    event_invitation: (p: Params) =>
+      `Zaproszenie: ${s(p, "title", "wydarzenie")}${p.when ? `, ${s(p, "when")}` : ""}`,
+    support_contact_reminder: (p: Params) =>
+      `Pamiętamy o Twojej prośbie. Ktoś z ${s(p, "orgName", "fundacji")} zadzwoni wkrótce.`,
+  } satisfies Record<NotificationKind, (p: Params) => string>,
+
+  designSystem: {
+    title: "System projektowy",
+    intro:
+      "Wszystkie kolory, rozmiary i elementy aplikacji. Przełącz widok, kolory i wielkość liter, by zobaczyć, jak dopasowują się do użytkownika.",
+    sections: {
+      switches: "Przełączniki",
+      colours: "Kolory",
+      contrast: "Kontrast (liczony na żywo)",
+      type: "Typografia",
+      spacing: "Odstępy",
+      buttons: "Przyciski",
+      fields: "Pola formularza",
+      chips: "Kategorie i wybór",
+      status: "Statusy",
+      cards: "Karty",
+      voice: "Tryb głosowy",
+      feedback: "Stany: wczytywanie, pusto, błąd",
+      navigation: "Nawigacja",
+      notifications: "Powiadomienia",
+    },
+    switchesHint: "Zmiany działają na całą aplikację i zostają zapamiętane.",
+    tokenCol: "Token",
+    valueCol: "Wartość",
+    pairCol: "Para",
+    ratioCol: "Kontrast",
+    needCol: "Wymagane",
+    resultCol: "Wynik",
+    pass: "spełnia",
+    fail: "nie spełnia",
+    needText: "tekst",
+    needUi: "element",
+    contrastNote:
+      "Liczone wzorem WCAG z kolorów aktywnego motywu. Prosty i wysoki kontrast celują w AAA (7:1).",
+    typeScale: "Skala: 0,875 / 1 / 1,25 / 1,5 / 2 rem × widok × wielkość liter",
+    weights: "Grubość 400 i 700",
+    font: "Atkinson Hyperlegible Next — krój dla osób słabo widzących",
+    states: {
+      default: "Zwykły",
+      pressed: "Wciśnięty",
+      disabled: "Nieaktywny",
+      focus: "Fokus z klawiatury",
+    },
+    variants: {
+      primary: "Główny",
+      secondary: "Drugorzędny",
+      warm: "Ciepły („Dziękuję”, wydarzenia)",
+      ghost: "Cichy",
+      danger: "Ostrzeżenie",
+      link: "Link",
+    },
+    sampleName: "Halina",
+    sampleNameError: "Wpisz imię, np. Halina.",
+    sampleCategories: [
+      "Zakupy i apteka",
+      "Lekarz",
+      "Transport",
+      "Telefon i komputer",
+      "Urzędy i papiery",
+      "Drobne naprawy",
+      "Spacer i rozmowa",
+      "Rozmowa telefoniczna",
+      "Pomoc w domu",
+      "Zwierzęta",
+      "Towarzystwo na wydarzeniu",
+      "Inne",
+    ],
+    sampleSuggestionTitle: "Pomoc w ustawieniu rozmów wideo z wnukiem",
+    sampleSuggestionReason: "Pani Halina, 600 m od Ciebie. Pomagałeś już z telefonem.",
+    sampleAnnouncementWhen: "W tym tygodniu, po południu",
+    sampleEventTitle: "Bingo w bibliotece",
+    sampleEventWhen: "Środa, 11 grudnia, 15:00",
+    sampleEventPlace: "Biblioteka Miejska, ul. Kościuszki 17",
+    sampleQuestion: "Jak wygląda Pani zwykły dzień?",
+    sampleTranscript: "Rano idę po bułki, potem oglądam telewizję…",
+    sampleParams: "Przykładowe parametry",
+    sub: {
+      categories: "Kategorie",
+      sizes: "Rozmiary",
+      announcement: "Ogłoszenie",
+      connection: "Połączenie",
+      header: "Nagłówek ekranu",
+      prostyHome: "Start w widoku Prosty",
+      bottomNav: "Dolne menu (Młody, Standard)",
+    },
+    sampleEventCategory: "Spotkanie",
+    sampleThanks: "„Dziękuję, teraz codziennie rozmawiam z wnukiem!”",
+    previewNote:
+      "Podgląd. W aplikacji pasek jest przypięty do dołu ekranu i ukryty w widoku Prosty.",
+    sample: "Pani Halina, 600 m od Ciebie, potrzebuje pomocy z rozmowami wideo.",
+    pangram: "Zażółć gęślą jaźń. Pchnąć w tę łódź jeża lub ośm skrzyń fig.",
+  },
+} as const;
+
+export type Copy = typeof pl;
