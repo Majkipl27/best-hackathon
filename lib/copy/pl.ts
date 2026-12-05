@@ -730,7 +730,8 @@ export const pl = {
     callbackDeclined: "Dobrze. Numery są poniżej, gdyby były potrzebne.",
     callbackError: "Nie udało się wysłać prośby. Proszę zadzwonić pod jeden z numerów poniżej.",
     resourcesError: "Nie udało się wczytać numerów. W nagłym wypadku proszę dzwonić pod 112.",
-    callTo: (name: string, phone: string) => `Zadzwoń: ${name}, numer ${phone}`,
+    /** Visually hidden after the visible „Zadzwoń <number>”, so the accessible name starts with it (WCAG 2.5.3). */
+    callToHidden: (name: string) => `, ${name}`,
     homeLink: "Wróć na stronę główną",
   },
 

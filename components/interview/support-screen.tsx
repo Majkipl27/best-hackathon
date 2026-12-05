@@ -201,10 +201,11 @@ export function SupportScreen() {
                   <span>{r.hoursText}</span>
                 </p>
                 <Button asChild size="lg">
-                  <a href={telHref(r.phone)} aria-label={pl.support.callTo(r.name, r.phone)}>
+                  <a href={telHref(r.phone)}>
                     <Phone aria-hidden />
                     <span>
                       {pl.support.call} {r.phone}
+                      <span className="sr-only">{pl.support.callToHidden(r.name)}</span>
                     </span>
                   </a>
                 </Button>
