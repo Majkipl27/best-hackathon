@@ -56,8 +56,15 @@ export function ConnectionsList() {
                       <span className="text-xl font-bold [overflow-wrap:anywhere]">
                         {helper
                           ? pl.connection.youHelp(c.seniorFirstName)
-                          : pl.connection.helpsYou(c.helperFirstName)}
+                          : waitingForMe
+                            ? pl.connection.offerTitle(c.helperFirstName)
+                            : pl.connection.helpsYou(c.helperFirstName)}
                       </span>
+                      {helper && c.seniorAddressForm ? (
+                        <span className="text-muted-foreground">
+                          {pl.connection.addressAs(c.seniorAddressForm)}
+                        </span>
+                      ) : null}
                       <span className="flex flex-wrap items-center gap-2">
                         <StatusBadge tone={CONNECTION_TONE[c.status]}>
                           {waitingForMe

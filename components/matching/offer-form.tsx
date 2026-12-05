@@ -45,7 +45,7 @@ export function OfferForm({ announcementId }: { announcementId: string }) {
     setError(null);
     try {
       const c = await offerHelp(announcementId, intro.trim());
-      router.push(`/rozmowy/${c.id}`);
+      router.push(`/rozmowy/${c.id}?wyslano=1`);
     } catch (err) {
       setError(
         err instanceof ApiClientError && (err.code === "not_open" || err.status === 404)

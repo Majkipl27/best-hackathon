@@ -103,12 +103,20 @@ export function AnnouncementCard({
         ) : null}
       </div>
       <h3 className="text-xl font-bold [overflow-wrap:anywhere]">
-        <Link href={href} className="underline-offset-4 hover:underline">
+        <Link
+          href={href}
+          className="inline-flex min-h-(--tap) items-center underline-offset-4 hover:underline"
+        >
           {a.title}
         </Link>
       </h3>
       {viewer === "helper" ? (
-        <p className="font-bold">{pl.suggestion.from(a.seniorFirstName)}</p>
+        <div>
+          <p className="font-bold">{pl.suggestion.from(a.seniorFirstName)}</p>
+          {a.addressForm ? (
+            <p className="text-muted-foreground">{pl.connection.addressAs(a.addressForm)}</p>
+          ) : null}
+        </div>
       ) : null}
       <AnnouncementFacts a={a} now={now} showDistance={viewer === "helper"} />
       {children}

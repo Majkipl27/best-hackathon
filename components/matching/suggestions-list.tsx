@@ -89,9 +89,9 @@ export function SuggestionsList({
         <ErrorState onRetry={() => void mutate()} />
       ) : !list || list.length === 0 ? (
         <EmptyState title={pl.home.noSuggestions}>
-          <Link href="/ogloszenia?widok=okolica" className="font-bold text-primary underline">
-            {pl.suggestion.seeNearby}
-          </Link>
+          <Button asChild variant="link" className="w-fit">
+            <Link href="/ogloszenia?widok=okolica">{pl.suggestion.seeNearby}</Link>
+          </Button>
         </EmptyState>
       ) : (
         <ul className="flex flex-col gap-(--gap)">
@@ -129,7 +129,10 @@ export function SuggestionsList({
                   {pl.suggestion.eventFrom(s.event.orgName)}
                 </p>
                 <h3 className="text-xl font-bold [overflow-wrap:anywhere]">
-                  <Link href={`/wydarzenia/${s.event.id}`} className="hover:underline">
+                  <Link
+                    href={`/wydarzenia/${s.event.id}`}
+                    className="inline-flex min-h-(--tap) items-center hover:underline"
+                  >
                     {s.event.title}
                   </Link>
                 </h3>

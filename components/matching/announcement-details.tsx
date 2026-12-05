@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import useSWR from "swr";
@@ -66,9 +66,9 @@ export function AnnouncementDetails({ id }: { id: string }) {
       <>
         <PageHeader title={pl.suggestion.details} back="/ogloszenia" />
         <EmptyState title={pl.suggestion.notFound}>
-          <Link href="/ogloszenia?widok=okolica" className="font-bold text-primary underline">
-            {pl.suggestion.seeNearby}
-          </Link>
+          <Button asChild variant="link" className="w-fit">
+            <Link href="/ogloszenia?widok=okolica">{pl.suggestion.seeNearby}</Link>
+          </Button>
         </EmptyState>
       </>
     );
@@ -135,6 +135,7 @@ function OwnerPart({
 }) {
   const [confirm, setConfirm] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const offersRef = useRef<HTMLHeadingElement>(null);
   const live = related.filter((c) => c.status !== "declined" && c.status !== "cancelled");
 
   async function cancel() {
@@ -150,7 +151,7 @@ function OwnerPart({
   return (
     <>
       <section aria-labelledby="offers" className="flex flex-col gap-(--gap)">
-        <h2 id="offers" className="text-2xl font-bold">
+        <h2 id="offers" ref={offersRef} tabIndex={-1} className="text-2xl font-bold outline-none">
           {pl.connection.offersTitle}
         </h2>
         {loading ? (
@@ -164,7 +165,11 @@ function OwnerPart({
                 key={c.id}
                 connection={c}
                 voiceMode={voiceMode}
-                onChange={() => onConnection()}
+                onChange={() => {
+                  onConnection();
+                  // The answered offer card is gone: keep the place for keyboard users.
+                  offersRef.current?.focus();
+                }}
               />
             ) : (
               <Card key={c.id}>
