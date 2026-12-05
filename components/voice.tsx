@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { cn } from "cn";
 import { Mic, MicOff, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -143,28 +144,74 @@ export function VoiceControls({
 const MIC_ERRORS: Record<SpeechInputError, string> = {
   denied: pl.voice.micDenied,
   no_speech: pl.voice.didNotHear,
-  network: pl.voice.notSupported,
+  network: pl.voice.network,
   other: pl.voice.didNotHear,
 };
 
+/** Polish text for a speech-input error (null when there is none). */
+export function speechErrorText(error: SpeechInputError | null): string | null {
+  return error ? MIC_ERRORS[error] : null;
+}
+
+/** Add what was said to what is already typed. */
+export const appendText = (current: string, said: string) =>
+  current.trim() ? `${current.trimEnd()} ${said}` : said;
+
 /**
- * „Mów” next to a text box (§12.2), wired to lib/voice. Renders nothing where
- * the browser has no speech recognition, so the text box is always the fallback.
- * `onText` gets the final text; the live transcript shows under the button.
+ * „Mów” next to a text box (§12.2), wired to lib/voice. One component for every screen:
+ * - renders nothing where the browser has no speech recognition (the text box is the fallback);
+ * - `onText` gets the final text once the person stops speaking;
+ * - `label` = the field's name → accessible name „Mów: Kiedy” (starts with the visible text,
+ *   WCAG 2.5.3); without it the name is just „Mów”;
+ * - live transcript: shown under the button (default), or handed to `onTranscript` so the
+ *   screen can show it inside the field (`showTranscript={false}` then);
+ * - while listening and before any words: „Słucham…”; errors in plain Polish from `pl.voice`,
+ *   in a polite status line; `aria-pressed` carries the state, not colour alone.
  */
 export function MicButton({
   onText,
+  label,
+  disabled,
+  variant = "primary",
+  showTranscript = true,
+  onTranscript,
   className,
 }: {
   onText: (text: string) => void;
+  label?: string;
+  disabled?: boolean;
+  /** "secondary" next to a field whose screen already has a primary action. */
+  variant?: "primary" | "secondary";
+  showTranscript?: boolean;
+  /** Live (not yet final) words, e.g. to show inside the field; "" when listening stops. */
+  onTranscript?: (live: string) => void;
   className?: string;
 }) {
-  const mic = useSpeechInput({ onFinal: onText });
+  const mic = useSpeechInput({
+    onFinal: (text) => {
+      onTranscript?.("");
+      onText(text);
+    },
+  });
+  const live = mic.listening ? mic.transcript : "";
+  useEffect(() => {
+    onTranscript?.(live);
+    // onTranscript is a callback prop; re-running on its identity would loop.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [live]);
   if (!mic.supported) return null;
+  const line = mic.listening
+    ? showTranscript
+      ? mic.transcript || pl.voice.listening
+      : pl.voice.listening
+    : speechErrorText(mic.error);
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <SpeakButton
-        listening={mic.listening}
+      <Button
+        variant={mic.listening ? "danger" : variant}
+        aria-pressed={mic.listening}
+        aria-label={label && !mic.listening ? pl.voice.micFor(label) : undefined}
+        disabled={disabled}
         onClick={() => {
           if (mic.listening) {
             mic.stop();
@@ -173,17 +220,19 @@ export function MicButton({
             mic.start();
           }
         }}
-      />
-      {mic.listening && mic.transcript ? (
-        <p aria-live="polite" className="text-sm text-muted-foreground">
-          {mic.transcript}
-        </p>
-      ) : null}
-      {mic.error ? (
-        <p role="alert" className="text-sm font-bold text-(--danger)">
-          {MIC_ERRORS[mic.error]}
-        </p>
-      ) : null}
+      >
+        {mic.listening ? <MicOff aria-hidden /> : <Mic aria-hidden />}
+        <span>{mic.listening ? pl.voice.stop : pl.voice.speak}</span>
+      </Button>
+      <p
+        role="status"
+        className={cn(
+          "min-h-[1.25em] text-sm",
+          mic.error && !mic.listening ? "font-bold text-(--danger)" : "text-muted-foreground",
+        )}
+      >
+        {line}
+      </p>
     </div>
   );
 }

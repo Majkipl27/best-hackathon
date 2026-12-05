@@ -869,8 +869,16 @@ export const pl = {
   report: {
     title: "Zgłoś problem",
     reasonLabel: "Co się stało?",
+    reasonHint: "Kilka słów wystarczy. Zgłoszenie przeczyta ktoś z naszego zespołu.",
+    reasonEmpty: "Napisz albo powiedz, co się stało.",
     send: "Wyślij zgłoszenie",
     sent: "Dziękujemy. Ktoś z naszego zespołu to sprawdzi.",
+    blockCta: "Zablokuj tę osobę",
+    blockQuestion: (name: string) =>
+      `Zablokować: ${name}? Nie zobaczycie już swoich ogłoszeń i nie napiszecie do siebie.`,
+    blockYes: "Tak, zablokuj",
+    blocked: "Zablokowano. Ta osoba nie zobaczy już Twoich ogłoszeń i nie napisze do Ciebie.",
+    error: "Nie udało się wysłać. Sprawdź internet i spróbuj jeszcze raz.",
   },
 
   /**

@@ -21,7 +21,7 @@ import { speak, stopSpeaking, useIsSpeaking } from "@/lib/voice";
 import { errorText, isSignedOut } from "./errors";
 import { SignInLink } from "./events-list";
 import { useNow } from "./use-now";
-import { VoiceTextField } from "./voice-text-field";
+import { VoiceTextAreaField as VoiceTextField } from "@/components/voice-field";
 
 const t = pl.afterHelp;
 const DURATIONS = [30, 60, 120, 180] as const;

@@ -14,7 +14,7 @@ import type { EventProposal } from "@/lib/types";
 
 import { errorText, isSignedOut } from "./errors";
 import { SignInLink } from "./events-list";
-import { VoiceTextField } from "./voice-text-field";
+import { VoiceTextAreaField as VoiceTextField } from "@/components/voice-field";
 
 const t = pl.events;
 
