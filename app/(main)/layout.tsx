@@ -1,7 +1,5 @@
-import "@/styles/tokens.css";
 import { Suspense } from "react";
 import { BottomNav, SkipLink } from "@/components/app-chrome";
-import { AnalyticsBootstrap } from "@/components/analytics-bootstrap";
 
 /**
  * Screens shell (UI). Root layout, auth and redirects stay with Foundation.
@@ -11,7 +9,6 @@ import { AnalyticsBootstrap } from "@/components/analytics-bootstrap";
 export default function MainLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <AnalyticsBootstrap />
       <SkipLink />
       <main
         id="main"

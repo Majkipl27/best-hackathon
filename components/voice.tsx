@@ -23,24 +23,22 @@ import {
 export function SpeakButton({
   listening,
   onClick,
-  disabled,
   size = "default",
-  className,
+  ...props
 }: {
   listening: boolean;
   onClick: () => void;
-  disabled?: boolean;
   size?: "default" | "lg";
-  className?: string;
-}) {
+} & Omit<React.ComponentProps<typeof Button>, "onClick" | "size" | "variant" | "children">) {
+  // Extra props (aria-label, aria-describedby, id…) pass through; an aria-label should
+  // start with the visible „Mów” / „Zatrzymaj” (WCAG 2.5.3).
   return (
     <Button
       variant={listening ? "danger" : "primary"}
       size={size}
       aria-pressed={listening}
       onClick={onClick}
-      disabled={disabled}
-      className={className}
+      {...props}
     >
       {listening ? <MicOff aria-hidden /> : <Mic aria-hidden />}
       <span>{listening ? pl.voice.stop : pl.voice.speak}</span>

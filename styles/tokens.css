@@ -126,6 +126,23 @@ html:root[data-theme="dark"] {
   color-scheme: dark;
 }
 
+/* Prosty needs AAA (7:1) on category chips too: darker text on the same tints.
+   Light and dark share the tints; the contrast theme below overrides both. */
+html:root[data-preset="prosty"] {
+  --cat-1-fg: #4c1d95; /* 9.2 */
+  --cat-2-fg: #312e81; /* 9.3 */
+  --cat-3-fg: #0c4a6e; /* 8.2 */
+  --cat-4-fg: #1e293b; /* 11.9 */
+  --cat-5-fg: #1e3a8a; /* 8.5 */
+  --cat-6-fg: #14532d; /* 8.3 */
+  --cat-7-fg: #78350f; /* 8.2 */
+  --cat-8-fg: #881337; /* 8.0 */
+  --cat-9-fg: #7c2d12; /* 8.2 */
+  --cat-10-fg: #164e63; /* 8.1 */
+  --cat-11-fg: #701a75; /* 8.6 */
+  --cat-12-fg: #292524; /* 13.9 */
+}
+
 /* High contrast (any preset): black on white, no shadows, no tints, black borders. */
 html:root[data-theme="contrast"] {
   --bg: #ffffff;

@@ -14,6 +14,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useNotifications } from "@/components/use-notifications";
 import { pl } from "@/lib/copy/pl";
 
 /** „Przejdź do treści”: first focusable element on every page (WCAG 2.4.1). */
@@ -62,18 +63,21 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
 export function PageHeader({
   title,
   back,
+  help = true,
   children,
 }: {
   title: React.ReactNode;
   /** true = history back; string = link. */
   back?: boolean | string;
+  /** „Pomoc / Zgłoś problem” link (off on /pomoc itself). */
+  help?: boolean;
   children?: React.ReactNode;
 }) {
   return (
     <header className="flex flex-col gap-2 pb-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         {back ? <BackButton href={typeof back === "string" ? back : undefined} /> : <span />}
-        <HelpLink />
+        {help ? <HelpLink /> : null}
       </div>
       <h1 className="text-3xl font-bold">{title}</h1>
       {children}
@@ -108,6 +112,7 @@ export function BottomNav({
   preview?: boolean;
 }) {
   const pathname = usePathname();
+  const { unread } = useNotifications();
   // Sign-in and onboarding are one path forward: no nav there.
   if (!preview && pathname.startsWith("/start")) return null;
   return (
@@ -123,6 +128,8 @@ export function BottomNav({
       <ul className="mx-auto flex max-w-2xl">
         {items.map(({ href, label, icon: Icon }) => {
           const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+          // New notifications are listed on the home page, so the count sits on „Start”.
+          const badge = href === "/" && !preview ? unread.length : 0;
           return (
             <li key={href} className="min-w-0 flex-1">
               <Link
@@ -133,7 +140,17 @@ export function BottomNav({
                   active ? "font-bold text-primary" : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <Icon aria-hidden className="icon" strokeWidth={active ? 2.5 : 2} />
+                <span className="relative">
+                  <Icon aria-hidden className="icon" strokeWidth={active ? 2.5 : 2} />
+                  {badge ? (
+                    <span
+                      aria-hidden
+                      className="absolute -top-1.5 -right-2.5 flex min-w-[1.4em] items-center justify-center rounded-full border-2 border-card bg-(--warm) px-1 text-xs leading-tight font-bold text-(--on-warm)"
+                    >
+                      {badge > 9 ? "9+" : badge}
+                    </span>
+                  ) : null}
+                </span>
                 <span
                   className={cn(
                     "max-w-full text-center leading-tight hyphens-auto in-data-[font=3]:text-xs",
@@ -141,6 +158,7 @@ export function BottomNav({
                   )}
                 >
                   {label}
+                  {badge ? <span className="sr-only">{pl.nav.unread(badge)}</span> : null}
                 </span>
               </Link>
             </li>
@@ -169,15 +187,15 @@ export function HomeTile({
     <Link
       href={href}
       className={cn(
-        "flex min-h-[7rem] min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-(--radius) border-2 p-5 shadow-(--shadow-card)",
+        "flex min-h-[7rem] min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-(--radius) border-2 p-4 shadow-(--shadow-card) sm:p-5",
         tone === "primary" && "border-transparent bg-primary text-primary-foreground",
         tone === "warm" && "border-transparent bg-(--warm) text-(--on-warm)",
         tone === "plain" && "border-input bg-card text-foreground hover:bg-muted",
       )}
     >
-      <Icon aria-hidden className="size-[2.5rem] shrink-0" />
-      <span className="flex min-w-0 flex-col [overflow-wrap:anywhere] hyphens-auto">
-        <span className="text-2xl font-bold">{title}</span>
+      <Icon aria-hidden className="size-[2.5rem] shrink-0 max-sm:in-data-[font=3]:size-[1.75rem]" />
+      <span className="flex min-w-0 flex-col [overflow-wrap:break-word] hyphens-auto">
+        <span className="text-2xl font-bold max-sm:in-data-[font=3]:text-lg">{title}</span>
         {hint ? <span className="text-base">{hint}</span> : null}
       </span>
     </Link>
@@ -192,7 +210,7 @@ export function Card({
   return (
     <Comp
       className={cn(
-        "flex min-w-0 flex-col gap-3 rounded-(--radius) border-2 border-border bg-card p-5 text-card-foreground shadow-(--shadow-card)",
+        "flex min-w-0 flex-col gap-3 rounded-(--radius) border-2 border-border bg-card p-4 sm:p-5 text-card-foreground shadow-(--shadow-card)",
         className,
       )}
       {...props}

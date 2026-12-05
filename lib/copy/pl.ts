@@ -86,6 +86,13 @@ export const pl = {
     tileEventsHint: "Spotkania w okolicy",
     tileMine: "Moje sprawy",
     tileMineHint: "Ogłoszenia i rozmowy",
+    /** Screen-reader text after a nav label with unread notifications. */
+    unread: (n: number) =>
+      n === 1
+        ? ", 1 nowe powiadomienie"
+        : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)
+          ? `, ${n} nowe powiadomienia`
+          : `, ${n} nowych powiadomień`,
   },
 
   display: {
@@ -220,6 +227,55 @@ export const pl = {
     nearbyTitle: "Ogłoszenia w okolicy",
     eventsTitle: "Wydarzenia",
     noSuggestions: "Dziś nie mamy dla Ciebie propozycji. Zajrzyj do ogłoszeń w okolicy.",
+    greetingPlain: "Dzień dobry!",
+    seniorTitle: "Potrzebujesz pomocy?",
+    helperTitle: "Pomagam",
+    nearbyLink: "Zobacz ogłoszenia w okolicy",
+    profileLink: "Mój profil i wygląd",
+    mineLink: "Moje ogłoszenia",
+    notificationsTitle: "Nowe dla Ciebie",
+    markAllRead: "Oznacz wszystkie jako przeczytane",
+    markRead: "Przeczytane",
+    markReadFor: (text: string) => `Przeczytane: ${text}`,
+    allRead: "Wszystko przeczytane.",
+  },
+
+  help: {
+    title: "Pomoc",
+    intro: "Tu znajdziesz odpowiedzi na częste pytania i numery, pod którymi ktoś pomoże.",
+    faqTitle: "Częste pytania",
+    faq: [
+      {
+        q: "Jak poprosić o pomoc?",
+        a: "Na stronie głównej naciśnij „Porozmawiajmy”. Zadam kilka pytań i przygotuję ogłoszenie. Można też od razu napisać, w czym pomóc.",
+      },
+      {
+        q: "Czy to coś kosztuje?",
+        a: "Nie. Pomoc sąsiadów i wolontariuszy jest bezpłatna. Nikt nie powinien prosić o pieniądze.",
+      },
+      {
+        q: "Kto widzi moje dane?",
+        a: "Inni widzą tylko imię i dzielnicę. Numer telefonu pokazujemy dopiero wtedy, gdy sam(a) go udostępnisz w rozmowie.",
+      },
+      {
+        q: "Jak zwiększyć litery?",
+        a: "W profilu wybierz „Wygląd”. Można tam powiększyć litery, zmienić kolory albo wybrać prostszy widok.",
+      },
+      {
+        q: "Ktoś zachowuje się niewłaściwie. Co zrobić?",
+        a: "Po spotkaniu odpowiedz na pytanie „Czy pomoc się odbyła?” przyciskiem „Coś poszło nie tak” i opisz, co się stało. Sprawdzimy każde zgłoszenie.",
+      },
+    ],
+    appearanceLink: "Zmień wygląd",
+    reportTitle: "Zgłoś problem",
+    reportBody:
+      "Problem z osobą albo spotkaniem zgłosisz w rozmowie z tą osobą. Otwórz ją i wybierz „Coś poszło nie tak”.",
+    reportLink: "Przejdź do rozmów",
+    scamTitle: "Uwaga na oszustów",
+    scamBody:
+      "Nikt z Pomożesz? nie poprosi o pieniądze, kod z SMS-a ani numer karty. Jeśli ktoś tak robi, rozłącz się i zadzwoń do bliskiej osoby albo na policję (112).",
+    emergencyTitle: "W nagłym wypadku",
+    emergencyBody: "Gdy grozi niebezpieczeństwo, dzwoń od razu.",
   },
 
   interview: {
@@ -796,10 +852,12 @@ export const pl = {
       `Zwolniło się miejsce na „${s(p, "title", "wydarzenie")}”. Masz zapis.`,
     event_invitation: (p: Params, now?: Date) =>
       `Zaproszenie: ${s(p, "title", "wydarzenie")}${when(p, now) ? `, ${when(p, now)}` : ""}`,
+    // Organization side only (never sent to the senior): a call-back is past due,
+    // or (escalated, for the city coordinator) `orgName` didn't call back in time.
     support_contact_reminder: (p: Params) =>
-      p.orgName
-        ? `Pamiętamy o Twojej prośbie. Ktoś z organizacji „${s(p, "orgName")}” zadzwoni wkrótce.`
-        : "Pamiętamy o Twojej prośbie. Ktoś z fundacji zadzwoni wkrótce.",
+      p.escalated
+        ? `„${s(p, "orgName", "Organizacja")}” nie oddzwoniła na czas. Prośba o telefon czeka na Ciebie.`
+        : "Minął termin telefonu do osoby, która prosiła o wsparcie. Zadzwoń jak najszybciej.",
   } satisfies Record<NotificationKind, (p: Params, now?: Date) => string>,
 
   designSystem: {
