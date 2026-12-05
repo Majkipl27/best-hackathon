@@ -1,13 +1,13 @@
 import { requireUser } from "@/lib/auth";
 import { events } from "@/lib/contracts";
-import { fixtureEvents } from "@/lib/events/fixtures";
+import { cancelSignup } from "@/lib/events/service";
 import { handle, ok, parseId } from "@/lib/http";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-/** Cancel my sign-up (one tap). STUB. */
+/** Cancel my sign-up (one tap); the first on the waitlist moves up. */
 export const POST = handle(async (req, ctx: Ctx) => {
-  await requireUser(req);
+  const user = await requireUser(req);
   const id = parseId((await ctx.params).id);
-  return ok(events.eventData, { ...fixtureEvents[0], id, mySignup: null });
+  return ok(events.eventData, await cancelSignup(user.id, id));
 });

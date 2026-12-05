@@ -2,13 +2,13 @@ import { connection } from "next/server";
 
 import { requireUser } from "@/lib/auth";
 import { events } from "@/lib/contracts";
-import { fixtureEvents } from "@/lib/events/fixtures";
+import { listEventItems } from "@/lib/events/service";
 import { handle, ok, parseQuery } from "@/lib/http";
 
-/** Upcoming events (?from&to). STUB. */
+/** Upcoming events (?from&to), soonest first; default from = now (events not yet ended). */
 export const GET = handle(async (req) => {
   await connection();
-  await requireUser(req);
-  parseQuery(req, events.eventsQuery);
-  return ok(events.eventsData, fixtureEvents);
+  const user = await requireUser(req);
+  const filter = parseQuery(req, events.eventsQuery);
+  return ok(events.eventsData, await listEventItems(user.id, filter));
 });
