@@ -111,3 +111,38 @@ export function TextAreaField({
     </FieldShell>
   );
 }
+
+type SelectProps = Omit<React.ComponentProps<"select">, "id"> &
+  Omit<FieldShellProps, "children" | "className" | "voice"> & {
+    className?: string;
+    options: readonly { value: string; label: string }[];
+    /** First, empty option (e.g. „Wybierz dzielnicę”). */
+    placeholder?: string;
+  };
+
+/** Native <select> (best with screen readers and on phones), big and on tokens. */
+export function SelectField({
+  id,
+  label,
+  hint,
+  error,
+  className,
+  options,
+  placeholder,
+  ...props
+}: SelectProps) {
+  return (
+    <FieldShell id={id} label={label} hint={hint} error={error} className={className}>
+      {(aria) => (
+        <select {...aria} {...props} className={cn(inputClass, "cursor-pointer")}>
+          {placeholder !== undefined ? <option value="">{placeholder}</option> : null}
+          {options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      )}
+    </FieldShell>
+  );
+}

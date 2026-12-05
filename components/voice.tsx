@@ -4,6 +4,14 @@ import { cn } from "cn";
 import { Mic, MicOff, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { pl } from "@/lib/copy/pl";
+import {
+  speak,
+  stopSpeaking,
+  useIsSpeaking,
+  useSpeechInput,
+  useSpeechOutputSupported,
+  type SpeechInputError,
+} from "@/lib/voice";
 
 /**
  * Voice-mode controls (§12.4): big „Mów” / „Powtórz” / „Wycisz” buttons and
@@ -131,5 +139,67 @@ export function VoiceControls({
       </div>
       <ListeningIndicator listening={listening} />
     </div>
+  );
+}
+
+const MIC_ERRORS: Record<SpeechInputError, string> = {
+  denied: pl.voice.micDenied,
+  no_speech: pl.voice.didNotHear,
+  network: pl.voice.notSupported,
+  other: pl.voice.didNotHear,
+};
+
+/**
+ * „Mów” next to a text box (§12.2), wired to lib/voice. Renders nothing where
+ * the browser has no speech recognition, so the text box is always the fallback.
+ * `onText` gets the final text; the live transcript shows under the button.
+ */
+export function MicButton({
+  onText,
+  className,
+}: {
+  onText: (text: string) => void;
+  className?: string;
+}) {
+  const mic = useSpeechInput({ onFinal: onText });
+  if (!mic.supported) return null;
+  return (
+    <div className={cn("flex flex-col gap-1", className)}>
+      <SpeakButton
+        listening={mic.listening}
+        onClick={() => {
+          if (mic.listening) {
+            mic.stop();
+          } else {
+            mic.reset();
+            mic.start();
+          }
+        }}
+      />
+      {mic.listening && mic.transcript ? (
+        <p aria-live="polite" className="text-sm text-muted-foreground">
+          {mic.transcript}
+        </p>
+      ) : null}
+      {mic.error ? (
+        <p role="alert" className="text-sm font-bold text-(--danger)">
+          {MIC_ERRORS[mic.error]}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/** „Przeczytaj na głos” for a fixed text; hidden where speech output is missing. */
+export function ReadAloud({ text, className }: { text: string; className?: string }) {
+  const supported = useSpeechOutputSupported();
+  const speaking = useIsSpeaking();
+  if (!supported) return null;
+  return (
+    <ReadAloudButton
+      className={className}
+      speaking={speaking}
+      onClick={() => (speaking ? stopSpeaking() : void speak(text))}
+    />
   );
 }
