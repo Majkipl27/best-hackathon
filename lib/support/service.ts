@@ -18,7 +18,14 @@ export async function listSupportResources(
   topic?: SupportTopic,
   now = new Date(),
 ): Promise<SupportResource[]> {
-  const rows = await q.listResources(topic);
+  // A line seeded for several topics shows once (the first by sort order): /pomoc lists all.
+  const seen = new Set<string>();
+  const rows = (await q.listResources(topic)).filter((r) => {
+    const key = r.phone.replace(/\D/g, "");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   const sorted = isWorkingTime(now)
     ? rows
     : [...rows.filter((r) => r.is247), ...rows.filter((r) => !r.is247)];

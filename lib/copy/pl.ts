@@ -498,15 +498,14 @@ export const pl = {
   },
 
   afterHelp: {
-    // 🟡 wording to refine in the M8 copy pass (§5.5)
     title: "Po spotkaniu",
     question: "Czy pomoc się odbyła?",
     withHelper: (name: string) => `Kto pomagał: ${name}`,
     withSenior: (name: string) => `Pomoc dla: ${name}`,
     scheduled: (when: string) => `Umówione na: ${when}`,
-    yes: "Tak",
+    yes: "Tak, odbyła się",
     problem: "Coś poszło nie tak",
-    problemNote: "Co się stało? (nieobowiązkowe)",
+    problemNote: "Co się stało? Wystarczy kilka słów (nieobowiązkowe)",
     problemSend: "Wyślij",
     durationTitle: "Ile czasu to zajęło?",
     durationHint: "Zapiszemy to w Twojej historii pomocy.",
@@ -624,7 +623,8 @@ export const pl = {
     cancelSignup: "Wypisz się",
     cancelled: "Wypisano Cię z wydarzenia.",
     needCompanion: "Potrzebuję kogoś do towarzystwa",
-    needCompanionHint: "Poszukamy sąsiada, który pójdzie z Tobą. Pojawi się jako Twoje ogłoszenie.",
+    needCompanionHint:
+      "Poszukamy sąsiada, który pójdzie z Tobą. Zobaczysz to w swoich ogłoszeniach.",
     companionOn: "Szukamy dla Ciebie towarzystwa.",
     helperSignUp: "Pomogę przy wydarzeniu",
     helperHint: (n: number) =>

@@ -19,6 +19,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/choice";
 import { ReadAloudButton } from "@/components/voice";
+import { track } from "@/lib/analytics";
 import { getMe } from "@/lib/api/account";
 import { ApiClientError } from "@/lib/api/client";
 import { cancelEventSignup, getEvent, signUpForEvent } from "@/lib/api/events";
@@ -198,7 +199,12 @@ function SignupPanel({
             disabled={busy !== null}
             onClick={() =>
               void run("signup", () =>
-                signUpForEvent(event.id, { role: "participant", needsCompanion: companion }),
+                signUpForEvent(event.id, { role: "participant", needsCompanion: companion }).then(
+                  (e) => {
+                    track("event_signup", { role: "participant", needsCompanion: companion });
+                    return e;
+                  },
+                ),
               )
             }
           >
@@ -212,7 +218,12 @@ function SignupPanel({
                 disabled={busy !== null}
                 onClick={() =>
                   void run("helper", () =>
-                    signUpForEvent(event.id, { role: "helper", needsCompanion: false }),
+                    signUpForEvent(event.id, { role: "helper", needsCompanion: false }).then(
+                      (e) => {
+                        track("event_signup", { role: "helper", needsCompanion: false });
+                        return e;
+                      },
+                    ),
                   )
                 }
               >

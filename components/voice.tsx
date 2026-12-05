@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { cn } from "cn";
 import { Mic, MicOff, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { track } from "@/lib/analytics";
 import { pl } from "@/lib/copy/pl";
 import {
   speak,
@@ -148,6 +149,11 @@ const MIC_ERRORS: Record<SpeechInputError, string> = {
   other: pl.voice.didNotHear,
 };
 
+/** The screen for analytics, without ids: „/rozmowy/<uuid>” → „/rozmowy/:id”. */
+function screenName(): string {
+  return window.location.pathname.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi, ":id");
+}
+
 /** Polish text for a speech-input error (null when there is none). */
 export function speechErrorText(error: SpeechInputError | null): string | null {
   return error ? MIC_ERRORS[error] : null;
@@ -218,6 +224,7 @@ export function MicButton({
           } else {
             mic.reset();
             mic.start();
+            track("voice_used", { action: "listen", screen: screenName() });
           }
         }}
       >
@@ -246,7 +253,11 @@ export function ReadAloud({ text, className }: { text: string; className?: strin
     <ReadAloudButton
       className={className}
       speaking={speaking}
-      onClick={() => (speaking ? stopSpeaking() : void speak(text))}
+      onClick={() => {
+        if (speaking) return stopSpeaking();
+        track("voice_used", { action: "speak", screen: screenName() });
+        void speak(text);
+      }}
     />
   );
 }

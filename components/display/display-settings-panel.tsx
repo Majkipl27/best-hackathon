@@ -99,19 +99,13 @@ export function BiggerTextButton({ className }: { className?: string }) {
   const { fontScale, setFontScale } = useDisplaySettings();
   const next = ((fontScale % 3) + 1) as FontScale;
   return (
-    <Button
-      variant="secondary"
-      onClick={() => setFontScale(next)}
-      className={className}
-      aria-label={`${pl.display.biggerText}: ${pl.display.fontNames[fontScale]}`}
-    >
-      <span aria-hidden className="text-xl leading-none">
-        {pl.display.biggerTextShort}
-      </span>
-      <span aria-hidden>{pl.display.biggerText}</span>
-      <span aria-hidden className="rounded-full bg-muted px-2 text-sm">
-        {pl.display.fonts[fontScale]}
-      </span>
+    <Button variant="secondary" onClick={() => setFontScale(next)} className={className}>
+      {/* Name from content, so it matches what is on screen (WCAG 2.5.3); the size in words
+          is added for screen readers only. */}
+      <span className="text-xl leading-none">{pl.display.biggerTextShort}</span>{" "}
+      <span>{pl.display.biggerText}</span>{" "}
+      <span className="rounded-full bg-muted px-2 text-sm">{pl.display.fonts[fontScale]}</span>
+      <span className="sr-only">: {pl.display.fontNames[fontScale]}</span>
     </Button>
   );
 }

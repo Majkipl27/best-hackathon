@@ -78,7 +78,10 @@ export function ContrastTable() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-muted-foreground">{ds.contrastNote}</p>
-      <div className="overflow-x-auto">
+      {/* Scrolls sideways on narrow screens: focusable so keyboard users can scroll it too
+          (axe scrollable-region-focusable). */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+      <div className="overflow-x-auto" role="region" aria-label={ds.sections.contrast} tabIndex={0}>
         <table className="w-full min-w-[32rem] border-collapse text-left">
           <thead>
             <tr className="border-b-2 border-input">

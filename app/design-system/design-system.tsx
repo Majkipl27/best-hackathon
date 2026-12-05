@@ -78,7 +78,7 @@ function Sub({ title, children }: { title: string; children: React.ReactNode }) 
 
 const SAMPLE_NOTIFICATION_PARAMS: Record<string, string | number> = {
   firstName: "Kuba",
-  title: "Pomoc z rozmowami wideo",
+  title: ds.sampleSuggestionTitle,
   startsAt: "2026-12-10T09:00:00.000Z",
   orgName: "Fundacja Razem Gliwice",
 };
@@ -90,7 +90,7 @@ const FIXTURE_NOTIFICATIONS: Notification[] = [
     params: {
       connectionId: "00000000-0000-4000-8000-0000000000c1",
       firstName: "Kuba",
-      title: "Pomoc z rozmowami wideo",
+      title: ds.sampleSuggestionTitle,
     },
     readAt: null,
     createdAt: "2026-12-05T09:00:00.000Z",
@@ -118,7 +118,7 @@ const FIXTURE_NOTIFICATIONS: Notification[] = [
 export function DesignSystem() {
   const [name, setName] = useState("");
   const [nameTouched, setNameTouched] = useState(false);
-  const [cats, setCats] = useState<string[]>(["Zakupy i apteka", "Telefon i komputer"]);
+  const [cats, setCats] = useState<string[]>([ds.sampleCategories[0], ds.sampleCategories[3]]);
   const [when, setWhen] = useState<string[]>(["afternoon"]);
   const [freq, setFreq] = useState<"daily" | "few_weekly" | "urgent_only" | null>("daily");
   const [urgent, setUrgent] = useState(false);
