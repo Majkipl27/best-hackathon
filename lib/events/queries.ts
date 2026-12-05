@@ -1,9 +1,16 @@
 import "server-only";
 
-import { and, asc, eq, gt, gte, inArray, lte, ne, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, gte, inArray, lte, ne, or, sql } from "drizzle-orm";
 
 import { db } from "@/db";
-import { eventProposals, eventSignups, events, organizations } from "@/db/schema";
+import {
+  eventProposals,
+  eventSignups,
+  events,
+  orgMembers,
+  organizations,
+  profiles,
+} from "@/db/schema";
 
 /** Events DB access (PROJECT.md §20). Only lib/events/service.ts and jobs.ts import this. */
 
@@ -14,6 +21,10 @@ type Db = typeof db | Tx;
 const goingCount = sql<number>`(
   select count(*)::int from ${eventSignups} s
   where s.event_id = ${events.id} and s.role = 'participant' and s.status = 'going'
+)`;
+const waitlistCount = sql<number>`(
+  select count(*)::int from ${eventSignups} s
+  where s.event_id = ${events.id} and s.role = 'participant' and s.status = 'waitlist'
 )`;
 const helpersGoing = sql<number>`(
   select count(*)::int from ${eventSignups} s
@@ -38,7 +49,9 @@ const eventCols = {
   seniorsTeach: events.seniorsTeach,
   volunteersNeeded: events.volunteersNeeded,
   goingCount,
+  waitlistCount,
   helpersGoing,
+  fromProposalId: events.fromProposalId,
 };
 
 export type EventRow = Awaited<ReturnType<typeof listEvents>>[number];
@@ -213,4 +226,96 @@ export async function listProposalsBySenior(seniorId: string) {
     .from(eventProposals)
     .where(eq(eventProposals.seniorId, seniorId))
     .orderBy(sql`${eventProposals.createdAt} desc`);
+}
+
+// ---- organization panel ----
+
+export async function myOrgs(userId: string) {
+  return db
+    .select({
+      orgId: organizations.id,
+      orgName: organizations.name,
+      kind: organizations.kind,
+      role: orgMembers.role,
+      supportTopics: organizations.supportTopics,
+      city: organizations.city,
+    })
+    .from(orgMembers)
+    .innerJoin(organizations, eq(organizations.id, orgMembers.orgId))
+    .where(eq(orgMembers.userId, userId))
+    .orderBy(asc(organizations.name));
+}
+
+export async function getOrg(orgId: string) {
+  const [row] = await db.select().from(organizations).where(eq(organizations.id, orgId));
+  return row;
+}
+
+export async function listOrgEvents(orgId: string, from: Date) {
+  return eventQuery()
+    .where(and(eq(events.orgId, orgId), gte(events.endsAt, from)))
+    .orderBy(asc(events.startsAt));
+}
+
+export async function insertEvent(tx: Tx, values: typeof events.$inferInsert) {
+  const [row] = await tx.insert(events).values(values).returning({ id: events.id });
+  return row.id;
+}
+
+export async function updateEvent(id: string, values: Partial<typeof events.$inferInsert>) {
+  await db.update(events).set(values).where(eq(events.id, id));
+}
+
+export async function setEventEmbedding(id: string, embedding: number[]) {
+  await db.update(events).set({ embedding }).where(eq(events.id, id));
+}
+
+const proposalCols = {
+  id: eventProposals.id,
+  seniorId: eventProposals.seniorId,
+  text: eventProposals.text,
+  category: eventProposals.category,
+  canLead: eventProposals.canLead,
+  status: eventProposals.status,
+  createdAt: eventProposals.createdAt,
+  orgId: eventProposals.orgId,
+  eventId: eventProposals.eventId,
+  seniorFirstName: profiles.firstName,
+  district: profiles.district,
+  orgName: organizations.name,
+};
+
+function proposalQuery(d: Db = db) {
+  return d
+    .select(proposalCols)
+    .from(eventProposals)
+    .innerJoin(profiles, eq(profiles.id, eventProposals.seniorId))
+    .leftJoin(organizations, eq(organizations.id, eventProposals.orgId));
+}
+
+export type OrgProposalRow = Awaited<ReturnType<typeof getProposal>> & {};
+
+/** New proposals from seniors in the city + those this organization handled. */
+export async function listOrgProposals(orgId: string, city: string) {
+  return proposalQuery()
+    .where(
+      or(
+        and(eq(eventProposals.status, "new"), sql`lower(${profiles.city}) = lower(${city})`),
+        eq(eventProposals.orgId, orgId),
+      ),
+    )
+    .orderBy(desc(eventProposals.createdAt));
+}
+
+export async function getProposal(id: string, d: Db = db) {
+  const [row] = await proposalQuery(d).where(eq(eventProposals.id, id));
+  return row;
+}
+
+export async function setProposal(
+  id: string,
+  values: Partial<Pick<typeof eventProposals.$inferInsert, "status" | "orgId" | "eventId">>,
+  d: Db = db,
+) {
+  await d.update(eventProposals).set(values).where(eq(eventProposals.id, id));
 }

@@ -46,12 +46,12 @@ function Fact({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-w-0 gap-3">
-      <Icon aria-hidden className="icon mt-1 shrink-0 text-muted-foreground" />
-      <div className="min-w-0">
-        <dt className="text-sm font-bold text-muted-foreground">{label}</dt>
-        <dd className="break-words">{children}</dd>
-      </div>
+    <div className="relative min-w-0 pl-9">
+      <dt className="text-sm font-bold text-muted-foreground">
+        <Icon aria-hidden className="icon absolute top-1 left-0 text-muted-foreground" />
+        {label}
+      </dt>
+      <dd className="break-words">{children}</dd>
     </div>
   );
 }
