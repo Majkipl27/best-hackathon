@@ -598,5 +598,19 @@
     "fontScale": 1,
     "voiceMode": false,
     "addressForm": null
+  },
+  {
+    "key": "marek",
+    "phone": "600 000 029",
+    "firstName": "Marek",
+    "district": "Śródmieście",
+    "ageRange": "35-64",
+    "isSenior": false,
+    "canHelp": false,
+    "preset": "standard",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null
   }
 ]

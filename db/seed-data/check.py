@@ -126,12 +126,12 @@ h = int(next_bingo["time"][:2])
 slot = "morning" if h < 12 else "afternoon" if h < 17 else "evening"
 if not kuba["volunteer"]["availability"][slot]:
     errors.append(f"Kuba must be free on {slot}s, or he never gets the next-bingo invitation")
-# Event invitations share the volunteer's suggestion limit (lib/matching/jobs.ts): if other upcoming
-# events still need helpers, the worker can spend Kuba's 3-a-week on them before Halina publishes.
+# A volunteer gets at most 1 event invitation a week (lib/matching/jobs.ts EVENT_LIMIT): if other
+# upcoming events still need helpers, Kuba's one invitation could go to one of them, not the bingo.
 for e in events.values():
     going = sum(s["role"] == "helper" and s["status"] == "going" for s in e["signups"])
     if e["key"] != "bingo-next-1" and e["day"] > 0 and going < e["volunteersNeeded"]:
-        errors.append(f"events.json {e['key']}: still needs helpers, its invitation could use up Kuba's limit")
+        errors.append(f"events.json {e['key']}: still needs helpers, Kuba's one invitation could go there")
 if events["bingo-past-1"]["day"] != -4:
     errors.append("last week's bingo must be day -4 (Wednesday before demo day)")
 
@@ -148,7 +148,11 @@ for c in conns:
         errors.append(f"connections {c['key']}: thanks before the help is done")
 
 topics = {"zdrowie", "kryzys", "samotnosc", "przemoc", "socjalne", "oszustwo", "demencja"}
-missing = topics - {s["topic"] for s in support}
+# OPS (the city's social-help centre) is shown for every topic (§5.2), so it covers `socjalne`.
+ops = [s for s in support if s["phone"] == "32 335 96 00"]
+if not ops or ops[0]["topic"] != "all":
+    errors.append("support-resources.json: the OPS line must have topic \"all\" (shown on every support screen)")
+missing = topics - {s["topic"] for s in support} - ({"socjalne"} if ops else set())
 if missing:
     errors.append(f"support-resources.json: no number for {missing}")
 for s in support:
@@ -157,6 +161,9 @@ for s in support:
 for o in orgs:
     if not set(o["supportTopics"]) <= topics:
         errors.append(f"organizations.json {o['key']}: unknown support topic")
+
+if not any(o["kind"] == "city" and o["members"] for o in orgs):
+    errors.append("organizations.json: needs a kind \"city\" organization with a member (escalations, reports)")
 
 if errors:
     print("\n".join(f"✗ {e}" for e in errors))

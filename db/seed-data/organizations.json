@@ -46,5 +46,29 @@
         "role": "admin"
       }
     ]
+  },
+  {
+    "key": "koordynator-miejski",
+    "name": "Koordynator miejski ds. seniorów",
+    "kind": "city",
+    "supportTopics": [],
+    "contactPerson": "Marek",
+    "contactPhone": "600 100 903",
+    "responseHours": 24,
+    "workingHours": {
+      "mon": ["07:30", "15:30"],
+      "tue": ["07:30", "15:30"],
+      "wed": ["07:30", "15:30"],
+      "thu": ["07:30", "15:30"],
+      "fri": ["07:30", "14:00"],
+      "sat": null,
+      "sun": null
+    },
+    "members": [
+      {
+        "person": "marek",
+        "role": "admin"
+      }
+    ]
   }
 ]
