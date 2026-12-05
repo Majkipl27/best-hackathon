@@ -1,145 +1,394 @@
 [
   {
-    "id": "50000000-0000-4000-8000-000000000001",
-    "announcementId": "40000000-0000-4000-8000-000000000011",
-    "helperId": "10000000-0000-4000-8000-000000000032",
-    "seniorId": "10000000-0000-4000-8000-000000000010",
+    "key": "lukasz-danuta-telefon-komputer",
+    "announcement": "danuta-telefon-komputer",
+    "helper": "lukasz",
     "status": "accepted",
-    "scheduledFor": "2026-12-07T16:00:00+01:00",
     "phoneShared": true,
     "intro": "Dzień dobry, Pani Danuto! Jestem Łukasz, studiuję informatykę. Chętnie ustawię większe litery w telefonie.",
-    "createdAt": "2026-12-03T18:00:00+01:00"
+    "createdDaysAgo": 2.67,
+    "day": 1,
+    "time": "16:00",
+    "messages": [
+      {
+        "from": "lukasz",
+        "body": "Dzień dobry, Pani Danuto! Czy poniedziałek o 16:00 pasuje?",
+        "minutesAgo": 2930
+      },
+      {
+        "from": "danuta",
+        "body": "Tak, pasuje. Proszę zadzwonić domofonem dwa razy.",
+        "minutesAgo": 2878
+      },
+      {
+        "from": "lukasz",
+        "body": "Dobrze. Wezmę ładowarkę, gdyby bateria się kończyła.",
+        "minutesAgo": 2875
+      },
+      {
+        "from": "danuta",
+        "body": "Dziękuję, czekam.",
+        "minutesAgo": 2850
+      }
+    ],
+    "confirmations": []
   },
   {
-    "id": "50000000-0000-4000-8000-000000000002",
-    "announcementId": "40000000-0000-4000-8000-000000000012",
-    "helperId": "10000000-0000-4000-8000-000000000034",
-    "seniorId": "10000000-0000-4000-8000-000000000002",
+    "key": "igor-zbigniew-wydarzenie",
+    "announcement": "zbigniew-wydarzenie",
+    "helper": "igor",
     "status": "accepted",
-    "scheduledFor": "2026-12-19T13:30:00+01:00",
     "phoneShared": false,
     "intro": "Dzień dobry, Panie Zbigniewie! Jestem Igor. Pomagam przy wydarzeniach Fundacji. Chętnie pójdę z Panem na spotkanie opłatkowe.",
-    "createdAt": "2026-12-02T19:00:00+01:00"
+    "createdDaysAgo": 3.62,
+    "day": 13,
+    "time": "13:30",
+    "messages": [
+      {
+        "from": "igor",
+        "body": "Przyjdę po Pana o 13:30, pójdziemy spokojnie.",
+        "minutesAgo": 4410
+      },
+      {
+        "from": "zbigniew",
+        "body": "Bardzo dobrze. Będę gotowy.",
+        "minutesAgo": 4245
+      }
+    ],
+    "confirmations": []
   },
   {
-    "id": "50000000-0000-4000-8000-000000000003",
-    "announcementId": "40000000-0000-4000-8000-000000000002",
-    "helperId": "10000000-0000-4000-8000-000000000005",
-    "seniorId": "10000000-0000-4000-8000-000000000003",
+    "key": "teresa-krystyna-spacer",
+    "announcement": "krystyna-spacer",
+    "helper": "teresa",
     "status": "offered",
-    "scheduledFor": null,
     "phoneShared": false,
     "intro": "Dzień dobry, Pani Krystyno! Mam na imię Teresa, też jestem na emeryturze i lubię spacerować. Może pójdziemy razem do parku?",
-    "createdAt": "2026-12-05T18:40:00+01:00"
+    "createdDaysAgo": 0.64,
+    "messages": [],
+    "confirmations": []
   },
   {
-    "id": "50000000-0000-4000-8000-000000000011",
-    "announcementId": "40000000-0000-4000-8000-000000000021",
-    "helperId": "10000000-0000-4000-8000-000000000021",
-    "seniorId": "10000000-0000-4000-8000-000000000006",
+    "key": "student-kuba-stanislawa-telefon-komputer-done",
+    "announcement": "stanislawa-telefon-komputer-done",
+    "helper": "student-kuba",
     "status": "done",
-    "scheduledFor": "2026-11-21T15:00:00+01:00",
     "phoneShared": true,
     "intro": "Dzień dobry! Jestem Kuba, studiuję w Gliwicach. Dobrze znam się na telefonach, chętnie pokażę rozmowy wideo.",
-    "createdAt": "2026-11-18T20:00:00+01:00"
+    "createdDaysAgo": 17.58,
+    "day": -15,
+    "time": "15:00",
+    "messages": [
+      {
+        "from": "student-kuba",
+        "body": "Dzień dobry, Pani Stanisławo! Czy sobota o 15:00 pasuje?",
+        "minutesAgo": 24060
+      },
+      {
+        "from": "stanislawa",
+        "body": "Pasuje. Trzecie piętro, winda działa.",
+        "minutesAgo": 23980
+      },
+      {
+        "from": "student-kuba",
+        "body": "Super, do zobaczenia w sobotę!",
+        "minutesAgo": 23978
+      }
+    ],
+    "confirmations": [
+      {
+        "person": "student-kuba",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": 60
+      },
+      {
+        "person": "stanislawa",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": null
+      }
+    ],
+    "thanks": {
+      "message": "Dziękuję, Kubo! Wczoraj pierwszy raz widziałam córkę na ekranie. Popłakałam się ze szczęścia.",
+      "daysAgo": 14.67
+    }
   },
   {
-    "id": "50000000-0000-4000-8000-000000000012",
-    "announcementId": "40000000-0000-4000-8000-000000000022",
-    "helperId": "10000000-0000-4000-8000-000000000022",
-    "seniorId": "10000000-0000-4000-8000-000000000002",
+    "key": "oksana-zbigniew-lekarz-done",
+    "announcement": "zbigniew-lekarz-done",
+    "helper": "oksana",
     "status": "done",
-    "scheduledFor": "2026-11-17T09:00:00+01:00",
     "phoneShared": true,
     "intro": "Dzień dobry, Panie Zbigniewie! Jestem Oksana. Mogę pójść z Panem do okulisty i odprowadzić do domu.",
-    "createdAt": "2026-11-13T20:00:00+01:00"
+    "createdDaysAgo": 22.58,
+    "day": -19,
+    "time": "09:00",
+    "messages": [],
+    "confirmations": [
+      {
+        "person": "oksana",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": 120
+      },
+      {
+        "person": "zbigniew",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": null
+      }
+    ],
+    "thanks": {
+      "message": "Pani Oksano, bardzo dziękuję za cierpliwość i za to, że Pani poczekała.",
+      "daysAgo": 18.92
+    }
   },
   {
-    "id": "50000000-0000-4000-8000-000000000013",
-    "announcementId": "40000000-0000-4000-8000-000000000023",
-    "helperId": "10000000-0000-4000-8000-000000000025",
-    "seniorId": "10000000-0000-4000-8000-000000000007",
+    "key": "agnieszka-wladyslaw-zakupy-done",
+    "announcement": "wladyslaw-zakupy-done",
+    "helper": "agnieszka",
     "status": "done",
-    "scheduledFor": "2026-11-26T17:00:00+01:00",
     "phoneShared": true,
     "intro": "Dzień dobry! Jestem Agnieszka, mieszkam niedaleko. Chętnie zrobię większe zakupy.",
-    "createdAt": "2026-11-23T20:00:00+01:00"
+    "createdDaysAgo": 12.58,
+    "day": -10,
+    "time": "17:00",
+    "messages": [],
+    "confirmations": [
+      {
+        "person": "agnieszka",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": 60
+      },
+      {
+        "person": "wladyslaw",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": null
+      }
+    ],
+    "thanks": {
+      "message": "Dziękuję, wszystko co trzeba było, i jeszcze reszta się zgadzała.",
+      "daysAgo": 9.58
+    }
   },
   {
-    "id": "50000000-0000-4000-8000-000000000014",
-    "announcementId": "40000000-0000-4000-8000-000000000024",
-    "helperId": "10000000-0000-4000-8000-000000000031",
-    "seniorId": "10000000-0000-4000-8000-000000000008",
+    "key": "joanna-irena-urzedy-done",
+    "announcement": "irena-urzedy-done",
+    "helper": "joanna",
     "status": "done",
-    "scheduledFor": "2026-11-19T10:00:00+01:00",
     "phoneShared": true,
     "intro": "Dzień dobry, Pani Ireno! Jestem Joanna, pracuję z dokumentami na co dzień. Chętnie pomogę z pismem.",
-    "createdAt": "2026-11-16T20:00:00+01:00"
+    "createdDaysAgo": 19.58,
+    "day": -17,
+    "time": "10:00",
+    "messages": [],
+    "confirmations": [
+      {
+        "person": "joanna",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": 60
+      },
+      {
+        "person": "irena",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": null
+      }
+    ],
+    "thanks": {
+      "message": "Dziękuję, teraz wiem, co odpisać. Wszystko załatwione.",
+      "daysAgo": 16.88
+    }
   },
   {
-    "id": "50000000-0000-4000-8000-000000000015",
-    "announcementId": "40000000-0000-4000-8000-000000000025",
-    "helperId": "10000000-0000-4000-8000-000000000004",
-    "seniorId": "10000000-0000-4000-8000-000000000009",
+    "key": "jozef-henryk-naprawy-done",
+    "announcement": "henryk-naprawy-done",
+    "helper": "jozef",
     "status": "done",
-    "scheduledFor": "2026-11-24T11:00:00+01:00",
     "phoneShared": true,
     "intro": "Dzień dobry, Panie Henryku! Józef z tej strony, emerytowany elektryk. Gniazdko to dla mnie drobiazg.",
-    "createdAt": "2026-11-23T20:00:00+01:00"
+    "createdDaysAgo": 12.58,
+    "day": -12,
+    "time": "11:00",
+    "messages": [
+      {
+        "from": "jozef",
+        "body": "Panie Henryku, wezmę ze sobą nowe gniazdko, żeby nie trzeba było szukać.",
+        "minutesAgo": 18170
+      },
+      {
+        "from": "henryk",
+        "body": "Dziękuję. Będę w domu cały dzień.",
+        "minutesAgo": 18140
+      }
+    ],
+    "confirmations": [
+      {
+        "person": "jozef",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": 30
+      },
+      {
+        "person": "henryk",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": null
+      }
+    ],
+    "thanks": {
+      "message": "Panie Józefie, gniazdko trzyma się jak nowe. Dziękuję!",
+      "daysAgo": 11.83
+    }
   },
   {
-    "id": "50000000-0000-4000-8000-000000000016",
-    "announcementId": "40000000-0000-4000-8000-000000000026",
-    "helperId": "10000000-0000-4000-8000-000000000029",
-    "seniorId": "10000000-0000-4000-8000-000000000003",
+    "key": "ewa-krystyna-spacer-done",
+    "announcement": "krystyna-spacer-done",
+    "helper": "ewa",
     "status": "done",
-    "scheduledFor": "2026-11-29T14:00:00+01:00",
     "phoneShared": true,
     "intro": "Dzień dobry, Pani Krystyno! Mam na imię Ewa i też lubię spacery. Pójdziemy razem na rynek?",
-    "createdAt": "2026-11-26T20:00:00+01:00"
+    "createdDaysAgo": 9.58,
+    "day": -7,
+    "time": "14:00",
+    "messages": [],
+    "confirmations": [
+      {
+        "person": "ewa",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": 60
+      },
+      {
+        "person": "krystyna",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": null
+      }
+    ],
+    "thanks": {
+      "message": "Dawno tak miło nie spędziłam niedzieli. Dziękuję, Pani Ewo.",
+      "daysAgo": 6.71
+    }
   },
   {
-    "id": "50000000-0000-4000-8000-000000000017",
-    "announcementId": "40000000-0000-4000-8000-000000000027",
-    "helperId": "10000000-0000-4000-8000-000000000027",
-    "seniorId": "10000000-0000-4000-8000-000000000010",
+    "key": "natalia-danuta-zwierzeta-done",
+    "announcement": "danuta-zwierzeta-done",
+    "helper": "natalia",
     "status": "done",
-    "scheduledFor": "2026-11-28T08:30:00+01:00",
     "phoneShared": true,
     "intro": "Dzień dobry, Pani Danuto! Jestem Natalia, mam swojego psa i chętnie wyjdę też z Pani pieskiem.",
-    "createdAt": "2026-11-27T20:00:00+01:00"
+    "createdDaysAgo": 8.58,
+    "day": -8,
+    "time": "08:30",
+    "messages": [],
+    "confirmations": [
+      {
+        "person": "natalia",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": 30
+      },
+      {
+        "person": "danuta",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": null
+      }
+    ],
+    "thanks": {
+      "message": "Dziękuję, Natalio! Pies był zachwycony.",
+      "daysAgo": 7.94
+    }
   },
   {
-    "id": "50000000-0000-4000-8000-000000000018",
-    "announcementId": "40000000-0000-4000-8000-000000000028",
-    "helperId": "10000000-0000-4000-8000-000000000030",
-    "seniorId": "10000000-0000-4000-8000-000000000011",
+    "key": "dawid-jadwiga-dom-done",
+    "announcement": "jadwiga-dom-done",
+    "helper": "dawid",
     "status": "done",
-    "scheduledFor": "2026-11-14T11:00:00+01:00",
     "phoneShared": true,
     "intro": "Dzień dobry, Pani Jadwigo! Jestem Dawid. W sobotę mam czas, przestawimy łóżko.",
-    "createdAt": "2026-11-10T20:00:00+01:00"
+    "createdDaysAgo": 25.58,
+    "day": -22,
+    "time": "11:00",
+    "messages": [],
+    "confirmations": [
+      {
+        "person": "dawid",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": 120
+      },
+      {
+        "person": "jadwiga",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": null
+      }
+    ],
+    "thanks": {
+      "message": "Dziękuję, teraz rano mam słońce na łóżku.",
+      "daysAgo": 21.83
+    }
   },
   {
-    "id": "50000000-0000-4000-8000-000000000019",
-    "announcementId": "40000000-0000-4000-8000-000000000029",
-    "helperId": "10000000-0000-4000-8000-000000000026",
-    "seniorId": "10000000-0000-4000-8000-000000000012",
+    "key": "bartek-ryszard-telefon-komputer-done",
+    "announcement": "ryszard-telefon-komputer-done",
+    "helper": "bartek",
     "status": "done",
-    "scheduledFor": "2026-11-22T18:00:00+01:00",
     "phoneShared": true,
     "intro": "Dzień dobry! Jestem Bartek. Podłączę telewizor do internetu i pokażę, jak włączyć ulubione programy.",
-    "createdAt": "2026-11-20T20:00:00+01:00"
+    "createdDaysAgo": 15.58,
+    "day": -14,
+    "time": "18:00",
+    "messages": [],
+    "confirmations": [
+      {
+        "person": "bartek",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": 60
+      },
+      {
+        "person": "ryszard",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": null
+      }
+    ]
   },
   {
-    "id": "50000000-0000-4000-8000-000000000020",
-    "announcementId": "40000000-0000-4000-8000-000000000030",
-    "helperId": "10000000-0000-4000-8000-000000000024",
-    "seniorId": "10000000-0000-4000-8000-000000000008",
+    "key": "pawel-irena-transport-done",
+    "announcement": "irena-transport-done",
+    "helper": "pawel",
     "status": "done",
-    "scheduledFor": "2026-11-12T08:00:00+01:00",
     "phoneShared": true,
     "intro": "Dzień dobry, Pani Ireno! Jestem Paweł, mam samochód. Chętnie podwiozę do przychodni.",
-    "createdAt": "2026-11-09T20:00:00+01:00"
+    "createdDaysAgo": 26.58,
+    "day": -24,
+    "time": "08:00",
+    "messages": [],
+    "confirmations": [
+      {
+        "person": "pawel",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": 90
+      },
+      {
+        "person": "irena",
+        "outcome": "ok",
+        "note": null,
+        "durationMinutes": null
+      }
+    ],
+    "thanks": {
+      "message": "Dziękuję za podwiezienie i za miłą rozmowę w samochodzie.",
+      "daysAgo": 23.96
+    }
   }
 ]

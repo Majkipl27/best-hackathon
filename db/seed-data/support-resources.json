@@ -1,122 +1,134 @@
 [
   {
-    "id": "90000000-0000-4000-8000-000000000001",
+    "key": "alarm-112",
     "topic": "all",
     "name": "Numer alarmowy (pogotowie, policja, straż)",
     "phone": "112",
     "hoursText": "całą dobę",
     "is247": true,
     "url": null,
-    "verifiedAt": "2026-12-05T19:30:00+01:00"
+    "sortOrder": 1,
+    "verifiedAt": "2026-12-05"
   },
   {
-    "id": "90000000-0000-4000-8000-000000000002",
+    "key": "kryzys-800702222",
     "topic": "kryzys",
     "name": "Centrum Wsparcia dla Osób Dorosłych w Kryzysie Psychicznym",
     "phone": "800 70 2222",
     "hoursText": "całą dobę, bezpłatnie",
     "is247": true,
     "url": "https://centrumwsparcia.pl",
-    "verifiedAt": "2026-12-05T19:30:00+01:00"
+    "sortOrder": 10,
+    "verifiedAt": "2026-12-05"
   },
   {
-    "id": "90000000-0000-4000-8000-000000000003",
+    "key": "kryzys-116123",
     "topic": "kryzys",
     "name": "Telefon zaufania dla dorosłych w kryzysie emocjonalnym",
     "phone": "116 123",
     "hoursText": "całą dobę, bezpłatnie",
     "is247": true,
     "url": null,
-    "verifiedAt": "2026-12-05T19:30:00+01:00"
+    "sortOrder": 10,
+    "verifiedAt": "2026-12-05"
   },
   {
-    "id": "90000000-0000-4000-8000-000000000004",
+    "key": "samotnosc-telefon-zaufania",
     "topic": "samotnosc",
     "name": "Telefon Zaufania dla Osób Starszych (mali bracia Ubogich)",
     "phone": "22 635 09 54",
     "hoursText": "pon., śr., czw. 17:00–20:00",
     "is247": false,
     "url": "https://malibracia.org.pl",
-    "verifiedAt": "2026-12-05T19:30:00+01:00"
+    "sortOrder": 20,
+    "verifiedAt": "2026-12-05"
   },
   {
-    "id": "90000000-0000-4000-8000-000000000005",
+    "key": "samotnosc-116123",
     "topic": "samotnosc",
     "name": "Telefon zaufania dla dorosłych w kryzysie emocjonalnym",
     "phone": "116 123",
     "hoursText": "całą dobę, bezpłatnie",
     "is247": true,
     "url": null,
-    "verifiedAt": "2026-12-05T19:30:00+01:00"
+    "sortOrder": 10,
+    "verifiedAt": "2026-12-05"
   },
   {
-    "id": "90000000-0000-4000-8000-000000000006",
+    "key": "przemoc-niebieska-linia",
     "topic": "przemoc",
     "name": "Niebieska Linia — pomoc w sprawie przemocy domowej",
     "phone": "800 120 002",
     "hoursText": "całą dobę, bezpłatnie",
     "is247": true,
     "url": "https://niebieskalinia.info",
-    "verifiedAt": "2026-12-05T19:30:00+01:00"
+    "sortOrder": 10,
+    "verifiedAt": "2026-12-05"
   },
   {
-    "id": "90000000-0000-4000-8000-000000000007",
+    "key": "przemoc-projekt-starsi",
     "topic": "przemoc",
     "name": "Telefon Pomocy dla Osób Starszych (Fundacja Projekt Starsi)",
     "phone": "537 375 505",
     "hoursText": "pon. i śr. 16:00–20:00, wt. i czw. 10:00–14:00",
     "is247": false,
     "url": "https://projektstarsi.pl",
-    "verifiedAt": "2026-12-05T19:30:00+01:00"
+    "sortOrder": 20,
+    "verifiedAt": "2026-12-05"
   },
   {
-    "id": "90000000-0000-4000-8000-000000000008",
+    "key": "demencja-helpline",
     "topic": "demencja",
     "name": "Helpline — wsparcie w chorobie Alzheimera i otępieniu (Rzecznik Praw Pacjenta)",
     "phone": "800 201 801",
     "hoursText": "pon.–pt. 10:00–21:00, sob. 10:00–16:00, bezpłatnie",
     "is247": false,
     "url": "https://alzheimer.rpp.gov.pl",
-    "verifiedAt": "2026-12-05T19:30:00+01:00"
+    "sortOrder": 20,
+    "verifiedAt": "2026-12-05"
   },
   {
-    "id": "90000000-0000-4000-8000-000000000009",
+    "key": "zdrowie-tip-nfz",
     "topic": "zdrowie",
     "name": "Telefoniczna Informacja Pacjenta (NFZ)",
     "phone": "800 190 590",
     "hoursText": "całą dobę, bezpłatnie",
     "is247": true,
     "url": "https://www.gov.pl/web/rpp/telefoniczna-informacja-pacjenta",
-    "verifiedAt": "2026-12-05T19:30:00+01:00"
+    "sortOrder": 10,
+    "verifiedAt": "2026-12-05"
   },
   {
-    "id": "90000000-0000-4000-8000-000000000010",
+    "key": "socjalne-ops-gliwice",
     "topic": "socjalne",
     "name": "Ośrodek Pomocy Społecznej w Gliwicach (OPS)",
     "phone": "32 335 96 00",
     "hoursText": "pon. 7:30–17:00, wt.–czw. 7:30–15:30, pt. 7:30–14:00",
     "is247": false,
     "url": "https://ops.gliwice.pl",
-    "verifiedAt": "2026-12-05T19:30:00+01:00"
+    "sortOrder": 20,
+    "verifiedAt": "2026-12-05"
   },
   {
-    "id": "90000000-0000-4000-8000-000000000011",
+    "key": "oszustwo-112",
     "topic": "oszustwo",
     "name": "Policja — zgłoś próbę oszustwa (rozłącz się i zadzwoń sam)",
     "phone": "112",
     "hoursText": "całą dobę",
     "is247": true,
     "url": null,
-    "verifiedAt": "2026-12-05T19:30:00+01:00"
+    "sortOrder": 1,
+    "verifiedAt": "2026-12-05"
   },
   {
-    "id": "90000000-0000-4000-8000-000000000012",
+    "key": "oszustwo-projekt-starsi",
     "topic": "oszustwo",
     "name": "Telefon Pomocy dla Osób Starszych (Fundacja Projekt Starsi)",
     "phone": "537 375 505",
     "hoursText": "pon. i śr. 16:00–20:00, wt. i czw. 10:00–14:00",
     "is247": false,
     "url": "https://projektstarsi.pl",
-    "verifiedAt": "2026-12-05T19:30:00+01:00"
+    "sortOrder": 20,
+    "verifiedAt": "2026-12-05"
   }
 ]

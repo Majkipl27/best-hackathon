@@ -1,9 +1,8 @@
 [
   {
-    "id": "20000000-0000-4000-8000-000000000001",
+    "key": "fundacja-razem",
     "name": "Fundacja Razem Gliwice",
     "kind": "foundation",
-    "city": "Gliwice",
     "supportTopics": [
       "samotnosc",
       "socjalne",
@@ -11,45 +10,81 @@
       "demencja"
     ],
     "contactPerson": "Ania",
-    "contactPhone": "+48500100901",
+    "contactPhone": "600 100 901",
     "responseHours": 24,
     "workingHours": {
-      "mon": "09:00-17:00",
-      "tue": "09:00-17:00",
-      "wed": "09:00-17:00",
-      "thu": "09:00-17:00",
-      "fri": "09:00-15:00",
+      "mon": [
+        "09:00",
+        "17:00"
+      ],
+      "tue": [
+        "09:00",
+        "17:00"
+      ],
+      "wed": [
+        "09:00",
+        "17:00"
+      ],
+      "thu": [
+        "09:00",
+        "17:00"
+      ],
+      "fri": [
+        "09:00",
+        "15:00"
+      ],
       "sat": null,
       "sun": null
     },
-    "dpaSignedAt": "2026-11-03T11:00:00+01:00",
-    "onboardedBy": null,
-    "onboardedAt": "2026-11-03T11:00:00+01:00",
-    "createdAt": "2026-11-03T11:00:00+01:00"
+    "members": [
+      {
+        "person": "ania",
+        "role": "admin"
+      }
+    ]
   },
   {
-    "id": "20000000-0000-4000-8000-000000000002",
+    "key": "biblioteka",
     "name": "Biblioteka Miejska",
     "kind": "library",
-    "city": "Gliwice",
     "supportTopics": [
       "samotnosc"
     ],
     "contactPerson": "Beata",
-    "contactPhone": "+48500100902",
+    "contactPhone": "600 100 902",
     "responseHours": 48,
     "workingHours": {
-      "mon": "10:00-18:00",
-      "tue": "10:00-18:00",
-      "wed": "10:00-18:00",
-      "thu": "10:00-18:00",
-      "fri": "10:00-18:00",
-      "sat": "10:00-14:00",
+      "mon": [
+        "10:00",
+        "18:00"
+      ],
+      "tue": [
+        "10:00",
+        "18:00"
+      ],
+      "wed": [
+        "10:00",
+        "18:00"
+      ],
+      "thu": [
+        "10:00",
+        "18:00"
+      ],
+      "fri": [
+        "10:00",
+        "18:00"
+      ],
+      "sat": [
+        "10:00",
+        "14:00"
+      ],
       "sun": null
     },
-    "dpaSignedAt": "2026-11-05T12:00:00+01:00",
-    "onboardedBy": null,
-    "onboardedAt": "2026-11-05T12:00:00+01:00",
-    "createdAt": "2026-11-05T12:00:00+01:00"
+    "members": [
+      {
+        "person": "beata",
+        "role": "admin"
+      }
+    ]
   }
 ]

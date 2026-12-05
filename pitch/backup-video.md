@@ -6,7 +6,7 @@ same lines from `pitch/script.md` part 3 over it.
 
 ## Setup
 
-- Fresh DB: reset-demo script, then log in Halina (`+48500100001`) and Kuba (`+48500100021`),
+- Fresh DB: reset-demo script, then log in Halina (`600 000 001`) and Kuba (`600 000 002`),
   code `000000`.
 - Screen 1920×1080, two Chrome windows side by side (left Halina in Prosty + A+, right Kuba in Młody).
 - Record the screen with system audio on, so the app's spoken questions are heard

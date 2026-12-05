@@ -1,18 +1,16 @@
 [
   {
-    "id": "30000000-0000-4000-8000-000000000001",
-    "orgId": "20000000-0000-4000-8000-000000000002",
-    "createdBy": "10000000-0000-4000-8000-000000000042",
+    "key": "bingo-past-2",
+    "org": "biblioteka",
+    "createdBy": "beata",
     "title": "Bingo w bibliotece",
     "description": "Wspólna gra w bingo przy kawie i ciastku. Karty z dużymi numerami. Nie trzeba umieć grać — wszystko wytłumaczymy.",
     "placeName": "Biblioteka Miejska, Filia Zatorze",
     "address": "ul. Lipowa 5, Gliwice",
-    "geo": {
-      "lat": 50.2986,
-      "lng": 18.6772
-    },
-    "startsAt": "2026-11-25T10:00:00+01:00",
-    "endsAt": "2026-11-25T12:00:00+01:00",
+    "district": "Zatorze",
+    "day": -11,
+    "time": "10:00",
+    "durationMinutes": 120,
     "capacity": 30,
     "category": "gry",
     "accessibility": {
@@ -24,23 +22,51 @@
     "isFree": true,
     "seniorsTeach": false,
     "volunteersNeeded": 2,
-    "fromProposalId": null,
-    "createdAt": "2026-11-10T09:00:00+01:00"
+    "signups": [
+      {
+        "person": "halina",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "stanislawa",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "irena",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "zuzanna",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "igor",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      }
+    ]
   },
   {
-    "id": "30000000-0000-4000-8000-000000000002",
-    "orgId": "20000000-0000-4000-8000-000000000002",
-    "createdBy": "10000000-0000-4000-8000-000000000042",
+    "key": "bingo-past-1",
+    "org": "biblioteka",
+    "createdBy": "beata",
     "title": "Bingo w bibliotece",
     "description": "Wspólna gra w bingo przy kawie i ciastku. Karty z dużymi numerami. Nie trzeba umieć grać — wszystko wytłumaczymy.",
     "placeName": "Biblioteka Miejska, Filia Zatorze",
     "address": "ul. Lipowa 5, Gliwice",
-    "geo": {
-      "lat": 50.2986,
-      "lng": 18.6772
-    },
-    "startsAt": "2026-12-02T10:00:00+01:00",
-    "endsAt": "2026-12-02T12:00:00+01:00",
+    "district": "Zatorze",
+    "day": -4,
+    "time": "10:00",
+    "durationMinutes": 120,
     "capacity": 30,
     "category": "gry",
     "accessibility": {
@@ -52,23 +78,51 @@
     "isFree": true,
     "seniorsTeach": false,
     "volunteersNeeded": 2,
-    "fromProposalId": null,
-    "createdAt": "2026-11-10T09:00:00+01:00"
+    "signups": [
+      {
+        "person": "halina",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "stanislawa",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "jadwiga",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "student-kuba",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "zuzanna",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      }
+    ]
   },
   {
-    "id": "30000000-0000-4000-8000-000000000003",
-    "orgId": "20000000-0000-4000-8000-000000000001",
-    "createdBy": "10000000-0000-4000-8000-000000000041",
+    "key": "herbata-past",
+    "org": "fundacja-razem",
+    "createdBy": "ania",
     "title": "Herbata i rozmowa",
     "description": "Popołudnie przy herbacie. Można porozmawiać, poznać sąsiadów i zagrać w karty. Wystarczy przyjść.",
     "placeName": "Świetlica Fundacji Razem Gliwice",
     "address": "ul. Zwycięstwa 30, Gliwice",
-    "geo": {
-      "lat": 50.2949,
-      "lng": 18.6683
-    },
-    "startsAt": "2026-11-28T15:00:00+01:00",
-    "endsAt": "2026-11-28T17:00:00+01:00",
+    "district": "Śródmieście",
+    "day": -8,
+    "time": "15:00",
+    "durationMinutes": 120,
     "capacity": 25,
     "category": "spotkania",
     "accessibility": {
@@ -80,23 +134,51 @@
     "isFree": true,
     "seniorsTeach": false,
     "volunteersNeeded": 2,
-    "fromProposalId": null,
-    "createdAt": "2026-11-10T09:00:00+01:00"
+    "signups": [
+      {
+        "person": "krystyna",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "teresa",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "zbigniew",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "igor",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "magda",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      }
+    ]
   },
   {
-    "id": "30000000-0000-4000-8000-000000000004",
-    "orgId": "20000000-0000-4000-8000-000000000002",
-    "createdBy": "10000000-0000-4000-8000-000000000042",
+    "key": "bingo-next-1",
+    "org": "biblioteka",
+    "createdBy": "beata",
     "title": "Bingo w bibliotece",
     "description": "Wspólna gra w bingo przy kawie i ciastku. Karty z dużymi numerami. Nie trzeba umieć grać — wszystko wytłumaczymy.",
     "placeName": "Biblioteka Miejska, Filia Zatorze",
     "address": "ul. Lipowa 5, Gliwice",
-    "geo": {
-      "lat": 50.2986,
-      "lng": 18.6772
-    },
-    "startsAt": "2026-12-09T10:00:00+01:00",
-    "endsAt": "2026-12-09T12:00:00+01:00",
+    "district": "Zatorze",
+    "day": 3,
+    "time": "10:00",
+    "durationMinutes": 120,
     "capacity": 30,
     "category": "gry",
     "accessibility": {
@@ -108,23 +190,45 @@
     "isFree": true,
     "seniorsTeach": false,
     "volunteersNeeded": 2,
-    "fromProposalId": null,
-    "createdAt": "2026-11-10T09:00:00+01:00"
+    "signups": [
+      {
+        "person": "stanislawa",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "irena",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "jadwiga",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "zuzanna",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      }
+    ]
   },
   {
-    "id": "30000000-0000-4000-8000-000000000005",
-    "orgId": "20000000-0000-4000-8000-000000000002",
-    "createdBy": "10000000-0000-4000-8000-000000000042",
+    "key": "bingo-next-2",
+    "org": "biblioteka",
+    "createdBy": "beata",
     "title": "Bingo w bibliotece",
     "description": "Wspólna gra w bingo przy kawie i ciastku. Karty z dużymi numerami. Nie trzeba umieć grać — wszystko wytłumaczymy.",
     "placeName": "Biblioteka Miejska, Filia Zatorze",
     "address": "ul. Lipowa 5, Gliwice",
-    "geo": {
-      "lat": 50.2986,
-      "lng": 18.6772
-    },
-    "startsAt": "2026-12-16T10:00:00+01:00",
-    "endsAt": "2026-12-16T12:00:00+01:00",
+    "district": "Zatorze",
+    "day": 10,
+    "time": "10:00",
+    "durationMinutes": 120,
     "capacity": 30,
     "category": "gry",
     "accessibility": {
@@ -136,23 +240,20 @@
     "isFree": true,
     "seniorsTeach": false,
     "volunteersNeeded": 2,
-    "fromProposalId": null,
-    "createdAt": "2026-11-10T09:00:00+01:00"
+    "signups": []
   },
   {
-    "id": "30000000-0000-4000-8000-000000000006",
-    "orgId": "20000000-0000-4000-8000-000000000001",
-    "createdBy": "10000000-0000-4000-8000-000000000041",
+    "key": "seniorzy-ucza-naprawy",
+    "org": "fundacja-razem",
+    "createdBy": "ania",
     "title": "Seniorzy uczą: domowe naprawy bez strachu",
     "description": "Pan Józef, emerytowany elektryk, pokaże, jak bezpiecznie wymienić żarówkę, sprawdzić bezpieczniki i uszczelnić kran. Dla seniorów i dla młodszych.",
     "placeName": "Świetlica Fundacji Razem Gliwice",
     "address": "ul. Zwycięstwa 30, Gliwice",
-    "geo": {
-      "lat": 50.2949,
-      "lng": 18.6683
-    },
-    "startsAt": "2026-12-10T17:00:00+01:00",
-    "endsAt": "2026-12-10T18:30:00+01:00",
+    "district": "Śródmieście",
+    "day": 4,
+    "time": "17:00",
+    "durationMinutes": 90,
     "capacity": 15,
     "category": "warsztaty",
     "accessibility": {
@@ -164,23 +265,39 @@
     "isFree": true,
     "seniorsTeach": true,
     "volunteersNeeded": 1,
-    "fromProposalId": "80000000-0000-4000-8000-000000000002",
-    "createdAt": "2026-11-22T13:00:00+01:00"
+    "signups": [
+      {
+        "person": "henryk",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "ryszard",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "bartek",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      }
+    ]
   },
   {
-    "id": "30000000-0000-4000-8000-000000000007",
-    "orgId": "20000000-0000-4000-8000-000000000002",
-    "createdBy": "10000000-0000-4000-8000-000000000042",
+    "key": "smartfon",
+    "org": "biblioteka",
+    "createdBy": "beata",
     "title": "Smartfon bez tajemnic",
     "description": "Przynieś swój telefon. Wolontariusze pokażą, jak powiększyć litery, zrobić zdjęcie i zadzwonić przez wideo do rodziny.",
     "placeName": "Biblioteka Miejska, Filia Zatorze",
     "address": "ul. Lipowa 5, Gliwice",
-    "geo": {
-      "lat": 50.2986,
-      "lng": 18.6772
-    },
-    "startsAt": "2026-12-08T11:00:00+01:00",
-    "endsAt": "2026-12-08T12:30:00+01:00",
+    "district": "Zatorze",
+    "day": 2,
+    "time": "11:00",
+    "durationMinutes": 90,
     "capacity": 12,
     "category": "technologia",
     "accessibility": {
@@ -192,23 +309,45 @@
     "isFree": true,
     "seniorsTeach": false,
     "volunteersNeeded": 3,
-    "fromProposalId": null,
-    "createdAt": "2026-11-10T09:00:00+01:00"
+    "signups": [
+      {
+        "person": "danuta",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "jadwiga",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "wladyslaw",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "lukasz",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      }
+    ]
   },
   {
-    "id": "30000000-0000-4000-8000-000000000008",
-    "orgId": "20000000-0000-4000-8000-000000000001",
-    "createdBy": "10000000-0000-4000-8000-000000000041",
+    "key": "oplatek",
+    "org": "fundacja-razem",
+    "createdBy": "ania",
     "title": "Spotkanie opłatkowe",
     "description": "Świąteczne spotkanie przy stole: opłatek, kolędy i ciepła zupa. Dla wszystkich, którzy nie chcą być sami przed świętami.",
     "placeName": "Świetlica Fundacji Razem Gliwice",
     "address": "ul. Zwycięstwa 30, Gliwice",
-    "geo": {
-      "lat": 50.2949,
-      "lng": 18.6683
-    },
-    "startsAt": "2026-12-19T14:00:00+01:00",
-    "endsAt": "2026-12-19T17:00:00+01:00",
+    "district": "Śródmieście",
+    "day": 13,
+    "time": "14:00",
+    "durationMinutes": 180,
     "capacity": 60,
     "category": "spotkania",
     "accessibility": {
@@ -220,23 +359,45 @@
     "isFree": true,
     "seniorsTeach": false,
     "volunteersNeeded": 6,
-    "fromProposalId": null,
-    "createdAt": "2026-11-10T09:00:00+01:00"
+    "signups": [
+      {
+        "person": "zbigniew",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": true
+      },
+      {
+        "person": "krystyna",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "igor",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "agnieszka",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      }
+    ]
   },
   {
-    "id": "30000000-0000-4000-8000-000000000009",
-    "orgId": "20000000-0000-4000-8000-000000000001",
-    "createdBy": "10000000-0000-4000-8000-000000000041",
+    "key": "spacer-kijki",
+    "org": "fundacja-razem",
+    "createdBy": "ania",
     "title": "Spacer z kijkami po parku",
     "description": "Spokojny spacer z kijkami w małej grupie. Idziemy w tempie najwolniejszej osoby, po drodze przerwa na ławce.",
     "placeName": "Park Chopina, wejście od ul. Kościuszki",
     "address": "Park Chopina, Gliwice",
-    "geo": {
-      "lat": 50.2905,
-      "lng": 18.6741
-    },
-    "startsAt": "2026-12-11T10:00:00+01:00",
-    "endsAt": "2026-12-11T11:30:00+01:00",
+    "district": "Politechnika",
+    "day": 5,
+    "time": "10:00",
+    "durationMinutes": 90,
     "capacity": 20,
     "category": "ruch",
     "accessibility": {
@@ -248,23 +409,39 @@
     "isFree": true,
     "seniorsTeach": false,
     "volunteersNeeded": 2,
-    "fromProposalId": null,
-    "createdAt": "2026-11-10T09:00:00+01:00"
+    "signups": [
+      {
+        "person": "krystyna",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "teresa",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "ewa",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      }
+    ]
   },
   {
-    "id": "30000000-0000-4000-8000-000000000010",
-    "orgId": "20000000-0000-4000-8000-000000000001",
-    "createdBy": "10000000-0000-4000-8000-000000000041",
+    "key": "herbata-next",
+    "org": "fundacja-razem",
+    "createdBy": "ania",
     "title": "Herbata i rozmowa",
     "description": "Popołudnie przy herbacie. Można porozmawiać, poznać sąsiadów i zagrać w karty. Wystarczy przyjść.",
     "placeName": "Świetlica Fundacji Razem Gliwice",
     "address": "ul. Zwycięstwa 30, Gliwice",
-    "geo": {
-      "lat": 50.2949,
-      "lng": 18.6683
-    },
-    "startsAt": "2026-12-12T15:00:00+01:00",
-    "endsAt": "2026-12-12T17:00:00+01:00",
+    "district": "Śródmieście",
+    "day": 6,
+    "time": "15:00",
+    "durationMinutes": 120,
     "capacity": 25,
     "category": "spotkania",
     "accessibility": {
@@ -276,23 +453,39 @@
     "isFree": true,
     "seniorsTeach": false,
     "volunteersNeeded": 2,
-    "fromProposalId": null,
-    "createdAt": "2026-11-10T09:00:00+01:00"
+    "signups": [
+      {
+        "person": "krystyna",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "teresa",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "magda",
+        "role": "helper",
+        "status": "going",
+        "needsCompanion": false
+      }
+    ]
   },
   {
-    "id": "30000000-0000-4000-8000-000000000011",
-    "orgId": "20000000-0000-4000-8000-000000000002",
-    "createdBy": "10000000-0000-4000-8000-000000000042",
+    "key": "koledy",
+    "org": "biblioteka",
+    "createdBy": "beata",
     "title": "Kolędy w bibliotece",
     "description": "Śpiewamy razem znane kolędy. Teksty wydrukowane dużymi literami. Na koniec herbata i pierniki.",
     "placeName": "Biblioteka Miejska, Filia Zatorze",
     "address": "ul. Lipowa 5, Gliwice",
-    "geo": {
-      "lat": 50.2986,
-      "lng": 18.6772
-    },
-    "startsAt": "2026-12-14T17:00:00+01:00",
-    "endsAt": "2026-12-14T18:00:00+01:00",
+    "district": "Zatorze",
+    "day": 8,
+    "time": "17:00",
+    "durationMinutes": 60,
     "capacity": 40,
     "category": "kultura",
     "accessibility": {
@@ -304,7 +497,25 @@
     "isFree": true,
     "seniorsTeach": false,
     "volunteersNeeded": 2,
-    "fromProposalId": null,
-    "createdAt": "2026-11-10T09:00:00+01:00"
+    "signups": [
+      {
+        "person": "irena",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "ryszard",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      },
+      {
+        "person": "stanislawa",
+        "role": "participant",
+        "status": "going",
+        "needsCompanion": false
+      }
+    ]
   }
 ]

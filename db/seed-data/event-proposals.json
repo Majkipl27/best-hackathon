@@ -1,0 +1,22 @@
+[
+  {
+    "key": "klub-ksiazki",
+    "senior": "krystyna",
+    "text": "Klub książki w bibliotece. Raz w miesiącu czytamy jedną książkę i rozmawiamy o niej przy herbacie.",
+    "category": "kultura",
+    "canLead": false,
+    "status": "new",
+    "createdDaysAgo": 2.74
+  },
+  {
+    "key": "jozef-naprawy",
+    "senior": "jozef",
+    "text": "Byłem elektrykiem. Mogę pokazać, jak bezpiecznie wymienić żarówkę, sprawdzić bezpieczniki i uszczelnić cieknący kran.",
+    "category": "warsztaty",
+    "canLead": true,
+    "status": "accepted",
+    "org": "fundacja-razem",
+    "event": "seniorzy-ucza-naprawy",
+    "createdDaysAgo": 16.0
+  }
+]

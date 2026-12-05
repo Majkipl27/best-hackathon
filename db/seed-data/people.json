@@ -1,0 +1,657 @@
+[
+  {
+    "key": "halina",
+    "phone": "600 000 001",
+    "firstName": "Halina",
+    "district": "Zatorze",
+    "ageRange": "65+",
+    "isSenior": true,
+    "canHelp": false,
+    "preset": "prosty",
+    "theme": "light",
+    "fontScale": 2,
+    "voiceMode": true,
+    "addressForm": null
+  },
+  {
+    "key": "student-kuba",
+    "phone": "600 000 002",
+    "firstName": "Kuba",
+    "district": "Zatorze",
+    "ageRange": "18-34",
+    "isSenior": false,
+    "canHelp": true,
+    "preset": "mlody",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null,
+    "volunteer": {
+      "categories": [
+        "telefon-komputer",
+        "rozmowa-telefoniczna",
+        "wydarzenie"
+      ],
+      "availability": {
+        "morning": false,
+        "afternoon": true,
+        "evening": true,
+        "weekend": true
+      },
+      "maxDistanceKm": 3,
+      "suggestFrequency": "few_weekly",
+      "acceptsUrgent": false,
+      "acceptsPhoneHelp": true
+    }
+  },
+  {
+    "key": "zbigniew",
+    "phone": "600 000 003",
+    "firstName": "Zbigniew",
+    "district": "Śródmieście",
+    "ageRange": "65+",
+    "isSenior": true,
+    "canHelp": false,
+    "preset": "prosty",
+    "theme": "light",
+    "fontScale": 3,
+    "voiceMode": true,
+    "addressForm": "Panie Zbigniewie"
+  },
+  {
+    "key": "krystyna",
+    "phone": "600 000 004",
+    "firstName": "Krystyna",
+    "district": "Sikornik",
+    "ageRange": "65+",
+    "isSenior": true,
+    "canHelp": false,
+    "preset": "standard",
+    "theme": "light",
+    "fontScale": 2,
+    "voiceMode": false,
+    "addressForm": "Pani Krystyno"
+  },
+  {
+    "key": "jozef",
+    "phone": "600 000 005",
+    "firstName": "Józef",
+    "district": "Sośnica",
+    "ageRange": "65+",
+    "isSenior": true,
+    "canHelp": true,
+    "preset": "standard",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": "Panie Józefie",
+    "volunteer": {
+      "categories": [
+        "naprawy",
+        "dom"
+      ],
+      "availability": {
+        "morning": true,
+        "afternoon": true,
+        "evening": false,
+        "weekend": false
+      },
+      "maxDistanceKm": 4,
+      "suggestFrequency": "few_weekly",
+      "acceptsUrgent": false,
+      "acceptsPhoneHelp": true
+    }
+  },
+  {
+    "key": "teresa",
+    "phone": "600 000 006",
+    "firstName": "Teresa",
+    "district": "Kopernika",
+    "ageRange": "65+",
+    "isSenior": true,
+    "canHelp": true,
+    "preset": "standard",
+    "theme": "light",
+    "fontScale": 2,
+    "voiceMode": false,
+    "addressForm": "Teresa",
+    "volunteer": {
+      "categories": [
+        "spacer",
+        "rozmowa-telefoniczna",
+        "wydarzenie"
+      ],
+      "availability": {
+        "morning": true,
+        "afternoon": true,
+        "evening": false,
+        "weekend": false
+      },
+      "maxDistanceKm": 3,
+      "suggestFrequency": "few_weekly",
+      "acceptsUrgent": false,
+      "acceptsPhoneHelp": true
+    }
+  },
+  {
+    "key": "stanislawa",
+    "phone": "600 000 007",
+    "firstName": "Stanisława",
+    "district": "Zatorze",
+    "ageRange": "65+",
+    "isSenior": true,
+    "canHelp": false,
+    "preset": "prosty",
+    "theme": "light",
+    "fontScale": 3,
+    "voiceMode": true,
+    "addressForm": "Pani Stasiu"
+  },
+  {
+    "key": "wladyslaw",
+    "phone": "600 000 008",
+    "firstName": "Władysław",
+    "district": "Trynek",
+    "ageRange": "65+",
+    "isSenior": true,
+    "canHelp": false,
+    "preset": "prosty",
+    "theme": "contrast",
+    "fontScale": 3,
+    "voiceMode": false,
+    "addressForm": "Panie Władysławie"
+  },
+  {
+    "key": "irena",
+    "phone": "600 000 009",
+    "firstName": "Irena",
+    "district": "Śródmieście",
+    "ageRange": "65+",
+    "isSenior": true,
+    "canHelp": false,
+    "preset": "prosty",
+    "theme": "light",
+    "fontScale": 2,
+    "voiceMode": false,
+    "addressForm": "Pani Ireno"
+  },
+  {
+    "key": "henryk",
+    "phone": "600 000 010",
+    "firstName": "Henryk",
+    "district": "Łabędy",
+    "ageRange": "65+",
+    "isSenior": true,
+    "canHelp": false,
+    "preset": "standard",
+    "theme": "light",
+    "fontScale": 2,
+    "voiceMode": false,
+    "addressForm": "Panie Henryku"
+  },
+  {
+    "key": "danuta",
+    "phone": "600 000 011",
+    "firstName": "Danuta",
+    "district": "Szobiszowice",
+    "ageRange": "65+",
+    "isSenior": true,
+    "canHelp": false,
+    "preset": "prosty",
+    "theme": "contrast",
+    "fontScale": 2,
+    "voiceMode": true,
+    "addressForm": "Pani Danuto"
+  },
+  {
+    "key": "jadwiga",
+    "phone": "600 000 012",
+    "firstName": "Jadwiga",
+    "district": "Obrońców Pokoju",
+    "ageRange": "65+",
+    "isSenior": true,
+    "canHelp": false,
+    "preset": "prosty",
+    "theme": "light",
+    "fontScale": 3,
+    "voiceMode": true,
+    "addressForm": "Pani Jadziu"
+  },
+  {
+    "key": "ryszard",
+    "phone": "600 000 013",
+    "firstName": "Ryszard",
+    "district": "Wójtowa Wieś",
+    "ageRange": "65+",
+    "isSenior": true,
+    "canHelp": false,
+    "preset": "standard",
+    "theme": "dark",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": "Ryszard"
+  },
+  {
+    "key": "oksana",
+    "phone": "600 000 014",
+    "firstName": "Oksana",
+    "district": "Śródmieście",
+    "ageRange": "18-34",
+    "isSenior": false,
+    "canHelp": true,
+    "preset": "standard",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null,
+    "volunteer": {
+      "categories": [
+        "urzedy",
+        "lekarz",
+        "rozmowa-telefoniczna"
+      ],
+      "availability": {
+        "morning": true,
+        "afternoon": true,
+        "evening": false,
+        "weekend": false
+      },
+      "maxDistanceKm": 5,
+      "suggestFrequency": "daily",
+      "acceptsUrgent": true,
+      "acceptsPhoneHelp": true
+    }
+  },
+  {
+    "key": "zuzanna",
+    "phone": "600 000 015",
+    "firstName": "Zuzanna",
+    "district": "Politechnika",
+    "ageRange": "18-34",
+    "isSenior": false,
+    "canHelp": true,
+    "preset": "mlody",
+    "theme": "dark",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null,
+    "volunteer": {
+      "categories": [
+        "telefon-komputer",
+        "wydarzenie",
+        "spacer"
+      ],
+      "availability": {
+        "morning": true,
+        "afternoon": false,
+        "evening": true,
+        "weekend": true
+      },
+      "maxDistanceKm": 4,
+      "suggestFrequency": "daily",
+      "acceptsUrgent": false,
+      "acceptsPhoneHelp": true
+    }
+  },
+  {
+    "key": "pawel",
+    "phone": "600 000 016",
+    "firstName": "Paweł",
+    "district": "Sikornik",
+    "ageRange": "35-64",
+    "isSenior": false,
+    "canHelp": true,
+    "preset": "standard",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null,
+    "volunteer": {
+      "categories": [
+        "transport",
+        "lekarz"
+      ],
+      "availability": {
+        "morning": true,
+        "afternoon": true,
+        "evening": false,
+        "weekend": true
+      },
+      "maxDistanceKm": 10,
+      "suggestFrequency": "daily",
+      "acceptsUrgent": true,
+      "acceptsPhoneHelp": false
+    }
+  },
+  {
+    "key": "agnieszka",
+    "phone": "600 000 017",
+    "firstName": "Agnieszka",
+    "district": "Kopernika",
+    "ageRange": "35-64",
+    "isSenior": false,
+    "canHelp": true,
+    "preset": "standard",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null,
+    "volunteer": {
+      "categories": [
+        "zakupy",
+        "dom"
+      ],
+      "availability": {
+        "morning": false,
+        "afternoon": true,
+        "evening": true,
+        "weekend": false
+      },
+      "maxDistanceKm": 3,
+      "suggestFrequency": "daily",
+      "acceptsUrgent": true,
+      "acceptsPhoneHelp": false
+    }
+  },
+  {
+    "key": "bartek",
+    "phone": "600 000 018",
+    "firstName": "Bartek",
+    "district": "Trynek",
+    "ageRange": "18-34",
+    "isSenior": false,
+    "canHelp": true,
+    "preset": "mlody",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null,
+    "volunteer": {
+      "categories": [
+        "telefon-komputer",
+        "naprawy"
+      ],
+      "availability": {
+        "morning": false,
+        "afternoon": false,
+        "evening": true,
+        "weekend": true
+      },
+      "maxDistanceKm": 5,
+      "suggestFrequency": "few_weekly",
+      "acceptsUrgent": false,
+      "acceptsPhoneHelp": true
+    }
+  },
+  {
+    "key": "natalia",
+    "phone": "600 000 019",
+    "firstName": "Natalia",
+    "district": "Wójtowa Wieś",
+    "ageRange": "18-34",
+    "isSenior": false,
+    "canHelp": true,
+    "preset": "mlody",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null,
+    "volunteer": {
+      "categories": [
+        "zwierzeta",
+        "spacer"
+      ],
+      "availability": {
+        "morning": true,
+        "afternoon": true,
+        "evening": false,
+        "weekend": true
+      },
+      "maxDistanceKm": 3,
+      "suggestFrequency": "daily",
+      "acceptsUrgent": false,
+      "acceptsPhoneHelp": false
+    }
+  },
+  {
+    "key": "krzysztof",
+    "phone": "600 000 020",
+    "firstName": "Krzysztof",
+    "district": "Łabędy",
+    "ageRange": "35-64",
+    "isSenior": false,
+    "canHelp": true,
+    "preset": "standard",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null,
+    "volunteer": {
+      "categories": [
+        "transport",
+        "lekarz",
+        "naprawy"
+      ],
+      "availability": {
+        "morning": true,
+        "afternoon": false,
+        "evening": false,
+        "weekend": false
+      },
+      "maxDistanceKm": 10,
+      "suggestFrequency": "few_weekly",
+      "acceptsUrgent": true,
+      "acceptsPhoneHelp": false
+    }
+  },
+  {
+    "key": "ewa",
+    "phone": "600 000 021",
+    "firstName": "Ewa",
+    "district": "Szobiszowice",
+    "ageRange": "35-64",
+    "isSenior": false,
+    "canHelp": true,
+    "preset": "standard",
+    "theme": "light",
+    "fontScale": 2,
+    "voiceMode": false,
+    "addressForm": null,
+    "volunteer": {
+      "categories": [
+        "spacer",
+        "rozmowa-telefoniczna"
+      ],
+      "availability": {
+        "morning": true,
+        "afternoon": true,
+        "evening": false,
+        "weekend": false
+      },
+      "maxDistanceKm": 3,
+      "suggestFrequency": "daily",
+      "acceptsUrgent": false,
+      "acceptsPhoneHelp": true
+    }
+  },
+  {
+    "key": "dawid",
+    "phone": "600 000 022",
+    "firstName": "Dawid",
+    "district": "Obrońców Pokoju",
+    "ageRange": "18-34",
+    "isSenior": false,
+    "canHelp": true,
+    "preset": "mlody",
+    "theme": "dark",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null,
+    "volunteer": {
+      "categories": [
+        "dom",
+        "naprawy",
+        "zakupy"
+      ],
+      "availability": {
+        "morning": false,
+        "afternoon": false,
+        "evening": true,
+        "weekend": true
+      },
+      "maxDistanceKm": 5,
+      "suggestFrequency": "daily",
+      "acceptsUrgent": true,
+      "acceptsPhoneHelp": false
+    }
+  },
+  {
+    "key": "joanna",
+    "phone": "600 000 023",
+    "firstName": "Joanna",
+    "district": "Śródmieście",
+    "ageRange": "35-64",
+    "isSenior": false,
+    "canHelp": true,
+    "preset": "standard",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null,
+    "volunteer": {
+      "categories": [
+        "urzedy",
+        "lekarz"
+      ],
+      "availability": {
+        "morning": true,
+        "afternoon": false,
+        "evening": false,
+        "weekend": false
+      },
+      "maxDistanceKm": 4,
+      "suggestFrequency": "few_weekly",
+      "acceptsUrgent": false,
+      "acceptsPhoneHelp": true
+    }
+  },
+  {
+    "key": "lukasz",
+    "phone": "600 000 024",
+    "firstName": "Łukasz",
+    "district": "Politechnika",
+    "ageRange": "18-34",
+    "isSenior": false,
+    "canHelp": true,
+    "preset": "mlody",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null,
+    "volunteer": {
+      "categories": [
+        "telefon-komputer",
+        "wydarzenie"
+      ],
+      "availability": {
+        "morning": false,
+        "afternoon": true,
+        "evening": true,
+        "weekend": false
+      },
+      "maxDistanceKm": 4,
+      "suggestFrequency": "daily",
+      "acceptsUrgent": false,
+      "acceptsPhoneHelp": true
+    }
+  },
+  {
+    "key": "magda",
+    "phone": "600 000 025",
+    "firstName": "Magda",
+    "district": "Sośnica",
+    "ageRange": "35-64",
+    "isSenior": false,
+    "canHelp": true,
+    "preset": "standard",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null,
+    "volunteer": {
+      "categories": [
+        "zakupy",
+        "zwierzeta"
+      ],
+      "availability": {
+        "morning": true,
+        "afternoon": true,
+        "evening": false,
+        "weekend": true
+      },
+      "maxDistanceKm": 3,
+      "suggestFrequency": "urgent_only",
+      "acceptsUrgent": true,
+      "acceptsPhoneHelp": false
+    }
+  },
+  {
+    "key": "igor",
+    "phone": "600 000 026",
+    "firstName": "Igor",
+    "district": "Wilcze Gardło",
+    "ageRange": "18-34",
+    "isSenior": false,
+    "canHelp": true,
+    "preset": "mlody",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null,
+    "volunteer": {
+      "categories": [
+        "wydarzenie",
+        "spacer",
+        "transport"
+      ],
+      "availability": {
+        "morning": false,
+        "afternoon": true,
+        "evening": true,
+        "weekend": true
+      },
+      "maxDistanceKm": 6,
+      "suggestFrequency": "daily",
+      "acceptsUrgent": false,
+      "acceptsPhoneHelp": false
+    }
+  },
+  {
+    "key": "ania",
+    "phone": "600 000 027",
+    "firstName": "Ania",
+    "district": "Śródmieście",
+    "ageRange": "18-34",
+    "isSenior": false,
+    "canHelp": false,
+    "preset": "standard",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null
+  },
+  {
+    "key": "beata",
+    "phone": "600 000 028",
+    "firstName": "Beata",
+    "district": "Zatorze",
+    "ageRange": "35-64",
+    "isSenior": false,
+    "canHelp": false,
+    "preset": "standard",
+    "theme": "light",
+    "fontScale": 1,
+    "voiceMode": false,
+    "addressForm": null
+  }
+]

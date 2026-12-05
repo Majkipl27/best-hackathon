@@ -1,74 +1,62 @@
 [
   {
-    "id": 1,
     "slug": "zakupy",
     "namePl": "Zakupy i apteka",
     "icon": "shopping-basket"
   },
   {
-    "id": 2,
     "slug": "lekarz",
     "namePl": "Wizyta u lekarza",
     "icon": "stethoscope"
   },
   {
-    "id": 3,
     "slug": "transport",
     "namePl": "Podwiezienie",
     "icon": "car"
   },
   {
-    "id": 4,
-    "slug": "telefon",
+    "slug": "telefon-komputer",
     "namePl": "Telefon i komputer",
     "icon": "smartphone"
   },
   {
-    "id": 5,
     "slug": "urzedy",
     "namePl": "Urzędy i papiery",
     "icon": "file-text"
   },
   {
-    "id": 6,
     "slug": "naprawy",
     "namePl": "Drobne naprawy",
     "icon": "wrench"
   },
   {
-    "id": 7,
     "slug": "spacer",
     "namePl": "Spacer i rozmowa",
     "icon": "footprints"
   },
   {
-    "id": 8,
     "slug": "rozmowa-telefoniczna",
     "namePl": "Rozmowa przez telefon",
     "icon": "phone"
   },
   {
-    "id": 9,
     "slug": "dom",
     "namePl": "Pomoc w domu",
     "icon": "house"
   },
   {
-    "id": 10,
     "slug": "zwierzeta",
     "namePl": "Zwierzęta",
     "icon": "paw-print"
   },
   {
-    "id": 11,
-    "slug": "towarzystwo",
+    "slug": "wydarzenie",
     "namePl": "Towarzystwo na wydarzeniu",
     "icon": "users"
   },
   {
-    "id": 12,
     "slug": "inne",
     "namePl": "Inne",
-    "icon": "ellipsis"
+    "icon": "circle-help"
   }
 ]

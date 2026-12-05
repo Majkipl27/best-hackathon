@@ -1,271 +1,156 @@
 #!/usr/bin/env python3
-"""Sanity check for db/seed-data/*.json (no dependencies): `python3 db/seed-data/check.py`.
+"""Demo-fact check for db/seed-data (no dependencies): `python3 db/seed-data/check.py`.
 
-Checks JSON syntax, unique ids, foreign keys, enum values from PROJECT.md §7/§21,
-ISO timestamps, and the demo-critical facts the pitch relies on (distances, histories).
+`pnpm db:seed --check` (Foundation) validates the format and the references. This script checks
+what the live demo relies on. It repeats the runner's placement (db/seed/ids.ts seededRandom +
+lib/account/districts.ts fuzzPoint), so the distances below are the ones the app will show.
 """
+import hashlib
 import json
 import math
+import re
 import sys
-from datetime import datetime
 from pathlib import Path
 
 DIR = Path(__file__).resolve().parent
+ROOT = DIR.parent.parent
 errors: list[str] = []
 
 
 def load(name):
-    with open(DIR / name, encoding="utf-8") as f:
-        return json.load(f)
+    return json.loads((DIR / name).read_text(encoding="utf-8"))
 
 
-def err(msg):
-    errors.append(msg)
+# ---- the runner's placement, ported 1:1 (verified against the TypeScript output)
+M = 0xFFFFFFFF
 
 
-def enum(where, value, allowed):
-    if value not in allowed:
-        err(f"{where}: {value!r} not in {sorted(allowed)}")
+def s32(x):
+    x &= M
+    return x - (1 << 32) if x & 0x80000000 else x
 
 
-def iso(where, value, nullable=False):
-    if value is None and nullable:
-        return None
-    try:
-        dt = datetime.fromisoformat(value)
-        if dt.tzinfo is None:
-            err(f"{where}: timestamp without offset: {value}")
-        return dt
-    except (TypeError, ValueError):
-        err(f"{where}: not an ISO timestamp: {value!r}")
-        return None
+def imul(a, b):
+    return s32((a & M) * (b & M))
 
 
-def km(a, b):
-    r = 6371.0
-    la1, lo1, la2, lo2 = map(math.radians, (a["lat"], a["lng"], b["lat"], b["lng"]))
+def seeded_random(seed):
+    state = [s32(int.from_bytes(hashlib.sha1(seed.encode()).digest()[:4], "little"))]
+
+    def r():
+        state[0] = s32(state[0] + 0x6D2B79F5)
+        a = state[0]
+        t = imul(a ^ ((a & M) >> 15), 1 | a)
+        t = s32(t + imul(t ^ ((t & M) >> 7), 61 | t)) ^ t
+        return ((t ^ ((t & M) >> 14)) & M) / 4294967296
+
+    return r
+
+
+src = (ROOT / "lib/account/districts.ts").read_text(encoding="utf-8")
+DISTRICTS = {
+    (m.group(1) or m.group(2)): (float(m.group(3)), float(m.group(4)))
+    for m in re.finditer(r'(?:"([^"]+)"|([A-Za-zÀ-ž]+)): \{ lat: ([\d.]+), lng: ([\d.]+) \}', src)
+}
+CITY_CENTER = (50.2945, 18.6714)
+
+
+def place(district, seed_key):
+    lat, lng = DISTRICTS.get(district, CITY_CENTER)
+    r = seeded_random(seed_key)
+    meters = 300 + r() * 200
+    angle = r() * 2 * math.pi
+    return (lat + meters * math.cos(angle) / 111_320,
+            lng + meters * math.sin(angle) / (111_320 * math.cos(math.radians(lat))))
+
+
+def metres(a, b):
+    la1, lo1, la2, lo2 = map(math.radians, (*a, *b))
     h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
-    return 2 * r * math.asin(math.sqrt(h))
+    return 2 * 6371000 * math.asin(math.sqrt(h))
 
 
-def unique(name, rows, key="id"):
-    ids = [r[key] for r in rows]
-    dup = {i for i in ids if ids.count(i) > 1}
-    if dup:
-        err(f"{name}: duplicate {key}: {dup}")
-    return set(ids)
-
-
-cats = load("help_categories.json")
-profiles = load("profiles.json")
-vsets = load("volunteer_settings.json")
-orgs = load("organizations.json")
-members = load("org_members.json")
-events = load("events.json")
-signups = load("event_signups.json")
-proposals = load("event_proposals.json")
-anns = load("announcements.json")
+people = {p["key"]: p for p in load("people.json")}
+events = {e["key"]: e for e in load("events.json")}
+anns = {a["key"]: a for a in load("announcements.json")}
 conns = load("connections.json")
-msgs = load("messages.json")
-confs = load("confirmations.json")
-thanks = load("thanks.json")
-support = load("support_resources.json")
-districts = {d["name"] for d in load("reference/districts.json")}
+cats = [c["slug"] for c in load("categories.json")]
+support = load("support-resources.json")
+orgs = load("organizations.json")
 
-cat_ids = unique("help_categories", cats)
-unique("help_categories", cats, "slug")
-p_ids = unique("profiles", profiles)
-unique("profiles", profiles, "phone")
-o_ids = unique("organizations", orgs)
-e_ids = unique("events", events)
-ep_ids = unique("event_proposals", proposals)
-a_ids = unique("announcements", anns)
-c_ids = unique("connections", conns)
-unique("messages", msgs)
-unique("thanks", thanks)
-unique("thanks", thanks, "connectionId")
-unique("support_resources", support)
-P = {p["id"]: p for p in profiles}
-A = {a["id"]: a for a in anns}
-EV = {e["id"]: e for e in events}
+# Categories must keep Foundation's default slugs and order (ids 1..n; lib/ai uses the slugs).
+defaults = re.findall(r'slug: "([^"]+)"', (ROOT / "db/seed/defaults.ts").read_text(encoding="utf-8"))
+if cats != defaults:
+    errors.append(f"categories.json slugs/order differ from db/seed/defaults.ts: {cats} vs {defaults}")
 
-TOPICS = {"zdrowie", "kryzys", "samotnosc", "przemoc", "socjalne", "oszustwo", "demencja"}
+for p in people.values():
+    if p["district"] not in DISTRICTS:
+        errors.append(f"people.json {p['key']}: district {p['district']!r} unknown to lib/account/districts.ts")
+for e in events.values():
+    if e["district"] not in DISTRICTS:
+        errors.append(f"events.json {e['key']}: district {e['district']!r} unknown")
 
-for p in profiles:
-    w = f"profiles {p['firstName']}"
-    enum(w, p["preset"], {"mlody", "standard", "prosty"})
-    enum(w, p["theme"], {"light", "dark", "contrast"})
-    enum(w, p["fontScale"], {1, 2, 3})
-    enum(w, p["ageRange"], {"18-34", "35-64", "65+"})
-    enum(w, p["district"], districts)
-    if not p["phone"].startswith("+48") or len(p["phone"]) != 12:
-        err(f"{w}: phone must be +48 and 9 digits")
-    if p["isSenior"] and p["ageRange"] != "65+":
-        err(f"{w}: senior without 65+")
-    iso(w, p["createdAt"])
+halina, kuba = people["halina"], people["student-kuba"]
+h = place(halina["district"], "person:halina")
+d_kuba = metres(h, place(kuba["district"], "person:student-kuba"))
+if not 550 <= d_kuba <= 650:
+    errors.append(f"Kuba should live ~600 m from Halina, is {d_kuba:.0f} m")
+next_bingo = events["bingo-next-1"]
+d_lib = metres(h, place(next_bingo["district"], "event:bingo-next-1"))
+if not 350 <= d_lib <= 450:
+    errors.append(f"the next bingo should be ~400 m from Halina, is {d_lib:.0f} m")
+if next_bingo["day"] != 3:
+    errors.append("the next bingo must be day 3 (Wednesday when seeded on Sunday, demo day)")
+if halina["addressForm"] is not None:
+    errors.append("Halina's addressForm must be null (the interview asks it live)")
+if any(a["senior"] == "halina" for a in anns.values()):
+    errors.append("Halina must start without announcements")
+if any(s["person"] in {"halina", "student-kuba"} for s in next_bingo["signups"]):
+    errors.append("Halina and Kuba sign up for the next bingo live, not in the seed")
+helpers = sum(s["role"] == "helper" for s in next_bingo["signups"])
+if helpers >= next_bingo["volunteersNeeded"]:
+    errors.append("the next bingo must still need a helper (Kuba's invitation)")
 
-for v in vsets:
-    w = f"volunteer_settings {v['userId']}"
-    if v["userId"] not in p_ids or not P[v["userId"]]["canHelp"]:
-        err(f"{w}: unknown user or canHelp=false")
-    if not set(v["categories"]) <= cat_ids:
-        err(f"{w}: unknown category")
-    enum(w, v["suggestFrequency"], {"daily", "few_weekly", "urgent_only"})
-    if set(v["availability"]) != {"morning", "afternoon", "evening", "weekend"}:
-        err(f"{w}: availability keys")
-helpers_without_settings = {p["id"] for p in profiles if p["canHelp"]} - {v["userId"] for v in vsets}
-if helpers_without_settings:
-    err(f"volunteer_settings missing for {helpers_without_settings}")
-
-for o in orgs:
-    enum(f"organizations {o['name']}", o["kind"], {"foundation", "library", "senior_club", "city", "other"})
-    for t in o["supportTopics"]:
-        enum(f"organizations {o['name']}", t, TOPICS)
-for m in members:
-    if m["orgId"] not in o_ids or m["userId"] not in p_ids:
-        err(f"org_members: bad ref {m}")
-    enum("org_members", m["role"], {"admin", "member"})
-
-for e in events:
-    w = f"events {e['title']} {e['startsAt'][:10]}"
-    if e["orgId"] not in o_ids:
-        err(f"{w}: unknown org")
-    if e["createdBy"] not in {m["userId"] for m in members if m["orgId"] == e["orgId"]}:
-        err(f"{w}: createdBy is not a member of the org")
-    if e["fromProposalId"] is not None and e["fromProposalId"] not in ep_ids:
-        err(f"{w}: unknown proposal")
-    s, en = iso(w, e["startsAt"]), iso(w, e["endsAt"])
-    if s and en and en <= s:
-        err(f"{w}: ends before it starts")
-    iso(w, e["createdAt"])
-    if set(e["accessibility"]) - {"wheelchair", "toilet", "quietRoom", "notes"}:
-        err(f"{w}: unknown accessibility key")
-
-pairs = set()
-for s in signups:
-    w = f"event_signups {s['eventId'][-2:]}/{s['userId'][-2:]}"
-    if s["eventId"] not in e_ids or s["userId"] not in p_ids:
-        err(f"{w}: bad ref")
-    if (s["eventId"], s["userId"]) in pairs:
-        err(f"{w}: duplicate sign-up")
-    pairs.add((s["eventId"], s["userId"]))
-    enum(w, s["role"], {"participant", "helper"})
-    enum(w, s["status"], {"going", "waitlist", "cancelled"})
-    if s["role"] == "helper" and not P[s["userId"]]["canHelp"]:
-        err(f"{w}: helper who cannot help")
-    if s["needsCompanion"] != (s["companionAnnouncementId"] is not None):
-        err(f"{w}: needsCompanion and companionAnnouncementId disagree")
-    if s["companionAnnouncementId"] and A[s["companionAnnouncementId"]]["eventId"] != s["eventId"]:
-        err(f"{w}: companion announcement linked to another event")
-for e in events:
-    going = sum(1 for s in signups if s["eventId"] == e["id"] and s["role"] == "participant" and s["status"] == "going")
-    if e["capacity"] is not None and going > e["capacity"]:
-        err(f"events {e['title']}: over capacity")
-
-for pr in proposals:
-    w = f"event_proposals {pr['id'][-2:]}"
-    if pr["seniorId"] not in p_ids or not P[pr["seniorId"]]["isSenior"]:
-        err(f"{w}: not a senior")
-    enum(w, pr["status"], {"new", "accepted", "declined"})
-    if pr["eventId"] and EV[pr["eventId"]]["fromProposalId"] != pr["id"]:
-        err(f"{w}: event does not point back to the proposal")
-
-for a in anns:
-    w = f"announcements {a['title']}"
-    if a["seniorId"] not in p_ids or not P[a["seniorId"]]["isSenior"]:
-        err(f"{w}: not a senior")
-    if a["categoryId"] not in cat_ids:
-        err(f"{w}: unknown category")
-    if a["district"] != P[a["seniorId"]]["district"]:
-        err(f"{w}: district differs from the senior's")
-    for m in a["mode"]:
-        enum(w, m, {"in_person", "phone"})
-    enum(w, a["urgency"], {"normal", "soon", "urgent"})
-    enum(w, a["source"], {"interview", "custom", "event_companion"})
-    enum(w, a["status"], {"open", "matched", "done", "cancelled"})
-    if (a["source"] == "event_companion") != (a["eventId"] is not None):
-        err(f"{w}: eventId only for event_companion")
-    if a["eventId"] and a["eventId"] not in e_ids:
-        err(f"{w}: unknown event")
-    iso(w, a["startsAt"], nullable=True)
-    iso(w, a["createdAt"])
+kuba_cats = set(kuba["volunteer"]["categories"])
+if any(a["status"] == "open" and a["category"] in kuba_cats for a in anns.values()):
+    errors.append("an open announcement in Kuba's categories would use up his suggestion quota before the demo")
+if kuba["volunteer"]["suggestFrequency"] == "daily":
+    errors.append("Kuba needs few_weekly to get both Halina's announcement and the bingo invitation")
+if not any(c["helper"] == "student-kuba" and c["status"] == "done"
+           and anns[c["announcement"]]["category"] == "telefon-komputer" for c in conns):
+    errors.append("Kuba needs a finished phone help („pomagałeś już z telefonem”)")
+if not any(s["person"] == "student-kuba" and s["role"] == "helper" for s in events["bingo-past-1"]["signups"]):
+    errors.append("Kuba must have helped at last week's bingo")
+if events["bingo-past-1"]["day"] != -4:
+    errors.append("last week's bingo must be day -4 (Wednesday before demo day)")
 
 for c in conns:
-    w = f"connections {c['id'][-2:]}"
-    a = A.get(c["announcementId"])
-    if not a or c["helperId"] not in p_ids or c["seniorId"] != a["seniorId"]:
-        err(f"{w}: bad ref")
-        continue
-    if not P[c["helperId"]]["canHelp"] or c["helperId"] == c["seniorId"]:
-        err(f"{w}: helper cannot help")
-    enum(w, c["status"], {"offered", "accepted", "declined", "done", "problem", "cancelled"})
+    a = anns[c["announcement"]]
     expected = {"done": "done", "accepted": "matched", "offered": "open"}.get(c["status"])
     if expected and a["status"] != expected:
-        err(f"{w}: connection {c['status']} but announcement {a['status']}")
+        errors.append(f"connections {c['key']}: {c['status']} but announcement is {a['status']}")
     if c["status"] == "done":
-        mine = [x for x in confs if x["connectionId"] == c["id"]]
-        if {x["userId"] for x in mine} != {c["helperId"], c["seniorId"]} or any(x["outcome"] != "ok" for x in mine):
-            err(f"{w}: done without two ok confirmations")
-for a in anns:
-    if a["status"] in {"matched", "done"} and not any(c["announcementId"] == a["id"] for c in conns):
-        err(f"announcements {a['title']}: {a['status']} without a connection")
+        who = {x["person"] for x in c["confirmations"] if x["outcome"] == "ok"}
+        if who != {c["helper"], a["senior"]}:
+            errors.append(f"connections {c['key']}: done without two ok confirmations")
+    if "thanks" in c and c["status"] != "done":
+        errors.append(f"connections {c['key']}: thanks before the help is done")
 
-for m in msgs:
-    c = next((x for x in conns if x["id"] == m["connectionId"]), None)
-    if not c or m["senderId"] not in {c["helperId"], c["seniorId"]}:
-        err(f"messages {m['id'][-2:]}: sender not in the connection")
-    iso("messages", m["createdAt"])
-for t in thanks:
-    c = next((x for x in conns if x["id"] == t["connectionId"]), None)
-    if not c or c["status"] != "done" or t["fromId"] != c["seniorId"] or t["toId"] != c["helperId"]:
-        err(f"thanks {t['id'][-2:]}: must go from the senior to the helper of a done connection")
-
+topics = {"zdrowie", "kryzys", "samotnosc", "przemoc", "socjalne", "oszustwo", "demencja"}
+missing = topics - {s["topic"] for s in support}
+if missing:
+    errors.append(f"support-resources.json: no number for {missing}")
 for s in support:
-    w = f"support_resources {s['name']}"
-    enum(w, s["topic"], TOPICS | {"all"})
     if not s["phone"].replace(" ", "").isdigit():
-        err(f"{w}: phone must be digits and spaces")
-    iso(w, s["verifiedAt"])
-covered = {s["topic"] for s in support}
-if TOPICS - covered:
-    err(f"support_resources: no resource for {TOPICS - covered}")
-
-# ---- demo-critical facts (PROJECT.md §4 demo story)
-by_name = {p["firstName"]: p for p in profiles}
-halina, kuba = by_name["Halina"], by_name["Kuba"]
-d = km(halina["geo"], kuba["geo"])
-if not 0.55 <= d <= 0.68:
-    err(f"Kuba should live ~600 m from Halina, is {d * 1000:.0f} m")
-bingo = [e for e in events if e["title"] == "Bingo w bibliotece"]
-d_lib = km(halina["geo"], bingo[0]["geo"])
-if not 0.35 <= d_lib <= 0.45:
-    err(f"the library should be ~400 m from Halina, is {d_lib * 1000:.0f} m")
-if halina["addressForm"] is not None:
-    err("Halina's addressForm must be null (the interview asks it live)")
-if any(a["seniorId"] == halina["id"] for a in anns):
-    err("Halina must start without announcements")
-kuba_cats = next(v for v in vsets if v["userId"] == kuba["id"])["categories"]
-if any(a["status"] == "open" and a["categoryId"] in kuba_cats for a in anns):
-    err("an open announcement in Kuba's categories would use up his suggestion quota before the demo")
-phone_cat = next(c["id"] for c in cats if c["slug"] == "telefon")
-if not any(c["helperId"] == kuba["id"] and c["status"] == "done" and A[c["announcementId"]]["categoryId"] == phone_cat for c in conns):
-    err("Kuba needs a finished phone help („pomagałeś już z telefonem”)")
-last_bingo = max((e for e in bingo if e["startsAt"] < "2026-12-06"), key=lambda e: e["startsAt"])
-if not any(s["eventId"] == last_bingo["id"] and s["userId"] == kuba["id"] and s["role"] == "helper" for s in signups):
-    err("Kuba must have helped at last week's bingo")
-next_bingo = min((e for e in bingo if e["startsAt"] > "2026-12-06"), key=lambda e: e["startsAt"])
-if any(s["eventId"] == next_bingo["id"] and s["userId"] in {halina["id"], kuba["id"]} for s in signups):
-    err("Halina and Kuba sign up for next bingo live, not in the seed")
+        errors.append(f"support-resources.json {s['key']}: phone must be digits and spaces")
+for o in orgs:
+    if not set(o["supportTopics"]) <= topics:
+        errors.append(f"organizations.json {o['key']}: unknown support topic")
 
 if errors:
     print("\n".join(f"✗ {e}" for e in errors))
     sys.exit(1)
-
-seniors = sum(p["isSenior"] for p in profiles)
-helpers = sum(p["canHelp"] for p in profiles)
-print(
-    f"✓ seed-data OK: {len(profiles)} profiles ({seniors} seniors, {helpers} can help), {len(orgs)} orgs, "
-    f"{len(events)} events, {sum(a['status'] == 'open' for a in anns)} open announcements, "
-    f"{sum(c['status'] == 'done' for c in conns)} finished helps ({len(thanks)} thanks), {len(proposals)} proposals, "
-    f"{len(support)} support resources. Kuba–Halina {d * 1000:.0f} m, library–Halina {d_lib * 1000:.0f} m."
-)
+print(f"✓ demo facts OK: Kuba–Halina {d_kuba:.0f} m, next bingo–Halina {d_lib:.0f} m, "
+      f"{sum(a['status'] == 'open' for a in anns.values())} open announcements, "
+      f"{sum(c['status'] == 'done' for c in conns)} finished helps, {len(support)} support numbers. "
+      "Format: run `pnpm db:seed --check`.")

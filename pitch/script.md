@@ -12,7 +12,8 @@ Which criterion each part scores: `pitch/criteria.md`.
 - Laptop on the projector, 1920×1080. Two Chrome windows side by side:
   left = profile „Halina” (Prosty, voice mode, A+), right = profile „Kuba” (Młody).
   Slides in a third window (`F11`), switch with `Alt+Tab`.
-- 10 minutes before: run the reset-demo script, log both profiles in (code `000000`),
+- 10 minutes before: reset the demo with `TZ=Europe/Warsaw pnpm db:seed` (on demo day, so the next
+  bingo is Wednesday), log in Halina `600 000 001` and Kuba `600 000 002` (code `000000`),
   check the mic in Chrome (`chrome://settings/content/microphone`), volume up, Wi-Fi off if the
   app runs fully local (AI needs network: check it first, else use the fallback below).
 - Backup video open in a fourth window, paused at 0:00.
