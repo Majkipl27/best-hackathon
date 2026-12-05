@@ -13,7 +13,9 @@ pnpm db:migrate && pnpm db:seed
 pnpm dev
 ```
 
-App: http://localhost:3000, DB check: http://localhost:3000/api/health. Worker: `pnpm worker` in a second terminal.
+App: http://localhost:3000, DB check: http://localhost:3000/api/health. Worker: `pnpm worker` in a second terminal (`WORKER_FAST=1 pnpm worker` runs every job every 30 s for the demo).
+
+Sign in at http://localhost:3000/logowanie with any phone number and the demo code **000000**. Seeded people sign in with the phone numbers in `db/seed-data/people.json`.
 
 The values in `.env.example` are for local development only. AI and PostHog keys are optional: the app starts without them.
 
@@ -31,11 +33,28 @@ Everything in containers instead (app on port 3000): `docker compose --profile f
 | `pnpm db:generate` | Drizzle migration from `db/schema.ts` |
 | `pnpm db:migrate` | apply migrations (`0000` enables pgvector) |
 | `pnpm db:studio` | Drizzle Studio |
-| `pnpm db:seed` | load `db/seed-data/*.json` |
+| `pnpm db:seed` | **wipe the DB** and load `db/seed-data/*.json` (= demo reset); `--check` only validates the files |
 | `pnpm worker` | job runner (`worker/jobs.ts`) |
+
+## Seed data
+
+`db/seed-data/*.json` (Pitch & data) follows the zod schemas in [db/seed/format.ts](db/seed/format.ts): rows point at each other by readable keys (`"senior": "halina"`), dates are relative to seeding (`"day": 3, "time": "17:00"`), and every key becomes a stable UUID, so links stay the same across reseeds. A tiny complete example lives in [db/seed/example/](db/seed/example/): `SEED_DATA_DIR=db/seed/example pnpm db:seed`. Without `categories.json` the 12 default categories from PROJECT.md §7 are used.
+
+## Code map
+
+| Where | What |
+|---|---|
+| `lib/types.ts`, `lib/contracts/` | API types and zod schemas for every route (PROJECT.md §21); a compile-time check keeps them equal |
+| `lib/http/` | `handle()`, `ok(schema, data)`, `parseBody/parseQuery/parseId`, `ApiError` helpers for route handlers |
+| `lib/auth/` | `requireUser(req)`, `getCurrentUser()`, `requireOrgMember()`, phone normalization, fake OTP verifier |
+| `lib/crypto/` | phone HMAC, AES-256-GCM `encrypt` / `decrypt` |
+| `lib/api/client.ts` | `apiGet` / `apiSend` for the typed clients in `lib/api/<area>.ts` |
+| `lib/notifications/service.ts` | `notify(userId, kind, params)` for every area |
+| `lib/preferences/` | `<html data-preset data-theme data-font>`, `usePreferences()`, `usePreset()` |
+| `worker/jobs.ts` | job registry; bodies in `lib/<area>/jobs.ts` |
 
 ## Stack
 
-Next.js 16 (App Router, Cache Components on) · TypeScript · Tailwind 4 · shadcn/ui (Radix, Lucide) · PostgreSQL 17 + pgvector in Docker (host port 5433) · Drizzle · Better Auth · Anthropic SDK (`@anthropic-ai/sdk`) · zod · SWR · PostHog · Atkinson Hyperlegible Next.
+Next.js 16 (App Router, Cache Components on) · TypeScript · Tailwind 4 · shadcn/ui (Radix, Lucide) · PostgreSQL 17 + pgvector in Docker (host port 5433) · Drizzle · phone + OTP auth with own sessions · Anthropic SDK (`@anthropic-ai/sdk`) · zod · SWR · PostHog · Atkinson Hyperlegible Next.
 
 Rules for who owns which folder: PROJECT.md §20 and §11.

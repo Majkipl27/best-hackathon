@@ -13,14 +13,14 @@
 - [x] `[ALL]` Assign people/agents to workstreams (§19); start agents in the order of §22 with the prompts in `agents/PROMPTS.md`
 
 ## M1 — Skeleton & contracts (→ +2 h)
-- [ ] `[FND]` Next.js + TS + Tailwind + shadcn repo, `.env` in `.gitignore` in the first commit
-- [ ] `[FND]` `docker-compose.yml` (`pgvector/pgvector:pg17`, app, worker), `.env.example`
-- [ ] `[FND]` Drizzle schema for §7 + migrations (`create extension vector`, unique indexes, HNSW on embeddings)
-- [ ] `[FND]` Better Auth **phone number + OTP only**, fake code `000000` behind `PhoneVerifier`, phone stored as HMAC
-- [ ] `[FND]` `lib/types.ts` + `lib/contracts/` (zod) exactly from PROJECT.md §21, `lib/env.ts` → **contracts frozen** (checkpoint C1)
-- [ ] `[FND]` `requireUser` / `requireOrgMember`, response helpers `{ data } | { error }`, `STATUS.md` with a section per agent
-- [ ] `[FND]` Seed runner `pnpm db:seed`; README "3 commands"; `worker/jobs.ts` registry with all jobs from §21 pointing to stub functions in `lib/<area>/jobs.ts`
-- [ ] `[FND]` App shell with routes for all three presets; `worker` service (empty loop)
+- [x] `[FND]` Next.js + TS + Tailwind + shadcn repo, `.env` in `.gitignore` in the first commit
+- [x] `[FND]` `docker-compose.yml` (`pgvector/pgvector:pg17`, app, worker), `.env.example`
+- [x] `[FND]` Drizzle schema for §7 + migrations (`create extension vector`, unique indexes, HNSW on embeddings)
+- [x] `[FND]` **Phone number + OTP only** (own sessions, decision #24), fake code `000000` behind `PhoneVerifier`, phone stored as HMAC
+- [x] `[FND]` `lib/types.ts` + `lib/contracts/` (zod) exactly from PROJECT.md §21, `lib/env.ts` → **contracts frozen** (checkpoint C1)
+- [x] `[FND]` `requireUser` / `requireOrgMember`, response helpers `{ data } | { error }`, `STATUS.md` with a section per agent
+- [x] `[FND]` Seed runner `pnpm db:seed`; README "3 commands"; `worker/jobs.ts` registry with all jobs from §21 pointing to stub functions in `lib/<area>/jobs.ts`
+- [x] `[FND]` App shell with routes for all three presets; `worker` service (empty loop)
 - [ ] `[PITCH]` Help categories (~12, §7) + seed: ~12 seniors, ~15 volunteers with histories, 2 orgs, ~8 events (incl. past editions), ~10 open announcements, finished helps with thanks, 2 proposals
 - [ ] `[AI]` Anthropic key check (Sonnet 5.5 / Haiku 5.5) via `lib/ai/provider.ts`: agent writes the check command, a human runs it (CLAUDE.md, no real AI calls by agents); embedding provider decided in `lib/ai/embed.ts`
 - [ ] `[AI]` **Stubs first:** `/api/interview`, `/api/announcements/parse`, `/api/connections/[id]/draft-intro` returning fixtures + `lib/api/ai.ts`

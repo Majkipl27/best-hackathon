@@ -15,7 +15,7 @@ AGENTS = {
         "title": "Foundation",
         "tag": "FND",
         "role": "Repo, Docker, database schema and migrations, phone-only auth with fake OTP, shared types, app shell, worker runner, encryption helpers, seed runner, README.",
-        "owns": "`db/` (except `db/seed-data/`), `lib/types.ts`, `lib/contracts/`, `lib/env.ts`, `lib/auth/`, `lib/crypto/`, `worker/`, `docker-compose.yml`, `package.json`, app shell, README, `STATUS.md` template, routes `/api/auth/*`, `/api/me*`, `/api/categories`, `/api/notifications*`, `/api/reports`, `/api/blocks`",
+        "owns": "`db/` (except `db/seed-data/`), `lib/types.ts`, `lib/contracts/`, `lib/env.ts`, `lib/auth/`, `lib/crypto/`, `lib/http/`, `lib/account/`, `lib/notifications/`, `lib/safety/`, `lib/preferences/`, `lib/api/client.ts`, `lib/api/account.ts`, `worker/`, `docker-compose.yml`, `package.json`, app shell (`app/layout.tsx`, `app/providers.tsx`, temporary `app/(shell)/`), README, `STATUS.md` template, routes `/api/auth/*`, `/api/me*`, `/api/categories`, `/api/notifications*`, `/api/reports`, `/api/blocks`",
         "depends": "Nothing. You go first and **freeze `lib/types.ts` + schema at the end of M1**.",
         "sections": ["7", "11", "13"],
     },

@@ -37,7 +37,7 @@
 6. **Events:** organizations create them; seniors sign up with one tap, can tick „Potrzebuję kogoś do towarzystwa", share with „Podaj dalej", and **propose** new events to organizations.
 
 **MVP scope ✅:** seniors' announcements (AI interview + custom), volunteer responses, events, history; one city (Gliwice); free help only; no points or gamification. mObywatel verification, foundation badges and certificates are **future, pitch only** (no mock in the app).
-**Stack ✅:** Next.js (App Router, TS) + Tailwind + shadcn/ui, PostgreSQL + pgvector in Docker, Drizzle, Better Auth (phone number + OTP only), official Anthropic SDK (`@anthropic-ai/sdk`) with Claude Sonnet 5.5 / Haiku 5.5, embeddings via `lib/ai/embed.ts`, Web Speech API (speech-to-text + text-to-speech), PostHog (anonymous, no session recording). Runs locally with `docker compose up`; no hosting.
+**Stack ✅:** Next.js (App Router, TS) + Tailwind + shadcn/ui, PostgreSQL + pgvector in Docker, Drizzle, phone number + OTP only (own small session table, decision #24), official Anthropic SDK (`@anthropic-ai/sdk`) with Claude Sonnet 5.5 / Haiku 5.5, embeddings via `lib/ai/embed.ts`, Web Speech API (speech-to-text + text-to-speech), PostHog (anonymous, no session recording). Runs locally with `docker compose up`; no hosting.
 **Shared contract:** §21 → `lib/types.ts` + `lib/contracts/` (zod) + `db/schema.ts`, owned by Foundation, frozen after M1; changes only through the request process in §22. **Conventions:** §20. **Progress and hand-offs between agents:** `STATUS.md`.
 **Language:** UI in Polish. Code, comments and docs in English.
 
@@ -60,7 +60,7 @@
 
 ## 7. Domain model (PostgreSQL + pgvector, Drizzle)
 
-Better Auth with the phone-number plugin (or a small custom OTP table) provides users/sessions. Embedding columns use `vector(EMBEDDING_DIM)`; the constant and all embedding calls live in `lib/ai/embed.ts` (1024 for Voyage `voyage-4`, 384 for a local `multilingual-e5-small`). Migration 0 runs `create extension if not exists vector;`.
+`profiles` is the user table; a small `sessions` table holds login sessions (decision #24, no Better Auth). Embedding columns use `vector(EMBEDDING_DIM)`; the constant lives in `db/schema.ts` (changing it needs a migration) and all embedding calls in `lib/ai/embed.ts` (1024 for Voyage `voyage-4`, 384 for a local `multilingual-e5-small`). Migration 0 runs `create extension if not exists vector;`.
 
 ```text
 profiles            id (= auth user id), first_name, avatar_url, district, city,
@@ -68,7 +68,9 @@ profiles            id (= auth user id), first_name, avatar_url, district, city,
                     age_range text, preset ('mlody'|'standard'|'prosty'),
                     theme ('light'|'dark'|'contrast'), font_scale smallint, voice_mode bool,
                     address_form text (e.g. 'Pani Halino', 'Halina'),
-                    phone_hash text unique (HMAC), phone_verified bool, onboarding_done bool, created_at
+                    phone_hash text unique (HMAC), phone_enc text (AES-GCM, decrypted only when shared),
+                    phone_verified bool, onboarding_done bool, created_at
+sessions            id (SHA-256 of the cookie token), user_id, expires_at, created_at
 
 volunteer_settings  user_id, categories int[] (help_categories), availability jsonb,
                     max_distance_km, suggest_frequency ('daily'|'few_weekly'|'urgent_only'),
@@ -87,7 +89,8 @@ help_categories     id, slug, name_pl, icon   -- ~12: zakupy i apteka, lekarz (t
                                               -- spacer i rozmowa, rozmowa telefoniczna, pomoc w domu,
                                               -- zwierzęta, towarzystwo na wydarzeniu, inne
 
-interview_sessions  id, user_id, transcript jsonb, suggestions jsonb, created_at   -- senior AI interview
+interview_sessions  id, user_id, status ('open'|'done'|'support'), transcript jsonb, suggestions jsonb,
+                    created_at   -- senior AI interview; 'support' = closed, no more model calls
 
 announcements       id, senior_id, category_id, title, description, when_text, starts_at null,
                     district, mode text[] ('in_person'|'phone'), urgency ('normal'|'soon'|'urgent'),
@@ -105,7 +108,8 @@ messages            id, connection_id, sender_id, body, created_at
 confirmations       connection_id, user_id, outcome ('ok'|'problem'), note, duration_minutes null, created_at
 thanks              id, connection_id unique, from_id, to_id, message, created_at
 
-events              id, org_id, created_by, title, description, place_name, address, starts_at, ends_at,
+events              id, org_id, created_by, title, description, place_name, address,
+                    geo (point, venue), starts_at, ends_at,
                     capacity, category, accessibility jsonb, is_free bool, seniors_teach bool,
                     volunteers_needed smallint, from_proposal_id null, embedding vector, created_at
 event_signups       event_id, user_id, role ('participant'|'helper'), status ('going'|'waitlist'|'cancelled'),
@@ -114,15 +118,17 @@ event_proposals     id, senior_id, text, category, can_lead bool, status ('new'|
                     org_id null, event_id null, created_at
 
 support_resources   id, topic ('zdrowie'|'kryzys'|'samotnosc'|'przemoc'|'socjalne'|'oszustwo'|'demencja'|'all'),
-                    name, phone, hours_text, is_24_7 bool, url, verified_at   -- seeded from a checked list, never AI-generated
+                    name, phone, hours_text, is_24_7 bool, url, sort_order, verified_at   -- seeded from a checked list, never AI-generated
 support_contacts    id, senior_id, topic, org_id, consent_at, due_at, reminded_at null, escalated_at null,
                     status ('new'|'contacted'|'closed'), created_at
                     -- only after „Tak"; no transcript; only the chosen foundation sees first name, phone, topic
 
 notifications       id, user_id, kind, payload jsonb, read_at null, created_at
 reports             id, reporter_id, target_id, connection_id null, event_id null, reason, created_at
-blocks              blocker_id, blocked_id
+blocks              blocker_id, blocked_id, created_at
 ```
+
+All enums are Postgres enums built from the tuples in `lib/contracts/enums.ts`. Points are `point` with x = longitude, y = latitude; SQL distance helper: `distanceKmSql()` in `lib/account/geo-sql.ts`.
 
 **Volunteer history** = view: connections with both confirmations `ok` (date, category, duration, thank-you) + `event_signups` with role `helper` after the event ended.
 
@@ -217,7 +223,11 @@ lib/contracts/          zod schemas for every API request/response (Foundation c
 lib/api/<area>.ts       typed client functions the UI calls (owned by the area's backend agent)
 lib/<area>/             server logic per area: queries.ts, service.ts, jobs.ts (owned by the area agent)
 lib/copy/pl.ts          all UI texts in Polish (UI agent); backend never sends display text except AI output
-lib/auth/, lib/crypto/  Foundation
+lib/auth/, lib/crypto/  Foundation (sessions, requireUser, HMAC, AES-GCM)
+lib/http/               Foundation: handle(), ok() / fail(), parseBody/parseQuery/parseId, ApiError helpers
+lib/api/client.ts       Foundation: apiGet / apiSend, used by every lib/api/<area>.ts
+lib/account/, lib/notifications/, lib/safety/   Foundation: profile, categories, notify(), reports, blocks
+lib/preferences/        Foundation: <html data-*> switches, PreferencesProvider, usePreset()
 lib/ai/, lib/voice/     AI & voice agent
 lib/analytics/          UI agent (PostHog)
 worker/                 runner + job registry (Foundation); job bodies live in lib/<area>/jobs.ts
@@ -329,6 +339,7 @@ type InterviewResult =
 |---|---|---|---|
 | `POST /api/auth/phone/send` | FND | `{ phone }` | `{ ok: true }` |
 | `POST /api/auth/phone/verify` | FND | `{ phone, code }` | `{ profile: Profile }` (sets session cookie) |
+| `POST /api/auth/logout` | FND | – | `{ ok: true }` (clears session cookie) |
 | `GET /api/me` · `PATCH /api/me` | FND | `Partial<Profile>` | `Profile` |
 | `GET/PUT /api/me/volunteer-settings` | FND | `VolunteerSettings` | `VolunteerSettings` |
 | `GET /api/categories` | FND | – | `HelpCategory[]` |
@@ -426,7 +437,7 @@ t2   polish, a11y, demo (all)
 
 | # | Decision |
 |---|---|
-| 1 | Stack: Next.js + Postgres/pgvector in Docker + Drizzle + Better Auth + Anthropic SDK; no hosting, laptop demo |
+| 1 | Stack: Next.js + Postgres/pgvector in Docker + Drizzle + Better Auth (replaced, see #24) + Anthropic SDK; no hosting, laptop demo |
 | 2 | **Seniors only** (v3). Other groups dropped from scope |
 | 3 | **No points system**, no gamification; „Dziękuję" is a message only |
 | 4 | City/OPS funds upkeep; foundations partner to bring volunteers and seniors; the app is the middleman, no coordinator in the MVP loop |
@@ -449,3 +460,6 @@ t2   polish, a11y, demo (all)
 | 21 | Crisis flow details: fixed warm sentence, threshold (only serious situations end the conversation), „To nie o to chodziło", agreed response time + escalation, 24/7 lines first outside working hours, data processing agreement with foundations |
 | 22 | MVP uses Claude (credits); production plan (pitch): EU-hosted or local models + local speech-to-text behind `lib/ai/provider.ts` |
 | 23 | Official `@anthropic-ai/sdk` instead of Vercel AI SDK: new model features (effort, structured outputs, refusal fallbacks) land there first, one fewer layer to debug in 24 h. Provider swap for the pitch stays our own interface in `lib/ai/provider.ts` |
+| 24 | Own phone sessions instead of Better Auth: `profiles` is the user table, `sessions` keeps SHA-256 of a random cookie token. Fewer tables, UUID user ids everywhere, HMAC phone lookup without plugin workarounds (§7 allowed a small custom table) |
+| 25 | Schema additions in M1: `sessions`, `profiles.phone_enc`, `interview_sessions.status`, `events.geo`, `support_resources.sort_order`, `blocks.created_at`; new route `POST /api/auth/logout` |
+| 26 | Seed data format = zod schemas in `db/seed/format.ts`: rows refer to each other by readable keys, dates relative to seeding time; `pnpm db:seed` wipes and reloads (= demo reset) |
