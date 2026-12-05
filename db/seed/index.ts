@@ -3,7 +3,7 @@ import "dotenv/config";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-import { getTableName, sql } from "drizzle-orm";
+import { eq, getTableName, sql } from "drizzle-orm";
 import { PgTable } from "drizzle-orm/pg-core";
 import type { z } from "zod";
 
@@ -348,6 +348,13 @@ async function insertAll(d: SeedData) {
           createdAt: daysAgo(now, p.createdDaysAgo),
         })),
       );
+    }
+    // Back-link: an event made from a proposal points at it („Seniorzy uczą”).
+    for (const p of proposals.filter((x) => x.event)) {
+      await tx
+        .update(schema.events)
+        .set({ fromProposalId: seedId("proposal", p.key) })
+        .where(eq(schema.events.id, event(p.event!)));
     }
 
     // support resources

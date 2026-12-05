@@ -20,13 +20,53 @@ export function seededRandom(seed: string): () => number {
   };
 }
 
-/** Local date `day` days from `now` at "HH:MM". */
+const SEED_TZ = "Europe/Warsaw";
+
+/** Minutes the zone is ahead of UTC at `instant` (60 in winter, 120 in summer for Warsaw). */
+function zoneOffsetMinutes(instant: Date, timeZone = SEED_TZ): number {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      hourCycle: "h23",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    })
+      .formatToParts(instant)
+      .map((p) => [p.type, p.value]),
+  );
+  const asUtc = Date.UTC(
+    +parts.year,
+    +parts.month - 1,
+    +parts.day,
+    +parts.hour,
+    +parts.minute,
+    +parts.second,
+  );
+  return Math.round((asUtc - instant.getTime()) / 60_000);
+}
+
+/**
+ * `day` days from `now` at "HH:MM" Warsaw time, whatever the process time zone is
+ * (containers run in UTC). The calendar day is also taken in Warsaw.
+ */
 export function atDay(now: Date, day: number, time = "12:00"): Date {
   const [h, m] = time.split(":").map(Number);
-  const d = new Date(now);
-  d.setDate(d.getDate() + day);
-  d.setHours(h, m, 0, 0);
-  return d;
+  const today = new Date(now.getTime() + zoneOffsetMinutes(now) * 60_000); // Warsaw wall clock as UTC fields
+  const wall = Date.UTC(
+    today.getUTCFullYear(),
+    today.getUTCMonth(),
+    today.getUTCDate() + day,
+    h,
+    m,
+  );
+  // Wall clock → instant; the second pass fixes days that cross a DST change.
+  let instant = wall - zoneOffsetMinutes(new Date(wall)) * 60_000;
+  instant = wall - zoneOffsetMinutes(new Date(instant)) * 60_000;
+  return new Date(instant);
 }
 
 export function daysAgo(now: Date, days: number): Date {

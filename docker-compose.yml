@@ -26,6 +26,7 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: postgres://pomozesz:pomozesz@db:5432/pomozesz
+      TZ: Europe/Warsaw
     ports:
       - "3000:3000"
     depends_on:
@@ -39,6 +40,7 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: postgres://pomozesz:pomozesz@db:5432/pomozesz
+      TZ: Europe/Warsaw
     depends_on:
       db:
         condition: service_healthy
