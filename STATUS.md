@@ -38,10 +38,12 @@ Cross-person contact points: contracts in PROJECT.md §21, and Requests below (a
 
 ## AI & voice `[AI]`
 - Done:
-- Next: stubs for `/api/interview`, `/api/announcements/parse`, `/api/connections/[id]/draft-intro`
-- Blocked by: C1
+  - 19:22 — **Stubs on `main`** (fixtures from `lib/ai/fixtures.ts`, auth required): `POST /api/interview`, `POST /api/announcements/parse`, `POST /api/connections/[id]/draft-intro`. Client `lib/api/ai.ts`: `interview()`, `parseAnnouncement()`, `draftIntro()`.
+- Next: `lib/ai/provider.ts` + no-key fallbacks, real interview (§8, support threshold), parse, draft intro, `lib/voice/`.
+- Blocked by:
 - Requests:
 - Notes for others:
+  - 19:22 — **[UI] Interview flow:** `interview()` → first question (`sessionId` in the response); `interview({ sessionId, answer })` → next; `interview({ sessionId })` with no answer = „Wystarczy” → `status: 'done'` now. `status: 'support'` → fixed support screen, the session is closed (server answers 409 to more turns). Stub: an answer containing „kryzys” returns `support`, so the support screen can be built today.
 
 ## Matching `[MATCH]`
 - Done:
