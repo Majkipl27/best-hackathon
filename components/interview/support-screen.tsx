@@ -9,7 +9,11 @@ import { Card } from "@/components/app-chrome";
 import { LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { ReadAloudButton } from "@/components/voice";
-import { getSupportResources, requestSupportContact } from "@/lib/api/events";
+import {
+  getSupportResources,
+  requestSupportContact,
+  supportCallbackAvailable,
+} from "@/lib/api/events";
 import { formatWhen } from "@/lib/copy/format";
 import { pl } from "@/lib/copy/pl";
 import { speak, stopSpeaking, useIsSpeaking } from "@/lib/voice";
@@ -49,14 +53,21 @@ export function SupportScreen() {
   const resources = useSWR(signal === undefined ? null : ["/api/support/resources", topic], () =>
     getSupportResources(topic),
   );
+  // Ask about a call-back only when a partner foundation handles the topic (§5.2/§10).
+  const callbackCheck = useSWR(topic ? ["/api/support/callback", topic] : null, () =>
+    supportCallbackAvailable(topic!),
+  );
+  const canCallBack = callbackCheck.data?.available === true;
+  const ready = signal !== undefined && (!topic || !callbackCheck.isLoading);
+  const readText = canCallBack ? `${warm} ${question}` : warm;
 
   // Voice mode: read the fixed sentence and the question once the profile is known.
   const voiceMode = me?.voiceMode ?? false;
   useEffect(() => {
-    if (!voiceMode || signal === undefined) return;
-    void speak(`${danger ? `${pl.support.dangerLead} ` : ""}${warm} ${question}`);
+    if (!voiceMode || !ready) return;
+    void speak(`${danger ? `${pl.support.dangerLead} ` : ""}${readText}`);
     return () => stopSpeaking();
-  }, [voiceMode, signal, danger, warm, question]);
+  }, [voiceMode, ready, danger, readText]);
 
   async function askCallback() {
     if (!topic) return;
@@ -96,12 +107,12 @@ export function SupportScreen() {
         </p>
         <ReadAloudButton
           speaking={speaking}
-          onClick={() => (speaking ? stopSpeaking() : void speak(`${warm} ${question}`))}
+          onClick={() => (speaking ? stopSpeaking() : void speak(readText))}
           className="self-start"
         />
       </Card>
 
-      {topic ? (
+      {topic && canCallBack ? (
         <section aria-labelledby="callback-q" className="flex flex-col gap-3">
           <h2 id="callback-q" className="text-2xl font-bold">
             {question}
