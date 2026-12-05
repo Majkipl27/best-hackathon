@@ -66,7 +66,7 @@ export const pl = {
   states: {
     loading: "Chwileczkę, wczytuję…",
     errorTitle: "Coś poszło nie tak",
-    errorBody: "To nie Twoja wina. Sprawdź internet i spróbuj jeszcze raz.",
+    errorBody: "Przepraszamy. Może brakuje internetu. Spróbujmy jeszcze raz za chwilę.",
     offline: "Brak internetu. Spróbujemy ponownie, gdy wróci.",
     emptyTitle: "Na razie nic tu nie ma",
   },
@@ -127,12 +127,12 @@ export const pl = {
     mute: "Wycisz",
     unmute: "Włącz głos",
     readAloud: "Przeczytaj na głos",
-    transcriptLabel: "Twoja odpowiedź",
+    transcriptLabel: "Odpowiedź",
     transcriptHint: "Tekst można poprawić przed wysłaniem.",
     notSupported: "Ta przeglądarka nie rozpoznaje mowy. Odpowiedź można wpisać w polu poniżej.",
     micDenied:
       "Brak dostępu do mikrofonu. Proszę wpisać odpowiedź albo zezwolić na mikrofon w przeglądarce.",
-    didNotHear: "Nie usłyszałam odpowiedzi. Proszę spróbować jeszcze raz albo ją wpisać.",
+    didNotHear: "Nie słychać odpowiedzi. Proszę spróbować jeszcze raz albo ją wpisać.",
     network: "Rozpoznawanie mowy teraz nie działa. Odpowiedź można wpisać w polu.",
     micFor: (field: string) => `Mów: ${field}`,
   },
@@ -292,11 +292,11 @@ export const pl = {
     appearanceLink: "Zmień wygląd",
     reportTitle: "Zgłoś problem",
     reportBody:
-      "Problem z osobą albo spotkaniem zgłosisz w rozmowie z tą osobą. Otwórz ją i wybierz „Coś poszło nie tak”.",
+      "Problem z osobą albo spotkaniem zgłosisz w rozmowie z tą osobą: wybierz „Czy pomoc się odbyła?”, a potem „Coś poszło nie tak”.",
     reportLink: "Przejdź do rozmów",
     scamTitle: "Uwaga na oszustów",
     scamBody:
-      "Nikt z Pomożesz? nie poprosi o pieniądze, kod z SMS-a ani numer karty. Jeśli ktoś tak robi, rozłącz się i zadzwoń do bliskiej osoby albo na policję (112).",
+      "Nikt z Pomożesz? nie poprosi o pieniądze, kod z SMS-a ani numer karty. Jeśli ktoś tak robi, rozłącz się i zadzwoń do bliskiej osoby albo na policję.",
     emergencyTitle: "W nagłym wypadku",
     emergencyBody: "Gdy grozi niebezpieczeństwo, dzwoń od razu.",
   },
@@ -316,7 +316,7 @@ export const pl = {
     eventMatchesTitle: "To może zainteresować",
     proposalTitle: "Pomysł na spotkanie",
     proposalCta: "Zaproponuj to",
-    nothingFound: "Nie znalazłam nic do ogłoszenia. Zawsze można napisać, w czym pomóc.",
+    nothingFound: "Tym razem nie mam propozycji ogłoszenia. Zawsze można napisać, w czym pomóc.",
     start: "Zaczynamy",
     startHint: "W trybie głosowym przeczytam pytania na głos.",
     questionLabel: "Pytanie",
@@ -365,7 +365,7 @@ export const pl = {
     addressAs: (form: string) => `Zwracaj się: ${form}`,
     sourceEventCompanion: "Towarzystwo na wydarzenie",
     publishing: "Publikuję…",
-    publishError: "Nie udało się opublikować. Spróbuj jeszcze raz.",
+    publishError: "Nie udało się opublikować. Proszę spróbować jeszcze raz.",
     seeMine: "Zobacz moje ogłoszenia",
     fieldCategory: "Rodzaj pomocy",
     fieldDescription: "Szczegóły",
@@ -827,13 +827,13 @@ export const pl = {
 
   /** Fixed support screen (§5.2). Written by us, never by the AI. Read aloud in voice mode. */
   support: {
-    warm: "Dziękuję, że Pani/Pan o tym powiedział(a). To ważne. Są ludzie, którzy pomogą w tym lepiej niż ja.",
+    warm: "Dziękuję za zaufanie. To ważne. Są ludzie, którzy pomogą w tym lepiej niż ja.",
     callbackQuestion:
-      "Czy chcesz, żeby zadzwonił do Pani/Pana ktoś z fundacji, która pomaga w takich sprawach?",
+      "Czy poprosić kogoś z fundacji, która pomaga w takich sprawach, żeby zadzwonił?",
     callbackYes: "Tak",
     callbackNo: "Nie, dziękuję",
     callbackPromise: (when: string) =>
-      `Ktoś zadzwoni najpóźniej ${when}. Jeśli to pilne, zadzwoń teraz:`,
+      `Ktoś zadzwoni najpóźniej ${when}. Jeśli to pilne, proszę zadzwonić od razu:`,
     callbackNoOrg:
       "Nie mamy jeszcze fundacji, która oddzwoni w tej sprawie. Proszę zadzwonić pod jeden z numerów poniżej.",
     dontWait: "Nie chcesz czekać?",
@@ -887,30 +887,30 @@ export const pl = {
     connection_offered: (p: Params) =>
       `${s(p, "firstName", "Ktoś")} chętnie pomoże: ${s(p, "title")}`.trim(),
     connection_accepted: (p: Params) =>
-      `${s(p, "firstName", "Senior")} zgadza się na pomoc: ${s(p, "title")}`.trim(),
+      `${s(p, "firstName", "Ktoś")} zgadza się na pomoc: ${s(p, "title")}`.trim(),
     connection_declined: (p: Params) =>
       `Tym razem pomoc przy „${s(p, "title", "ogłoszeniu")}” nie jest potrzebna. Dziękujemy za chęci!`,
     connection_cancelled: (p: Params) =>
-      `Spotkanie „${s(p, "title", "pomoc")}” zostało odwołane. Nic się nie stało.`,
+      `Odwołano: „${s(p, "title", "pomoc")}”. Damy znać, gdy pojawi się coś nowego.`,
     message_new: (p: Params) => `Nowa wiadomość od: ${s(p, "firstName", "Twojego rozmówcy")}`,
     meeting_reminder: (p: Params, now?: Date) =>
       `Przypomnienie: ${when(p, now) || "wkrótce"} spotkanie z: ${s(p, "firstName", "Twoim rozmówcą")}`,
     confirm_prompt: (p: Params) =>
-      `Czy pomoc się odbyła? (${s(p, "firstName", "spotkanie")}) Daj nam znać.`,
+      `Czy pomoc się odbyła? ${p.title ? `„${s(p, "title")}”` : "Daj znać jednym przyciskiem."}${p.firstName ? ` · ${s(p, "firstName")}` : ""}`,
     thanks_received: (p: Params) => `${s(p, "firstName", "Ktoś")} dziękuje Ci za pomoc!`,
     thanks_reminder: (p: Params) =>
       `Możesz jeszcze podziękować: ${s(p, "firstName", "pomocnikowi")}`,
     event_reminder: (p: Params, now?: Date) =>
       `Przypomnienie: ${s(p, "title", "wydarzenie")}${when(p, now) ? `, ${when(p, now)}` : ""}`,
     event_waitlist_promoted: (p: Params) =>
-      `Zwolniło się miejsce na „${s(p, "title", "wydarzenie")}”. Masz zapis.`,
+      `Zwolniło się miejsce na „${s(p, "title", "wydarzenie")}”. Miejsce jest Twoje.`,
     event_invitation: (p: Params, now?: Date) =>
       `Zaproszenie: ${s(p, "title", "wydarzenie")}${when(p, now) ? `, ${when(p, now)}` : ""}`,
     // Organization side only (never sent to the senior): a call-back is past due,
     // or (escalated, for the city coordinator) `orgName` didn't call back in time.
     support_contact_reminder: (p: Params) =>
       p.escalated
-        ? `„${s(p, "orgName", "Organizacja")}” nie oddzwoniła na czas. Prośba o telefon czeka na Ciebie.`
+        ? `Brak telefonu od „${s(p, "orgName", "organizacji")}” w terminie. Prośba o kontakt czeka na Ciebie.`
         : "Minął termin telefonu do osoby, która prosiła o wsparcie. Zadzwoń jak najszybciej.",
   } satisfies Record<NotificationKind, (p: Params, now?: Date) => string>,
 
@@ -968,20 +968,20 @@ export const pl = {
     sampleNameError: "Wpisz imię, np. Halina.",
     sampleCategories: [
       "Zakupy i apteka",
-      "Lekarz (towarzyszenie)",
-      "Transport",
+      "Wizyta u lekarza",
+      "Podwiezienie",
       "Telefon i komputer",
       "Urzędy i papiery",
       "Drobne naprawy",
       "Spacer i rozmowa",
-      "Rozmowa telefoniczna",
+      "Rozmowa przez telefon",
       "Pomoc w domu",
       "Zwierzęta",
       "Towarzystwo na wydarzeniu",
       "Inne",
     ],
     sampleSuggestionTitle: "Pomoc w ustawieniu rozmów wideo z wnukiem",
-    sampleSuggestionReason: "Pani Halina, 600 m od Ciebie. Pomagałeś już z telefonem.",
+    sampleSuggestionReason: "Pani Halina, 600 m od Ciebie. Znasz temat: telefon i komputer.",
     sampleAnnouncementWhen: "W tym tygodniu, po południu",
     sampleEventTitle: "Bingo w bibliotece",
     sampleEventWhen: "Środa, 11 grudnia, 15:00",

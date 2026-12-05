@@ -46,11 +46,13 @@ export function formatDay(iso: string): string {
   return Number.isNaN(d.getTime()) ? "" : dayFmt.format(d);
 }
 
-/** „600 m od Ciebie” / „1,2 km od Ciebie”. */
+const kmFmt = new Intl.NumberFormat("pl-PL", { maximumFractionDigits: 1 });
+
+/** „600 m od Ciebie” / „1,2 km od Ciebie” / „3 km od Ciebie” (no „3,0”). */
 export function formatDistance(km: number): string {
   return km < 1
     ? `${Math.max(100, Math.round((km * 1000) / 100) * 100)} m od Ciebie`
-    : `${km.toFixed(1).replace(".", ",")} km od Ciebie`;
+    : `${kmFmt.format(km)} km od Ciebie`;
 }
 
 /** Minutes → „30 min” / „1 godz.” / „2 godz. 30 min”. */
