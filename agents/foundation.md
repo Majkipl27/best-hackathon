@@ -93,7 +93,8 @@ suggestions         id, volunteer_id, kind ('announcement'|'event'), announcemen
 
 connections         id, announcement_id, helper_id, senior_id,
                     status ('offered'|'accepted'|'declined'|'done'|'problem'|'cancelled'),
-                    scheduled_for null, phone_shared bool, intro text, created_at
+                    scheduled_for null, helper_phone_shared bool, senior_phone_shared bool, intro text, created_at
+                    -- each side shares only its own number, with its own tap (decision #30)
 messages            id, connection_id, sender_id, body, created_at
 confirmations       connection_id, user_id, outcome ('ok'|'problem'), note, duration_minutes null, created_at
 thanks              id, connection_id unique, from_id, to_id, message, created_at
@@ -122,7 +123,7 @@ All enums are Postgres enums built from the tuples in `lib/contracts/enums.ts`. 
 
 **Volunteer history** = view: connections with both confirmations `ok` (date, category, duration, thank-you) + `event_signups` with role `helper` after the event ended.
 
-**Access rules (server code):** volunteers see announcements without exact place or phone; connections/messages only for the 2 participants; phone only when `phone_shared`; events public; proposals visible to org members; org actions only for org members.
+**Access rules (server code):** volunteers see announcements without exact place or phone; connections/messages only for the 2 participants; the other person's phone only after *they* shared it (`helper_phone_shared` / `senior_phone_shared`); events public; proposals visible to org members; org actions only for org members.
 
 **Seed:** ~30 people in Gliwice (~12 seniors incl. 1–2 who also help, ~15 volunteers with histories), 2 organizations, ~8 events in the next 2 weeks (some with past editions so "you helped there before" works), ~10 open announcements, a few finished helps with thanks, 2 event proposals.
 
@@ -327,7 +328,8 @@ interface Suggestion { id: string; kind: 'announcement' | 'event'; announcement?
   event?: EventItem; reasonText: string; reasons: string[]; sentAt: string; }
 interface Connection { id: string; announcementId: string; helperId: string; seniorId: string;
   helperFirstName: string; seniorFirstName: string; status: ConnectionStatus;
-  scheduledFor: string | null; phone: string | null; /* only when shared */ intro: string | null;
+  scheduledFor: string | null; phone: string | null; /* the other person's, only after they shared it */
+  myPhoneShared: boolean; intro: string | null;
   myConfirmation: 'ok' | 'problem' | null; otherConfirmation: 'ok' | 'problem' | null;
   thanks: { message: string; createdAt: string } | null; createdAt: string; }
 interface Message { id: string; connectionId: string; senderId: string; body: string; createdAt: string; }
@@ -495,3 +497,4 @@ t2   polish, a11y, demo (all)
 | 27 | **Better Auth stays** (phone-number plugin, OTP only), not our own sessions: a known auth library reads better for the technology criterion and swapping login late in the 24 h would risk the demo. `profiles` is Better Auth's user table (UUID ids, fields mapped); the plugin is given the HMAC of the number as its `phoneNumber`, so the plain number is never stored (only the AES-GCM copy for share-phone); the E.164 number reaches `verifyOTP` → `PhoneVerifier` through AsyncLocalStorage. Better Auth's HTTP handler is not mounted: our `/api/auth/phone/*` routes call `auth.api`. Placeholder e-mail `<phone_hash>@phone.pomozesz.invalid` because Better Auth requires one |
 | 28 | §21 clarifications from AI (additive): `draft-intro` `:id` may be an open announcement id; `/api/announcements/parse` may answer `{ draft: null, followUp: null, support: SupportSignal }` for a serious topic instead of a 422 (tell them apart with `"support" in data` or `data.draft === null`) |
 | 29 | **Screens split by area** (20:18): backends were done and UI was the bottleneck, so each agent builds the screens for its own API; UI keeps onboarding, home, profile, layout, nav and shared components. Ownership in §11/§20, task tags in `milestones.md` |
+| 30 | Phone sharing per side (C3 privacy bug): `connections.helper_phone_shared` + `senior_phone_shared` replace `phone_shared`; „Udostępnij numer telefonu” shares only the caller's own number, `Connection.phone` = the other person's number only after they shared it, new `Connection.myPhoneShared`. A senior's number never goes out without the senior's tap (R5) |

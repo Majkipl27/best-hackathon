@@ -280,7 +280,8 @@ interface Suggestion { id: string; kind: 'announcement' | 'event'; announcement?
   event?: EventItem; reasonText: string; reasons: string[]; sentAt: string; }
 interface Connection { id: string; announcementId: string; helperId: string; seniorId: string;
   helperFirstName: string; seniorFirstName: string; status: ConnectionStatus;
-  scheduledFor: string | null; phone: string | null; /* only when shared */ intro: string | null;
+  scheduledFor: string | null; phone: string | null; /* the other person's, only after they shared it */
+  myPhoneShared: boolean; intro: string | null;
   myConfirmation: 'ok' | 'problem' | null; otherConfirmation: 'ok' | 'problem' | null;
   thanks: { message: string; createdAt: string } | null; createdAt: string; }
 interface Message { id: string; connectionId: string; senderId: string; body: string; createdAt: string; }
@@ -448,3 +449,4 @@ t2   polish, a11y, demo (all)
 | 27 | **Better Auth stays** (phone-number plugin, OTP only), not our own sessions: a known auth library reads better for the technology criterion and swapping login late in the 24 h would risk the demo. `profiles` is Better Auth's user table (UUID ids, fields mapped); the plugin is given the HMAC of the number as its `phoneNumber`, so the plain number is never stored (only the AES-GCM copy for share-phone); the E.164 number reaches `verifyOTP` → `PhoneVerifier` through AsyncLocalStorage. Better Auth's HTTP handler is not mounted: our `/api/auth/phone/*` routes call `auth.api`. Placeholder e-mail `<phone_hash>@phone.pomozesz.invalid` because Better Auth requires one |
 | 28 | §21 clarifications from AI (additive): `draft-intro` `:id` may be an open announcement id; `/api/announcements/parse` may answer `{ draft: null, followUp: null, support: SupportSignal }` for a serious topic instead of a 422 (tell them apart with `"support" in data` or `data.draft === null`) |
 | 29 | **Screens split by area** (20:18): backends were done and UI was the bottleneck, so each agent builds the screens for its own API; UI keeps onboarding, home, profile, layout, nav and shared components. Ownership in §11/§20, task tags in `milestones.md` |
+| 30 | Phone sharing per side (C3 privacy bug): `connections.helper_phone_shared` + `senior_phone_shared` replace `phone_shared`; „Udostępnij numer telefonu” shares only the caller's own number, `Connection.phone` = the other person's number only after they shared it, new `Connection.myPhoneShared`. A senior's number never goes out without the senior's tap (R5) |
