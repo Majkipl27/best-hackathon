@@ -1,4 +1,5 @@
 import "@/styles/tokens.css";
+import { Suspense } from "react";
 import { BottomNav, SkipLink } from "@/components/app-chrome";
 import { AnalyticsBootstrap } from "@/components/analytics-bootstrap";
 
@@ -19,7 +20,10 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
       >
         {children}
       </main>
-      <BottomNav />
+      {/* usePathname() inside: Cache Components needs a Suspense boundary, or every dynamic route fails to build. */}
+      <Suspense fallback={null}>
+        <BottomNav />
+      </Suspense>
     </>
   );
 }

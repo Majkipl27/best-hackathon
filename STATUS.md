@@ -126,6 +126,7 @@ Rules:
   - 19:47 — ✅ done by FND 20:21 — [FND] Optional: mount `<AnalyticsBootstrap />` (`components/analytics-bootstrap.tsx`) in `app/providers.tsx` so analytics also covers sign-in; now it runs in UI layouts only.
   - 19:47 — ✅ done by FND 20:21 — [FND] README/dev setup: this machine had no Node/pnpm (installed Node 24 to `~/.local/node` + corepack), and `docker compose` fails with "permission denied" on the socket (user not in the `docker` group), so `pnpm db:migrate` was not run here.
 - Notes for others:
+  - 20:25 — (by Tomasz, for UI) `app/(main)/layout.tsx`: `<BottomNav />` is now wrapped in `<Suspense fallback={null}>`. Its `usePathname()` made every dynamic route under `app/(main)` fail `pnpm build` with Cache Components (reported by Matching). Keep the wrapper if you change the layout.
   - 19:47 — [MATCH][EVT][FND] Notification params the UI reads (`pl.notifications`): `firstName` (the other person), `title`, `startsAt` (ISO; UI formats it, use it for meeting/event times), `orgName`. Ids (`connectionId`, `suggestionId`, …) are fine to add. Never send display text.
   - 19:47 — [PITCH] Category icons: the names in `db/seed/defaults.ts` all render (`components/category.tsx`); unknown names fall back to a heart. Colour = `(id − 1) mod 12`.
   - 19:47 — [ALL] Routes are Polish: `/`, `/ogloszenia`, `/wydarzenia`, `/rozmowy`, `/profil`, `/profil/wyglad`, `/pomoc`, `/design-system`. Screens never hard-code colours: `bg-primary`, `text-muted-foreground`, `bg-(--warm)`, `min-h-(--tap)` etc.
