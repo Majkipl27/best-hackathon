@@ -66,7 +66,7 @@ function Screen({ id, me }: { id: string; me: Profile }) {
   });
   const now = useNow();
 
-  if (isLoading) return <LoadingState />;
+  if (isLoading) return <LoadingState variant="detail" />;
   if (error || !c) {
     const missing = error instanceof ApiClientError && error.status === 404;
     return (

@@ -67,7 +67,7 @@ export default function AgePage() {
   }
 
   if (error) return <ErrorState onRetry={() => void mutate()} />;
-  if (!me) return <LoadingState />;
+  if (!me) return <LoadingState variant="form" />;
 
   if (offer && age) {
     // A/B flag may pre-select Prosty; otherwise Standard is first.

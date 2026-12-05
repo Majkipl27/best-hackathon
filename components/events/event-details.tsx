@@ -251,7 +251,8 @@ function SignupPanel({
         {status}
         {status === t.cancelled && lastCancelled ? (
           <Button
-            variant="link"
+            variant="ghost"
+            size="sm"
             className="ml-2"
             disabled={busy !== null}
             onClick={() =>
@@ -298,7 +299,7 @@ export function EventDetails({ params }: { params: Promise<{ id: string }> }) {
     }
     return <ErrorState onRetry={() => mutate()} />;
   }
-  if (isLoading || !event) return <LoadingState />;
+  if (isLoading || !event) return <LoadingState variant="detail" />;
 
   const when = `${formatWhen(event.startsAt, now ?? undefined)}–${clock(event.endsAt)}`;
   const place = `${event.placeName}, ${event.address}`;

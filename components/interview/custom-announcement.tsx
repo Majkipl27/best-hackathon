@@ -113,7 +113,7 @@ export function CustomAnnouncement() {
   if (phase.kind === "parsing") {
     return (
       <div className="flex flex-col gap-(--gap)">
-        <LoadingState label={pl.announcement.preparing} />
+        <LoadingState label={pl.announcement.preparing} variant="message" />
         {slow ? (
           <>
             <p role="status" className="text-lg">

@@ -66,6 +66,9 @@ html:root {
   --color-outline: #71665e; /* 5.3 on surface, 4.7 on containers (1.4.11 needs 3) */
   --color-outline-variant: #dacfc6;
   --color-control-border: transparent;
+  /* Edge of every control that isn't filled (tonal and outlined buttons, tiles, active nav):
+     ≥ 3:1 against the page (4.1), cards (3.7) and the tonal fill itself (3.3), WCAG 1.4.11. */
+  --color-control-edge: #84786f;
   --color-danger: #a83630; /* 6.2 */
   --color-on-danger: #ffffff;
   --color-danger-container: #ffd9d2;
@@ -142,6 +145,7 @@ html:root[data-theme="dark"] {
   --color-container-accent: #572913;
   --color-on-container-accent: #ffdbca; /* 9.4 */
   --color-outline: #9b9087; /* 6.1 */
+  --color-control-edge: #90847a; /* 5.3 page, 4.6 cards, 3.4 tonal fill */
   --color-outline-variant: #4a4039;
   --color-danger: #f2a89e;
   --color-on-danger: #3c0a06;
@@ -184,6 +188,7 @@ html:root[data-theme="contrast"] {
   --color-outline: #000000;
   --color-outline-variant: #000000;
   --color-control-border: #000000;
+  --color-control-edge: #000000;
   --color-danger: #8b0000; /* 10.6, always with an icon */
   --color-on-danger: #ffffff;
   --color-danger-container: #ffffff;

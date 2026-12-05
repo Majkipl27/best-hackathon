@@ -14,6 +14,7 @@ import {
   MessageCircle,
   UserRound,
 } from "lucide-react";
+import { NotificationsBell } from "@/components/notifications-bell";
 import { Button } from "@/components/ui/button";
 import { useNotifications } from "@/components/use-notifications";
 import { pl } from "@/lib/copy/pl";
@@ -86,7 +87,7 @@ export function BackButton({ href, className }: { href?: string; className?: str
   const router = useRouter();
   if (href) {
     return (
-      <Button asChild variant="ghost" className={cn("-ml-2 px-2", className)}>
+      <Button asChild variant="ghost" className={cn("px-3", className)}>
         <Link href={href}>
           <ArrowLeft aria-hidden />
           <span>{pl.common.back}</span>
@@ -95,7 +96,7 @@ export function BackButton({ href, className }: { href?: string; className?: str
     );
   }
   return (
-    <Button variant="ghost" onClick={() => router.back()} className={cn("-ml-2 px-2", className)}>
+    <Button variant="ghost" onClick={() => router.back()} className={cn("px-3", className)}>
       <ArrowLeft aria-hidden />
       <span>{pl.common.back}</span>
     </Button>
@@ -109,7 +110,7 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
       asChild
       variant="ghost"
       size="sm"
-      className={cn("-mr-2 min-w-0 shrink px-2 text-primary", className)}
+      className={cn("min-w-0 shrink px-3 text-primary", className)}
     >
       <Link href={href}>
         {/* Below 352 px the text alone keeps the row from overflowing at A++. */}
@@ -117,6 +118,19 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
         <span className="text-left leading-tight">{pl.common.helpAndReport}</span>
       </Link>
     </Button>
+  );
+}
+
+/**
+ * Top-right of every page header: „Powiadomienia” then „Pomoc / Zgłoś problem”, always in this
+ * order and place (WCAG 3.2.6). On a narrow screen at large text they stack on the right.
+ */
+export function HeaderActions({ help = true }: { help?: boolean }) {
+  return (
+    <div className="flex min-w-0 flex-wrap items-center justify-end gap-1">
+      <NotificationsBell />
+      {help ? <HelpLink /> : null}
+    </div>
   );
 }
 
@@ -143,7 +157,7 @@ export function PageHeader({
         ) : (
           <span />
         )}
-        {help ? <HelpLink /> : null}
+        <HeaderActions help={help} />
       </div>
       <h1 className="text-3xl font-bold">{title}</h1>
       {children}
@@ -216,7 +230,7 @@ export function BottomNav({
                   className={cn(
                     "relative flex h-8 w-14 items-center justify-center rounded-full border-2",
                     active
-                      ? "border-(--color-control-border) bg-(--color-action-tonal) text-(--color-on-action-tonal)"
+                      ? "border-(--color-control-edge) bg-(--color-action-tonal) text-(--color-on-action-tonal)"
                       : "border-transparent group-hover/nav:bg-(--color-surface-container-high)",
                   )}
                 >
@@ -268,7 +282,8 @@ export function HomeTile({
     <Link
       href={href}
       className={cn(
-        "flex min-w-0 flex-col items-start gap-2 rounded-[1.75rem] border-2 border-(--color-control-border)",
+        "flex min-w-0 flex-col items-start gap-2 rounded-[1.75rem] border-2",
+        filled ? "border-(--color-control-border)" : "border-(--color-control-edge)",
         filled
           ? "min-h-[8.5rem] bg-primary p-5 text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_12%)]"
           : "min-h-[5.5rem] p-4",

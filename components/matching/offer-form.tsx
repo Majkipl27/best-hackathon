@@ -61,7 +61,7 @@ export function OfferForm({ announcementId }: { announcementId: string }) {
         {pl.suggestion.offerTitle}
       </h2>
       {intro === null ? (
-        <LoadingState label={pl.suggestion.drafting} />
+        <LoadingState label={pl.suggestion.drafting} variant="message" />
       ) : (
         <form onSubmit={(e) => void send(e)} className="flex flex-col gap-4" noValidate>
           <TextAreaField

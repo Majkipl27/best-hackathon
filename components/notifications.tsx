@@ -5,6 +5,7 @@ import { cn } from "cn";
 import { useEffect, useRef, useState } from "react";
 import {
   Bell,
+  ChevronRight,
   CalendarDays,
   Check,
   CircleCheck,
@@ -86,13 +87,26 @@ function useNow() {
  * marked read when opened or with „Przeczytane”. Renders nothing when there's nothing new,
  * so the home stays calm.
  */
-export function NotificationsPanel({ className }: { className?: string }) {
+export function NotificationsPanel({
+  className,
+  bare = false,
+  headingRef: externalHeading,
+  emptyText,
+}: {
+  className?: string;
+  /** Inside the bell's dialog: no card, no own heading (the dialog has one). */
+  bare?: boolean;
+  headingRef?: React.RefObject<HTMLHeadingElement | null>;
+  /** Shown when nothing is unread (the dialog); the home card renders nothing then. */
+  emptyText?: string;
+}) {
   const { unread, mutate } = useNotifications();
   const now = useNow();
   const [status, setStatus] = useState("");
   // The item (and its focused button) disappears when marked read: keep keyboard users in place.
   const listRef = useRef<HTMLUListElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  const ownHeading = useRef<HTMLHeadingElement>(null);
+  const headingRef = externalHeading ?? ownHeading;
   const doneRef = useRef<HTMLParagraphElement>(null);
   const focusAfter = useRef<number | "done" | null>(null);
 
@@ -142,6 +156,8 @@ export function NotificationsPanel({ className }: { className?: string }) {
       >
         {status}
       </p>
+    ) : emptyText ? (
+      <p className={className}>{emptyText}</p>
     ) : null;
   }
   return (
@@ -152,6 +168,7 @@ export function NotificationsPanel({ className }: { className?: string }) {
       listRef={listRef}
       headingRef={headingRef}
       className={className}
+      bare={bare}
     />
   );
 }
@@ -167,7 +184,9 @@ export function NotificationsList({
   listRef,
   headingRef,
   className,
+  bare = false,
 }: {
+  bare?: boolean;
   items: Notification[];
   now?: Date;
   /** `index` = the item's place (focus moves to the next one); omitted when a link navigates. */
@@ -177,16 +196,21 @@ export function NotificationsList({
   className?: string;
 }) {
   return (
-    <Card as="section" aria-labelledby="notifications-title" className={className}>
-      <h2
-        id="notifications-title"
-        ref={headingRef}
-        tabIndex={-1}
-        className="flex items-center gap-2 text-xl font-bold outline-none"
-      >
-        <Bell aria-hidden className="icon shrink-0 text-(--warm) max-sm:in-data-[font=3]:hidden" />
-        {pl.home.notificationsTitle}
-      </h2>
+    <Wrapper bare={bare} className={className}>
+      {bare ? null : (
+        <h2
+          id="notifications-title"
+          ref={headingRef}
+          tabIndex={-1}
+          className="flex items-center gap-2 text-xl font-bold outline-none"
+        >
+          <Bell
+            aria-hidden
+            className="icon shrink-0 text-(--warm) max-sm:in-data-[font=3]:hidden"
+          />
+          {pl.home.notificationsTitle}
+        </h2>
+      )}
       <ul ref={listRef} className="flex flex-col gap-2">
         {items.map((n, i) => {
           const Icon = ICONS[n.kind];
@@ -205,7 +229,9 @@ export function NotificationsList({
                   aria-hidden
                   className="icon shrink-0 text-primary max-sm:in-data-[font=3]:hidden"
                 />
-                <span className="min-w-0">{text}</span>
+                <span className="min-w-0 flex-1">{text}</span>
+                {/* A link goes somewhere: trailing arrow, not a button look. */}
+                <ChevronRight aria-hidden className="icon shrink-0 text-primary" />
               </Link>
               <Button
                 variant="ghost"
@@ -235,6 +261,24 @@ export function NotificationsList({
           {pl.home.markAllRead}
         </Button>
       ) : null}
+    </Wrapper>
+  );
+}
+
+function Wrapper({
+  bare,
+  className,
+  children,
+}: {
+  bare: boolean;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return bare ? (
+    <div className={cn("flex flex-col gap-3", className)}>{children}</div>
+  ) : (
+    <Card as="section" aria-labelledby="notifications-title" className={className}>
+      {children}
     </Card>
   );
 }

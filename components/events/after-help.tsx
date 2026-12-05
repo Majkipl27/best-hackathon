@@ -266,7 +266,7 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
     }
     return <ErrorState onRetry={() => mutate()} />;
   }
-  if (isLoading || !c || !me) return <LoadingState />;
+  if (isLoading || !c || !me) return <LoadingState variant="detail" />;
 
   const isHelper = c.helperId === me.id;
   const other = isHelper ? c.seniorFirstName : c.helperFirstName;
@@ -289,7 +289,7 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
         <p role="status" tabIndex={-1} data-focus>
           {t.problemSaved}
         </p>
-        <Button variant="link" onClick={change}>
+        <Button variant="ghost" size="sm" onClick={change}>
           {t.changeAnswer}
         </Button>
       </div>
@@ -354,7 +354,7 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
         <p role="status" tabIndex={-1} data-focus className="font-bold">
           {t.waitingForOther(other)}
         </p>
-        <Button variant="link" onClick={change}>
+        <Button variant="ghost" size="sm" onClick={change}>
           {t.changeAnswer}
         </Button>
       </div>

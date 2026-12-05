@@ -11,8 +11,7 @@ import {
 } from "lucide-react";
 import { SuggestionsList } from "@/components/matching/suggestions-list";
 import { EventsTeaser } from "@/components/events/events-teaser";
-import { Card, HelpLink, HomeTile } from "@/components/app-chrome";
-import { NotificationsPanel } from "@/components/notifications";
+import { Card, HeaderActions, HomeTile } from "@/components/app-chrome";
 import { ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { useRequireProfile } from "@/components/use-me";
@@ -37,7 +36,7 @@ export default function HomePage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
         <div className="flex justify-end">
-          <HelpLink />
+          <HeaderActions />
         </div>
         <h1 className="text-3xl font-bold">
           {name ? pl.home.greeting(name) : pl.home.greetingPlain}
@@ -82,8 +81,6 @@ function ProstyHome({ me }: { me: Profile }) {
           </li>
         </ul>
       </nav>
-      {/* New things come right after the main actions, not before them. */}
-      <NotificationsPanel />
       {me.canHelp ? <SuggestionsList limit={1} /> : null}
       <EventsTeaser limit={3} />
       {/* Prosty has no bottom nav: the profile (and „Wygląd”) stays one tap away. */}
@@ -130,8 +127,6 @@ function ListHome({ me }: { me: Profile }) {
           </div>
         </Card>
       ) : null}
-
-      <NotificationsPanel />
 
       {me.canHelp ? (
         <div className="flex flex-col gap-3">

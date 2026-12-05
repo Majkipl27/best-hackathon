@@ -86,6 +86,17 @@ export const pl = {
     tileEventsHint: "Spotkania w okolicy",
     tileMine: "Moje sprawy",
     tileMineHint: "Ogłoszenia i rozmowy",
+    // Notifications bell in the page header (UI refresh)
+    bell: "Powiadomienia",
+    bellLabel: (n: number) =>
+      n === 0
+        ? "Powiadomienia, nic nowego"
+        : n === 1
+          ? "Powiadomienia, 1 nowe"
+          : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)
+            ? `Powiadomienia, ${n} nowe`
+            : `Powiadomienia, ${n} nowych`,
+    bellEmpty: "Nie ma nic nowego. Tu zobaczysz odpowiedzi, przypomnienia i zaproszenia.",
     /** Screen-reader text after a nav label with unread notifications. */
     unread: (n: number) =>
       n === 1

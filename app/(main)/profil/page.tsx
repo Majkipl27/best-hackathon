@@ -163,7 +163,7 @@ export default function ProfilePage() {
   const p = pl.profile;
 
   if (error) return <ErrorState onRetry={() => void mutate()} />;
-  if (!me || !me.onboardingDone) return <LoadingState />;
+  if (!me || !me.onboardingDone) return <LoadingState variant="form" />;
 
   async function save(patch: ProfilePatch) {
     await mutate(updateMe(patch), { revalidate: false });

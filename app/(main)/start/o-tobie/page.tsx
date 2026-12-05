@@ -24,7 +24,7 @@ export default function AboutYouPage() {
   const o = pl.onboarding;
 
   if (error) return <ErrorState onRetry={() => void mutate()} />;
-  if (!me) return <LoadingState />;
+  if (!me) return <LoadingState variant="form" />;
 
   // Prefill from the profile (e.g. after going back), without an effect.
   const nameValue = firstName ?? me.firstName;
