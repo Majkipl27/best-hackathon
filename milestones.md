@@ -22,7 +22,7 @@
 - [ ] `[FND]` Seed runner `pnpm db:seed`; README "3 commands"; `worker/jobs.ts` registry with all jobs from §21 pointing to stub functions in `lib/<area>/jobs.ts`
 - [ ] `[FND]` App shell with routes for all three presets; `worker` service (empty loop)
 - [ ] `[PITCH]` Help categories (~12, §7) + seed: ~12 seniors, ~15 volunteers with histories, 2 orgs, ~8 events (incl. past editions), ~10 open announcements, finished helps with thanks, 2 proposals
-- [ ] `[AI]` Anthropic key works (Sonnet 5.5 / Haiku 5.5) via `lib/ai/provider.ts`; embedding provider decided in `lib/ai/embed.ts`
+- [ ] `[AI]` Anthropic key check (Sonnet 5.5 / Haiku 5.5) via `lib/ai/provider.ts`: agent writes the check command, a human runs it (CLAUDE.md, no real AI calls by agents); embedding provider decided in `lib/ai/embed.ts`
 - [ ] `[AI]` **Stubs first:** `/api/interview`, `/api/announcements/parse`, `/api/connections/[id]/draft-intro` returning fixtures + `lib/api/ai.ts`
 - [ ] `[MATCH]` **Stubs first:** all Matching routes from §21 returning fixtures + `lib/api/matching.ts`
 - [ ] `[EVT]` **Stubs first:** all Events & history routes from §21 returning fixtures + `lib/api/events.ts`
@@ -36,7 +36,7 @@
 ## M2 — Onboarding (→ +4 h)
 - [ ] `[UI]` First screen: „Aa / Większe litery", „Potrzebuję pomocy" / „Chcę pomagać"; phone + code; age range → preset offer with side-by-side preview; first name + district
 - [ ] `[UI]` Volunteer setup form: category chips, availability, distance, suggestion frequency, urgent/phone help toggles
-- [ ] `[AI]` Pre-compute seed embeddings and commit them with the seed
+- [ ] `[AI]` Pre-compute seed embeddings and commit them with the seed (agent writes the script, a human runs it with the key)
 
 **Done when:** a senior (Prosty) and a volunteer (Młody) each reach their home screen.
 

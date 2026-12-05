@@ -105,14 +105,14 @@
 - [x] `[ALL]` Assign people/agents to workstreams (§19); start agents in the order of §22 with the prompts in `agents/PROMPTS.md`
 
 ## M1 — Skeleton & contracts (→ +2 h)
-- [ ] `[AI]` Anthropic key works (Sonnet 5.5 / Haiku 5.5) via `lib/ai/provider.ts`; embedding provider decided in `lib/ai/embed.ts`
+- [ ] `[AI]` Anthropic key check (Sonnet 5.5 / Haiku 5.5) via `lib/ai/provider.ts`: agent writes the check command, a human runs it (CLAUDE.md, no real AI calls by agents); embedding provider decided in `lib/ai/embed.ts`
 - [ ] `[AI]` **Stubs first:** `/api/interview`, `/api/announcements/parse`, `/api/connections/[id]/draft-intro` returning fixtures + `lib/api/ai.ts`
 - [ ] `[AI]` `lib/voice/`: `useSpeechInput()` (SpeechRecognition `pl-PL`) and `speak()` (speechSynthesis, Polish voice) with feature detection
 
 **Done when:** fresh clone → 3 commands → sign in with a phone number and `000000` → shell that switches preset, theme and font size.
 
 ## M2 — Onboarding (→ +4 h)
-- [ ] `[AI]` Pre-compute seed embeddings and commit them with the seed
+- [ ] `[AI]` Pre-compute seed embeddings and commit them with the seed (agent writes the script, a human runs it with the key)
 
 **Done when:** a senior (Prosty) and a volunteer (Młody) each reach their home screen.
 
