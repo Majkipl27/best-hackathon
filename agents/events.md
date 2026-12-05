@@ -359,6 +359,10 @@ type InterviewResult =
   | { status: 'done'; addressForm: string | null; announcements: SuggestedAnnouncement[];
       eventMatches: string[]; eventProposal: { text: string; category: string | null; canLead: boolean } | null }
   | { status: 'support'; topic: SupportTopic; immediateDanger: boolean };   // session is closed
+interface SupportSignal { topic: SupportTopic; immediateDanger: boolean; }
+type AnnouncementParseResult =
+  | { draft: SuggestedAnnouncement; followUp: string | null }
+  | { draft: null; followUp: null; support: SupportSignal };   // serious topic → support screen
 ```
 
 **API routes** (all JSON; `→` = response `data`):
@@ -372,7 +376,7 @@ type InterviewResult =
 | `GET/PUT /api/me/volunteer-settings` | FND | `VolunteerSettings` | `VolunteerSettings` |
 | `GET /api/categories` | FND | – | `HelpCategory[]` |
 | `POST /api/interview` | AI | `{ sessionId?: string, answer?: string }` | `{ sessionId: string, result: InterviewResult }` (streaming optional) |
-| `POST /api/announcements/parse` | AI | `{ text: string }` | `{ draft: SuggestedAnnouncement, followUp: string \| null }` |
+| `POST /api/announcements/parse` | AI | `{ text: string }` | `AnnouncementParseResult`: `{ draft: SuggestedAnnouncement, followUp: string \| null }` (unchanged) or, for a serious topic (§5.2), `{ draft: null, followUp: null, support: SupportSignal }` → support screen |
 | `POST /api/announcements` | MATCH | `SuggestedAnnouncement & { source, eventId?, startsAt? }` | `Announcement` |
 | `GET /api/announcements/mine` | MATCH | – | `Announcement[]` |
 | `GET /api/announcements/nearby` | MATCH | `?categoryId&maxKm` | `Announcement[]` |
@@ -381,7 +385,7 @@ type InterviewResult =
 | `POST /api/connections` | MATCH | `{ announcementId, intro }` | `Connection` |
 | `GET /api/connections` · `GET /api/connections/:id` | MATCH | – | `Connection[]` / `Connection` |
 | `POST /api/connections/:id/{accept,decline,cancel,share-phone}` | MATCH | `{ scheduledFor? }` | `Connection` |
-| `POST /api/connections/:id/draft-intro` | AI | – | `{ intro: string }` |
+| `POST /api/connections/:id/draft-intro` | AI | – (`:id` = an open announcement id, before the connection exists, or the volunteer's connection id) | `{ intro: string }` |
 | `GET /api/messages?connectionId&after` · `POST /api/messages` | MATCH | `{ connectionId, body }` | `Message[]` / `Message` |
 | `POST /api/connections/:id/confirm` | EVT | `{ outcome, note?, durationMinutes? }` | `Connection` |
 | `POST /api/connections/:id/thanks` | EVT | `{ message? }` | `Connection` |
@@ -492,3 +496,4 @@ t2   polish, a11y, demo (all)
 | 25 | Schema additions in M1: `profiles.phone_enc`, `interview_sessions.status`, `events.geo`, `support_resources.sort_order`, `blocks.created_at`; new route `POST /api/auth/logout` |
 | 26 | Seed data format = zod schemas in `db/seed/format.ts`: rows refer to each other by readable keys, dates relative to seeding time; `pnpm db:seed` wipes and reloads (= demo reset) |
 | 27 | **Better Auth stays** (phone-number plugin, OTP only), not our own sessions: a known auth library reads better for the technology criterion and swapping login late in the 24 h would risk the demo. `profiles` is Better Auth's user table (UUID ids, fields mapped); the plugin is given the HMAC of the number as its `phoneNumber`, so the plain number is never stored (only the AES-GCM copy for share-phone); the E.164 number reaches `verifyOTP` → `PhoneVerifier` through AsyncLocalStorage. Better Auth's HTTP handler is not mounted: our `/api/auth/phone/*` routes call `auth.api`. Placeholder e-mail `<phone_hash>@phone.pomozesz.invalid` because Better Auth requires one |
+| 28 | §21 clarifications from AI (additive): `draft-intro` `:id` may be an open announcement id; `/api/announcements/parse` may answer `{ draft: null, followUp: null, support: SupportSignal }` for a serious topic instead of a 422 (tell them apart with `"support" in data` or `data.draft === null`) |

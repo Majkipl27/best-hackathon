@@ -212,6 +212,20 @@ export type InterviewResult =
     }
   | { status: "support"; topic: SupportTopic; immediateDanger: boolean }; // session is closed
 
+/** A serious topic detected outside the interview (e.g. in a custom announcement). */
+export interface SupportSignal {
+  topic: SupportTopic;
+  immediateDanger: boolean;
+}
+
+/**
+ * `POST /api/announcements/parse` → either a draft to confirm, or a serious topic
+ * (then the UI shows the fixed support screen, §5.2, and no draft).
+ */
+export type AnnouncementParseResult =
+  | { draft: SuggestedAnnouncement; followUp: string | null }
+  | { draft: null; followUp: null; support: SupportSignal };
+
 // ---- API envelope (PROJECT.md §20) ----
 export type ApiError = { code: string; message: string };
 export type ApiResponse<T> = { data: T } | { error: ApiError };

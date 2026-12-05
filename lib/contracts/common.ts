@@ -231,6 +231,13 @@ export const eventProposalDraft = z.object({
   canLead: z.boolean(),
 });
 
+export const supportSignal = z.object({ topic: supportTopic, immediateDanger: z.boolean() });
+
+export const announcementParseResult = z.union([
+  z.object({ draft: suggestedAnnouncement, followUp: z.string().nullable() }),
+  z.object({ draft: z.null(), followUp: z.null(), support: supportSignal }),
+]);
+
 export const interviewResult = z.discriminatedUnion("status", [
   z.object({ status: z.literal("continue"), question: z.string() }),
   z.object({
@@ -270,8 +277,12 @@ export type _ContractChecks = [
   Same<typeof interviewTurn, T.InterviewTurn>,
   Same<typeof suggestedAnnouncement, T.SuggestedAnnouncement>,
   Same<typeof interviewResult, T.InterviewResult>,
+  Same<typeof supportSignal, T.SupportSignal>,
+  Same<typeof announcementParseResult, T.AnnouncementParseResult>,
 ];
 const _allTrue: _ContractChecks = [
+  true,
+  true,
   true,
   true,
   true,
