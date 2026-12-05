@@ -108,6 +108,8 @@ export function BottomNav({
   preview?: boolean;
 }) {
   const pathname = usePathname();
+  // Sign-in and onboarding are one path forward: no nav there.
+  if (!preview && pathname.startsWith("/start")) return null;
   return (
     <nav
       aria-label={preview ? pl.nav.labelPreview : pl.nav.label}

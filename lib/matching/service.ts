@@ -13,6 +13,7 @@ import { embedAnnouncement } from "./ai";
 import { buildSuggestionBatch } from "./jobs";
 import * as q from "./queries";
 import { distanceKm, loadScoreVolunteers } from "./candidates";
+import { canSeeOtherPhone, myShareFlag, sharedByMe } from "./phone";
 import { scoreMatch } from "./scoring";
 
 /**
@@ -189,8 +190,11 @@ async function toConnections(userId: string, rows: q.ConnectionRow[]): Promise<C
     const mine = confs.find((c) => c.connectionId === r.id && c.userId === userId);
     const other = confs.find((c) => c.connectionId === r.id && c.userId !== userId);
     const otherPhoneEnc = r.helperId === userId ? r.seniorPhoneEnc : r.helperPhoneEnc;
+    // Each side shares only its own number (decision #30): show theirs only if *they* shared.
+    const otherShared = canSeeOtherPhone(r, userId);
+    const myPhoneShared = sharedByMe(r, userId);
     let phone: string | null = null;
-    if (r.phoneShared && otherPhoneEnc) {
+    if (otherShared && otherPhoneEnc) {
       try {
         phone = decrypt(otherPhoneEnc);
       } catch {
@@ -204,9 +208,11 @@ async function toConnections(userId: string, rows: q.ConnectionRow[]): Promise<C
       seniorId: r.seniorId,
       helperFirstName: r.helperFirstName,
       seniorFirstName: r.seniorFirstName,
+      seniorAddressForm: r.seniorAddressForm,
       status: r.status,
       scheduledFor: r.scheduledFor ? new Date(r.scheduledFor).toISOString() : null,
       phone,
+      myPhoneShared,
       intro: r.intro,
       myConfirmation: mine?.outcome ?? null,
       otherConfirmation: other?.outcome ?? null,
@@ -338,7 +344,9 @@ export async function connectionAction(
       if (c.status !== "accepted" && c.status !== "done") {
         throw conflict("Phone is shared only after both accept", "not_accepted");
       }
-      if (!c.phoneShared) await q.updateConnection(id, { phoneShared: true });
+      // Shares only the caller's own number (decision #30).
+      const mine = myShareFlag(c, userId);
+      if (!c[mine]) await q.updateConnection(id, { [mine]: true });
       break;
     }
   }

@@ -1,6 +1,8 @@
 import "server-only";
 
-import type { SupportResource, SupportTopic } from "@/lib/types";
+import { decrypt } from "@/lib/crypto";
+import { notFound } from "@/lib/http";
+import type { OrgSupportContact, ReportItem, SupportResource, SupportTopic } from "@/lib/types";
 
 import { isWorkingTime, responseDeadline } from "./hours";
 import * as q from "./queries";
@@ -30,6 +32,16 @@ export async function listSupportResources(
   }));
 }
 
+/**
+ * Read-only: would „Tak” on the support screen reach a foundation? Same city and topic rules
+ * as `requestSupportContact`, but creates nothing. Lets the screen skip the call-back question
+ * when no competent foundation exists (it then shows only the „Nie chcesz czekać?” list).
+ */
+export async function callbackAvailable(city: string, topic: SupportTopic): Promise<boolean> {
+  const orgs = await q.orgsForTopic(topic, city || "Gliwice");
+  return orgs.length > 0;
+}
+
 export type SupportContactResult = { expectedBy: string; orgName: string } | { noOrg: true };
 
 /**
@@ -53,4 +65,86 @@ export async function requestSupportContact(
   const dueAt = responseDeadline(now, org.responseHours, org.workingHours);
   await q.insertContact({ seniorId: senior.id, topic, orgId: org.id, consentAt: now, dueAt });
   return { expectedBy: dueAt.toISOString(), orgName: org.name };
+}
+
+// ---- organization panel: call-back requests and reports (§10, M7) ----
+
+const iso = (d: Date | null) => (d ? d.toISOString() : null);
+
+function toOrgContact(
+  row: NonNullable<Awaited<ReturnType<typeof q.getContact>>>,
+): OrgSupportContact {
+  let phone: string | null = null;
+  if (row.phoneEnc) {
+    try {
+      phone = decrypt(row.phoneEnc);
+    } catch {
+      phone = null;
+    }
+  }
+  return {
+    id: row.id,
+    topic: row.topic,
+    firstName: row.firstName,
+    phone,
+    consentAt: row.consentAt.toISOString(),
+    dueAt: row.dueAt.toISOString(),
+    status: row.status,
+    remindedAt: iso(row.remindedAt),
+    escalatedAt: iso(row.escalatedAt),
+  };
+}
+
+/**
+ * Call-back requests for the org: first name, phone and topic only (§5.2), never a transcript.
+ * A `city` org (the coordinator) also sees every escalated request.
+ */
+export async function listOrgContacts(orgId: string): Promise<OrgSupportContact[]> {
+  const org = await q.getOrg(orgId);
+  if (!org) throw notFound();
+  return (await q.listContactsForOrg(orgId, org.kind === "city")).map(toOrgContact);
+}
+
+/** „Skontaktowano” / „Zamknięte”. The org that got the request, or the coordinator once escalated. */
+export async function setOrgContactStatus(
+  orgId: string,
+  id: string,
+  status: "contacted" | "closed",
+): Promise<OrgSupportContact> {
+  const [org, row] = await Promise.all([q.getOrg(orgId), q.getContact(id)]);
+  if (!org || !row) throw notFound();
+  const allowed = row.orgId === orgId || (org.kind === "city" && row.escalatedAt != null);
+  if (!allowed) throw notFound();
+  await q.setContactStatus(id, status);
+  return toOrgContact((await q.getContact(id))!);
+}
+
+function toReport(row: NonNullable<Awaited<ReturnType<typeof q.getReport>>>): ReportItem {
+  return {
+    id: row.id,
+    createdAt: row.createdAt.toISOString(),
+    reason: row.reason,
+    reporterFirstName: row.reporterFirstName,
+    targetFirstName: row.targetFirstName,
+    targetId: row.targetId,
+    connectionId: row.connectionId,
+    eventId: row.eventId,
+    eventTitle: row.eventTitle,
+    reviewedAt: iso(row.reviewedAt),
+  };
+}
+
+/** City coordinator: every report. Other orgs: only reports about their own events. */
+export async function listOrgReports(orgId: string): Promise<ReportItem[]> {
+  const org = await q.getOrg(orgId);
+  if (!org) throw notFound();
+  return (await q.listReports(org.kind === "city" ? null : orgId)).map(toReport);
+}
+
+export async function reviewReport(orgId: string, id: string): Promise<ReportItem> {
+  const [org, row] = await Promise.all([q.getOrg(orgId), q.getReport(id)]);
+  if (!org || !row) throw notFound();
+  if (org.kind !== "city" && row.eventOrgId !== orgId) throw notFound();
+  if (!row.reviewedAt) await q.markReportReviewed(id);
+  return toReport((await q.getReport(id))!);
 }

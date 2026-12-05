@@ -1,9 +1,17 @@
 import "server-only";
 
-import { and, asc, desc, eq, inArray, isNotNull, isNull, lte, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNotNull, isNull, lte, or, sql } from "drizzle-orm";
 
 import { db } from "@/db";
-import { orgMembers, organizations, supportContacts, supportResources } from "@/db/schema";
+import {
+  events,
+  orgMembers,
+  organizations,
+  profiles,
+  reports,
+  supportContacts,
+  supportResources,
+} from "@/db/schema";
 import type { SupportTopic } from "@/lib/types";
 
 /** Support DB access (PROJECT.md §20). Only lib/support/service.ts and jobs.ts import this. */
@@ -120,4 +128,93 @@ export async function cityCoordinatorIds() {
     .innerJoin(organizations, eq(organizations.id, orgMembers.orgId))
     .where(eq(organizations.kind, "city"));
   return [...new Set(rows.map((r) => r.userId))];
+}
+
+// ---- organization panel: call-back requests ----
+
+const contactCols = {
+  id: supportContacts.id,
+  orgId: supportContacts.orgId,
+  topic: supportContacts.topic,
+  firstName: profiles.firstName,
+  phoneEnc: profiles.phoneEnc,
+  consentAt: supportContacts.consentAt,
+  dueAt: supportContacts.dueAt,
+  status: supportContacts.status,
+  remindedAt: supportContacts.remindedAt,
+  escalatedAt: supportContacts.escalatedAt,
+};
+
+/**
+ * The org's own call-back requests; with `escalated` also every escalated one (the city
+ * coordinator). Open first, then by due time.
+ */
+export async function listContactsForOrg(orgId: string, escalated: boolean) {
+  return db
+    .select(contactCols)
+    .from(supportContacts)
+    .innerJoin(profiles, eq(profiles.id, supportContacts.seniorId))
+    .where(
+      escalated
+        ? or(eq(supportContacts.orgId, orgId), isNotNull(supportContacts.escalatedAt))
+        : eq(supportContacts.orgId, orgId),
+    )
+    .orderBy(sql`${supportContacts.status} = 'new' desc`, asc(supportContacts.dueAt));
+}
+
+export async function getContact(id: string) {
+  const [row] = await db
+    .select(contactCols)
+    .from(supportContacts)
+    .innerJoin(profiles, eq(profiles.id, supportContacts.seniorId))
+    .where(eq(supportContacts.id, id));
+  return row;
+}
+
+export async function setContactStatus(id: string, status: "contacted" | "closed") {
+  await db.update(supportContacts).set({ status }).where(eq(supportContacts.id, id));
+}
+
+// ---- organization panel: reports („Zgłoś problem”) ----
+
+const reporter = sql`reporter`;
+const target = sql`target`;
+
+const reportCols = {
+  id: reports.id,
+  createdAt: reports.createdAt,
+  reason: reports.reason,
+  reporterFirstName: sql<string>`${reporter}.first_name`,
+  targetFirstName: sql<string>`${target}.first_name`,
+  targetId: reports.targetId,
+  connectionId: reports.connectionId,
+  eventId: reports.eventId,
+  eventTitle: events.title,
+  eventOrgId: events.orgId,
+  reviewedAt: reports.reviewedAt,
+};
+
+function reportQuery() {
+  return db
+    .select(reportCols)
+    .from(reports)
+    .innerJoin(sql`profiles as ${reporter}`, sql`${reporter}.id = ${reports.reporterId}`)
+    .innerJoin(sql`profiles as ${target}`, sql`${target}.id = ${reports.targetId}`)
+    .leftJoin(events, eq(events.id, reports.eventId));
+}
+
+/** All reports (city coordinator) or only those about this org's events. Unreviewed first. */
+export async function listReports(orgId: string | null) {
+  return reportQuery()
+    .where(orgId ? eq(events.orgId, orgId) : undefined)
+    .orderBy(sql`${reports.reviewedAt} is null desc`, desc(reports.createdAt));
+}
+
+export async function getReport(id: string) {
+  const [row] = await reportQuery().where(eq(reports.id, id));
+  return row;
+}
+
+export async function markReportReviewed(id: string) {
+  await db.update(reports).set({ reviewedAt: new Date() }).where(eq(reports.id, id));
 }

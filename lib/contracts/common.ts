@@ -13,7 +13,10 @@ import {
   CONNECTION_STATUSES,
   HELP_MODES,
   NOTIFICATION_KINDS,
+  ORG_KINDS,
+  ORG_ROLES,
   PRESETS,
+  PROPOSAL_STATUSES,
   SUGGEST_FREQUENCIES,
   SUPPORT_TOPICS,
   THEMES,
@@ -151,9 +154,11 @@ export const connection = z.object({
   seniorId: id,
   helperFirstName: z.string(),
   seniorFirstName: z.string(),
+  seniorAddressForm: z.string().nullable(),
   status: connectionStatus,
   scheduledFor: isoDate.nullable(),
   phone: z.string().nullable(),
+  myPhoneShared: z.boolean(),
   intro: z.string().nullable(),
   myConfirmation: confirmationValue.nullable(),
   otherConfirmation: confirmationValue.nullable(),
@@ -250,6 +255,76 @@ export const interviewResult = z.discriminatedUnion("status", [
   z.object({ status: z.literal("support"), topic: supportTopic, immediateDanger: z.boolean() }),
 ]);
 
+// ---- organization panel & support queue (M7) ----
+export const orgMembership = z.object({
+  orgId: id,
+  orgName: z.string(),
+  kind: z.enum(ORG_KINDS),
+  role: z.enum(ORG_ROLES),
+  supportTopics: z.array(supportTopic),
+});
+
+export const orgEventInput = z.object({
+  title: z.string().trim().min(1).max(120),
+  description: z.string().trim().max(4000),
+  placeName: z.string().trim().min(1).max(200),
+  address: z.string().trim().min(1).max(300),
+  startsAt: isoDate,
+  endsAt: isoDate,
+  capacity: z.int().positive().nullable(),
+  category: z.string().trim().min(1).max(60),
+  accessibility: eventAccessibility,
+  isFree: z.boolean(),
+  seniorsTeach: z.boolean(),
+  volunteersNeeded: z.int().min(0).max(100),
+  fromProposalId: id.optional(),
+});
+
+export const orgEvent = eventItem.extend({
+  goingCount: z.int(),
+  waitlistCount: z.int(),
+  helpersGoing: z.int(),
+  fromProposalId: id.nullable(),
+});
+
+export const orgProposal = z.object({
+  id,
+  text: z.string(),
+  category: z.string().nullable(),
+  canLead: z.boolean(),
+  status: z.enum(PROPOSAL_STATUSES),
+  createdAt: isoDate,
+  seniorFirstName: z.string(),
+  district: z.string(),
+  orgName: z.string().nullable(),
+  eventId: id.nullable(),
+});
+
+export const orgSupportContact = z.object({
+  id,
+  topic: supportTopic,
+  firstName: z.string(),
+  phone: z.string().nullable(),
+  consentAt: isoDate,
+  dueAt: isoDate,
+  status: z.enum(["new", "contacted", "closed"]),
+  remindedAt: isoDate.nullable(),
+  escalatedAt: isoDate.nullable(),
+});
+
+export const reportItem = z.object({
+  id,
+  createdAt: isoDate,
+  reason: z.string(),
+  reporterFirstName: z.string(),
+  targetFirstName: z.string(),
+  targetId: id,
+  connectionId: id.nullable(),
+  eventId: id.nullable(),
+  eventTitle: z.string().nullable(),
+  reviewedAt: isoDate.nullable(),
+});
+
 // ---- compile-time check: zod output === lib/types.ts ----
 type Equals<A, B> =
   (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
@@ -279,8 +354,20 @@ export type _ContractChecks = [
   Same<typeof interviewResult, T.InterviewResult>,
   Same<typeof supportSignal, T.SupportSignal>,
   Same<typeof announcementParseResult, T.AnnouncementParseResult>,
+  Same<typeof orgMembership, T.OrgMembership>,
+  Same<typeof orgEventInput, T.OrgEventInput>,
+  Same<typeof orgEvent, T.OrgEvent>,
+  Same<typeof orgProposal, T.OrgProposal>,
+  Same<typeof orgSupportContact, T.OrgSupportContact>,
+  Same<typeof reportItem, T.ReportItem>,
 ];
 const _allTrue: _ContractChecks = [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
   true,
   true,
   true,

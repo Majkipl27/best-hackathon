@@ -11,4 +11,5 @@ export * as account from "./account";
 export * as ai from "./ai";
 export * as matching from "./matching";
 export * as events from "./events";
+export * as org from "./org";
 export * from "./enums";

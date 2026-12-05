@@ -1,9 +1,7 @@
-import type { z } from "zod";
+import { ai } from "@/lib/contracts";
+import type { SuggestedAnnouncement, SupportSignal } from "@/lib/types";
 
-import { ai, SUPPORT_TOPICS } from "@/lib/contracts";
-import type { SupportTopic } from "@/lib/types";
-
-import { ApiClientError, apiSend } from "./client";
+import { apiSend } from "./client";
 
 /**
  * Typed client for the AI & voice routes (PROJECT.md §21).
@@ -20,8 +18,7 @@ import { ApiClientError, apiSend } from "./client";
 export const interview = (body: { sessionId?: string; answer?: string } = {}) =>
   apiSend("POST", "/api/interview", ai.interviewData, body);
 
-export type ParsedAnnouncement = z.output<typeof ai.announcementParseData>;
-export type SupportSignal = { topic: SupportTopic; immediateDanger: boolean };
+export type ParsedAnnouncement = { draft: SuggestedAnnouncement; followUp: string | null };
 
 /**
  * Custom announcement: one sentence or a transcript → a draft to confirm, or `{ support }`
@@ -30,17 +27,11 @@ export type SupportSignal = { topic: SupportTopic; immediateDanger: boolean };
 export async function parseAnnouncement(
   text: string,
 ): Promise<(ParsedAnnouncement & { support?: never }) | { support: SupportSignal }> {
-  try {
-    return await apiSend("POST", "/api/announcements/parse", ai.announcementParseData, { text });
-  } catch (err) {
-    if (err instanceof ApiClientError && err.code === "support") {
-      const [topic, danger] = err.message.split(":");
-      if ((SUPPORT_TOPICS as readonly string[]).includes(topic)) {
-        return { support: { topic: topic as SupportTopic, immediateDanger: danger === "danger" } };
-      }
-    }
-    throw err;
-  }
+  const data = await apiSend("POST", "/api/announcements/parse", ai.announcementParseData, {
+    text,
+  });
+  if ("support" in data) return { support: data.support };
+  return { draft: data.draft, followUp: data.followUp };
 }
 
 /**

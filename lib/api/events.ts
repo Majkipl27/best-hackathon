@@ -49,6 +49,10 @@ export const getMyProposals = () =>
 export const getSupportResources = (topic?: SupportTopic) =>
   apiGet("/api/support/resources", events.supportResourcesData, { topic });
 
+/** Can a foundation call back about this topic? Read-only; false → show only the helpline list. */
+export const supportCallbackAvailable = (topic: SupportTopic) =>
+  apiGet("/api/support/callback", events.supportCallbackData, { topic });
+
 /** „Tak” on the fixed support screen. `{ noOrg: true }` → show only the „Nie chcesz czekać?” list. */
 export const requestSupportContact = (topic: SupportTopic) =>
   apiSend("POST", "/api/support/contacts", events.supportContactData, { topic });

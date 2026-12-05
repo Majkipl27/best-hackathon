@@ -7,6 +7,9 @@
  */
 import type {
   AGE_RANGES,
+  ORG_KINDS,
+  ORG_ROLES,
+  PROPOSAL_STATUSES,
   ANNOUNCEMENT_STATUSES,
   CONNECTION_STATUSES,
   FONT_SCALES,
@@ -102,10 +105,14 @@ export interface Connection {
   seniorId: string;
   helperFirstName: string;
   seniorFirstName: string;
+  /** How the senior wants to be addressed („Pani Halino”), from profiles.address_form. */
+  seniorAddressForm: string | null;
   status: ConnectionStatus;
   scheduledFor: string | null;
-  /** only when shared */
+  /** The other person's number, only after *they* shared it. */
   phone: string | null;
+  /** Whether I shared my own number in this connection (decision #30). */
+  myPhoneShared: boolean;
   intro: string | null;
   myConfirmation: "ok" | "problem" | null;
   otherConfirmation: "ok" | "problem" | null;
@@ -225,6 +232,85 @@ export interface SupportSignal {
 export type AnnouncementParseResult =
   | { draft: SuggestedAnnouncement; followUp: string | null }
   | { draft: null; followUp: null; support: SupportSignal };
+
+// ---- organization panel & support queue (M7, decision #32; routes under /api/org, owner EVT) ----
+export type OrgKind = (typeof ORG_KINDS)[number];
+export type OrgRole = (typeof ORG_ROLES)[number];
+export type ProposalStatus = (typeof PROPOSAL_STATUSES)[number];
+
+export interface OrgMembership {
+  orgId: string;
+  orgName: string;
+  kind: OrgKind;
+  role: OrgRole;
+  supportTopics: SupportTopic[];
+}
+
+/** Create / edit an event (startsAt < endsAt is checked in the route). */
+export interface OrgEventInput {
+  title: string;
+  description: string;
+  placeName: string;
+  address: string;
+  startsAt: string;
+  endsAt: string;
+  capacity: number | null;
+  category: string;
+  accessibility: EventItem["accessibility"];
+  isFree: boolean;
+  seniorsTeach: boolean;
+  volunteersNeeded: number;
+  /** Turning a senior's proposal into this event (create only). */
+  fromProposalId?: string;
+}
+
+export interface OrgEvent extends EventItem {
+  goingCount: number;
+  waitlistCount: number;
+  helpersGoing: number;
+  fromProposalId: string | null;
+}
+
+export interface OrgProposal {
+  id: string;
+  text: string;
+  category: string | null;
+  canLead: boolean;
+  status: ProposalStatus;
+  createdAt: string;
+  seniorFirstName: string;
+  district: string;
+  orgName: string | null;
+  eventId: string | null;
+}
+
+/** What a foundation sees of a call-back request: first name, phone, topic — never a transcript (§5.2). */
+export interface OrgSupportContact {
+  id: string;
+  topic: SupportTopic;
+  firstName: string;
+  /** Decrypted profiles.phone_enc. */
+  phone: string | null;
+  consentAt: string;
+  dueAt: string;
+  status: "new" | "contacted" | "closed";
+  remindedAt: string | null;
+  escalatedAt: string | null;
+}
+
+export interface ReportItem {
+  id: string;
+  createdAt: string;
+  reason: string;
+  reporterFirstName: string;
+  targetFirstName: string;
+  targetId: string;
+  connectionId: string | null;
+  eventId: string | null;
+  eventTitle: string | null;
+  /** Set when an org member marked it as handled. */
+  reviewedAt: string | null;
+}
 
 // ---- API envelope (PROJECT.md §20) ----
 export type ApiError = { code: string; message: string };

@@ -47,7 +47,7 @@ export type ScoreResult = {
     sameSenior: number;
     urgency: number;
   };
-  /** Short Polish fragments for the reason sentence, e.g. ["600 m od ciebie", "znasz temat: …"]. */
+  /** Short Polish fragments for the reason sentence, e.g. ["600 m od Ciebie", "znasz temat: …"]. */
   reasons: string[];
 };
 
@@ -148,7 +148,7 @@ export function scoreMatch(
   if (byPhone) {
     place = 1;
     if (distanceKm != null && distanceKm <= v.maxDistanceKm && inPerson) {
-      reasons.unshift(`${formatDistance(distanceKm)} od ciebie`);
+      reasons.unshift(`${formatDistance(distanceKm)} od Ciebie`);
     } else {
       reasons.unshift("wystarczy rozmowa przez telefon");
     }
@@ -157,7 +157,7 @@ export function scoreMatch(
     else {
       place = Math.max(0, 1 - distanceKm / v.maxDistanceKm);
       if (place === 0) return null;
-      reasons.unshift(`${formatDistance(distanceKm)} od ciebie`);
+      reasons.unshift(`${formatDistance(distanceKm)} od Ciebie`);
     }
   } else {
     return null; // phone only, volunteer doesn't help by phone
@@ -178,7 +178,7 @@ export function scoreMatch(
 
   // ---- bonuses ----
   const sameSenior = v.history.some((h) => h.seniorId === a.seniorId) ? SAME_SENIOR_BONUS : 0;
-  if (sameSenior) reasons.push(`${a.seniorFirstName} już cię zna`);
+  if (sameSenior) reasons.push(`${a.seniorFirstName} już Cię zna`);
   const urgency = URGENCY_BONUS[a.urgency];
   if (a.urgency === "urgent") reasons.push("to pilne");
 
@@ -197,16 +197,14 @@ export function scoreMatch(
   };
 }
 
-/** Template reason sentence, used when the AI sentence is unavailable (no key, timeout). */
-export function templateReasonText(
-  seniorFirstName: string,
-  title: string,
-  reasons: string[],
-): string {
-  const head = `${seniorFirstName} prosi o pomoc: „${title}”.`;
-  if (reasons.length === 0) return head;
-  const tail = reasons.join(", ");
-  return `${head} ${tail.charAt(0).toUpperCase()}${tail.slice(1)}.`;
+/**
+ * Template reason sentence when the AI one is unavailable (no key, timeout): the reasons as
+ * one sentence. The card already shows who asks and what, so it doesn't repeat them.
+ */
+export function templateReasonText(reasons: string[]): string {
+  if (reasons.length === 0) return "";
+  const text = reasons.join(", ");
+  return `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
 }
 
 // ---- event invitations (§9: helped at the same organization or a similar event, free then) ----
@@ -258,10 +256,10 @@ export function scoreEventMatch(
   if (distanceKm != null) {
     place = Math.max(0, 1 - distanceKm / v.maxDistanceKm);
     if (place === 0) return null;
-    reasons.push(`${formatDistance(distanceKm)} od ciebie`);
+    reasons.push(`${formatDistance(distanceKm)} od Ciebie`);
   }
   if (helpedOrg) reasons.push(`znasz to miejsce: ${e.orgName}`);
-  else if (similar >= EVENT_SIMILAR) reasons.push("podobne do twojej wcześniejszej pomocy");
+  else if (similar >= EVENT_SIMILAR) reasons.push("podobne do Twojej wcześniejszej pomocy");
   if (t.slot) reasons.push(SLOT_REASON[t.slot]);
   reasons.push(
     e.helpersMissing === 1 ? "brakuje jeszcze 1 osoby" : `brakuje jeszcze ${e.helpersMissing} osób`,
@@ -276,24 +274,7 @@ export function scoreEventMatch(
   };
 }
 
-const eventWhen = new Intl.DateTimeFormat("pl-PL", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: "Europe/Warsaw",
-});
-
-/** Template invitation sentence: „Bingo w bibliotece” (Biblioteka Miejska), środa 9 grudnia 17:00. … */
-export function templateEventText(
-  title: string,
-  orgName: string,
-  startsAt: Date,
-  reasons: string[],
-): string {
-  const head = `„${title}” (${orgName}), ${eventWhen.format(startsAt)}. Przyda się pomoc.`;
-  if (reasons.length === 0) return head;
-  const tail = reasons.join(", ");
-  return `${head} ${tail.charAt(0).toUpperCase()}${tail.slice(1)}.`;
+/** Invitation sentence: the reasons, then why it matters. Title, place and time are on the card. */
+export function templateEventText(reasons: string[]): string {
+  return [templateReasonText(reasons), "Przyda się Twoja pomoc."].filter(Boolean).join(" ");
 }

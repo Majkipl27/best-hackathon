@@ -22,6 +22,27 @@
       "when": 1796495011814,
       "tag": "0002_better_auth",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796499649273,
+      "tag": "0003_per_side_phone_sharing",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796499654229,
+      "tag": "0004_drop_phone_shared",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796500720149,
+      "tag": "0005_reports_reviewed_at",
+      "breakpoints": true
     }
   ]
 }

@@ -109,7 +109,7 @@ export const profiles = pgTable("profiles", {
    * Better Auth's phone plugin stores its "phoneNumber" here: we hand it the HMAC, never the number.
    */
   phoneHash: text().notNull().unique(),
-  /** AES-256-GCM of the E.164 phone number; decrypted only for a connection with phone_shared. */
+  /** AES-256-GCM of the E.164 phone number; decrypted only for the other side of a connection, after this person shared it. */
   phoneEnc: text(),
   phoneVerified: boolean().notNull().default(false),
   onboardingDone: boolean().notNull().default(false),
@@ -338,7 +338,9 @@ export const connections = pgTable(
       .references(() => profiles.id, { onDelete: "cascade" }),
     status: connectionStatusEnum().notNull().default("offered"),
     scheduledFor: ts(),
-    phoneShared: boolean().notNull().default(false),
+    /** Each side shares its own number with its own tap (§5.4, R5); never one tap for both. */
+    helperPhoneShared: boolean().notNull().default(false),
+    seniorPhoneShared: boolean().notNull().default(false),
     intro: text(),
     createdAt: createdAt(),
   },
@@ -546,6 +548,8 @@ export const reports = pgTable("reports", {
   connectionId: uuid().references(() => connections.id, { onDelete: "set null" }),
   eventId: uuid().references(() => events.id, { onDelete: "set null" }),
   reason: text().notNull(),
+  /** Set when an org member (city coordinator) marked the report as handled. */
+  reviewedAt: ts(),
   createdAt: createdAt(),
 });
 

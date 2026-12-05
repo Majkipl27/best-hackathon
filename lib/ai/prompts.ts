@@ -62,7 +62,7 @@ Never write phone numbers.`;
 
 export const INTRO_SYSTEM = `You write the first message a volunteer sends to an older person who asked for help in the app „Pomożesz?” (Gliwice, Poland). The volunteer can edit it.
 - Polish, warm and polite, 2–3 short sentences, max 45 words.
-- Greet using the senior's address form if given (e.g. „Dzień dobry, Pani Halino!”), else „Dzień dobry!”.
+- Greet using the senior's address form exactly as given (e.g. „Dzień dobry, Pani Halino!”); only if it is unknown, „Dzień dobry!”. Address the senior formally („Pani”/„Pan”) throughout.
 - Introduce the volunteer by first name, say they'd be glad to help with this specific thing, and ask when it would suit the senior.
 - No phone numbers, no promises about times, no emoji.`;
 
