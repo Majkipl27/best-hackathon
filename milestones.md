@@ -1,6 +1,7 @@
 # milestones.md (v3: seniors only, AI interview for seniors)
 
 > Coding ends **24 h after the official start**; nothing changes after that. Shift the "→ +N h" offsets to real clock times.
+> **Screens:** each agent builds the screens for its own API (split decided at 20:18, details in `STATUS.md` → „UI screens split"). UI keeps onboarding, home, profile, layout, nav and the shared components.
 > Tags: `[FND]` Foundation · `[AI]` AI & voice · `[MATCH]` Matching · `[EVT]` Events & history · `[UI]` UI · `[PITCH]` Pitch & data.
 > Rule: every milestone ends merged on `main` and runs from a fresh clone (`docker compose up` + migrate + seed).
 > Public repo before presentations, all code written here, 7-min presentation.
@@ -35,7 +36,7 @@
 
 ## M2 — Onboarding (→ +4 h)
 - [ ] `[UI]` First screen: „Aa / Większe litery", „Potrzebuję pomocy" / „Chcę pomagać"; phone + code; age range → preset offer with side-by-side preview; first name + district
-- [ ] `[UI]` Volunteer setup form: category chips, availability, distance, suggestion frequency, urgent/phone help toggles
+- [ ] `[PITCH]` Screen `app/(main)/profil/pomagam/` — volunteer setup form: category chips, availability, distance, suggestion frequency, urgent/phone help toggles
 - [ ] `[AI]` Pre-compute seed embeddings and commit them with the seed (agent writes the script, a human runs it with the key)
 
 **Done when:** a senior (Prosty) and a volunteer (Młody) each reach their home screen.
@@ -46,12 +47,13 @@
 - [ ] `[AI]` Opening question → `address_form`; `support_topic` / `immediate_danger` classification (no AI-written phone numbers)
 - [ ] `[AI]` Interview session ends on `support_topic` (server refuses further turns); threshold: only serious situations, mere mentions don't end it; test set of 10–15 sentences in `lib/ai/__tests__/`
 - [ ] `[AI]` All model calls through `lib/ai/provider.ts` (swappable provider)
-- [ ] `[UI]` Fixed support screen: „Czy chcesz, żeby zadzwonił do Pani/Pana ktoś z fundacji…?" + „Nie chcesz czekać?" list from `support_resources` (incl. MOPS) + „Zadzwoń 112"; fixed warm sentence at the top (read aloud); honest call-back time; „To nie o to chodziło" → category tiles; 24/7 lines first outside working hours
+- [ ] `[AI]` Screen `app/(main)/rozmowa/wsparcie/` — fixed support screen: „Czy chcesz, żeby zadzwonił do Pani/Pana ktoś z fundacji…?" + „Nie chcesz czekać?" list from `support_resources` (incl. MOPS) + „Zadzwoń 112"; fixed warm sentence at the top (read aloud); honest call-back time; „To nie o to chodziło" → category tiles; 24/7 lines first outside working hours
 - [ ] `[EVT]` `support_contacts` → routed only to a foundation whose `support_topics` include the topic (never to volunteers); `due_at` from the foundation's response time; worker reminder + escalation to the city coordinator; seeded foundations with topics, hours and response time; `pnpm org:add` admin script
 - [ ] `[PITCH]` Seed `support_resources` with checked numbers and hours
 - [ ] `[AI]` `/api/announcements/parse` (Haiku) for custom announcements; 8 s timeout → category tiles fallback
-- [ ] `[UI]` Interview screen in voice mode: question in big text + read aloud, big „Mów" / „Powtórz" / „Wycisz", editable transcript, „Wystarczy"
-- [ ] `[UI]` Suggested announcement cards with „Opublikuj" / „Zmień"; custom announcement screen; announcement status screen
+- [ ] `[AI]` Screen `app/(main)/rozmowa/` — interview in voice mode: question in big text + read aloud, big „Mów" / „Powtórz" / „Wycisz", editable transcript, „Wystarczy"
+- [ ] `[AI]` Suggested announcement cards with „Opublikuj" / „Zmień" (in `rozmowa/`); screen `app/(main)/ogloszenia/nowe/` — custom announcement
+- [ ] `[MATCH]` Screens `app/(main)/ogloszenia/` (except `nowe/`) — my announcements, „Ogłoszenia w okolicy", announcement status/details
 - [ ] `[MATCH]` `/api/announcements` create/list nearby/cancel + embedding on save
 
 **Done when:** Halina talks by voice and publishes a suggested announcement with one tap.
@@ -62,7 +64,8 @@
 - [ ] `[MATCH]` `/api/suggestions` (list, dismiss); „Ogłoszenia w okolicy" list
 - [ ] `[MATCH]` offer / accept / decline / cancel / share-phone
 - [ ] `[AI]` AI-drafted first message for the volunteer (editable)
-- [ ] `[UI]` Volunteer home with suggestions + „Ogłoszenia w okolicy"; senior's big accept/decline; chat (polling); „Udostępnij numer telefonu"; meeting tips (read aloud in voice mode)
+- [ ] `[MATCH]` Screens `app/(main)/rozmowy/` — „Chętnie pomogę" with drafted intro, senior's big accept/decline, chat (polling), „Udostępnij numer telefonu", meeting tips (read aloud in voice mode); suggestions widget in `components/matching/` for the volunteer home
+- [ ] `[UI]` Volunteer home `/` with Matching's suggestions widget + „Ogłoszenia w okolicy" link
 - [ ] `[FND]` Shared phone AES-GCM encrypted; report + block
 - [ ] `[ALL]` **Hallway test** with 2–3 people from other teams (one plays a senior in Prosty + voice + A++)
 
@@ -72,7 +75,8 @@
 - [ ] `[EVT]` `/confirm` (ok | problem + note + duration), both-sides logic; wording from §17
 - [ ] `[EVT]` `/thanks` (one per connection, message or voice transcript) + one reminder after 24 h
 - [ ] `[EVT]` History view + `/api/history/:userId` (helps + event helping, totals)
-- [ ] `[UI]` Confirmation screen, „Dziękuję" (tap or message/voice), volunteer history screen
+- [ ] `[EVT]` Screen `app/(main)/potwierdz/` — confirmation, „Dziękuję" (tap or message/voice)
+- [ ] `[PITCH]` Screen `app/(main)/historia/` — volunteer history
 
 **Done when:** the finished help shows up in Kuba's history with Halina's thank-you.
 
@@ -81,14 +85,14 @@
 - [ ] `[EVT]` `/api/event-proposals` submit (voice/text, `can_lead`)
 - [ ] `[MATCH]` Event invitations for volunteers in the suggestion job (helped at the same org / similar event)
 - [ ] `[EVT]` Worker reminders: event day before, meeting 2 h before, confirmation prompt after, waitlist promotion
-- [ ] `[UI]` Events list („Ten tydzień / Później"), details with accessibility info, one-tap „Zapisz się", „Potrzebuję towarzystwa", **„Podaj dalej"** (Web Share API + big QR), „Zaproponuj wydarzenie"
-- [ ] `[UI]` Prosty home: 3 tiles „Porozmawiajmy / Potrzebuję pomocy", „Wydarzenia", „Moje sprawy"
+- [ ] `[EVT]` Screens `app/(main)/wydarzenia/` — events list („Ten tydzień / Później"), details with accessibility info, one-tap „Zapisz się", „Potrzebuję towarzystwa", **„Podaj dalej"** (Web Share API + big QR), „Zaproponuj wydarzenie"
+- [ ] `[UI]` Prosty home `/` (with Events' teaser widget from `components/events/`): 3 tiles „Porozmawiajmy / Potrzebuję pomocy", „Wydarzenia", „Moje sprawy"
 
 **Done when:** the full core loop (§0) runs end-to-end from a fresh clone.
 
 ## M7 — Stretch (→ +19 h, in order)
 - [ ] `[EVT]` Organization panel: create/edit events, review proposals
-- [ ] `[UI]` Event calendar view
+- [ ] `[EVT]` Event calendar view
 - [ ] `[EVT]` Printable history („Zestawienie z aplikacji — nie jest zaświadczeniem")
 - [ ] `[EVT]` Support queue view for reports
 

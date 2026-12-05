@@ -161,11 +161,13 @@ Folder ownership (details in §20):
 
 ```text
 db/, lib/types.ts, lib/contracts/, lib/env.ts, lib/auth/, lib/crypto/, lib/http/, lib/account/, lib/notifications/, lib/safety/, lib/preferences/, lib/api/client.ts, lib/api/account.ts, worker/ (runner + job registry), docker-compose.yml, package.json, app shell (app/layout.tsx, app/providers.tsx, app/globals.css base, temporary app/(shell)/), README, STATUS.md template → Foundation
-lib/ai/, lib/voice/, lib/api/ai.ts, app/api/interview/, app/api/announcements/parse/, app/api/connections/[id]/draft-intro/   → AI & voice
-lib/matching/, lib/api/matching.ts, app/api/announcements/ (except parse), app/api/suggestions/, app/api/connections/ (except confirm, thanks, draft-intro), app/api/messages/   → Matching
-lib/events/, lib/history/, lib/support/, lib/api/events.ts, app/api/events/, app/api/event-proposals/, app/api/history/, app/api/support/, app/api/connections/[id]/{confirm,thanks}/   → Events & history
-app/(main)/, app/design-system/, components/, styles/, lib/copy/, lib/brand.ts, lib/analytics/   → UI
-db/seed-data/, docs/, pitch/   → Pitch & data
+lib/ai/, lib/voice/, lib/api/ai.ts, app/api/interview/, app/api/announcements/parse/, app/api/connections/[id]/draft-intro/, screens app/(main)/rozmowa/ (interview, cards, support screen) + app/(main)/ogloszenia/nowe/, components/interview/   → AI & voice
+lib/matching/, lib/api/matching.ts, app/api/announcements/ (except parse), app/api/suggestions/, app/api/connections/ (except confirm, thanks, draft-intro), app/api/messages/, screens app/(main)/ogloszenia/ (except nowe/) + app/(main)/rozmowy/, components/matching/   → Matching
+lib/events/, lib/history/, lib/support/, lib/api/events.ts, app/api/events/, app/api/event-proposals/, app/api/history/, app/api/support/, app/api/connections/[id]/{confirm,thanks}/, screens app/(main)/wydarzenia/ + app/(main)/potwierdz/, components/events/   → Events & history
+app/(main)/ layout + home + start/ + profil/ (except profil/pomagam/), app/design-system/, components/ (root, ui/, display/), styles/, lib/copy/ (except the sections below), lib/brand.ts, lib/analytics/   → UI
+db/seed-data/, docs/, pitch/, screens app/(main)/profil/pomagam/ + app/(main)/historia/, components/history/   → Pitch & data
+
+Screens (decision #29): every agent builds the screens for its own API. `lib/copy/pl.ts` sections: `interview`, `announcement`, `support`, `voice` → AI; `suggestion`, `connection`, `chat` → Matching; `events`, `afterHelp` → Events; `history` → Pitch; the rest → UI. Add keys only inside your own section. Shared component, layout or nav change → Request to UI in `STATUS.md`.
 ```
 
 ## 12. Design system, age-adaptive UI & accessibility
@@ -301,36 +303,19 @@ Custom announcement ≤ 3 taps; interview card → published in 1 tap; „Chętn
 
 ## M2 — Onboarding (→ +4 h)
 - [ ] `[UI]` First screen: „Aa / Większe litery", „Potrzebuję pomocy" / „Chcę pomagać"; phone + code; age range → preset offer with side-by-side preview; first name + district
-- [ ] `[UI]` Volunteer setup form: category chips, availability, distance, suggestion frequency, urgent/phone help toggles
 
 **Done when:** a senior (Prosty) and a volunteer (Młody) each reach their home screen.
 
-## M3 — Senior interview & announcements (→ +8 h) — checkpoint C2 at the end
-- [ ] `[UI]` Fixed support screen: „Czy chcesz, żeby zadzwonił do Pani/Pana ktoś z fundacji…?" + „Nie chcesz czekać?" list from `support_resources` (incl. MOPS) + „Zadzwoń 112"; fixed warm sentence at the top (read aloud); honest call-back time; „To nie o to chodziło" → category tiles; 24/7 lines first outside working hours
-- [ ] `[UI]` Interview screen in voice mode: question in big text + read aloud, big „Mów" / „Powtórz" / „Wycisz", editable transcript, „Wystarczy"
-- [ ] `[UI]` Suggested announcement cards with „Opublikuj" / „Zmień"; custom announcement screen; announcement status screen
-
-**Done when:** Halina talks by voice and publishes a suggested announcement with one tap.
-
 ## M4 — Suggestions & connect (→ +12 h) — checkpoint C3 at the end
-- [ ] `[UI]` Volunteer home with suggestions + „Ogłoszenia w okolicy"; senior's big accept/decline; chat (polling); „Udostępnij numer telefonu"; meeting tips (read aloud in voice mode)
+- [ ] `[UI]` Volunteer home `/` with Matching's suggestions widget + „Ogłoszenia w okolicy" link
 - [ ] `[ALL]` **Hallway test** with 2–3 people from other teams (one plays a senior in Prosty + voice + A++)
 
 **Done when:** Kuba gets one suggestion with a personal reason and reaches a chat with Halina.
 
-## M5 — After the help + history (→ +14 h)
-- [ ] `[UI]` Confirmation screen, „Dziękuję" (tap or message/voice), volunteer history screen
-
-**Done when:** the finished help shows up in Kuba's history with Halina's thank-you.
-
 ## M6 — Events & proposals (→ +17 h) — checkpoint C4, **MVP feature freeze after this**
-- [ ] `[UI]` Events list („Ten tydzień / Później"), details with accessibility info, one-tap „Zapisz się", „Potrzebuję towarzystwa", **„Podaj dalej"** (Web Share API + big QR), „Zaproponuj wydarzenie"
-- [ ] `[UI]` Prosty home: 3 tiles „Porozmawiajmy / Potrzebuję pomocy", „Wydarzenia", „Moje sprawy"
+- [ ] `[UI]` Prosty home `/` (with Events' teaser widget from `components/events/`): 3 tiles „Porozmawiajmy / Potrzebuję pomocy", „Wydarzenia", „Moje sprawy"
 
 **Done when:** the full core loop (§0) runs end-to-end from a fresh clone.
-
-## M7 — Stretch (→ +19 h, in order)
-- [ ] `[UI]` Event calendar view
 
 ## M8 — Polish & hardening (→ +22 h)
 - [ ] `[UI]` Plain-language copy pass (incl. the after-help question wording); loading/empty/error states everywhere
@@ -353,9 +338,9 @@ Custom announcement ≤ 3 taps; interview card → published in 1 tap; „Chętn
 
 ```text
 app/                    Next.js routes. app/api/<area>/... = route handlers (the only backend entry points)
-app/(main)/             screens (UI agent)
+app/(main)/             screens, split by area (§11, decision #29): UI = layout, home, start/, profil/; AI = rozmowa/, ogloszenia/nowe/; MATCH = ogloszenia/, rozmowy/; EVT = wydarzenia/, potwierdz/; PITCH = profil/pomagam/, historia/
 app/design-system/      design system page (UI agent)
-components/             shared React components (UI agent); components/ui = shadcn
+components/             shared React components (UI agent); components/ui = shadcn; components/<interview|matching|events|history>/ = that area's agent
 db/schema.ts            Drizzle schema (Foundation only)
 db/migrations/          generated by drizzle-kit (Foundation only)
 db/seed/                seed runner (Foundation) + db/seed-data/*.json (Pitch & data)
@@ -363,7 +348,7 @@ lib/types.ts            shared domain types (Foundation only, frozen after M1)
 lib/contracts/          zod schemas for every API request/response (Foundation creates in M1 from §21)
 lib/api/<area>.ts       typed client functions the UI calls (owned by the area's backend agent)
 lib/<area>/             server logic per area: queries.ts, service.ts, jobs.ts (owned by the area agent)
-lib/copy/pl.ts          all UI texts in Polish (UI agent); backend never sends display text except AI output
+lib/copy/pl.ts          all UI texts in Polish; each agent edits only its own sections (§11); backend never sends display text except AI output
 lib/auth/, lib/crypto/  Foundation (sessions, requireUser, HMAC, AES-GCM)
 lib/http/               Foundation: handle(), ok() / fail(), parseBody/parseQuery/parseId, ApiError helpers
 lib/api/client.ts       Foundation: apiGet / apiSend, used by every lib/api/<area>.ts
@@ -610,3 +595,4 @@ t2   polish, a11y, demo (all)
 | 26 | Seed data format = zod schemas in `db/seed/format.ts`: rows refer to each other by readable keys, dates relative to seeding time; `pnpm db:seed` wipes and reloads (= demo reset) |
 | 27 | **Better Auth stays** (phone-number plugin, OTP only), not our own sessions: a known auth library reads better for the technology criterion and swapping login late in the 24 h would risk the demo. `profiles` is Better Auth's user table (UUID ids, fields mapped); the plugin is given the HMAC of the number as its `phoneNumber`, so the plain number is never stored (only the AES-GCM copy for share-phone); the E.164 number reaches `verifyOTP` → `PhoneVerifier` through AsyncLocalStorage. Better Auth's HTTP handler is not mounted: our `/api/auth/phone/*` routes call `auth.api`. Placeholder e-mail `<phone_hash>@phone.pomozesz.invalid` because Better Auth requires one |
 | 28 | §21 clarifications from AI (additive): `draft-intro` `:id` may be an open announcement id; `/api/announcements/parse` may answer `{ draft: null, followUp: null, support: SupportSignal }` for a serious topic instead of a 422 (tell them apart with `"support" in data` or `data.draft === null`) |
+| 29 | **Screens split by area** (20:18): backends were done and UI was the bottleneck, so each agent builds the screens for its own API; UI keeps onboarding, home, profile, layout, nav and shared components. Ownership in §11/§20, task tags in `milestones.md` |
