@@ -3,17 +3,11 @@ import { connection } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { matching } from "@/lib/contracts";
 import { handle, ok, parseQuery } from "@/lib/http";
-import { fixtureAnnouncements } from "@/lib/matching/fixtures";
+import { nearbyAnnouncements } from "@/lib/matching/service";
 
-// STUB
 export const GET = handle(async (req) => {
   await connection();
-  await requireUser(req);
-  const { categoryId, maxKm } = parseQuery(req, matching.announcementsNearbyQuery);
-  const list = fixtureAnnouncements().filter(
-    (a) =>
-      (categoryId == null || a.categoryId === categoryId) &&
-      (maxKm == null || (a.distanceKm ?? 0) <= maxKm),
-  );
-  return ok(matching.announcementsNearbyData, list);
+  const user = await requireUser(req);
+  const filter = parseQuery(req, matching.announcementsNearbyQuery);
+  return ok(matching.announcementsNearbyData, await nearbyAnnouncements(user.id, filter));
 });
