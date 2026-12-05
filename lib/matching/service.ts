@@ -13,6 +13,7 @@ import { embedAnnouncement } from "./ai";
 import { buildSuggestionBatch } from "./jobs";
 import * as q from "./queries";
 import { distanceKm, loadScoreVolunteers } from "./candidates";
+import { canSeeOtherPhone, myShareFlag, sharedByMe } from "./phone";
 import { scoreMatch } from "./scoring";
 
 /**
@@ -188,11 +189,10 @@ async function toConnections(userId: string, rows: q.ConnectionRow[]): Promise<C
   return rows.map((r) => {
     const mine = confs.find((c) => c.connectionId === r.id && c.userId === userId);
     const other = confs.find((c) => c.connectionId === r.id && c.userId !== userId);
-    const iAmHelper = r.helperId === userId;
-    const otherPhoneEnc = iAmHelper ? r.seniorPhoneEnc : r.helperPhoneEnc;
+    const otherPhoneEnc = r.helperId === userId ? r.seniorPhoneEnc : r.helperPhoneEnc;
     // Each side shares only its own number (decision #30): show theirs only if *they* shared.
-    const otherShared = iAmHelper ? r.seniorPhoneShared : r.helperPhoneShared;
-    const myPhoneShared = iAmHelper ? r.helperPhoneShared : r.seniorPhoneShared;
+    const otherShared = canSeeOtherPhone(r, userId);
+    const myPhoneShared = sharedByMe(r, userId);
     let phone: string | null = null;
     if (otherShared && otherPhoneEnc) {
       try {
@@ -345,7 +345,7 @@ export async function connectionAction(
         throw conflict("Phone is shared only after both accept", "not_accepted");
       }
       // Shares only the caller's own number (decision #30).
-      const mine = c.helperId === userId ? "helperPhoneShared" : "seniorPhoneShared";
+      const mine = myShareFlag(c, userId);
       if (!c[mine]) await q.updateConnection(id, { [mine]: true });
       break;
     }
