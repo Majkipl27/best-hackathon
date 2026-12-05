@@ -104,8 +104,10 @@ export interface Connection {
   seniorFirstName: string;
   status: ConnectionStatus;
   scheduledFor: string | null;
-  /** only when shared */
+  /** The other person's number, only after *they* shared it. */
   phone: string | null;
+  /** Whether I shared my own number in this connection (decision #30). */
+  myPhoneShared: boolean;
   intro: string | null;
   myConfirmation: "ok" | "problem" | null;
   otherConfirmation: "ok" | "problem" | null;

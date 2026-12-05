@@ -296,7 +296,8 @@ async function insertAll(d: SeedData) {
         seniorId: person(seniorKey),
         status: c.status,
         scheduledFor: c.day !== undefined ? atDay(now, c.day, c.time) : null,
-        phoneShared: c.phoneShared,
+        helperPhoneShared: c.phoneShared,
+        seniorPhoneShared: c.phoneShared,
         intro: c.intro,
         createdAt,
       });

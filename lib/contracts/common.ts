@@ -154,6 +154,7 @@ export const connection = z.object({
   status: connectionStatus,
   scheduledFor: isoDate.nullable(),
   phone: z.string().nullable(),
+  myPhoneShared: z.boolean(),
   intro: z.string().nullable(),
   myConfirmation: confirmationValue.nullable(),
   otherConfirmation: confirmationValue.nullable(),
