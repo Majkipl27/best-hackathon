@@ -49,7 +49,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border-2 border-(--color-control-border) px-3 py-0.5 text-sm font-bold",
+        "inline-flex items-center gap-1.5 rounded-(--radius-chip) border-2 border-(--color-control-border) px-3 py-0.5 text-sm font-bold",
         TONE[tone].className,
       )}
     >

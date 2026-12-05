@@ -182,7 +182,7 @@ export function NotificationsList({
         id="notifications-title"
         ref={headingRef}
         tabIndex={-1}
-        className="flex items-center gap-2 text-2xl font-bold outline-none"
+        className="flex items-center gap-2 text-xl font-bold outline-none"
       >
         <Bell aria-hidden className="icon shrink-0 text-(--warm) max-sm:in-data-[font=3]:hidden" />
         {pl.home.notificationsTitle}
@@ -194,12 +194,12 @@ export function NotificationsList({
           return (
             <li
               key={n.id}
-              className="flex min-w-0 flex-wrap items-center gap-2 border-b border-(--color-outline-variant) pb-2 last:border-0 last:pb-0"
+              className="flex min-w-0 flex-wrap items-center gap-x-2 border-b border-(--color-outline-variant) pb-1 last:border-0 last:pb-0"
             >
               <Link
                 href={notificationHref(n)}
                 onClick={() => onRead([n.id])}
-                className="flex min-h-(--tap) min-w-0 flex-[1_1_14em] items-center gap-3 rounded-(--radius) py-1 font-bold text-foreground underline-offset-4 hover:underline"
+                className="flex min-h-(--tap) min-w-0 flex-[1_1_12em] items-center gap-3 rounded-(--radius-sm) py-1 font-bold text-foreground underline-offset-4 hover:underline"
               >
                 <Icon
                   aria-hidden
@@ -222,7 +222,8 @@ export function NotificationsList({
       </ul>
       {items.length > 1 ? (
         <Button
-          variant="secondary"
+          variant="ghost"
+          size="sm"
           className="self-start"
           onClick={() =>
             onRead(

@@ -63,7 +63,7 @@ html:root {
   --color-on-action-tonal: #301c13; /* 12.3 */
   --color-container-accent: #ffd7bf;
   --color-on-container-accent: #4a200c; /* 10.5 */
-  --color-outline: #7d726a; /* 4.5 on surface, 1.4.11 */
+  --color-outline: #71665e; /* 5.3 on surface, 4.7 on containers (1.4.11 needs 3) */
   --color-outline-variant: #dacfc6;
   --color-control-border: transparent;
   --color-danger: #a83630; /* 6.2 */
@@ -161,6 +161,7 @@ html:root[data-preset="prosty"][data-theme="dark"] {
   --color-on-surface: #f4f1ec;
   --color-on-surface-variant: #f4f1ec;
   --color-action-primary: #f6b293;
+  --color-container-accent: #4d2210; /* accent text on it 7.5 */
   --color-outline: #b3a89e;
 }
 
@@ -259,8 +260,9 @@ html:root {
   /* Shape: containers medium-rounded, only buttons and chips are pills. */
   --radius: 16px;
   --radius-sm: 12px;
-  --radius-button: 9999px;
-  --radius-chip: 9999px;
+  /* Pill when the label fits on one line, a soft rounded rectangle when it wraps (A++). */
+  --radius-button: 1.5rem;
+  --radius-chip: 1em;
   /* Headings shrink a little as the font switch grows, so A++ doesn't turn
      a title into a wall of 60 px words (see the type scale below). */
   --heading-damp: 1;
@@ -409,7 +411,7 @@ html:root[data-preset="prosty"] *::after {
 }
 
 /* High contrast: underline only links inside running text (not buttons, nav or cards). */
-html:root[data-theme="contrast"] :is(p, li, dd, td, blockquote) > a:not([data-slot="button"]) {
+html:root[data-theme="contrast"] :is(p, dd, td, blockquote) > a:not([data-slot="button"]) {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
