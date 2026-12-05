@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import "@fontsource/atkinson-hyperlegible-next/400.css";
 import "@fontsource/atkinson-hyperlegible-next/700.css";
 import "./globals.css";
+// Design tokens (UI agent, PROJECT.md §12.3), after globals.css so they win.
+import "@/styles/tokens.css";
 
 import { PREFERENCES_SCRIPT } from "@/lib/preferences";
 
