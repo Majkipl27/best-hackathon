@@ -43,7 +43,7 @@ export async function meetingReminders(): Promise<void> {
         connectionId: row.id,
         firstName: otherFirstName,
         title: row.title,
-        scheduledFor: row.scheduledFor!.toISOString(),
+        startsAt: row.scheduledFor!.toISOString(),
       },
     })),
   );
