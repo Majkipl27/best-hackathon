@@ -125,6 +125,8 @@ export const pl = {
     notSupported: "Ta przeglądarka nie rozpoznaje mowy. Wpisz odpowiedź w polu poniżej.",
     micDenied: "Brak dostępu do mikrofonu. Wpisz odpowiedź albo zezwól na mikrofon w przeglądarce.",
     didNotHear: "Nie usłyszałam odpowiedzi. Spróbuj jeszcze raz albo wpisz ją.",
+    network: "Rozpoznawanie mowy teraz nie działa. Wpisz odpowiedź w polu.",
+    micFor: (field: string) => `Mów: ${field}`,
   },
 
   auth: {
@@ -213,6 +215,18 @@ export const pl = {
     proposalTitle: "Pomysł na spotkanie",
     proposalCta: "Zaproponuj to",
     nothingFound: "Nie znalazłam nic do ogłoszenia. Zawsze możesz napisać, w czym pomóc.",
+    start: "Zaczynamy",
+    startHint: "W trybie głosowym przeczytam pytania na głos.",
+    questionLabel: "Pytanie",
+    sent: "Wysłano odpowiedź.",
+    evidence: (words: string) => `Z rozmowy: „${words}”`,
+    tilesTitle: "Albo wybierz od razu, w czym pomóc",
+    eventLink: "Zobacz wydarzenie",
+    proposalSent: "Dziękuję! Przekażę ten pomysł organizacjom w mieście.",
+    restart: "Porozmawiajmy jeszcze raz",
+    closed: "Ta rozmowa jest już zakończona.",
+    resultsRead: (n: number) =>
+      n === 1 ? "Mam jedną propozycję ogłoszenia." : `Mam ${n} propozycje ogłoszeń.`,
   },
 
   announcement: {
@@ -245,6 +259,22 @@ export const pl = {
     mineEmpty: "Nie masz jeszcze ogłoszeń.",
     addressAs: (form: string) => `Zwracaj się: ${form}`,
     sourceEventCompanion: "Towarzystwo na wydarzenie",
+    publishing: "Publikuję…",
+    publishError: "Nie udało się opublikować. Spróbuj jeszcze raz.",
+    seeMine: "Zobacz moje ogłoszenia",
+    fieldCategory: "Rodzaj pomocy",
+    fieldDescription: "Szczegóły",
+    fieldUrgency: "Jak pilne",
+    saveChanges: "Zapisz zmiany",
+    titleRequired: "Napisz krótko, w czym pomóc.",
+    whenRequired: "Napisz, kiedy byłoby dobrze.",
+    modeRequired: "Wybierz co najmniej jedną możliwość.",
+    textRequired: "Napisz albo powiedz chociaż kilka słów.",
+    preparing: "Przygotowuję ogłoszenie…",
+    slow: "To trwa dłużej niż zwykle. Możesz od razu wybrać rodzaj pomocy:",
+    followUpLabel: "Odpowiedź",
+    chosenCategory: (name: string) => `Wybrany rodzaj pomocy: ${name}`,
+    readSummary: (title: string, when: string) => `${title}. Kiedy: ${when}.`,
   },
 
   suggestion: {
@@ -374,6 +404,26 @@ export const pl = {
     notThis: "To nie o to chodziło",
     tilesTitle: "W czym możemy pomóc?",
     whereTitle: "Gdzie szukać wsparcia",
+    /** Gendered variants of `warm` / `callbackQuestion` for reading aloud; null = neutral wording. */
+    warmFor: (g: "f" | "m" | null) =>
+      g === "f"
+        ? "Dziękuję, że Pani o tym powiedziała. To ważne. Są ludzie, którzy pomogą w tym lepiej niż ja."
+        : g === "m"
+          ? "Dziękuję, że Pan o tym powiedział. To ważne. Są ludzie, którzy pomogą w tym lepiej niż ja."
+          : "Dziękuję, że mi o tym mówisz. To ważne. Są ludzie, którzy pomogą w tym lepiej niż ja.",
+    callbackQuestionFor: (g: "f" | "m" | null) =>
+      g === "f"
+        ? "Czy chce Pani, żeby zadzwonił do Pani ktoś z fundacji, która pomaga w takich sprawach?"
+        : g === "m"
+          ? "Czy chce Pan, żeby zadzwonił do Pana ktoś z fundacji, która pomaga w takich sprawach?"
+          : "Czy chcesz, żeby zadzwonił do Ciebie ktoś z fundacji, która pomaga w takich sprawach?",
+    dangerLead: "Jeśli coś grozi Ci teraz, dzwoń od razu.",
+    callbackSending: "Wysyłam prośbę…",
+    callbackDeclined: "Dobrze. Numery są poniżej, gdyby były potrzebne.",
+    callbackError: "Nie udało się wysłać prośby. Zadzwoń pod jeden z numerów poniżej.",
+    resourcesError: "Nie udało się wczytać numerów. W nagłym wypadku dzwoń 112.",
+    callTo: (name: string, phone: string) => `Zadzwoń: ${name}, numer ${phone}`,
+    homeLink: "Wróć na stronę główną",
   },
 
   report: {
