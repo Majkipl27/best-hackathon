@@ -92,7 +92,16 @@ Cross-person contact points: contracts in PROJECT.md §21, and Requests below (a
 
 ## Pitch & data `[PITCH]`
 - Done:
-- Next: help categories, `db/seed-data/*.json`, `support_resources` with checked numbers
+  - 19:27 — Pitch materials on `pitch/main`: `pitch/slides/index.html` (11 slides, app font + §12.3 tokens, offline, keyboard, prints to PDF), `pitch/script.md` (7:00 with roles A/B, demo click path, fallbacks, Q&A), `pitch/criteria.md` (slide → §15 criteria + pre-pitch checklist), `pitch/backup-video.md` (shot list), `docs/market-and-funding.md` (sourced numbers, funding path, AI cost ≈ 30 gr per interview, marked as estimate).
+  - 19:18 — `db/seed-data/*.json` on `pitch/main`: 12 help categories (ids 1–12, Lucide icon names), 28 profiles (12 seniors incl. Józef + Teresa who help, 14 volunteers, 2 org admins), volunteer settings, 2 orgs with `supportTopics`, 11 events (3 past editions + 8 in the 2 weeks after demo day 6.12), 37 sign-ups, 10 open + 2 matched + 10 done announcements, connections/messages/confirmations, 9 thanks, 2 proposals (1 accepted → „Seniorzy uczą” event), 12 `support_resources` checked today. `reference/districts.json` = Gliwice's 21 districts. Format, insert order and sources in `db/seed-data/README.md`; `python3 db/seed-data/check.py` validates it.
+- Next: record the backup video after C4; sync button labels in `pitch/script.md` with `lib/copy/pl.ts`; rehearse twice; re-check helpline numbers on demo day.
 - Blocked by:
 - Requests:
+  - 19:18 — [FND] Add `events.geo` (point, nullable) to §7/schema: the interview and event list say „bingo w bibliotece, 400 m od Pani”, which needs the venue position. Seeded already as `{ lat, lng }`; additive change.
+  - 19:18 — [FND] Seed runner: hash `profiles.phone` (raw `+48500100NNN`) into `phone_hash` and create the auth user with the same UUID as `profiles.id`; skip `reference/`. Details in `db/seed-data/README.md`.
 - Notes for others:
+  - 19:18 — [ALL] Fixed UUIDs: first digit = table (`1…` profiles, `3…` events, `4…` announcements…). Stubs can reuse them. Halina = `10000000-0000-4000-8000-000000000001`, Kuba = `…000000000021`, next bingo (9.12) = `30000000-0000-4000-8000-000000000004`.
+  - 19:18 — [MATCH] Demo: no open announcement is in Kuba's categories (4, 8, 11), so his quota is free for Halina's live announcement. Kuba is `few_weekly` so he can get both her announcement and the bingo invitation on demo day. Kuba ↔ Halina ≈ 627 m.
+  - 19:18 — [EVT] Fundacja handles samotność/socjalne/oszustwo/demencja (24 h), the library only samotność (48 h); kryzys, przemoc, zdrowie → `{ noOrg: true }`. Two numbers still need confirming on demo day (OPS Gliwice, 116 123 hours): see README.
+  - 19:27 — [ALL] This laptop has no Node on the host: Pitch & data runs pnpm in a `node:24-alpine` container (docker needs `sg docker -c …` in this session). The disk was enlarged to 30 GB, so installs in several worktrees fit now.
+  - 19:27 — [UI] The demo script (`pitch/script.md`) uses labels from PROJECT.md §5/§12 („Porozmawiajmy”, „Opublikuj”, „Chętnie pomogę”, „Dziękuję”, „Podaj dalej”, „Potrzebuję kogoś do towarzystwa”, „Wystarczy”). If `lib/copy/pl.ts` differs, tell me and I'll update the script.

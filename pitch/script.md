@@ -1,0 +1,176 @@
+# 7-minute script (PROJECT.md §14)
+
+Spoken lines are in Polish (that is what we say on stage). Stage directions are in English.
+Numbers and their sources: `docs/market-and-funding.md`. Slides: `pitch/slides/index.html`.
+Which criterion each part scores: `pitch/criteria.md`.
+
+## Roles and setup
+
+- **A — narrator.** Holds the clicker, speaks slides 1–4 and 6–9, plays Pani Halina in the demo
+  (speaks into the headset mic).
+- **B — demo driver.** Sits at the laptop, drives both Chrome profiles, speaks for Kuba.
+- Laptop on the projector, 1920×1080. Two Chrome windows side by side:
+  left = profile „Halina” (Prosty, voice mode, A+), right = profile „Kuba” (Młody).
+  Slides in a third window (`F11`), switch with `Alt+Tab`.
+- 10 minutes before: run the reset-demo script, log both profiles in (code `000000`),
+  check the mic in Chrome (`chrome://settings/content/microphone`), volume up, Wi-Fi off if the
+  app runs fully local (AI needs network: check it first, else use the fallback below).
+- Backup video open in a fourth window, paused at 0:00.
+
+Timing in brackets = when that part should end.
+
+Button labels below follow PROJECT.md §5/§12. Before the first rehearsal, replace any that differ
+with the real ones from `lib/copy/pl.ts`, so the script matches what the jury sees.
+
+---
+
+## 1. Problem (0:45) — slide 2
+
+**A:**
+„Pani Halina ma 78 lat. Mieszka sama w Gliwicach, wnuk jest w Anglii. Zapytana, czy czegoś
+potrzebuje, odpowie: «dam sobie radę, nie chcę nikomu przeszkadzać».
+A jednak: nie umie zadzwonić do wnuka przez wideo, ciężkie zakupy to wyprawa, a w środę w bibliotece
+jest bingo, o którym nie wie.
+Ponad co czwarty Polak ma dziś 60 lat lub więcej. Co trzeci senior często czuje się samotny albo
+nie umie tego ocenić.
+Pomoc istnieje — ale każda zaczyna się od formularza «Czego potrzebujesz?». A tego senior często
+nie umie, albo nie chce, nazwać."
+
+## 2. Market (1:30) — slide 3
+
+**A:**
+„Miasta i państwo już za to płacą. Warszawa finansuje platformę «Zaloguj i pomagaj», w każdej
+gminie działa Korpus Wsparcia Seniorów.
+Ale wszystkie te rozwiązania zakładają, że senior sam zadzwoni i powie, czego potrzebuje — i żadne
+nie jest zrobione dla oczu i rąk 78-latki. Audyt dostępności warszawskiej platformy z 2025 roku
+uznał ją za zgodną tylko częściowo.
+My robimy cztery rzeczy inaczej."
+
+*(click → slide 4)*
+
+**A (slide 4, quickly):**
+„Interfejs dopasowuje się do wieku. Zamiast formularza — rozmowa. Wolontariusz dostaje jedną dobrą
+propozycję, a nie zalew powiadomień. I pomoc, i wydarzenia, dla całego miasta, w jednym miejscu.
+Zobaczcie."
+
+## 3. Live demo (4:15) — slide 5, then the app
+
+*(A: `Alt+Tab` to the two Chrome windows. B drives.)*
+
+**Halina (left window):**
+1. B shows the home screen in **Prosty**: three big tiles. **A:** „Tak widzi aplikację Pani Halina.
+   Trzy duże kafelki, duże litery, wszystko czytane na głos."
+2. B taps **„Porozmawiajmy”**. The app asks aloud how to address her.
+   **A (into the mic, as Halina):** „Pani Halino."
+3. App asks about her day. **A:** „Wnuk jest w Anglii, a ja nie umiem na tym telefonie do niego
+   dzwonić… No i zakupy, woda jest ciężka."
+4. One more question (or B taps **„Wystarczy”**). Two cards appear:
+   „Pomoc w ustawieniu rozmów wideo z wnukiem” and „Pomoc z cięższymi zakupami raz w tygodniu”,
+   each with „bo Pani powiedziała: …”.
+   **A:** „Pani Halina nie wypełniła ani jednego pola. Aplikacja z rozmowy zrobiła gotowe
+   ogłoszenia. Nic nie jest publikowane bez jej zgody."
+5. B taps **„Opublikuj”** on the first card.
+
+**Kuba (right window):**
+6. B refreshes Kuba's home. One suggestion: „Pani Halina, 600 m od ciebie, potrzebuje pomocy
+   z rozmowami wideo. Pomagałeś już z telefonem."
+   **B:** „Kuba nie dostaje stu powiadomień. Dostaje jedno, z powodem: blisko, i już pomagał
+   w podobnej sprawie."
+7. B taps **„Chętnie pomogę”** → shows the drafted first message → **„Wyślij”**.
+
+**Back to Halina:**
+8. Halina sees „Kuba chętnie pomoże” → B taps **„Zgadzam się”** → chat opens.
+   B sends one message as Kuba („Może w czwartek o 17?”), Halina answers with the voice button.
+9. Skip time: **A:** „Po wizycie oboje potwierdzają, że pomoc się odbyła." B confirms on both
+   sides (Kuba: 1 h). Halina taps **„Dziękuję”**.
+10. B opens Kuba's **history**: the new entry with the thank-you, next to Pani Stanisława's from
+    November. **B:** „Ta historia to w przyszłości zaświadczenie o wolontariacie — wydawane przez
+    fundacje."
+
+**Events:**
+11. Halina: **„Wydarzenia”** → „Bingo w bibliotece, środa 10:00, 400 m od Pani” → **„Zapisz się”**
+    → ticks **„Potrzebuję kogoś do towarzystwa”** → **„Podaj dalej”** (show the share sheet / QR,
+    close it).
+12. Kuba's window: the invitation „W środę bingo w bibliotece — pomagałeś tam w zeszłym tygodniu”.
+
+**Age-adaptive switch (last 20 s of the demo):**
+13. B opens the same screen in Kuba's window (**Młody**) next to Halina's (**Prosty**), then on
+    Halina's side switches to **high contrast** and **A++**.
+    **A:** „Ten sam ekran. Inny wiek — inny wygląd."
+
+*(A: `Alt+Tab` back to slides, slide 6.)*
+
+## 4. Innovation: age-adaptive UI (5:00) — slide 6
+
+**A:**
+„To jest nasza główna innowacja: interfejs, który dopasowuje się do wieku. Trzy wersje — Młody,
+Standard i Prosty — plus trzy motywy i trzy rozmiary liter. W wersji Prostej kontrast spełnia
+najwyższy poziom WCAG, AAA.
+Domyślną wersję ustawia flaga w PostHogu, więc miasto może przetestować A/B, która wersja lepiej
+działa dla seniorów. Wyników jeszcze nie mamy — infrastruktura jest gotowa.
+A wolontariusze: maksymalnie jedna propozycja dziennie, zawsze z powodem, nigdy ta sama dwa razy."
+
+## 5. Safety and privacy (5:30) — slide 7
+
+**A:**
+„Co, jeśli senior w rozmowie powie coś poważnego? Rozmowa z AI kończy się od razu. Senior widzi
+stały, napisany przez nas ekran: czy chce, żeby zadzwonił ktoś z fundacji, która się tym zajmuje,
+i listę sprawdzonych numerów pomocowych — nigdy wygenerowanych przez AI. Wolontariusze nigdy nie
+widzą takich spraw.
+Przeciw oszustom: numer telefonu dopiero po zgodzie obu stron, adres dopiero po akceptacji.
+W MVP używamy API Claude'a na warunkach komercyjnych: rozmowy nie służą do trenowania modeli
+i są automatycznie usuwane po 30 dniach; my sami nie zapisujemy fragmentów kryzysowych. Docelowo
+model w UE albo lokalny u miasta."
+
+## 6. Funding and growth (6:00) — slide 8
+
+**A:**
+„Użytkownicy nigdy nie płacą. Klientem jest miasto i ośrodek pomocy społecznej — pieniądze na to
+zadanie już płyną, Korpus Wsparcia Seniorów pokrywa do 80 procent kosztów gminy.
+Start: pilotaż z Gliwickiego Budżetu Obywatelskiego albo grant z fundacją. Koszt AI to około
+30 groszy za rozmowę — to nasz szacunek, zmierzymy go w pilotażu.
+Fundacje i biblioteki przyprowadzają wolontariuszy i seniorów, a dostają narzędzie i raporty do
+swoich grantów. Dalej: zaświadczenia o wolontariacie, weryfikacja przez login.gov.pl i kolejne
+miasta."
+
+## 7. Theme fit and close (6:20) — slide 9, then 10
+
+**A:**
+„Nie marnuj — podaj dalej. Czas wolontariuszy się nie marnuje, bo trafia tam, gdzie jest potrzebny.
+Seniorzy podają dalej swoją wiedzę — Pan Józef, emerytowany elektryk, poprowadzi warsztaty. A każde
+wydarzenie można jednym przyciskiem podać dalej.
+Senior nie musi wiedzieć, o co poprosić. Wystarczy, że porozmawia z aplikacją — a ona znajdzie mu
+sąsiada, który chętnie pomoże. Dziękujemy."
+
+*(slide 10 with the repo link stays on during questions)*
+
+Buffer: ~40 s. If running late, shorten slide 6 to its first two sentences and skip step 13 of the
+demo (show contrast/A++ only).
+
+---
+
+## When something breaks
+
+| Problem | What we do |
+|---|---|
+| Speech recognition doesn't hear Halina | B types the same sentence into the text box: „Zawsze można też pisać." |
+| AI takes > 8 s | The app falls back to category tiles: B taps „Telefon i komputer”. **A:** „Gdy AI nie odpowiada, senior nigdy nie czeka — dostaje kafelki." |
+| Kuba has no suggestion | B opens „Ogłoszenia w okolicy”: Halina's announcement is on top. |
+| Anything worse | A: „Pokażemy nagranie z dzisiejszego ranka." → backup video, A narrates the same lines over it. |
+
+## Likely jury questions
+
+- **„Skąd wolontariusze?”** Fundacje, uczelnie i organizacje studenckie; historia pomocy (przyszłe
+  zaświadczenia) jako motywacja; pomoc przez telefon poszerza grupę; aktywni seniorzy też pomagają.
+- **„A seniorzy bez smartfona?”** Świadome ograniczenie MVP. Wersja Prosta i tryb głosowy obniżają
+  próg. Docelowo: linia telefoniczna i zgłoszenie przez rodzinę lub koordynatora.
+- **„Jak chronicie przed oszustami?”** Weryfikacja numeru, numer i adres dopiero po akceptacji,
+  wskazówki przed spotkaniem czytane na głos, zgłoś/zablokuj wszędzie. Docelowo login.gov.pl dla
+  wszystkich i odznaka „Zweryfikowany”.
+- **„Co jeśli AI zaproponuje coś głupiego?”** Max 2–3 propozycje, każdą można zmienić, pod każdą
+  cytat, skąd się wzięła, i nic nie wychodzi bez kliknięcia seniora.
+- **„Ile to kosztuje miasto?”** AI około 30 groszy za rozmowę (szacunek), serwer niewielki; reszta to
+  wdrożenie i wsparcie organizacji. Liczby z pilotażu.
+- **„Dlaczego nie formularz?”** Bo formularz «Czego potrzebujesz?» zostaje pusty. Rozmowa o zwykłym
+  dniu wydobywa potrzeby, których senior sam by nie wpisał.
+- **„Co z danymi?”** Only the fixed sentence from section 5. Never „dane nie opuszczają UE”.

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomożesz? — prezentacja</title>
+<style>
+/* Same font and tokens as the app (PROJECT.md §12.3). Open in Chrome, F11, arrows to navigate.
+   Print (Ctrl+P, landscape, no margins) gives one slide per page. */
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 400; font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 400; font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-next-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 700; font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 700; font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-next-latin-ext-700-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --bg: #FFFBF5; --surface: #FFFFFF; --text: #1C1917; --text-muted: #57534E;
+  --primary: #0F766E; --on-primary: #FFFFFF; --accent: #C2410C; --on-accent: #FFFFFF;
+  --border-card: #E7E5E4; --border-input: #78716C; --focus: #1D4ED8;
+  --danger: #B91C1C; --success: #166534;
+  --prosty-primary: #115E59;
+  --cat-violet: #6D28D9; --cat-violet-tint: #EDE9FE;
+  --cat-sky: #0369A1; --cat-sky-tint: #E0F2FE;
+  --cat-amber: #92400E; --cat-amber-tint: #FEF3C7;
+  --cat-green: #166534; --cat-green-tint: #DCFCE7;
+  --cat-rose: #BE123C; --cat-rose-tint: #FFE4E6;
+  --cat-indigo: #4338CA; --cat-indigo-tint: #E0E7FF;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #0c0a09; }
+body { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; color: var(--text); overflow: hidden; }
+
+/* 1920×1080 canvas, scaled to the window */
+.deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+.slide { position: absolute; inset: 0; background: var(--bg); padding: 88px 120px 120px; display: none;
+  flex-direction: column; gap: 40px; }
+.slide.active { display: flex; }
+.slide h1 { font-size: 112px; line-height: 1.05; font-weight: 700; letter-spacing: -1px; }
+.slide h2 { font-size: 64px; line-height: 1.1; font-weight: 700; }
+.slide h3 { font-size: 40px; line-height: 1.2; font-weight: 700; }
+.slide p, .slide li, .slide td, .slide th { font-size: 32px; line-height: 1.45; }
+.muted { color: var(--text-muted); }
+.kicker { font-size: 28px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 2px; }
+.footer { position: absolute; left: 120px; right: 120px; bottom: 36px; display: flex; justify-content: space-between;
+  font-size: 22px; color: var(--text-muted); }
+.footer .src { max-width: 1500px; }
+.grow { flex: 1; }
+.row { display: flex; gap: 32px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.card { background: var(--surface); border: 2px solid var(--border-card); border-radius: 20px; padding: 28px 36px; }
+.card.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.card.accent { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.big-number { font-size: 76px; font-weight: 700; line-height: 1; color: var(--primary); }
+.num { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%;
+  background: var(--primary); color: var(--on-primary); font-size: 34px; font-weight: 700; flex: none; }
+.chip { display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px; border-radius: 999px; font-size: 32px; font-weight: 700; }
+.arrow { font-size: 40px; color: var(--text-muted); }
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; font-weight: 700; color: var(--text-muted); font-size: 28px !important; padding: 0 24px 16px 0; border-bottom: 3px solid var(--text); }
+td { padding: 12px 24px 12px 0; border-bottom: 2px solid var(--border-card); vertical-align: top; font-size: 28px !important; }
+td:first-child { font-weight: 700; width: 30%; }
+.quote { font-size: 56px; line-height: 1.3; font-weight: 700; }
+.quote::before { content: "„"; } .quote::after { content: "”"; }
+ul.plain { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+ul.plain li { padding-left: 44px; position: relative; }
+ul.plain li::before { content: ""; position: absolute; left: 0; top: 18px; width: 18px; height: 18px; border-radius: 50%; background: var(--primary); }
+
+/* phone mock-ups for the age-adaptive slide: the same screen in 3 presets */
+.phones { display: flex; gap: 48px; align-items: flex-end; }
+.phone { width: 360px; border: 10px solid #1C1917; border-radius: 48px; background: #fff; padding: 28px 20px; display: flex;
+  flex-direction: column; gap: 12px; height: 640px; overflow: hidden; }
+.label { font-size: 26px; font-weight: 700; text-align: center; margin-top: 16px; }
+.label small { display: block; font-weight: 400; color: var(--text-muted); font-size: 22px; }
+.p-mlody { font-size: 16px; } .p-standard { font-size: 17px; } .p-prosty { font-size: 20px; }
+.phone .t { font-weight: 700; font-size: 1.25em; }
+.phone .sug { border: 1px solid var(--border-card); border-radius: 16px; padding: 12px; font-size: 1em; line-height: 1.5; }
+.phone .btn { background: var(--primary); color: #fff; text-align: center; font-weight: 700; padding: 0 12px; display: flex; align-items: center; justify-content: center; }
+.p-mlody .btn { border-radius: 999px; min-height: 44px; }
+.p-standard .btn { border-radius: 12px; min-height: 44px; }
+.p-prosty .btn { border-radius: 16px; min-height: 56px; background: var(--prosty-primary); }
+.p-mlody .nav, .p-standard .nav { margin-top: auto; display: flex; justify-content: space-around; border-top: 1px solid var(--border-card); padding-top: 10px; font-size: 0.75em; color: var(--text-muted); }
+.p-prosty .tile { border: 3px solid var(--text); border-radius: 16px; min-height: 120px; display: flex; align-items: center; justify-content: center;
+  text-align: center; font-weight: 700; font-size: 1.15em; padding: 8px; }
+.p-prosty .tile.main { background: var(--prosty-primary); color: #fff; border-color: var(--prosty-primary); }
+
+.progress { position: fixed; left: 0; bottom: 0; height: 6px; background: var(--primary); transition: width .2s; }
+@media (prefers-reduced-motion: reduce) { .progress { transition: none; } }
+.hint { position: fixed; right: 16px; bottom: 14px; color: #a8a29e; font: 14px system-ui; }
+
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { background: none; overflow: visible; height: auto; }
+  .deck { position: static; transform: none !important; }
+  .slide { display: flex !important; position: relative; break-after: page; width: 1920px; height: 1080px; }
+  .progress, .hint { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" aria-live="polite">
+
+<!-- 1. Title -->
+<section class="slide" aria-label="Slajd 1: tytuł" style="justify-content:center">
+  <p class="kicker">BIT Festival 2026 · kategoria Klasyczna · Gliwice</p>
+  <h1 style="font-size:180px;color:var(--primary)">Pomożesz?</h1>
+  <p class="quote" style="max-width:1500px">Senior nie musi wiedzieć, o co poprosić. Wystarczy, że porozmawia z aplikacją — a ona znajdzie mu sąsiada, który chętnie pomoże.</p>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide" aria-label="Slajd 2: problem">
+  <p class="kicker">Problem</p>
+  <div class="row grow">
+    <div class="col" style="flex:1.1">
+      <div class="card" style="flex:1;display:flex;flex-direction:column;gap:24px;justify-content:center">
+        <h3>Pani Halina, 78 lat, Gliwice</h3>
+        <p class="quote">Dam sobie radę, nie chcę nikomu przeszkadzać.</p>
+        <p class="muted">A jednak: nie umie zadzwonić do wnuka przez wideo, ciężkie zakupy to wyprawa, a o środowym bingo w bibliotece nie wie.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card"><div class="big-number">26,6%</div><p>Polaków ma 60 lat lub więcej (2024)</p></div>
+      <div class="card"><div class="big-number">~44 tys.</div><p>mieszkańców Gliwic w wieku poprodukcyjnym</p></div>
+      <div class="card"><div class="big-number">co 3.</div><p>senior często czuje się samotny albo nie umie tego ocenić</p></div>
+    </div>
+  </div>
+  <p><strong>Każda pomoc zaczyna się od formularza „Czego potrzebujesz?”. A tego senior często nie umie albo nie chce nazwać.</strong></p>
+  <div class="footer"><span class="src">Źródła: GUS / Minister ds. Polityki Senioralnej „Sytuacja osób starszych w Polsce w 2024 r.” (za CBOS); NSP 2021; raport MANKO 2025.</span><span>2</span></div>
+</section>
+
+<!-- 3. Market -->
+<section class="slide" aria-label="Slajd 3: rynek">
+  <p class="kicker">Rynek</p>
+  <h2 style="font-size:52px">Miasta już za to płacą. Ale każde rozwiązanie zakłada, że senior wie, o co poprosić.</h2>
+  <table>
+    <thead><tr><th>Kto</th><th>Co robi</th><th>Czego brakuje</th></tr></thead>
+    <tbody>
+      <tr><td>„Zaloguj i pomagaj” (Warszawa)</td><td>Miasto finansuje platformę wolontariatu, OPS rekrutuje seniorów</td><td>Formularz, jedna organizacja, audyt WCAG 2025: „częściowo zgodna”</td></tr>
+      <tr><td>Korpus Wsparcia Seniorów</td><td>Program rządowy w gminach, do 80% kosztów z budżetu państwa</td><td>Senior musi sam zadzwonić i nazwać potrzebę</td></tr>
+      <tr><td>Grupy na Facebooku, Nextdoor</td><td>Ogłoszenia sąsiedzkie</td><td>Nie dla seniorów, posty giną, brak zaufania</td></tr>
+      <tr><td>Fixly, agencje opiekuńcze</td><td>Płatne usługi</td><td>Kosztują; za dużo jak na drobną przysługę</td></tr>
+      <tr><td>Strony miast, tablice</td><td>Informacje o wydarzeniach</td><td>Senior ich nie znajdzie; brak zapisu i towarzystwa</td></tr>
+    </tbody>
+  </table>
+  <div class="footer"><span class="src">Źródła: warszawa19115.pl, zalogujpomagaj.um.warszawa.pl (audyt WCAG 03.2025), gov.pl/web/rodzina (Korpus Wsparcia Seniorów).</span><span>3</span></div>
+</section>
+
+<!-- 4. Our angle -->
+<section class="slide" aria-label="Slajd 4: nasze cztery różnice">
+  <p class="kicker">Co robimy inaczej</p>
+  <div class="row grow" style="flex-wrap:wrap;align-content:center">
+    <div class="card" style="flex:1 1 46%;display:flex;gap:28px"><span class="num">1</span><div><h3>Interfejs dopasowany do wieku</h3><p class="muted">Duże, proste, kontrastowe ekrany dla seniora. Zwykła aplikacja dla 21-latka.</p></div></div>
+    <div class="card" style="flex:1 1 46%;display:flex;gap:28px"><span class="num">2</span><div><h3>Rozmowa zamiast formularza</h3><p class="muted">Głosowa rozmowa z AI odkrywa potrzeby i robi z nich gotowe ogłoszenia — jedno kliknięcie.</p></div></div>
+    <div class="card" style="flex:1 1 46%;display:flex;gap:28px"><span class="num">3</span><div><h3>Ciche, trafne propozycje</h3><p class="muted">Wolontariusz dostaje jedną propozycję z powodem: „600 m od ciebie, pomagałeś już z telefonem”.</p></div></div>
+    <div class="card" style="flex:1 1 46%;display:flex;gap:28px"><span class="num">4</span><div><h3>Pomoc i wydarzenia dla całego miasta</h3><p class="muted">Wszystkie organizacje w jednym miejscu. Zapis z towarzystwem. Seniorzy proponują wydarzenia.</p></div></div>
+  </div>
+  <div class="footer"><span></span><span>4</span></div>
+</section>
+
+<!-- 5. Live demo -->
+<section class="slide" aria-label="Slajd 5: demo na żywo" style="justify-content:center;align-items:flex-start">
+  <p class="kicker">Demo na żywo</p>
+  <h1>Pani Halina, 78 · Kuba, 21</h1>
+  <p class="muted" style="font-size:44px">Mieszkają 600 m od siebie. Jeszcze się nie znają.</p>
+  <div class="row" style="align-items:center;flex-wrap:wrap;gap:20px;margin-top:24px">
+    <span class="chip" style="background:var(--primary);color:var(--on-primary)">Porozmawiajmy</span><span class="arrow" aria-hidden="true">→</span>
+    <span class="chip" style="background:var(--primary);color:var(--on-primary)">Opublikuj</span><span class="arrow" aria-hidden="true">→</span>
+    <span class="chip" style="background:var(--cat-sky-tint);color:var(--cat-sky)">Chętnie pomogę</span><span class="arrow" aria-hidden="true">→</span>
+    <span class="chip" style="background:var(--accent);color:var(--on-accent)">Dziękuję</span><span class="arrow" aria-hidden="true">→</span>
+    <span class="chip" style="background:var(--cat-amber-tint);color:var(--cat-amber)">Podaj dalej</span>
+  </div>
+  <div class="footer"><span></span><span>5</span></div>
+</section>
+
+<!-- 6. Age-adaptive UI -->
+<section class="slide" aria-label="Slajd 6: interfejs dopasowany do wieku">
+  <p class="kicker">Innowacja</p>
+  <h2>Ten sam ekran. Inny wiek — inny wygląd.</h2>
+  <div class="row grow" style="align-items:center;gap:64px">
+    <div class="phones" aria-hidden="true">
+      <div><div class="phone p-mlody">
+        <div class="t">Cześć, Kuba!</div>
+        <div class="sug"><strong>Pani Halina</strong> · 600 m<br>Rozmowy wideo z wnukiem<br><span class="muted">Pomagałeś już z telefonem.</span></div>
+        <div class="btn">Chętnie pomogę</div>
+        <div class="sug"><strong>Bingo w bibliotece</strong><br>śr. 10:00 · potrzebny pomocnik</div>
+        <div class="nav"><span>Start</span><span>Okolica</span><span>Wydarzenia</span><span>Czat</span><span>Profil</span></div>
+      </div><div class="label">Młody<small>18–34 · 16 px</small></div></div>
+      <div><div class="phone p-standard">
+        <div class="t">Dzień dobry, Oksano</div>
+        <div class="sug"><strong>Pan Zbigniew</strong> · 1,2 km<br>Towarzystwo u lekarza</div>
+        <div class="btn">Chętnie pomogę</div>
+        <div class="sug"><strong>Spotkanie opłatkowe</strong><br>sob. 19.12, 14:00</div>
+        <div class="nav"><span>Start</span><span>Okolica</span><span>Wydarzenia</span><span>Czat</span><span>Profil</span></div>
+      </div><div class="label">Standard<small>35–64 · 17 px</small></div></div>
+      <div><div class="phone p-prosty">
+        <div class="t">Dzień dobry, Pani Halino</div>
+        <div class="tile main">Porozmawiajmy</div>
+        <div class="tile">Wydarzenia</div>
+        <div class="tile">Moje sprawy</div>
+      </div><div class="label">Prosty<small>65+ · 20 px · kontrast AAA</small></div></div>
+    </div>
+    <ul class="plain" style="flex:1">
+      <li>3 wersje × 3 motywy (w tym wysoki kontrast) × 3 rozmiary liter</li>
+      <li>Prosty: przyciski 56 px, zawsze ikona z podpisem, tryb głosowy</li>
+      <li>Domyślna wersja z flagi PostHog — gotowe do testów A/B</li>
+      <li>Wolontariusz: max 1 propozycja dziennie, zawsze z powodem</li>
+    </ul>
+  </div>
+  <div class="footer"><span class="src">Testy A/B: infrastruktura gotowa, wyników jeszcze nie mamy. WCAG 2.2 AA w całej aplikacji.</span><span>6</span></div>
+</section>
+
+<!-- 7. Safety & privacy -->
+<section class="slide" aria-label="Slajd 7: bezpieczeństwo i prywatność">
+  <p class="kicker">Bezpieczeństwo i prywatność</p>
+  <div class="row grow">
+    <div class="col" style="flex:1.2">
+      <h3>Gdy senior powie coś poważnego</h3>
+      <div class="card" style="display:flex;gap:24px;align-items:center"><span class="num">1</span><p>Rozmowa z AI kończy się od razu.</p></div>
+      <div class="card" style="display:flex;gap:24px;align-items:center"><span class="num">2</span><p>Stały ekran od nas: „Czy chce Pani, żeby zadzwonił ktoś z fundacji?”</p></div>
+      <div class="card" style="display:flex;gap:24px;align-items:center"><span class="num">3</span><p>Sprawdzone numery pomocowe i 112 — nigdy wygenerowane przez AI.</p></div>
+      </div>
+    <div class="col" style="flex:1">
+      <h3>Przeciw oszustom</h3>
+      <ul class="plain">
+        <li>Rejestracja numerem telefonu</li>
+        <li>Numer i adres dopiero po zgodzie obu stron</li>
+        <li>Wskazówki przed spotkaniem czytane na głos</li>
+        <li>„Zgłoś” i „Zablokuj” wszędzie</li>
+      </ul>
+      <p class="muted">Wolontariusze nigdy nie widzą spraw kryzysowych — tylko fundacje kompetentne w danym temacie.</p>
+    </div>
+  </div>
+  <div class="card" style="padding:20px 32px"><p style="font-size:26px">W MVP używamy API Claude'a na warunkach komercyjnych: rozmowy nie służą do trenowania modeli i są automatycznie usuwane po 30 dniach; my sami nie zapisujemy fragmentów kryzysowych. Docelowo model w UE albo lokalny u miasta.</p></div>
+  <div class="footer"><span></span><span>7</span></div>
+</section>
+
+<!-- 8. Funding & growth -->
+<section class="slide" aria-label="Slajd 8: finansowanie i rozwój">
+  <p class="kicker">Finansowanie i rozwój</p>
+  <h2>Użytkownicy nie płacą. Płaci miasto — i już płaci.</h2>
+  <div class="row grow" style="align-items:stretch">
+    <div class="card" style="flex:1"><h3>1. Pilotaż</h3><p class="muted">Budżet obywatelski albo grant z fundacją. 6 miesięcy, 1–2 osiedla.</p></div>
+    <div class="card" style="flex:1"><h3>2. Utrzymanie</h3><p class="muted">Budżet OPS. Korpus Wsparcia Seniorów: do 80% kosztów gminy.</p></div>
+    <div class="card" style="flex:1"><h3>3. Partnerzy</h3><p class="muted">Fundacje i biblioteki dają ludzi, dostają narzędzie i raporty.</p></div>
+    <div class="card" style="flex:1"><h3>4. Dalej</h3><p class="muted">Zaświadczenia, login.gov.pl, kolejne miasta.</p></div>
+  </div>
+  <div class="row">
+    <div class="card primary" style="flex:1;display:flex;gap:32px;align-items:center"><span style="font-size:72px;font-weight:700;white-space:nowrap">~30 gr</span><p>koszt AI za rozmowę z seniorem (szacunek)</p></div>
+    <div class="card" style="flex:1;display:flex;align-items:center"><p>WCAG to wymóg dla miasta — mamy go od pierwszego dnia.</p></div>
+  </div>
+  <div class="footer"><span class="src">Szacunek: ~7 zapytań do Claude Sonnet 5.5 na rozmowę, ceny cennikowe. Źródła programów: gov.pl/web/rodzina, gliwice.eu.</span><span>8</span></div>
+</section>
+
+<!-- 9. Theme fit -->
+<section class="slide" aria-label="Slajd 9: nie marnuj, podaj dalej">
+  <p class="kicker">Temat konkursu</p>
+  <h1 style="font-size:96px">Nie marnuj — <span style="color:var(--accent)">podaj dalej</span>.</h1>
+  <div class="row" style="align-items:stretch;margin-top:24px">
+    <div class="card" style="flex:1;display:flex;flex-direction:column;gap:20px"><h3>Czas się nie marnuje</h3><p class="muted">Wolny czas wolontariuszy trafia tam, gdzie jest naprawdę potrzebny — do sąsiada 600 m dalej.</p></div>
+    <div class="card" style="flex:1;display:flex;flex-direction:column;gap:20px"><h3>Seniorzy uczą</h3><p class="muted">Pan Józef, emerytowany elektryk, podaje dalej swoją wiedzę: warsztaty „Domowe naprawy bez strachu”.</p></div>
+    <div class="card accent" style="flex:1;display:flex;flex-direction:column;gap:20px"><h3>Podaj dalej</h3><p>Każde wydarzenie jednym przyciskiem: SMS, WhatsApp albo kod QR dla sąsiadki bez smartfona.</p></div>
+  </div>
+  <div class="footer"><span></span><span>9</span></div>
+</section>
+
+<!-- 10. Close -->
+<section class="slide" aria-label="Slajd 10: dziękujemy" style="justify-content:center">
+  <h1 style="color:var(--primary)">Pomożesz?</h1>
+  <p class="quote" style="max-width:1500px">Senior nie musi wiedzieć, o co poprosić. Wystarczy, że porozmawia z aplikacją — a ona znajdzie mu sąsiada, który chętnie pomoże.</p>
+  <p style="font-size:44px;margin-top:24px"><strong>github.com/Majkipl27/best-hackathon</strong></p>
+  <p class="muted" style="font-size:44px">Dziękujemy!</p>
+</section>
+
+<!-- 11. Appendix: technology (for questions only) -->
+<section class="slide" aria-label="Slajd 11: zapas, technologia">
+  <p class="kicker">Zapas na pytania · technologia</p>
+  <h2>Pod maską</h2>
+  <div class="row grow">
+    <ul class="plain" style="flex:1">
+      <li>Next.js + PostgreSQL z pgvector w Dockerze, Drizzle</li>
+      <li>Tryb głosowy: Web Speech API (mowa → tekst, tekst → mowa, pl-PL)</li>
+      <li>Rozmowa: Claude Sonnet 5.5 ze strukturalnym wynikiem (zod); krótkie teksty: Haiku 5.5</li>
+      <li>Gdy AI milczy 8 s → kafelki kategorii, senior nigdy nie czeka</li>
+    </ul>
+    <ul class="plain" style="flex:1">
+      <li>Dopasowanie: kategoria, odległość, dostępność + podobieństwo do wcześniejszych pomocy (embeddingi)</li>
+      <li>Worker buduje propozycje partiami, z limitami na wolontariusza</li>
+      <li>Telefon: HMAC; udostępniony numer: AES-GCM</li>
+      <li>PostHog anonimowo, bez nagrywania sesji; flaga domyślnej wersji</li>
+    </ul>
+  </div>
+  <div class="footer"><span></span><span>11</span></div>
+</section>
+
+</main>
+<div class="progress" id="progress"></div>
+<div class="hint">← → · F11</div>
+<script>
+// Keyboard and click navigation; the slide number is kept in the URL hash (#3).
+const slides = [...document.querySelectorAll(".slide")];
+const deck = document.getElementById("deck");
+let i = Math.min(Math.max(parseInt(location.hash.slice(1), 10) - 1 || 0, 0), slides.length - 1);
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  deck.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+function show(n) {
+  i = Math.min(Math.max(n, 0), slides.length - 1);
+  slides.forEach((el, k) => el.classList.toggle("active", k === i));
+  document.getElementById("progress").style.width = `${((i + 1) / slides.length) * 100}%`;
+  history.replaceState(null, "", `#${i + 1}`);
+}
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); show(i + 1); }
+  if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+  if (e.key === "Home") show(0);
+  if (e.key === "End") show(slides.length - 1);
+});
+addEventListener("click", (e) => show(e.clientX > innerWidth / 3 ? i + 1 : i - 1));
+addEventListener("resize", fit);
+fit(); show(i);
+</script>
+</body>
+</html>
