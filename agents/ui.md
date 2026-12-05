@@ -291,13 +291,13 @@ Custom announcement ≤ 3 taps; interview card → published in 1 tap; „Chętn
 
 ## M0 — Plan locked (v3)
 - [x] `[ALL]` Seniors only, phone sign-up, AI interview for seniors, suggestions without spam, events + proposals (PROJECT.md §18)
-- [ ] `[ALL]` Re-run `python3 tools/split_agents.py`; delete any old `agents/points.md`
+- [x] `[ALL]` Re-run `python3 tools/split_agents.py`; delete any old `agents/points.md`
 - [x] `[ALL]` Assign people/agents to workstreams (§19); start agents in the order of §22 with the prompts in `agents/PROMPTS.md`
 
 ## M1 — Skeleton & contracts (→ +2 h)
-- [ ] `[UI]` **Design system first** (§12): `data-preset` / `data-theme` / `data-font`, tokens, Atkinson Hyperlegible Next, Lucide; settings in profile + cookie
-- [ ] `[UI]` `/design-system` page (grows with components); `lib/copy/pl.ts` incl. texts for every `NotificationKind`
-- [ ] `[UI]` PostHog: EU, cookieless, no identify, **session recording off**, flag `default-preset`
+- [x] `[UI]` **Design system first** (§12): `data-preset` / `data-theme` / `data-font`, tokens, Atkinson Hyperlegible Next, Lucide; settings in profile + cookie
+- [x] `[UI]` `/design-system` page (grows with components); `lib/copy/pl.ts` incl. texts for every `NotificationKind`
+- [x] `[UI]` PostHog: EU, cookieless, no identify, **session recording off**, flag `default-preset`
 
 **Done when:** fresh clone → 3 commands → sign in with a phone number and `000000` → shell that switches preset, theme and font size.
 

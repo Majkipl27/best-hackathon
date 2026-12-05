@@ -101,13 +101,13 @@
 
 ## M0 — Plan locked (v3)
 - [x] `[ALL]` Seniors only, phone sign-up, AI interview for seniors, suggestions without spam, events + proposals (PROJECT.md §18)
-- [ ] `[ALL]` Re-run `python3 tools/split_agents.py`; delete any old `agents/points.md`
+- [x] `[ALL]` Re-run `python3 tools/split_agents.py`; delete any old `agents/points.md`
 - [x] `[ALL]` Assign people/agents to workstreams (§19); start agents in the order of §22 with the prompts in `agents/PROMPTS.md`
 
 ## M1 — Skeleton & contracts (→ +2 h)
 - [ ] `[AI]` Anthropic key check (Sonnet 5.5 / Haiku 5.5) via `lib/ai/provider.ts`: agent writes the check command, a human runs it (CLAUDE.md, no real AI calls by agents); embedding provider decided in `lib/ai/embed.ts`
-- [ ] `[AI]` **Stubs first:** `/api/interview`, `/api/announcements/parse`, `/api/connections/[id]/draft-intro` returning fixtures + `lib/api/ai.ts`
-- [ ] `[AI]` `lib/voice/`: `useSpeechInput()` (SpeechRecognition `pl-PL`) and `speak()` (speechSynthesis, Polish voice) with feature detection
+- [x] `[AI]` **Stubs first:** `/api/interview`, `/api/announcements/parse`, `/api/connections/[id]/draft-intro` returning fixtures + `lib/api/ai.ts`
+- [x] `[AI]` `lib/voice/`: `useSpeechInput()` (SpeechRecognition `pl-PL`) and `speak()` (speechSynthesis, Polish voice) with feature detection
 
 **Done when:** fresh clone → 3 commands → sign in with a phone number and `000000` → shell that switches preset, theme and font size.
 
@@ -117,20 +117,20 @@
 **Done when:** a senior (Prosty) and a volunteer (Młody) each reach their home screen.
 
 ## M3 — Senior interview & announcements (→ +8 h) — checkpoint C2 at the end
-- [ ] `[AI]` `/api/interview` (Sonnet, streaming): persona and rules from §8, max ~6 questions, safety rules (no health/money/address, 112 on emergencies)
-- [ ] `[AI]` `/api/interview/finish` → 2–3 announcement cards with evidence (+ event matches, optional proposal)
-- [ ] `[AI]` Opening question → `address_form`; `support_topic` / `immediate_danger` classification (no AI-written phone numbers)
-- [ ] `[AI]` Interview session ends on `support_topic` (server refuses further turns); threshold: only serious situations, mere mentions don't end it; test set of 10–15 sentences in `lib/ai/__tests__/`
-- [ ] `[AI]` All model calls through `lib/ai/provider.ts` (swappable provider)
+- [x] `[AI]` `/api/interview` (Sonnet, streaming): persona and rules from §8, max ~6 questions, safety rules (no health/money/address, 112 on emergencies) — no streaming yet (optional in §21)
+- [x] `[AI]` `/api/interview/finish` → 2–3 announcement cards with evidence (+ event matches, optional proposal) — done as `POST /api/interview { sessionId }` without an answer
+- [x] `[AI]` Opening question → `address_form`; `support_topic` / `immediate_danger` classification (no AI-written phone numbers)
+- [x] `[AI]` Interview session ends on `support_topic` (server refuses further turns); threshold: only serious situations, mere mentions don't end it; test set of 10–15 sentences in `lib/ai/__tests__/`
+- [x] `[AI]` All model calls through `lib/ai/provider.ts` (swappable provider)
 - [ ] `[AI]` Screen `app/(main)/rozmowa/wsparcie/` — fixed support screen: „Czy chcesz, żeby zadzwonił do Pani/Pana ktoś z fundacji…?" + „Nie chcesz czekać?" list from `support_resources` (incl. MOPS) + „Zadzwoń 112"; fixed warm sentence at the top (read aloud); honest call-back time; „To nie o to chodziło" → category tiles; 24/7 lines first outside working hours
-- [ ] `[AI]` `/api/announcements/parse` (Haiku) for custom announcements; 8 s timeout → category tiles fallback
+- [x] `[AI]` `/api/announcements/parse` (Haiku) for custom announcements; 8 s timeout → category tiles fallback
 - [ ] `[AI]` Screen `app/(main)/rozmowa/` — interview in voice mode: question in big text + read aloud, big „Mów" / „Powtórz" / „Wycisz", editable transcript, „Wystarczy"
 - [ ] `[AI]` Suggested announcement cards with „Opublikuj" / „Zmień" (in `rozmowa/`); screen `app/(main)/ogloszenia/nowe/` — custom announcement
 
 **Done when:** Halina talks by voice and publishes a suggested announcement with one tap.
 
 ## M4 — Suggestions & connect (→ +12 h) — checkpoint C3 at the end
-- [ ] `[AI]` AI-drafted first message for the volunteer (editable)
+- [x] `[AI]` AI-drafted first message for the volunteer (editable)
 - [ ] `[ALL]` **Hallway test** with 2–3 people from other teams (one plays a senior in Prosty + voice + A++)
 
 **Done when:** Kuba gets one suggestion with a personal reason and reaches a chat with Halina.

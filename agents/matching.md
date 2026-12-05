@@ -170,32 +170,32 @@ score = 0.4*cat_score + 0.3*place_score + 0.15*time_score + 0.15*history_score +
 
 ## M0 — Plan locked (v3)
 - [x] `[ALL]` Seniors only, phone sign-up, AI interview for seniors, suggestions without spam, events + proposals (PROJECT.md §18)
-- [ ] `[ALL]` Re-run `python3 tools/split_agents.py`; delete any old `agents/points.md`
+- [x] `[ALL]` Re-run `python3 tools/split_agents.py`; delete any old `agents/points.md`
 - [x] `[ALL]` Assign people/agents to workstreams (§19); start agents in the order of §22 with the prompts in `agents/PROMPTS.md`
 
 ## M1 — Skeleton & contracts (→ +2 h)
-- [ ] `[MATCH]` **Stubs first:** all Matching routes from §21 returning fixtures + `lib/api/matching.ts`
+- [x] `[MATCH]` **Stubs first:** all Matching routes from §21 returning fixtures + `lib/api/matching.ts`
 
 **Done when:** fresh clone → 3 commands → sign in with a phone number and `000000` → shell that switches preset, theme and font size.
 
 ## M3 — Senior interview & announcements (→ +8 h) — checkpoint C2 at the end
 - [ ] `[MATCH]` Screens `app/(main)/ogloszenia/` (except `nowe/`) — my announcements, „Ogłoszenia w okolicy", announcement status/details
-- [ ] `[MATCH]` `/api/announcements` create/list nearby/cancel + embedding on save
+- [x] `[MATCH]` `/api/announcements` create/list nearby/cancel + embedding on save
 
 **Done when:** Halina talks by voice and publishes a suggested announcement with one tap.
 
 ## M4 — Suggestions & connect (→ +12 h) — checkpoint C3 at the end
-- [ ] `[MATCH]` Scoring (§9) incl. history_score and same_senior + tests on seed data
-- [ ] `[MATCH]` Suggestion job (worker): batches, frequency limits, max 3 volunteers per round, no repeats; `suggestions` table; Haiku reason sentence (template fallback)
-- [ ] `[MATCH]` `/api/suggestions` (list, dismiss); „Ogłoszenia w okolicy" list
-- [ ] `[MATCH]` offer / accept / decline / cancel / share-phone
+- [x] `[MATCH]` Scoring (§9) incl. history_score and same_senior + tests on seed data
+- [x] `[MATCH]` Suggestion job (worker): batches, frequency limits, max 3 volunteers per round, no repeats; `suggestions` table; Haiku reason sentence (template fallback)
+- [x] `[MATCH]` `/api/suggestions` (list, dismiss); „Ogłoszenia w okolicy" list
+- [x] `[MATCH]` offer / accept / decline / cancel / share-phone
 - [ ] `[MATCH]` Screens `app/(main)/rozmowy/` — „Chętnie pomogę" with drafted intro, senior's big accept/decline, chat (polling), „Udostępnij numer telefonu", meeting tips (read aloud in voice mode); suggestions widget in `components/matching/` for the volunteer home
 - [ ] `[ALL]` **Hallway test** with 2–3 people from other teams (one plays a senior in Prosty + voice + A++)
 
 **Done when:** Kuba gets one suggestion with a personal reason and reaches a chat with Halina.
 
 ## M6 — Events & proposals (→ +17 h) — checkpoint C4, **MVP feature freeze after this**
-- [ ] `[MATCH]` Event invitations for volunteers in the suggestion job (helped at the same org / similar event)
+- [x] `[MATCH]` Event invitations for volunteers in the suggestion job (helped at the same org / similar event)
 
 **Done when:** the full core loop (§0) runs end-to-end from a fresh clone.
 

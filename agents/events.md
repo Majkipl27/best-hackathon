@@ -185,16 +185,16 @@ All enums are Postgres enums built from the tuples in `lib/contracts/enums.ts`. 
 
 ## M0 — Plan locked (v3)
 - [x] `[ALL]` Seniors only, phone sign-up, AI interview for seniors, suggestions without spam, events + proposals (PROJECT.md §18)
-- [ ] `[ALL]` Re-run `python3 tools/split_agents.py`; delete any old `agents/points.md`
+- [x] `[ALL]` Re-run `python3 tools/split_agents.py`; delete any old `agents/points.md`
 - [x] `[ALL]` Assign people/agents to workstreams (§19); start agents in the order of §22 with the prompts in `agents/PROMPTS.md`
 
 ## M1 — Skeleton & contracts (→ +2 h)
-- [ ] `[EVT]` **Stubs first:** all Events & history routes from §21 returning fixtures + `lib/api/events.ts`
+- [x] `[EVT]` **Stubs first:** all Events & history routes from §21 returning fixtures + `lib/api/events.ts`
 
 **Done when:** fresh clone → 3 commands → sign in with a phone number and `000000` → shell that switches preset, theme and font size.
 
 ## M3 — Senior interview & announcements (→ +8 h) — checkpoint C2 at the end
-- [ ] `[EVT]` `support_contacts` → routed only to a foundation whose `support_topics` include the topic (never to volunteers); `due_at` from the foundation's response time; worker reminder + escalation to the city coordinator; seeded foundations with topics, hours and response time; `pnpm org:add` admin script
+- [x] `[EVT]` `support_contacts` → routed only to a foundation whose `support_topics` include the topic (never to volunteers); `due_at` from the foundation's response time; worker reminder + escalation to the city coordinator; seeded foundations with topics, hours and response time; `pnpm org:add` admin script
 
 **Done when:** Halina talks by voice and publishes a suggested announcement with one tap.
 
@@ -204,17 +204,17 @@ All enums are Postgres enums built from the tuples in `lib/contracts/enums.ts`. 
 **Done when:** Kuba gets one suggestion with a personal reason and reaches a chat with Halina.
 
 ## M5 — After the help + history (→ +14 h)
-- [ ] `[EVT]` `/confirm` (ok | problem + note + duration), both-sides logic; wording from §17
-- [ ] `[EVT]` `/thanks` (one per connection, message or voice transcript) + one reminder after 24 h
-- [ ] `[EVT]` History view + `/api/history/:userId` (helps + event helping, totals)
+- [x] `[EVT]` `/confirm` (ok | problem + note + duration), both-sides logic; wording from §17
+- [x] `[EVT]` `/thanks` (one per connection, message or voice transcript) + one reminder after 24 h
+- [x] `[EVT]` History view + `/api/history/:userId` (helps + event helping, totals)
 - [ ] `[EVT]` Screen `app/(main)/potwierdz/` — confirmation, „Dziękuję" (tap or message/voice)
 
 **Done when:** the finished help shows up in Kuba's history with Halina's thank-you.
 
 ## M6 — Events & proposals (→ +17 h) — checkpoint C4, **MVP feature freeze after this**
-- [ ] `[EVT]` `/api/events` list/details, signup/cancel (participant or helper), capacity + waitlist, `needs_companion` → linked announcement
-- [ ] `[EVT]` `/api/event-proposals` submit (voice/text, `can_lead`)
-- [ ] `[EVT]` Worker reminders: event day before, meeting 2 h before, confirmation prompt after, waitlist promotion
+- [x] `[EVT]` `/api/events` list/details, signup/cancel (participant or helper), capacity + waitlist, `needs_companion` → linked announcement
+- [x] `[EVT]` `/api/event-proposals` submit (voice/text, `can_lead`)
+- [x] `[EVT]` Worker reminders: event day before, meeting 2 h before, confirmation prompt after, waitlist promotion
 - [ ] `[EVT]` Screens `app/(main)/wydarzenia/` — events list („Ten tydzień / Później"), details with accessibility info, one-tap „Zapisz się", „Potrzebuję towarzystwa", **„Podaj dalej"** (Web Share API + big QR), „Zaproponuj wydarzenie"
 
 **Done when:** the full core loop (§0) runs end-to-end from a fresh clone.

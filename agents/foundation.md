@@ -196,7 +196,7 @@ Screens (decision #29): every agent builds the screens for its own API. `lib/cop
 
 ## M0 — Plan locked (v3)
 - [x] `[ALL]` Seniors only, phone sign-up, AI interview for seniors, suggestions without spam, events + proposals (PROJECT.md §18)
-- [ ] `[ALL]` Re-run `python3 tools/split_agents.py`; delete any old `agents/points.md`
+- [x] `[ALL]` Re-run `python3 tools/split_agents.py`; delete any old `agents/points.md`
 - [x] `[ALL]` Assign people/agents to workstreams (§19); start agents in the order of §22 with the prompts in `agents/PROMPTS.md`
 
 ## M1 — Skeleton & contracts (→ +2 h)
@@ -212,7 +212,7 @@ Screens (decision #29): every agent builds the screens for its own API. `lib/cop
 **Done when:** fresh clone → 3 commands → sign in with a phone number and `000000` → shell that switches preset, theme and font size.
 
 ## M4 — Suggestions & connect (→ +12 h) — checkpoint C3 at the end
-- [ ] `[FND]` Shared phone AES-GCM encrypted; report + block
+- [x] `[FND]` Shared phone AES-GCM encrypted; report + block
 - [ ] `[ALL]` **Hallway test** with 2–3 people from other teams (one plays a senior in Prosty + voice + A++)
 
 **Done when:** Kuba gets one suggestion with a personal reason and reaches a chat with Halina.
