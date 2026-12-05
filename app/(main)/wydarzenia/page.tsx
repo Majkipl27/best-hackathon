@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/app-chrome";
 import { EventsList } from "@/components/events/events-list";
+import { EventsViewSwitch } from "@/components/events/view-switch";
 import { pl } from "@/lib/copy/pl";
 
 export const metadata: Metadata = { title: `${pl.events.title} · ${pl.app.name}` };
@@ -11,6 +12,7 @@ export default function EventsPage() {
     <>
       <PageHeader title={pl.events.title} back="/">
         <p className="text-muted-foreground">{pl.events.intro}</p>
+        <EventsViewSwitch current="list" />
       </PageHeader>
       <EventsList />
     </>

@@ -41,7 +41,13 @@ export function DateBlock({ iso, className }: { iso: string; className?: string 
  * One event in a list: date block, title (the link; the whole row is clickable through it),
  * time, place, and only the badges that matter (my sign-up, full, „Seniorzy uczą”).
  */
-export function EventRow({ event, headingLevel = 3 }: { event: EventItem; headingLevel?: 2 | 3 }) {
+export function EventRow({
+  event,
+  headingLevel = 3,
+}: {
+  event: EventItem;
+  headingLevel?: 2 | 3 | 4;
+}) {
   const H = `h${headingLevel}` as const;
   const full = event.spotsLeft === 0 && !event.mySignup;
   return (

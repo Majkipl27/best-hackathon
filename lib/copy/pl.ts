@@ -513,6 +513,26 @@ export const pl = {
     notFound: "Nie ma takiego wydarzenia. Może zostało odwołane.",
     signInFirst: "Zaloguj się, żeby zobaczyć wydarzenia i się zapisać.",
     signIn: "Zaloguj się",
+    viewList: "Lista",
+    viewCalendar: "Kalendarz",
+    viewLabel: "Widok wydarzeń",
+    calendarTitle: "Kalendarz wydarzeń",
+    prevMonth: "Poprzedni miesiąc",
+    nextMonth: "Następny miesiąc",
+    weekdaysShort: ["pon.", "wt.", "śr.", "czw.", "pt.", "sob.", "niedz."],
+    weekdaysLong: ["poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela"],
+    /** Polish plural: 1 wydarzenie, 2–4 / 22–24 wydarzenia, 5–21 / 25+ wydarzeń. */
+    dayCount: (n: number) => {
+      const few = n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20);
+      return n === 1 ? "1 wydarzenie" : few ? `${n} wydarzenia` : `${n} wydarzeń`;
+    },
+    /** `count` = dayCount(n), or null for a day with nothing on. */
+    dayLabel: (day: string, count: string | null) =>
+      count ? `${day}: ${count}` : `${day}: nic się nie dzieje`,
+    dayEmpty: "Tego dnia nic się nie dzieje.",
+    monthEmpty: "W tym miesiącu nie ma wydarzeń.",
+    pickDay: "Wybierz dzień z kropką, żeby zobaczyć wydarzenia.",
+    today: "dziś",
     proposeCta: "Zaproponuj wydarzenie",
     proposeTitle: "Zaproponuj wydarzenie",
     proposeIntro:
