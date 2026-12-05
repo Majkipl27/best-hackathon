@@ -35,8 +35,8 @@
 **Done when:** fresh clone → 3 commands → sign in with a phone number and `000000` → shell that switches preset, theme and font size.
 
 ## M2 — Onboarding (→ +4 h)
-- [ ] `[UI]` First screen: „Aa / Większe litery", „Potrzebuję pomocy" / „Chcę pomagać"; phone + code; age range → preset offer with side-by-side preview; first name + district
-- [ ] `[PITCH]` Screen `app/(main)/profil/pomagam/` — volunteer setup form: category chips, availability, distance, suggestion frequency, urgent/phone help toggles
+- [x] `[UI]` First screen: „Aa / Większe litery", „Potrzebuję pomocy" / „Chcę pomagać"; phone + code; age range → preset offer with side-by-side preview; first name + district
+- [x] `[PITCH]` Screen `app/(main)/profil/pomagam/` — volunteer setup form: category chips, availability, distance, suggestion frequency, urgent/phone help toggles
 - [ ] `[AI]` Pre-compute seed embeddings and commit them with the seed (agent writes the script, a human runs it with the key)
 
 **Done when:** a senior (Prosty) and a volunteer (Młody) each reach their home screen.
@@ -65,7 +65,7 @@
 - [x] `[MATCH]` offer / accept / decline / cancel / share-phone
 - [x] `[AI]` AI-drafted first message for the volunteer (editable)
 - [x] `[MATCH]` Screens `app/(main)/rozmowy/` — „Chętnie pomogę" with drafted intro, senior's big accept/decline, chat (polling), „Udostępnij numer telefonu", meeting tips (read aloud in voice mode); suggestions widget in `components/matching/` for the volunteer home
-- [ ] `[UI]` Volunteer home `/` with Matching's suggestions widget + „Ogłoszenia w okolicy" link
+- [x] `[UI]` Volunteer home `/` with Matching's suggestions widget + „Ogłoszenia w okolicy" link
 - [x] `[FND]` Shared phone AES-GCM encrypted; report + block
 - [ ] `[ALL]` **Hallway test** with 2–3 people from other teams (one plays a senior in Prosty + voice + A++)
 
@@ -76,7 +76,7 @@
 - [x] `[EVT]` `/thanks` (one per connection, message or voice transcript) + one reminder after 24 h
 - [x] `[EVT]` History view + `/api/history/:userId` (helps + event helping, totals)
 - [x] `[EVT]` Screen `app/(main)/potwierdz/` — confirmation, „Dziękuję" (tap or message/voice)
-- [ ] `[PITCH]` Screen `app/(main)/historia/` — volunteer history
+- [x] `[PITCH]` Screen `app/(main)/historia/` — volunteer history
 
 **Done when:** the finished help shows up in Kuba's history with Halina's thank-you.
 
@@ -86,19 +86,19 @@
 - [x] `[MATCH]` Event invitations for volunteers in the suggestion job (helped at the same org / similar event)
 - [x] `[EVT]` Worker reminders: event day before, meeting 2 h before, confirmation prompt after, waitlist promotion
 - [x] `[EVT]` Screens `app/(main)/wydarzenia/` — events list („Ten tydzień / Później"), details with accessibility info, one-tap „Zapisz się", „Potrzebuję towarzystwa", **„Podaj dalej"** (Web Share API + big QR), „Zaproponuj wydarzenie"
-- [ ] `[UI]` Prosty home `/` (with Events' teaser widget from `components/events/`): 3 tiles „Porozmawiajmy / Potrzebuję pomocy", „Wydarzenia", „Moje sprawy"
+- [x] `[UI]` Prosty home `/` (with Events' teaser widget from `components/events/`): 3 tiles „Porozmawiajmy / Potrzebuję pomocy", „Wydarzenia", „Moje sprawy"
 
 **Done when:** the full core loop (§0) runs end-to-end from a fresh clone.
 
 ## M7 — Stretch (→ +19 h, in order)
-- [ ] `[EVT]` Organization panel: create/edit events, review proposals
-- [ ] `[EVT]` Event calendar view
-- [ ] `[EVT]` Printable history („Zestawienie z aplikacji — nie jest zaświadczeniem")
-- [ ] `[EVT]` Support queue view for reports
+- [x] `[EVT]` Organization panel: create/edit events, review proposals
+- [x] `[EVT]` Event calendar view
+- [x] `[EVT]` Printable history („Zestawienie z aplikacji — nie jest zaświadczeniem")
+- [x] `[EVT]` Support queue view for reports
 
 ## M8 — Polish & hardening (→ +22 h)
-- [ ] `[UI]` Plain-language copy pass (incl. the after-help question wording); loading/empty/error states everywhere
-- [ ] `[UI]` Accessibility pass (§12.5): axe on main screens × 3 themes + Prosty, keyboard-only core loop, screen-reader check, A++ + 200 % zoom at 320 px
+- [x] `[UI]` Plain-language copy pass (incl. the after-help question wording); loading/empty/error states everywhere
+- [x] `[UI]` Accessibility pass (§12.5): axe on main screens × 3 themes + Prosty, keyboard-only core loop, screen-reader check, A++ + 200 % zoom at 320 px
 - [ ] `[UI]` Fix everything from the hallway test
 - [ ] `[AI]` Remove the API key and check the demo survives on fallbacks; test speech in the venue noise with the headset
 - [x] `[FND]` Reset-demo script (`pnpm db:reset-demo`)
@@ -108,8 +108,8 @@
 **Done when:** the demo runs 3× in a row without a glitch.
 
 ## M9 — Pitch (→ end)
-- [ ] `[PITCH]` Slides (same tokens/font as the app): problem · market (incl. Warsaw platform) · 4-point angle · live demo · age-adaptive UI + PostHog · safety & privacy · funding & growth · theme fit · repo link
-- [ ] `[PITCH]` Map each slide to the judging criteria (§15)
+- [x] `[PITCH]` Slides (same tokens/font as the app): problem · market (incl. Warsaw platform) · 4-point angle · live demo · age-adaptive UI + PostHog · safety & privacy · funding & growth · theme fit · repo link
+- [x] `[PITCH]` Map each slide to the judging criteria (§15)
 - [ ] `[PITCH]` Backup video of the full flow
 - [ ] `[ALL]` Rehearse the 7-min script twice (two Chrome profiles logged in, headset mic, demo DB reset)
 - [ ] `[FND]` Secrets check of git history → make repo **public** → check it opens without login

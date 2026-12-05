@@ -150,7 +150,7 @@ Setup: laptop on the projector, two Chrome profiles side by side (left = Pani Ha
 **Done when:** fresh clone → 3 commands → sign in with a phone number and `000000` → shell that switches preset, theme and font size.
 
 ## M2 — Onboarding (→ +4 h)
-- [ ] `[PITCH]` Screen `app/(main)/profil/pomagam/` — volunteer setup form: category chips, availability, distance, suggestion frequency, urgent/phone help toggles
+- [x] `[PITCH]` Screen `app/(main)/profil/pomagam/` — volunteer setup form: category chips, availability, distance, suggestion frequency, urgent/phone help toggles
 
 **Done when:** a senior (Prosty) and a volunteer (Młody) each reach their home screen.
 
@@ -165,7 +165,7 @@ Setup: laptop on the projector, two Chrome profiles side by side (left = Pani Ha
 **Done when:** Kuba gets one suggestion with a personal reason and reaches a chat with Halina.
 
 ## M5 — After the help + history (→ +14 h)
-- [ ] `[PITCH]` Screen `app/(main)/historia/` — volunteer history
+- [x] `[PITCH]` Screen `app/(main)/historia/` — volunteer history
 
 **Done when:** the finished help shows up in Kuba's history with Halina's thank-you.
 
@@ -175,8 +175,8 @@ Setup: laptop on the projector, two Chrome profiles side by side (left = Pani Ha
 **Done when:** the demo runs 3× in a row without a glitch.
 
 ## M9 — Pitch (→ end)
-- [ ] `[PITCH]` Slides (same tokens/font as the app): problem · market (incl. Warsaw platform) · 4-point angle · live demo · age-adaptive UI + PostHog · safety & privacy · funding & growth · theme fit · repo link
-- [ ] `[PITCH]` Map each slide to the judging criteria (§15)
+- [x] `[PITCH]` Slides (same tokens/font as the app): problem · market (incl. Warsaw platform) · 4-point angle · live demo · age-adaptive UI + PostHog · safety & privacy · funding & growth · theme fit · repo link
+- [x] `[PITCH]` Map each slide to the judging criteria (§15)
 - [ ] `[PITCH]` Backup video of the full flow
 - [ ] `[ALL]` Rehearse the 7-min script twice (two Chrome profiles logged in, headset mic, demo DB reset)
 

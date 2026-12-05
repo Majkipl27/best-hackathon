@@ -302,24 +302,24 @@ Custom announcement ≤ 3 taps; interview card → published in 1 tap; „Chętn
 **Done when:** fresh clone → 3 commands → sign in with a phone number and `000000` → shell that switches preset, theme and font size.
 
 ## M2 — Onboarding (→ +4 h)
-- [ ] `[UI]` First screen: „Aa / Większe litery", „Potrzebuję pomocy" / „Chcę pomagać"; phone + code; age range → preset offer with side-by-side preview; first name + district
+- [x] `[UI]` First screen: „Aa / Większe litery", „Potrzebuję pomocy" / „Chcę pomagać"; phone + code; age range → preset offer with side-by-side preview; first name + district
 
 **Done when:** a senior (Prosty) and a volunteer (Młody) each reach their home screen.
 
 ## M4 — Suggestions & connect (→ +12 h) — checkpoint C3 at the end
-- [ ] `[UI]` Volunteer home `/` with Matching's suggestions widget + „Ogłoszenia w okolicy" link
+- [x] `[UI]` Volunteer home `/` with Matching's suggestions widget + „Ogłoszenia w okolicy" link
 - [ ] `[ALL]` **Hallway test** with 2–3 people from other teams (one plays a senior in Prosty + voice + A++)
 
 **Done when:** Kuba gets one suggestion with a personal reason and reaches a chat with Halina.
 
 ## M6 — Events & proposals (→ +17 h) — checkpoint C4, **MVP feature freeze after this**
-- [ ] `[UI]` Prosty home `/` (with Events' teaser widget from `components/events/`): 3 tiles „Porozmawiajmy / Potrzebuję pomocy", „Wydarzenia", „Moje sprawy"
+- [x] `[UI]` Prosty home `/` (with Events' teaser widget from `components/events/`): 3 tiles „Porozmawiajmy / Potrzebuję pomocy", „Wydarzenia", „Moje sprawy"
 
 **Done when:** the full core loop (§0) runs end-to-end from a fresh clone.
 
 ## M8 — Polish & hardening (→ +22 h)
-- [ ] `[UI]` Plain-language copy pass (incl. the after-help question wording); loading/empty/error states everywhere
-- [ ] `[UI]` Accessibility pass (§12.5): axe on main screens × 3 themes + Prosty, keyboard-only core loop, screen-reader check, A++ + 200 % zoom at 320 px
+- [x] `[UI]` Plain-language copy pass (incl. the after-help question wording); loading/empty/error states everywhere
+- [x] `[UI]` Accessibility pass (§12.5): axe on main screens × 3 themes + Prosty, keyboard-only core loop, screen-reader check, A++ + 200 % zoom at 320 px
 - [ ] `[UI]` Fix everything from the hallway test
 - [ ] `[ALL]` Bug bash, blockers only
 

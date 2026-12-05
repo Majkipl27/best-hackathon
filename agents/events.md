@@ -221,10 +221,10 @@ All enums are Postgres enums built from the tuples in `lib/contracts/enums.ts`. 
 **Done when:** the full core loop (§0) runs end-to-end from a fresh clone.
 
 ## M7 — Stretch (→ +19 h, in order)
-- [ ] `[EVT]` Organization panel: create/edit events, review proposals
-- [ ] `[EVT]` Event calendar view
-- [ ] `[EVT]` Printable history („Zestawienie z aplikacji — nie jest zaświadczeniem")
-- [ ] `[EVT]` Support queue view for reports
+- [x] `[EVT]` Organization panel: create/edit events, review proposals
+- [x] `[EVT]` Event calendar view
+- [x] `[EVT]` Printable history („Zestawienie z aplikacji — nie jest zaświadczeniem")
+- [x] `[EVT]` Support queue view for reports
 
 ## M8 — Polish & hardening (→ +22 h)
 - [ ] `[ALL]` Bug bash, blockers only
