@@ -6,7 +6,7 @@ same lines from `pitch/script.md` part 3 over it.
 
 ## Setup
 
-- Fresh DB: reset-demo script, then log in Halina (`600 000 001`) and Kuba (`600 000 002`),
+- Fresh DB: `pnpm db:seed` on demo day, `WORKER_FAST=1 pnpm worker` running, then log in Halina (`600 000 001`) and Kuba (`600 000 002`),
   code `000000`.
 - Screen 1920×1080, two Chrome windows side by side (left Halina in Prosty + A+, right Kuba in Młody).
 - Record the screen with system audio on, so the app's spoken questions are heard
@@ -20,11 +20,11 @@ same lines from `pitch/script.md` part 3 over it.
 | 1 | 0:10 | Halina's home in Prosty: three tiles. |
 | 2 | 0:45 | „Porozmawiajmy” → the app asks how to address her (heard) → „Pani Halino” → question about her day → the sentence about her grandson and heavy shopping → two cards with „bo Pani powiedziała: …”. |
 | 3 | 0:10 | „Opublikuj” on „Pomoc w ustawieniu rozmów wideo z wnukiem”; status „Szukamy pomocnika”. |
-| 4 | 0:20 | Kuba's home: the single suggestion „Pani Halina, 600 m od ciebie… Pomagałeś już z telefonem.” → „Chętnie pomogę” → drafted message → send. |
-| 5 | 0:25 | Halina accepts → chat: Kuba „Może w czwartek o 17?”, Halina answers by voice. |
-| 6 | 0:20 | Both confirm the help (Kuba picks 1 h) → Halina „Dziękuję” → Kuba's history shows the new entry with the thank-you. |
+| 4 | 0:20 | Kuba's home, „Propozycja dla Ciebie”: „Halina prosi o pomoc: «…». 600 m od ciebie, znasz temat: telefon i komputer…” → „Chętnie pomogę” → drafted message → „Wyślij”. |
+| 5 | 0:25 | Halina: „Kuba chce pomóc” → „Tak, zgadzam się” → chat: Kuba „Może w czwartek o 17?”, Halina answers by voice. |
+| 6 | 0:20 | „Czy pomoc się odbyła?” → „Tak” on both sides (Kuba picks „1 godz.”) → Halina „Dziękuję” → Kuba's „Moja historia pomocy”: Pomoce 2, the new entry with its „Podziękowanie”. |
 | 7 | 0:20 | Halina: „Wydarzenia” → bingo (400 m) → „Zapisz się” + „Potrzebuję kogoś do towarzystwa” → „Podaj dalej” (share sheet / QR). |
-| 8 | 0:10 | Kuba gets the invitation „W środę bingo w bibliotece — pomagałeś tam w zeszłym tygodniu”. |
+| 8 | 0:10 | Kuba's invitation to the bingo: „znasz to miejsce: Biblioteka Miejska, … brakuje jeszcze 1 osoby”. |
 | 9 | 0:15 | Same screen in Młody and Prosty side by side, then high contrast and A++. |
 
 ## Files
