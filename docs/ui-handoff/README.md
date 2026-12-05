@@ -8,7 +8,7 @@ You have no memory of earlier sessions: everything you need is in this folder, `
 
 | Part | File | What | Who |
 |---|---|---|---|
-| 1 | — | Profile screen `app/(main)/profil/page.tsx` | original UI agent (don't touch) |
+| 1 | — | Profile screen `app/(main)/profil/page.tsx`, `components/profile-fields.tsx` | **done** 22:40 (original UI agent) |
 | 2 | [part-2-copy.md](part-2-copy.md) | M8 plain-language copy pass (`lib/copy/`) | colleague's agent |
 | 3 | [part-3-a11y-automated.md](part-3-a11y-automated.md) | M8 automated accessibility (axe, contrast, targets) + design tokens/base components | colleague's agent |
 | 4 | [part-4-a11y-manual-and-demo.md](part-4-a11y-manual-and-demo.md) | M8 keyboard / screen reader / reflow + states everywhere + demo path run 3× | colleague's agent |

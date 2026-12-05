@@ -26,8 +26,7 @@ behaves the same on every screen.
    global (FND), C2 `/pomoc`, C3 notifications + nav badge, Prosty AAA category chips,
    `SpeakButton` passes extra props, org-side `support_contact_reminder` copy, home links
    (AI 20:55, Matching 20:33, Events 20:55), `app/(shell)` removed.
-   Still open when the handoff was written: Events 21:45 „Panel organizacji” link on `profil/`
-   → **part 1 does it** (profile screen). Re-check the inbox after every task.
+   Events 21:45 „Panel organizacji” link was done by part 1. Re-check the inbox after every task.
 2. **Report/block in chat is missing.** `/pomoc` tells people to report from the chat, and
    `PROJECT.md` R5 says „report/block everywhere”, but `components/matching/` has no
    report/block UI yet. A Request to Matching is in STATUS (UI 22:10); follow up and, if Matching

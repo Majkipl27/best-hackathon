@@ -151,8 +151,8 @@ export function Switch({
 }) {
   const hintId = hint ? `${id}-hint` : undefined;
   return (
-    <div className={cn("flex items-center justify-between gap-4", className)}>
-      <span className="flex flex-col">
+    <div className={cn("flex flex-wrap items-center justify-between gap-x-4 gap-y-2", className)}>
+      <span className="flex min-w-0 flex-[1_1_10em] flex-col">
         <label htmlFor={id} className="text-base font-bold">
           {label}
         </label>

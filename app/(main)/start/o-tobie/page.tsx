@@ -3,29 +3,13 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { PageHeader } from "@/components/app-chrome";
+import { DistrictField, NameField } from "@/components/profile-fields";
 import { ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
-import { SelectField, TextField } from "@/components/ui/field";
 import { useRequireProfile } from "@/components/use-me";
-import { MicButton } from "@/components/voice";
 import { updateMe } from "@/lib/api/account";
-import { GLIWICE_DISTRICTS } from "@/lib/account/districts";
 import { track } from "@/lib/analytics";
 import { pl } from "@/lib/copy/pl";
-
-const DISTRICTS = Object.keys(GLIWICE_DISTRICTS)
-  .sort((a, b) => a.localeCompare(b, "pl"))
-  .map((d) => ({ value: d, label: d }));
-
-/** „Halina.” / „mam na imię halina” → „Halina” (voice answers come as sentences). */
-function cleanName(text: string): string {
-  const t = text
-    .trim()
-    .replace(/^(mam na imię|nazywam się|jestem)\s+/i, "")
-    .replace(/[.!?,]+$/, "")
-    .split(/\s+/)[0];
-  return t ? t.charAt(0).toLocaleUpperCase("pl") + t.slice(1) : "";
-}
 
 /** First name + district (§5.1 step 4), never an exact address. Ends onboarding. */
 export default function AboutYouPage() {
@@ -87,37 +71,18 @@ export default function AboutYouPage() {
           void finish();
         }}
       >
-        <TextField
-          id="first-name"
-          label={o.nameLabel}
-          hint={o.nameHint}
-          autoComplete="given-name"
-          autoCapitalize="words"
-          maxLength={40}
+        <NameField
           value={nameValue}
-          onChange={(e) => {
-            setFirstName(e.target.value);
+          onChange={(v) => {
+            setFirstName(v);
             setErrors((x) => ({ ...x, name: undefined }));
           }}
           error={errors.name}
-          voice={
-            <MicButton
-              onText={(t) => {
-                setFirstName(cleanName(t));
-                setErrors((x) => ({ ...x, name: undefined }));
-              }}
-            />
-          }
         />
-        <SelectField
-          id="district"
-          label={o.districtLabel}
-          hint={o.districtHint}
-          placeholder={o.districtPlaceholder}
-          options={DISTRICTS}
+        <DistrictField
           value={districtValue}
-          onChange={(e) => {
-            setDistrict(e.target.value);
+          onChange={(v) => {
+            setDistrict(v);
             setErrors((x) => ({ ...x, district: undefined }));
           }}
           error={errors.district}
