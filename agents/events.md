@@ -207,7 +207,7 @@ All enums are Postgres enums built from the tuples in `lib/contracts/enums.ts`. 
 - [x] `[EVT]` `/confirm` (ok | problem + note + duration), both-sides logic; wording from §17
 - [x] `[EVT]` `/thanks` (one per connection, message or voice transcript) + one reminder after 24 h
 - [x] `[EVT]` History view + `/api/history/:userId` (helps + event helping, totals)
-- [ ] `[EVT]` Screen `app/(main)/potwierdz/` — confirmation, „Dziękuję" (tap or message/voice)
+- [x] `[EVT]` Screen `app/(main)/potwierdz/` — confirmation, „Dziękuję" (tap or message/voice)
 
 **Done when:** the finished help shows up in Kuba's history with Halina's thank-you.
 
@@ -215,7 +215,7 @@ All enums are Postgres enums built from the tuples in `lib/contracts/enums.ts`. 
 - [x] `[EVT]` `/api/events` list/details, signup/cancel (participant or helper), capacity + waitlist, `needs_companion` → linked announcement
 - [x] `[EVT]` `/api/event-proposals` submit (voice/text, `can_lead`)
 - [x] `[EVT]` Worker reminders: event day before, meeting 2 h before, confirmation prompt after, waitlist promotion
-- [ ] `[EVT]` Screens `app/(main)/wydarzenia/` — events list („Ten tydzień / Później"), details with accessibility info, one-tap „Zapisz się", „Potrzebuję towarzystwa", **„Podaj dalej"** (Web Share API + big QR), „Zaproponuj wydarzenie"
+- [x] `[EVT]` Screens `app/(main)/wydarzenia/` — events list („Ten tydzień / Później"), details with accessibility info, one-tap „Zapisz się", „Potrzebuję towarzystwa", **„Podaj dalej"** (Web Share API + big QR), „Zaproponuj wydarzenie"
 
 **Done when:** the full core loop (§0) runs end-to-end from a fresh clone.
 

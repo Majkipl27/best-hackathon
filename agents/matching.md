@@ -179,7 +179,7 @@ score = 0.4*cat_score + 0.3*place_score + 0.15*time_score + 0.15*history_score +
 **Done when:** fresh clone → 3 commands → sign in with a phone number and `000000` → shell that switches preset, theme and font size.
 
 ## M3 — Senior interview & announcements (→ +8 h) — checkpoint C2 at the end
-- [ ] `[MATCH]` Screens `app/(main)/ogloszenia/` (except `nowe/`) — my announcements, „Ogłoszenia w okolicy", announcement status/details
+- [x] `[MATCH]` Screens `app/(main)/ogloszenia/` (except `nowe/`) — my announcements, „Ogłoszenia w okolicy", announcement status/details
 - [x] `[MATCH]` `/api/announcements` create/list nearby/cancel + embedding on save
 
 **Done when:** Halina talks by voice and publishes a suggested announcement with one tap.
@@ -189,7 +189,7 @@ score = 0.4*cat_score + 0.3*place_score + 0.15*time_score + 0.15*history_score +
 - [x] `[MATCH]` Suggestion job (worker): batches, frequency limits, max 3 volunteers per round, no repeats; `suggestions` table; Haiku reason sentence (template fallback)
 - [x] `[MATCH]` `/api/suggestions` (list, dismiss); „Ogłoszenia w okolicy" list
 - [x] `[MATCH]` offer / accept / decline / cancel / share-phone
-- [ ] `[MATCH]` Screens `app/(main)/rozmowy/` — „Chętnie pomogę" with drafted intro, senior's big accept/decline, chat (polling), „Udostępnij numer telefonu", meeting tips (read aloud in voice mode); suggestions widget in `components/matching/` for the volunteer home
+- [x] `[MATCH]` Screens `app/(main)/rozmowy/` — „Chętnie pomogę" with drafted intro, senior's big accept/decline, chat (polling), „Udostępnij numer telefonu", meeting tips (read aloud in voice mode); suggestions widget in `components/matching/` for the volunteer home
 - [ ] `[ALL]` **Hallway test** with 2–3 people from other teams (one plays a senior in Prosty + voice + A++)
 
 **Done when:** Kuba gets one suggestion with a personal reason and reaches a chat with Halina.
