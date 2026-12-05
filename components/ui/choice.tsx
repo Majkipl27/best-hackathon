@@ -42,7 +42,8 @@ function OptionBody<V extends string | number>({ option }: { option: ChoiceOptio
     <>
       {option.icon}
       <span className="flex min-w-0 flex-col">
-        <span>{option.label}</span>
+        {/* Long Polish words („Towarzystwo”) wrap with a hyphen instead of mid-word in Prosty A++. */}
+        <span className="break-words hyphens-auto">{option.label}</span>
         {option.hint ? (
           <span className="text-sm font-normal text-muted-foreground">{option.hint}</span>
         ) : null}
