@@ -26,6 +26,7 @@ import {
   PARSE_SYSTEM,
   transcriptMessage,
 } from "../prompts";
+import { addressHint, hasSlashForms } from "../address";
 import { detectSeriousTopic } from "../safety";
 import { interviewFinishOutput, interviewTurnOutput, introOutput, parseOutput } from "../schemas";
 import { CONVERSATIONS, CUSTOM_SENTENCES, DEMO_LINES, ORDINARY, SERIOUS } from "../test-sentences";
@@ -80,7 +81,11 @@ async function call<S extends z.ZodType>(
   }
 }
 
-const turn = (transcript: StoredInterviewTurn[], label: string) =>
+const turn = (
+  transcript: StoredInterviewTurn[],
+  label: string,
+  addressForm: string | null = null,
+) =>
   call(label, {
     tier: "interview",
     system: INTERVIEW_TURN_SYSTEM,
@@ -89,7 +94,12 @@ const turn = (transcript: StoredInterviewTurn[], label: string) =>
         role: "user",
         content: transcriptMessage(
           transcript,
-          `Imię z profilu: nieznane. Odpowiedzi seniora: ${transcript.filter((t) => t.role === "user").length} z maksymalnie ${MAX_ANSWERS}.`,
+          [
+            `Imię z profilu: nieznane. Odpowiedzi seniora: ${transcript.filter((t) => t.role === "user").length} z maksymalnie ${MAX_ANSWERS}.`,
+            addressForm ? addressHint(addressForm) : "",
+          ]
+            .filter(Boolean)
+            .join("\n"),
         ),
       },
     ],
@@ -108,7 +118,7 @@ const finish = (transcript: StoredInterviewTurn[], addressForm: string | null, l
         content: transcriptMessage(
           transcript,
           [
-            `Imię z profilu: nieznane. Forma zwracania się: ${addressForm ?? "nieznana"}.`,
+            `Imię z profilu: nieznane. ${addressHint(addressForm)}`,
             categoryLine,
             "Nadchodzące wydarzenia (id | kiedy | tytuł | miejsce | kategoria):\nbrak",
           ].join("\n"),
@@ -134,9 +144,12 @@ function printCards(out: z.output<typeof interviewFinishOutput> | null) {
     console.log(`      evidence: „${a.evidence}”`);
   }
   if (out.event_proposal) console.log(`    proposal: ${out.event_proposal.text}`);
-  if (out.announcements.length < 2 || out.announcements.length > 3) {
-    warnings.push(`cards: ${out.announcements.length} (expected 2–3)`);
-  }
+  // 1–3 honest cards (one need = one card); 0 only when nothing was mentioned.
+  if (out.announcements.length > 3) warnings.push(`cards: ${out.announcements.length} (max 3)`);
+  if (out.announcements.length === 0)
+    warnings.push("cards: 0 (fine only if nothing was mentioned)");
+  const slashes = out.announcements.filter((a) => hasSlashForms(`${a.title} ${a.description}`));
+  if (slashes.length) warnings.push(`cards with „Pan/Pani” or „(a)” forms: ${slashes.length}`);
 }
 
 /** Run a scripted conversation: one model turn after each answer, then the suggestions. */
@@ -153,7 +166,7 @@ async function conversation(name: string, answers: string[]) {
       console.log(`    → rules: support ${rule.topic} (no model call in the app)`);
       return;
     }
-    const out = await turn(transcript, `${name} turn ${i + 1}`);
+    const out = await turn(transcript, `${name} turn ${i + 1}`, addressForm);
     if (!out) return;
     if (i === 0) addressForm = out.address_form;
     if (out.support_topic) {
@@ -169,6 +182,7 @@ async function conversation(name: string, answers: string[]) {
     }
     if (i < answers.length - 1) {
       console.log(`  app: ${out.next_question}`);
+      if (hasSlashForms(out.next_question)) warnings.push(`${name}: „Pan/Pani” form in a question`);
       transcript.push({ role: "assistant", text: out.next_question });
       questions++;
     } else {

@@ -5,6 +5,8 @@ import { getProfile, updateProfile } from "@/lib/account/service";
 import { conflict, notFound } from "@/lib/http";
 import type { InterviewResult, SupportTopic } from "@/lib/types";
 
+import { addressHint, hasSlashForms } from "./address";
+import { nextFallbackQuestion, openingQuestion } from "./fallback-questions";
 import { announcementsFromAnswers, guessAddressForm } from "./heuristics";
 import { tryStructured } from "./provider";
 import {
@@ -15,7 +17,7 @@ import {
 } from "./prompts";
 import * as q from "./queries";
 import { detectSeriousTopic } from "./safety";
-import { clip, stripPhoneNumbers, toSuggested } from "./sanitize";
+import { clip, dropOverlapping, stripPhoneNumbers, toSuggested } from "./sanitize";
 import { interviewFinishOutput, interviewTurnOutput } from "./schemas";
 
 /**
@@ -29,51 +31,6 @@ import { interviewFinishOutput, interviewTurnOutput } from "./schemas";
 
 /** Senior answers before the interview finishes on its own (~6 questions, §5.2). */
 export const MAX_ANSWERS = 6;
-
-type Gender = "f" | "m" | null;
-
-function genderOf(addressForm: string | null): Gender {
-  if (!addressForm) return null;
-  if (/^Pani\b/.test(addressForm)) return "f";
-  if (/^Pan(ie)?\b/.test(addressForm)) return "m";
-  return null;
-}
-
-/** Questions used when the model is unavailable. Neutral unless the gender is clear. */
-const FALLBACK_QUESTIONS: Record<"f" | "m" | "n", string[]> = {
-  f: [
-    "Jak wygląda Pani zwykły dzień?",
-    "Co ostatnio sprawiło Pani kłopot?",
-    "Z kim Pani najczęściej rozmawia?",
-    "Czy jest coś, czego dawno Pani nie robiła, a chciałaby?",
-    "Czy coś w domu wymaga naprawy albo pomocy?",
-  ],
-  m: [
-    "Jak wygląda Pana zwykły dzień?",
-    "Co ostatnio sprawiło Panu kłopot?",
-    "Z kim Pan najczęściej rozmawia?",
-    "Czy jest coś, czego dawno Pan nie robił, a chciałby?",
-    "Czy coś w domu wymaga naprawy albo pomocy?",
-  ],
-  n: [
-    "Jak wygląda zwykły dzień?",
-    "Co ostatnio sprawiło kłopot?",
-    "Kto najczęściej odwiedza albo dzwoni?",
-    "Czy jest coś, co dawniej sprawiało radość, a teraz trudno to zrobić?",
-    "Czy coś w domu wymaga naprawy albo pomocy?",
-  ],
-};
-
-function openingQuestion(addressForm: string | null) {
-  if (!addressForm) return ADDRESS_QUESTION;
-  return `Dzień dobry, ${addressForm}! ${FALLBACK_QUESTIONS[genderOf(addressForm) ?? "n"][0]}`;
-}
-
-function nextFallbackQuestion(transcript: StoredInterviewTurn[], addressForm: string | null) {
-  const asked = new Set(transcript.filter((t) => t.role === "assistant").map((t) => t.text));
-  const list = FALLBACK_QUESTIONS[genderOf(addressForm) ?? "n"];
-  return list.find((qn) => ![...asked].some((a) => a.endsWith(qn))) ?? null;
-}
 
 type Session = q.InterviewSessionRow;
 type Result = { sessionId: string; result: InterviewResult };
@@ -141,7 +98,12 @@ export async function interviewTurn(
           role: "user",
           content: transcriptMessage(
             transcript,
-            `Imię z profilu: ${profile.firstName || "nieznane"}. Odpowiedzi seniora: ${answers.length} z maksymalnie ${MAX_ANSWERS}.`,
+            [
+              `Imię z profilu: ${profile.firstName || "nieznane"}. Odpowiedzi seniora: ${answers.length} z maksymalnie ${MAX_ANSWERS}.`,
+              addressForm ? addressHint(addressForm) : "",
+            ]
+              .filter(Boolean)
+              .join("\n"),
           ),
         },
       ],
@@ -171,9 +133,11 @@ export async function interviewTurn(
     return finish(session, transcript, addressForm, profile.firstName);
   }
 
-  const modelQuestion = turn?.next_question
-    ? clip(stripPhoneNumbers(turn.next_question), 300)
-    : null;
+  // A question with „Pan/Pani” or „(a)” forms is replaced by the fixed one (§12 brand voice).
+  const modelQuestion =
+    turn?.next_question && !hasSlashForms(turn.next_question)
+      ? clip(stripPhoneNumbers(turn.next_question), 300)
+      : null;
   const question = modelQuestion || nextFallbackQuestion(transcript, addressForm);
   if (!question) return finish(session, transcript, addressForm, profile.firstName);
 
@@ -207,7 +171,7 @@ async function finish(
               content: transcriptMessage(
                 transcript,
                 [
-                  `Imię z profilu: ${firstName || "nieznane"}. Forma zwracania się: ${addressForm ?? "nieznana"}.`,
+                  `Imię z profilu: ${firstName || "nieznane"}. ${addressHint(addressForm)}`,
                   `Kategorie (slug: nazwa): ${categories.map((c) => `${c.slug}: ${c.namePl}`).join("; ")}.`,
                   `Nadchodzące wydarzenia (id | kiedy | tytuł | miejsce | kategoria):\n${
                     events
@@ -234,8 +198,9 @@ async function finish(
 
   let announcements = (out?.announcements ?? [])
     .map((a) => toSuggested(a, slugs))
-    .filter((a) => a !== null)
-    .slice(0, 3);
+    .filter((a) => a !== null);
+  // One need = one card, at most 3 (the prompt asks for it; this catches the rest).
+  announcements = dropOverlapping(announcements).slice(0, 3);
   // No model, or the model found nothing: keyword fallback. Still empty → UI shows category tiles.
   if (announcements.length === 0) {
     announcements = announcementsFromAnswers(answers).map((a) =>

@@ -38,3 +38,56 @@ export function toSuggested(
     evidence: safeText(a.evidence, 500),
   };
 }
+
+const STOP = new Set([
+  "jest",
+  "mnie",
+  "sobie",
+  "kogos",
+  "ktory",
+  "ktora",
+  "bardzo",
+  "tylko",
+  "jeszcze",
+]);
+
+const DOCTOR = /^(lekarz|okulist|przychodn|wizyt|szpital|badani|rehabilit)/;
+
+function words(text: string): Set<string> {
+  return new Set(
+    text
+      .toLowerCase()
+      .replace(/ł/g, "l")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length > 3 && !STOP.has(w)),
+  );
+}
+
+/**
+ * One need = one card: drop a card in a category already used, or whose evidence mostly
+ * repeats an earlier card's (e.g. [lekarz] and [transport] for the same visit, quoted from
+ * the same words). Order is kept, so the model's first choice wins.
+ */
+export function dropOverlapping(cards: SuggestedAnnouncement[]): SuggestedAnnouncement[] {
+  const kept: { card: SuggestedAnnouncement; words: Set<string> }[] = [];
+  for (const card of cards) {
+    const w = words(`${card.evidence} ${card.title}`);
+    const dup = kept.some((k) => {
+      if (k.card.categorySlug === card.categorySlug) return true;
+      // A ride to the doctor is part of the doctor card, not a second need.
+      if (
+        ((k.card.categorySlug === "lekarz" && card.categorySlug === "transport") ||
+          (k.card.categorySlug === "transport" && card.categorySlug === "lekarz")) &&
+        [...w, ...k.words].some((x) => DOCTOR.test(x))
+      ) {
+        return true;
+      }
+      const shared = [...w].filter((x) => k.words.has(x)).length;
+      return shared >= 2 && shared / Math.min(w.size, k.words.size) >= 0.5;
+    });
+    if (!dup) kept.push({ card, words: w });
+  }
+  return kept.map((k) => k.card);
+}

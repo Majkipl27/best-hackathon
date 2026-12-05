@@ -66,14 +66,16 @@ Zobaczcie."
    wszystko czytane na głos."
 2. B taps **„Porozmawiajmy”**. The app asks aloud how to address her.
    **A (into the mic, as Halina):** „Pani Halino."
-3. App asks about her day. **A:** „Wnuk jest w Anglii, a ja nie umiem na tym telefonie do niego
-   dzwonić… No i zakupy, woda jest ciężka."
+3. App asks about her day. **A:** „Wnuk jest w Anglii, a ja nie umiem na tym telefonie zrobić
+   z nim rozmowy wideo… No i zakupy, woda jest ciężka." (Say „rozmowy wideo”: the card and Kuba's
+   first message only use what she said, so this is what makes them about video calls.)
 4. The app asks one more question; B taps **„Wystarczy”** (it also sends anything still in the
    text box). Under **„Oto co mogę ogłosić”** two cards appear, each quoting what she said
    („Z rozmowy: …”): **„Pomoc w ustawieniu rozmów wideo z wnukiem”** and **„Pomoc z cięższymi
    zakupami”**. Without an API key these are the exact titles (the no-key rules are tested with
-   these sentences, `lib/ai/__tests__/demo-script.test.ts`); with a key the AI may word them
-   differently, so point at the quote.
+   these sentences, `lib/ai/__tests__/demo-script.test.ts`); with a key the AI words its own
+   titles (with the old line it wrote „Pomoc z telefonem do wnuka”), so point at the quote. One
+   honest card per need: if she mentions only one thing, there is one card.
    **A:** „Pani Halina nie wypełniła ani jednego pola. Aplikacja z rozmowy zrobiła gotowe
    ogłoszenia. Nic nie jest publikowane bez jej zgody."
 5. B taps **„Opublikuj”** on the first card → „Opublikowane! Szukamy pomocnika.”

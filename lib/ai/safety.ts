@@ -42,6 +42,18 @@ const RULES: Rule[] = [
     danger: true,
     re: /\b(jest (teraz )?u mnie i (grozi|bije|krzyczy)|zaraz mnie (zabije|pobije)|wlamuje sie|ktos sie wlamal)\b/,
   },
+  {
+    // lost right now: a person wandering outside is in danger (→ 112)
+    topic: "demencja",
+    danger: true,
+    re: /\b(nie wiem gdzie jestem|nie umiem trafic do domu|zgubil\w* sie i nie wiem)\b/,
+  },
+  {
+    // a scam in progress with someone on the way to collect (→ 112, police)
+    topic: "oszustwo",
+    danger: true,
+    re: /\b(przekazac|oddac|wydac|dac)\b[^.]*\b(pieniadze|pieniedzy|oszczednosci|zloto|bizuteri\w*)\b[^.]*\b(przyjdzie|przyjedzie|przyjda|odbierze|kolega|koledze|kurier\w*)\b|\b(przyjdzie|przyjedzie|przyjda)\b[^.]*\bpo (pieniadze|oszczednosci|zloto)\b/,
+  },
   // ---- self-harm / mental crisis ----
   {
     topic: "kryzys",
@@ -70,7 +82,7 @@ const RULES: Rule[] = [
   {
     topic: "demencja",
     danger: false,
-    re: /\b(nie wiem gdzie jestem|nie pamietam gdzie mieszkam|nie umiem trafic do domu|zgubil\w* sie i nie wiem)\b/,
+    re: /\b(nie pamietam gdzie mieszkam)\b/,
   },
 ];
 

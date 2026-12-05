@@ -24,7 +24,7 @@ describe("demo script without a key", () => {
       ["zakupy", "Pomoc z cięższymi zakupami"],
     ]);
     expect(cards[0].evidence).toBe(
-      "Wnuk jest w Anglii, a ja nie umiem na tym telefonie do niego dzwonić…",
+      "Wnuk jest w Anglii, a ja nie umiem na tym telefonie zrobić z nim rozmowy wideo…",
     );
     expect(cards[1].evidence).toBe("No i zakupy, woda jest ciężka.");
   });

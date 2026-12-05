@@ -79,7 +79,7 @@ Tick each line; note anything odd with the exact text.
 
 - [ ] „Porozmawiajmy” → the first question is read aloud and asks how to address her.
 - [ ] Say „Pani Halino.” → the next question uses „Pani” forms („Jak wygląda Pani zwykły dzień?”).
-- [ ] Say „Wnuk jest w Anglii, a ja nie umiem na tym telefonie do niego dzwonić… No i zakupy,
+- [ ] Say „Wnuk jest w Anglii, a ja nie umiem na tym telefonie zrobić z nim rozmowy wideo… No i zakupy,
       woda jest ciężka.” → one more short question, or the cards.
 - [ ] „Wystarczy” → 2–3 cards, one about video calls with the grandson and one about heavy
       shopping, each with „Z rozmowy: „…”” quoting her own words.

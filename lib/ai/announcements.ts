@@ -4,6 +4,7 @@ import { getProfile } from "@/lib/account/service";
 import { notFound } from "@/lib/http";
 import type { AnnouncementParseResult } from "@/lib/types";
 
+import { hasSlashForms } from "./address";
 import { draftFromText } from "./heuristics";
 import { tryStructured } from "./provider";
 import { INTRO_SYSTEM, PARSE_SYSTEM } from "./prompts";
@@ -17,6 +18,9 @@ import { introOutput, parseOutput } from "./schemas";
  * Custom announcement parsing and the volunteer's drafted first message (PROJECT.md §8).
  * Both fall back to templates without a key or after 8 s.
  */
+
+/** Used when the model's follow-up question has „Pan/Pani” forms (§12 brand voice). */
+export const NEUTRAL_FOLLOW_UP = "W czym możemy pomóc i na kiedy?";
 
 /**
  * A sentence describing a serious situation never becomes an announcement: the answer is
@@ -61,7 +65,11 @@ export async function parseAnnouncement(text: string): Promise<AnnouncementParse
   }
   return {
     draft,
-    followUp: out?.follow_up ? clip(stripPhoneNumbers(out.follow_up), 200) : null,
+    followUp: out?.follow_up
+      ? hasSlashForms(out.follow_up)
+        ? NEUTRAL_FOLLOW_UP
+        : clip(stripPhoneNumbers(out.follow_up), 200)
+      : null,
   };
 }
 
