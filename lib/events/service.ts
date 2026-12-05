@@ -3,11 +3,12 @@ import "server-only";
 import type { z } from "zod";
 
 import { db } from "@/db";
-import type { events as contracts } from "@/lib/contracts";
-import { conflict, notFound } from "@/lib/http";
+import type { events as contracts, org as orgContracts } from "@/lib/contracts";
+import { embedText, eventEmbeddingText } from "@/lib/ai/embed";
+import { badRequest, conflict, notFound } from "@/lib/http";
 import { cancelAnnouncement, createAnnouncement } from "@/lib/matching/service";
 import { notify } from "@/lib/notifications/service";
-import type { EventItem, EventProposal } from "@/lib/types";
+import type { EventItem, EventProposal, OrgEvent, OrgMembership, OrgProposal } from "@/lib/types";
 
 import * as q from "./queries";
 
@@ -297,4 +298,159 @@ export async function proposeEvent(
 
 export async function myProposals(userId: string): Promise<EventProposal[]> {
   return (await q.listProposalsBySenior(userId)).map(toProposal);
+}
+
+// ---- organization panel (§10, M7; routes under /api/org/:orgId, members only) ----
+
+type OrgEventInput = z.output<typeof orgContracts.orgEventCreateBody>;
+type OrgEventPatch = z.output<typeof orgContracts.orgEventPatchBody>;
+
+export async function orgMemberships(userId: string): Promise<OrgMembership[]> {
+  return (await q.myOrgs(userId)).map(({ city: _city, ...m }) => m);
+}
+
+function toOrgEvent(row: q.EventRow): OrgEvent {
+  return {
+    ...toEventItem(row),
+    goingCount: row.goingCount,
+    waitlistCount: row.waitlistCount,
+    helpersGoing: row.helpersGoing,
+    fromProposalId: row.fromProposalId,
+  };
+}
+
+/** Upcoming events of the org plus those that ended in the last 30 days, soonest first. */
+export async function listOrgEvents(orgId: string): Promise<OrgEvent[]> {
+  const from = new Date(Date.now() - 30 * 86_400_000);
+  return (await q.listOrgEvents(orgId, from)).map(toOrgEvent);
+}
+
+async function orgEvent(orgId: string, id: string) {
+  const row = await q.getEvent(id);
+  if (!row || row.orgId !== orgId) throw notFound();
+  return row;
+}
+
+function checkTimes(startsAt: Date, endsAt: Date) {
+  if (!(startsAt < endsAt)) throw badRequest("The event must end after it starts", "invalid_time");
+}
+
+/** Embedding for Matching's invitations; null without a key (category + distance only). */
+async function embedEvent(id: string, e: { title: string; description: string; category: string }) {
+  const embedding = await embedText(eventEmbeddingText(e)).catch(() => null);
+  if (embedding) await q.setEventEmbedding(id, embedding);
+}
+
+/**
+ * New event. With `fromProposalId` the senior's proposal becomes this event: proposal →
+ * `accepted` with this org and event, and the senior gets an `event_invitation`.
+ */
+export async function createOrgEvent(
+  userId: string,
+  orgId: string,
+  body: OrgEventInput,
+): Promise<OrgEvent> {
+  const startsAt = new Date(body.startsAt);
+  const endsAt = new Date(body.endsAt);
+  checkTimes(startsAt, endsAt);
+  if (endsAt <= new Date()) throw badRequest("The event is already over", "in_past");
+
+  const { id, proposalSenior } = await db.transaction(async (tx) => {
+    let proposalSenior: string | null = null;
+    if (body.fromProposalId) {
+      const p = await q.getProposal(body.fromProposalId, tx);
+      if (!p) throw notFound("Proposal not found");
+      if (p.status !== "new")
+        throw conflict("This proposal was already handled", "proposal_handled");
+      proposalSenior = p.seniorId;
+    }
+    const id = await q.insertEvent(tx, {
+      orgId,
+      createdBy: userId,
+      title: body.title,
+      description: body.description,
+      placeName: body.placeName,
+      address: body.address,
+      startsAt,
+      endsAt,
+      capacity: body.capacity,
+      category: body.category,
+      accessibility: body.accessibility,
+      isFree: body.isFree,
+      seniorsTeach: body.seniorsTeach,
+      volunteersNeeded: body.volunteersNeeded,
+      fromProposalId: body.fromProposalId ?? null,
+    });
+    if (body.fromProposalId) {
+      await q.setProposal(body.fromProposalId, { status: "accepted", orgId, eventId: id }, tx);
+    }
+    return { id, proposalSenior };
+  });
+
+  await embedEvent(id, body);
+  if (proposalSenior) {
+    await notify(proposalSenior, "event_invitation", {
+      eventId: id,
+      title: body.title,
+      startsAt: startsAt.toISOString(),
+    });
+  }
+  return toOrgEvent((await q.getEvent(id))!);
+}
+
+/** Edit an event. More seats → the waitlist moves up at once. */
+export async function patchOrgEvent(
+  orgId: string,
+  id: string,
+  body: OrgEventPatch,
+): Promise<OrgEvent> {
+  const row = await orgEvent(orgId, id);
+  const startsAt = body.startsAt ? new Date(body.startsAt) : new Date(row.startsAt);
+  const endsAt = body.endsAt ? new Date(body.endsAt) : new Date(row.endsAt);
+  checkTimes(startsAt, endsAt);
+  const { startsAt: _s, endsAt: _e, ...rest } = body;
+  await q.updateEvent(id, {
+    ...rest,
+    ...(body.startsAt ? { startsAt } : {}),
+    ...(body.endsAt ? { endsAt } : {}),
+  });
+  if (body.title !== undefined || body.description !== undefined || body.category !== undefined) {
+    const next = (await q.getEvent(id))!;
+    await embedEvent(id, next);
+  }
+  if (body.capacity !== undefined && startsAt > new Date()) await promoteWaitlist(id);
+  return toOrgEvent((await q.getEvent(id))!);
+}
+
+function toOrgProposal(row: q.OrgProposalRow): OrgProposal {
+  return {
+    id: row.id,
+    text: row.text,
+    category: row.category,
+    canLead: row.canLead,
+    status: row.status,
+    createdAt: row.createdAt.toISOString(),
+    seniorFirstName: row.seniorFirstName,
+    district: row.district,
+    orgName: row.orgName,
+    eventId: row.eventId,
+  };
+}
+
+export async function listOrgProposals(orgId: string): Promise<OrgProposal[]> {
+  const org = await q.getOrg(orgId);
+  if (!org) throw notFound();
+  return (await q.listOrgProposals(orgId, org.city)).map(toOrgProposal);
+}
+
+/** „Tym razem nie”: only a `new` proposal; it stays visible to this org as declined. */
+export async function declineProposal(orgId: string, id: string): Promise<OrgProposal> {
+  const p = await q.getProposal(id);
+  if (!p) throw notFound();
+  if (p.status !== "new") {
+    if (p.status === "declined" && p.orgId === orgId) return toOrgProposal(p);
+    throw conflict("This proposal was already handled", "proposal_handled");
+  }
+  await q.setProposal(id, { status: "declined", orgId });
+  return toOrgProposal((await q.getProposal(id))!);
 }
