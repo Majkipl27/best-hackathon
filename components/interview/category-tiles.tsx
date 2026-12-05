@@ -3,14 +3,14 @@
 import Link from "next/link";
 
 import { CategoryIcon } from "@/components/category";
-import { ErrorState, LoadingState } from "@/components/states";
+import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { pl } from "@/lib/copy/pl";
 import type { HelpCategory } from "@/lib/types";
 
 import { useCategories } from "./hooks";
 
 const tileClass =
-  "flex min-h-[calc(var(--tap)+1.5rem)] w-full min-w-0 items-center gap-3 rounded-(--radius) border-2 border-input bg-card p-4 text-left text-lg font-bold text-foreground hover:bg-muted [overflow-wrap:anywhere]";
+  "flex min-h-[calc(var(--tap)+1.5rem)] w-full min-w-0 items-center gap-3 rounded-(--radius) border-2 border-input bg-card p-4 text-left text-lg font-bold text-foreground hover:bg-muted [overflow-wrap:break-word] hyphens-auto";
 
 /**
  * „W czym możemy pomóc?” — the no-AI fallback (§8 latency guard, „To nie o to chodziło”).
@@ -31,7 +31,8 @@ export function CategoryTiles({
       </h2>
       {isLoading ? <LoadingState /> : null}
       {error ? <ErrorState onRetry={() => void mutate()} /> : null}
-      {data ? (
+      {data?.length === 0 ? <EmptyState /> : null}
+      {data?.length ? (
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {data.map((c) => (
             <li key={c.id} className="flex">

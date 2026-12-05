@@ -53,6 +53,7 @@ export function InterviewScreen() {
   const [answer, setAnswer] = useState("");
   const [muted, setMuted] = useState(false);
   const [slow, setSlow] = useState(false);
+  const [answerError, setAnswerError] = useState<string | null>(null);
   const sessionId = useRef<string | undefined>(undefined);
   const questionRef = useRef<HTMLHeadingElement>(null);
   const speaking = useIsSpeaking();
@@ -80,6 +81,7 @@ export function InterviewScreen() {
     }
     if (result.status === "continue") {
       setAnswer("");
+      setAnswerError(null);
       setPhase({ kind: "asking", question: result.question, n: n + 1 });
       read(result.question);
       requestAnimationFrame(() => questionRef.current?.focus());
@@ -92,6 +94,7 @@ export function InterviewScreen() {
           ? pl.interview.resultsRead(result.announcements.length)
           : pl.interview.nothingFound,
         ...result.announcements.map((a) => `${a.title}.`),
+        result.announcements.length ? pl.interview.resultsReadNext : "",
       ].join(" "),
     );
     requestAnimationFrame(() => document.getElementById("results-title")?.focus());
@@ -184,13 +187,21 @@ export function InterviewScreen() {
 
   // asking
   const shown = mic.listening ? appendText(answer, mic.transcript) : answer;
+  // Never a disabled „Wyślij”: keyboard users couldn't reach it to learn why (WCAG 3.3.1).
   const canSend = answer.trim().length > 0 && !mic.listening;
   return (
     <form
       className="flex flex-col gap-(--gap)"
       onSubmit={(e) => {
         e.preventDefault();
-        if (canSend) void send({ answer: answer.trim() }, phase.question, phase.n);
+        if (mic.listening) return;
+        if (!canSend) {
+          setAnswerError(pl.interview.answerRequired);
+          document.getElementById("interview-answer")?.focus();
+          return;
+        }
+        setAnswerError(null);
+        void send({ answer: answer.trim() }, phase.question, phase.n);
       }}
     >
       <section aria-live="polite" className="flex flex-col gap-2">
@@ -198,7 +209,7 @@ export function InterviewScreen() {
         <h2
           ref={questionRef}
           tabIndex={-1}
-          className="text-3xl leading-snug font-bold [overflow-wrap:anywhere] outline-none"
+          className="text-2xl leading-snug font-bold [overflow-wrap:break-word] hyphens-auto outline-none in-data-[font=3]:text-2xl sm:text-3xl"
         >
           {phase.question}
         </h2>
@@ -253,7 +264,11 @@ export function InterviewScreen() {
         readOnly={mic.listening}
         rows={4}
         maxLength={4000}
-        onChange={(e) => setAnswer(e.target.value)}
+        onChange={(e) => {
+          setAnswer(e.target.value);
+          if (answerError) setAnswerError(null);
+        }}
+        error={answerError ?? undefined}
         voice={
           voiceMode ? null : (
             <FieldMic
@@ -266,7 +281,7 @@ export function InterviewScreen() {
       {!voiceMode ? <ListeningIndicator listening={mic.listening} /> : null}
 
       <div className="flex flex-col gap-3">
-        <Button type="submit" size="lg" disabled={!canSend}>
+        <Button type="submit" size="lg" aria-disabled={mic.listening || undefined}>
           <Send aria-hidden />
           <span>{pl.interview.send}</span>
         </Button>

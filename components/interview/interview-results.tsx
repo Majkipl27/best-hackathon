@@ -81,7 +81,11 @@ export function InterviewResults({ result, onRestart }: { result: Done; onRestar
     <div className="flex flex-col gap-(--gap)">
       {result.announcements.length > 0 ? (
         <section aria-labelledby="results-title" className="flex flex-col gap-3">
-          <h2 id="results-title" tabIndex={-1} className="text-3xl font-bold outline-none">
+          <h2
+            id="results-title"
+            tabIndex={-1}
+            className="text-2xl font-bold outline-none sm:text-3xl"
+          >
             {pl.interview.resultsTitle}
           </h2>
           <p className="text-muted-foreground">{pl.interview.resultsHint}</p>

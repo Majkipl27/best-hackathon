@@ -57,6 +57,8 @@ export function AnnouncementEditor({
         <RadioChoice
           name={`${uid}-category`}
           legend={pl.announcement.fieldCategory}
+          layout="stack"
+          className="hyphens-auto"
           value={draft.categorySlug}
           onChange={(v) => set("categorySlug", v)}
           options={categories.map((c) => ({

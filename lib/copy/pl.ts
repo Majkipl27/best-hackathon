@@ -207,7 +207,7 @@ export const pl = {
       "Zadam kilka krótkich pytań. Można mówić albo pisać. Rozmowę da się skończyć w każdej chwili.",
     enough: "Wystarczy",
     send: "Wyślij",
-    answerLabel: "Twoja odpowiedź",
+    answerLabel: "Odpowiedź",
     thinking: "Zastanawiam się…",
     slow: "To trwa dłużej niż zwykle. Można od razu wybrać, w czym pomóc:",
     questionOf: (n: number, total: number) => `Pytanie ${n} z około ${total}`,
@@ -229,6 +229,9 @@ export const pl = {
     closed: "Ta rozmowa jest już zakończona.",
     resultsRead: (n: number) =>
       n === 1 ? "Mam jedną propozycję ogłoszenia." : `Mam ${n} propozycje ogłoszeń.`,
+    /** Read aloud after the titles, so the next step is clear without the screen. */
+    resultsReadNext: "Pod każdą propozycją jest przycisk Opublikuj. Nic nie opublikuję bez niego.",
+    answerRequired: "Proszę napisać albo powiedzieć odpowiedź. Można też nacisnąć „Wystarczy”.",
   },
 
   announcement: {
@@ -238,7 +241,7 @@ export const pl = {
     customTitle: "W czym pomóc?",
     customLabel: "Jednym zdaniem: w czym pomóc?",
     customPlaceholder: "Np. potrzebuję pomocy z zakupami w czwartek",
-    summaryTitle: "Sprawdź, czy dobrze rozumiem",
+    summaryTitle: "Proszę sprawdzić, czy dobrze rozumiem",
     fieldTitle: "Co trzeba zrobić",
     fieldWhen: "Kiedy",
     fieldMode: "Jak",
@@ -275,8 +278,10 @@ export const pl = {
     preparing: "Przygotowuję ogłoszenie…",
     slow: "To trwa dłużej niż zwykle. Można od razu wybrać rodzaj pomocy:",
     followUpLabel: "Odpowiedź",
+    followUpRequired: "Proszę odpowiedzieć jednym zdaniem.",
     chosenCategory: (name: string) => `Wybrany rodzaj pomocy: ${name}`,
-    readSummary: (title: string, when: string) => `${title}. Kiedy: ${when}.`,
+    readSummary: (title: string, when: string) =>
+      `${title}. Kiedy: ${when}. Jeśli się zgadza, proszę nacisnąć Opublikuj. Jeśli nie, Zmień.`,
   },
 
   suggestion: {

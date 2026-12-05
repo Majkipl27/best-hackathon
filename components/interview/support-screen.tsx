@@ -89,7 +89,10 @@ export function SupportScreen() {
     <div className="flex flex-col gap-(--gap)">
       {danger ? (
         <section aria-labelledby="danger-title" className="flex flex-col gap-3">
-          <p id="danger-title" className="text-xl font-bold">
+          <p
+            id="danger-title"
+            className="text-xl font-bold [overflow-wrap:break-word] hyphens-auto"
+          >
             {pl.support.dangerLead}
           </p>
           <Button asChild variant="danger" size="lg" className="text-2xl">
@@ -102,7 +105,10 @@ export function SupportScreen() {
       ) : null}
 
       <Card as="section" aria-labelledby="support-warm" className="bg-(--primary-soft)">
-        <p id="support-warm" className="text-2xl leading-snug font-bold">
+        <p
+          id="support-warm"
+          className="text-xl leading-snug font-bold [overflow-wrap:break-word] hyphens-auto sm:text-2xl"
+        >
           {warm}
         </p>
         <ReadAloudButton
@@ -114,7 +120,10 @@ export function SupportScreen() {
 
       {topic && canCallBack ? (
         <section aria-labelledby="callback-q" className="flex flex-col gap-3">
-          <h2 id="callback-q" className="text-2xl font-bold">
+          <h2
+            id="callback-q"
+            className="text-xl font-bold [overflow-wrap:break-word] hyphens-auto sm:text-2xl"
+          >
             {question}
           </h2>
           {callback.kind === "ask" || callback.kind === "sending" ? (
@@ -171,7 +180,15 @@ export function SupportScreen() {
             </Button>
           </div>
         ) : null}
-        {resources.data ? (
+        {resources.data?.length === 0 ? (
+          <Button asChild variant="danger" size="lg">
+            <a href="tel:112">
+              <Phone aria-hidden />
+              <span>{pl.support.call112}</span>
+            </a>
+          </Button>
+        ) : null}
+        {resources.data?.length ? (
           <ul className="flex flex-col gap-3">
             {resources.data.map((r) => (
               <Card as="li" key={r.id}>

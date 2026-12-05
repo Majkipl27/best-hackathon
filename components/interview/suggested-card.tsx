@@ -53,7 +53,7 @@ export function SuggestedCard({
 
   if (editing) {
     return (
-      <Card as="article">
+      <Card as="article" className="p-3 sm:p-5">
         <H ref={editHeadingRef} tabIndex={-1} className="text-xl font-bold">
           {pl.announcement.edit}
         </H>
@@ -78,18 +78,25 @@ export function SuggestedCard({
       {category ? (
         <CategoryChip categoryId={category.id} name={category.namePl} icon={category.icon} />
       ) : null}
-      <H className="text-2xl font-bold [overflow-wrap:anywhere]">{draft.title}</H>
+      <H className="text-xl font-bold [overflow-wrap:break-word] hyphens-auto in-data-[font=3]:text-xl sm:text-2xl">
+        {draft.title}
+      </H>
       {draft.description ? <p>{draft.description}</p> : null}
-      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
-        <dt className="font-bold">{pl.announcement.fieldWhen}:</dt>
-        <dd>{draft.whenText}</dd>
-        <dt className="font-bold">{pl.announcement.fieldMode}:</dt>
-        <dd>{draft.mode.map((m) => pl.announcement.modes[m]).join(", ")}</dd>
+      {/* Label and value wrap as one line of text: no grid column to overflow at A++ / 320 px. */}
+      <dl className="flex min-w-0 flex-col gap-1 [overflow-wrap:break-word] hyphens-auto">
+        <div className="flex flex-wrap gap-x-2">
+          <dt className="font-bold">{pl.announcement.fieldWhen}:</dt>
+          <dd>{draft.whenText}</dd>
+        </div>
+        <div className="flex flex-wrap gap-x-2">
+          <dt className="font-bold">{pl.announcement.fieldMode}:</dt>
+          <dd>{draft.mode.map((m) => pl.announcement.modes[m]).join(", ")}</dd>
+        </div>
         {draft.urgency !== "normal" ? (
-          <>
+          <div className="flex flex-wrap gap-x-2">
             <dt className="font-bold">{pl.announcement.fieldUrgency}:</dt>
             <dd>{pl.announcement.urgency[draft.urgency]}</dd>
-          </>
+          </div>
         ) : null}
       </dl>
       {source === "interview" && draft.evidence ? (

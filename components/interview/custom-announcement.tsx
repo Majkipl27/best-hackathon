@@ -56,6 +56,7 @@ export function CustomAnnouncement() {
   const [phase, setPhase] = useState<Phase>({ kind: "write" });
   const [text, setText] = useState("");
   const [followAnswer, setFollowAnswer] = useState("");
+  const [followError, setFollowError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [slow, setSlow] = useState(false);
   const mic = useSpeechInput({ onFinal: (t) => setText((v) => appendText(v, t)) });
@@ -151,7 +152,12 @@ export function CustomAnnouncement() {
             className="flex flex-col gap-3"
             onSubmit={(e) => {
               e.preventDefault();
-              if (!followAnswer.trim()) return;
+              if (!followAnswer.trim()) {
+                setFollowError(pl.announcement.followUpRequired);
+                document.getElementById("custom-follow-up")?.focus();
+                return;
+              }
+              setFollowError(null);
               const combined = `${text.trim()} ${followAnswer.trim()}`;
               setText(combined);
               void run(combined);
@@ -162,6 +168,7 @@ export function CustomAnnouncement() {
               label={phase.followUp}
               value={followAnswer}
               onChange={(e) => setFollowAnswer(e.target.value)}
+              error={followError ?? undefined}
               voice={
                 <FieldMic
                   label={pl.announcement.followUpLabel}
@@ -169,7 +176,7 @@ export function CustomAnnouncement() {
                 />
               }
             />
-            <Button type="submit" variant="secondary" disabled={!followAnswer.trim()}>
+            <Button type="submit" variant="secondary">
               <ArrowRight aria-hidden />
               <span>{pl.common.next}</span>
             </Button>
