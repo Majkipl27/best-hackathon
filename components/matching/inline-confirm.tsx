@@ -14,6 +14,7 @@ export function InlineConfirm({
   confirmLabel,
   cancelLabel,
   danger = false,
+  pending = false,
   onConfirm,
   onCancel,
 }: {
@@ -21,6 +22,8 @@ export function InlineConfirm({
   confirmLabel: string;
   cancelLabel: string;
   danger?: boolean;
+  /** The confirmed action is being sent: spinner, no double submit. */
+  pending?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }) {
@@ -33,10 +36,21 @@ export function InlineConfirm({
         {question}
       </p>
       <div className="flex flex-wrap gap-3 [&>*]:flex-1">
-        <Button variant={danger ? "danger" : "primary"} aria-describedby={id} onClick={onConfirm}>
+        <Button
+          variant={danger ? "danger" : "primary"}
+          aria-describedby={id}
+          pending={pending}
+          onClick={onConfirm}
+        >
           {confirmLabel}
         </Button>
-        <Button ref={safe} variant="secondary" aria-describedby={id} onClick={onCancel}>
+        <Button
+          ref={safe}
+          variant="secondary"
+          aria-describedby={id}
+          disabled={pending}
+          onClick={onCancel}
+        >
           {cancelLabel}
         </Button>
       </div>

@@ -93,6 +93,17 @@ export const pl = {
         : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)
           ? `, ${n} nowe powiadomienia`
           : `, ${n} nowych powiadomień`,
+    /** Bell in the page header (UI refresh): visible word in Prosty, accessible name everywhere. */
+    bell: "Powiadomienia",
+    bellLabel: (n: number) =>
+      n === 0
+        ? "Powiadomienia"
+        : n === 1
+          ? "Powiadomienia, 1 nowe"
+          : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)
+            ? `Powiadomienia, ${n} nowe`
+            : `Powiadomienia, ${n} nowych`,
+    notificationsEmpty: "Nie ma nowych powiadomień.",
   },
 
   display: {

@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: `${pl.afterHelp.title} · ${pl.app.na
 /** /potwierdz/<connectionId>: „Czy pomoc się odbyła?” and „Dziękuję” (§5.5). */
 export default function ConfirmPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<LoadingState />}>
+    <Suspense fallback={<LoadingState shape="page" />}>
       <AfterHelp params={params} />
     </Suspense>
   );

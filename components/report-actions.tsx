@@ -117,7 +117,7 @@ export function ReportActions({
             }}
           />
           <div className="flex flex-wrap gap-2 [&>*]:flex-[1_1_10em]">
-            <Button type="submit" disabled={busy}>
+            <Button type="submit" pending={busy}>
               {busy ? pl.common.loading : t.send}
             </Button>
             <Button variant="secondary" onClick={() => setMode("idle")}>

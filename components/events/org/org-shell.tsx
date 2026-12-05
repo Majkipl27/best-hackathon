@@ -107,7 +107,7 @@ export function OrgShell({
       <ErrorState onRetry={() => mutate()} />
     );
   }
-  if (!data) return <LoadingState />;
+  if (!data) return <LoadingState shape="page" />;
   if (!current) {
     return (
       <>

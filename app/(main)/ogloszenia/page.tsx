@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: `${pl.nav.announcements} · ${pl.app.
 /** Ogłoszenia: the senior's own announcements and „Ogłoszenia w okolicy” for volunteers. */
 export default function AnnouncementsPage() {
   return (
-    <Suspense fallback={<LoadingState />}>
+    <Suspense fallback={<LoadingState shape="page" />}>
       <AnnouncementsScreen />
     </Suspense>
   );

@@ -328,7 +328,7 @@ function EventForm({
         </p>
       ) : null}
       <StatusMessage>{status}</StatusMessage>
-      <Button type="submit" size="lg" disabled={busy}>
+      <Button type="submit" size="lg" pending={busy}>
         <Save aria-hidden />
         {busy ? pl.common.loading : t.save}
       </Button>
@@ -364,7 +364,7 @@ export function OrgEditEvent({ org, many, id }: { org: OrgMembership; many: bool
     getOrgEvents(org.orgId),
   );
   if (error) return <ErrorState onRetry={() => mutate()} />;
-  if (!data) return <LoadingState />;
+  if (!data) return <LoadingState shape="form" />;
   const e = data.find((x) => x.id === id);
   if (!e) return <EmptyState title={pl.events.notFound} />;
   return <EventForm key={e.id} org={org} many={many} initial={fromEvent(e)} event={e} />;

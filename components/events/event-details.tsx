@@ -191,6 +191,7 @@ function SignupPanel({
           ) : null}
           <Button
             variant="secondary"
+            pending={busy === "cancel"}
             disabled={busy !== null}
             onClick={() => {
               setLastCancelled(mine);
@@ -212,6 +213,7 @@ function SignupPanel({
           <Button
             variant="warm"
             size="lg"
+            pending={busy === "signup"}
             disabled={busy !== null}
             onClick={() =>
               void run("signup", () =>
@@ -231,6 +233,7 @@ function SignupPanel({
               <p>{t.helperHint(event.volunteersNeeded)}</p>
               <Button
                 variant="secondary"
+                pending={busy === "helper"}
                 disabled={busy !== null}
                 onClick={() =>
                   void run("helper", () =>
@@ -257,6 +260,7 @@ function SignupPanel({
             variant="ghost"
             size="sm"
             className="ml-2"
+            pending={busy === "undo"}
             disabled={busy !== null}
             onClick={() =>
               void run("undo", () =>
@@ -302,7 +306,7 @@ export function EventDetails({ params }: { params: Promise<{ id: string }> }) {
     }
     return <ErrorState onRetry={() => mutate()} />;
   }
-  if (isLoading || !event) return <LoadingState />;
+  if (isLoading || !event) return <LoadingState shape="page" />;
 
   const when = `${formatWhen(event.startsAt, now ?? undefined)}–${clock(event.endsAt)}`;
   const place = `${event.placeName}, ${event.address}`;

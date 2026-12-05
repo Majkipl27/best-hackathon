@@ -26,7 +26,7 @@ const TONE: Record<EventProposal["status"], StatusTone> = {
 
 function MyProposals() {
   const { data, error, isLoading, mutate } = useSWR("/api/event-proposals/mine", getMyProposals);
-  if (isLoading) return <LoadingState />;
+  if (isLoading) return <LoadingState shape="form" />;
   if (error) return isSignedOut(error) ? null : <ErrorState onRetry={() => mutate()} />;
   if (!data || data.length === 0) return null;
   return (
@@ -126,7 +126,7 @@ export function ProposeForm() {
               {errorText(error, {})}
             </p>
           ) : null}
-          <Button type="submit" size="lg" disabled={busy}>
+          <Button type="submit" size="lg" pending={busy}>
             <Send aria-hidden />
             {busy ? pl.common.loading : t.proposeSend}
           </Button>

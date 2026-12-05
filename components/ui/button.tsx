@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
+import { LoaderCircle } from "lucide-react";
 import { Slot } from "radix-ui";
 
 /**
@@ -61,11 +62,19 @@ function Button({
   variant = "primary",
   size = "default",
   asChild = false,
+  pending = false,
   type,
+  disabled,
+  children,
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
+    /**
+     * Sending (UI refresh): disabled (no double submit), `aria-busy`, a small loader icon next
+     * to the unchanged label. The icon is static in Prosty and with reduced motion.
+     */
+    pending?: boolean;
   }) {
   const Comp = asChild ? Slot.Root : "button";
 
@@ -76,9 +85,20 @@ function Button({
       data-size={size}
       // Never submit a form by accident.
       type={asChild ? undefined : (type ?? "button")}
+      disabled={asChild ? undefined : disabled || pending}
+      aria-busy={pending || undefined}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
-    />
+    >
+      {asChild || !pending ? (
+        children
+      ) : (
+        <>
+          <LoaderCircle aria-hidden className="motion-safe:animate-spin" />
+          {children}
+        </>
+      )}
+    </Comp>
   );
 }
 

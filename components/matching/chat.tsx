@@ -141,7 +141,7 @@ export function Chat({
       {error ? (
         <ErrorState />
       ) : messages === null ? (
-        <LoadingState />
+        <LoadingState shape="chat" />
       ) : messages.length === 0 ? (
         <p className="text-muted-foreground">{pl.chat.empty}</p>
       ) : (
@@ -198,7 +198,7 @@ export function Chat({
               />
             }
           />
-          <Button type="submit" disabled={sending || !text.trim()}>
+          <Button type="submit" pending={sending} disabled={!text.trim()}>
             <Send aria-hidden />
             <span>{sending ? pl.chat.sending : pl.chat.send}</span>
           </Button>

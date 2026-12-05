@@ -11,8 +11,7 @@ import {
 } from "lucide-react";
 import { SuggestionsList } from "@/components/matching/suggestions-list";
 import { EventsTeaser } from "@/components/events/events-teaser";
-import { Card, HelpLink, HomeTile } from "@/components/app-chrome";
-import { NotificationsPanel } from "@/components/notifications";
+import { Card, HeaderActions, HomeTile } from "@/components/app-chrome";
 import { ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { useRequireProfile } from "@/components/use-me";
@@ -30,22 +29,23 @@ export default function HomePage() {
   const { me, error, mutate } = useRequireProfile();
   const preset = usePreset();
   if (error) return <ErrorState onRetry={() => void mutate()} />;
-  if (!me || !me.onboardingDone) return <LoadingState />;
+  if (!me || !me.onboardingDone) return <LoadingState shape="page" />;
 
   const name = me.addressForm ?? me.firstName;
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
         <div className="flex justify-end">
-          <HelpLink />
+          <HeaderActions />
         </div>
         <h1 className="lista-title">{name ? pl.home.greeting(name) : pl.home.greetingPlain}</h1>
       </header>
       {/* Main actions first, then what's new (UI refresh „Lista”). */}
+      {/* New notifications open from the bell at the top right (UI refresh), not a box here. */}
       {preset === "prosty" ? (
-        <ProstyHome me={me} notifications={<NotificationsPanel />} />
+        <ProstyHome me={me} notifications={null} />
       ) : (
-        <ListHome me={me} notifications={<NotificationsPanel />} />
+        <ListHome me={me} notifications={null} />
       )}
     </div>
   );

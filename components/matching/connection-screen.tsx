@@ -66,7 +66,7 @@ function Screen({ id, me }: { id: string; me: Profile }) {
   });
   const now = useNow();
 
-  if (isLoading) return <LoadingState />;
+  if (isLoading) return <LoadingState shape="page" />;
   if (error || !c) {
     const missing = error instanceof ApiClientError && error.status === 404;
     return (
@@ -246,6 +246,7 @@ function PhoneCard({
 }) {
   const [confirm, setConfirm] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
   const shared = c.myPhoneShared;
   // The confirmation (and its focused button) disappears: focus the result instead.
   const sharedRef = useRef<HTMLParagraphElement>(null);
@@ -258,12 +259,15 @@ function PhoneCard({
   }, [shared]);
 
   async function share() {
+    setSending(true);
     try {
       pendingFocus.current = true;
       onChange(await sharePhone(c.id));
       setConfirm(false);
     } catch {
       setMsg(pl.connection.actionFailed);
+    } finally {
+      setSending(false);
     }
   }
 
@@ -292,6 +296,7 @@ function PhoneCard({
           question={pl.connection.shareConfirm(other)}
           confirmLabel={pl.common.yes}
           cancelLabel={pl.common.no}
+          pending={sending}
           onConfirm={() => void share()}
           onCancel={() => setConfirm(false)}
         />
@@ -317,15 +322,19 @@ function CancelButton({
 }) {
   const [confirm, setConfirm] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
   const label = c.status === "offered" && helper ? pl.connection.withdraw : pl.connection.cancel;
 
   async function cancel() {
+    setSending(true);
     try {
       onChange(await cancelConnection(c.id));
       setConfirm(false);
       setMsg(c.status === "accepted" && !helper ? pl.connection.cancelledKind : null);
     } catch {
       setMsg(pl.connection.actionFailed);
+    } finally {
+      setSending(false);
     }
   }
 
@@ -337,6 +346,7 @@ function CancelButton({
           confirmLabel={label}
           cancelLabel={pl.connection.keep}
           danger
+          pending={sending}
           onConfirm={() => void cancel()}
           onCancel={() => setConfirm(false)}
         />

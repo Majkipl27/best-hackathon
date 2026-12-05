@@ -86,7 +86,17 @@ function useNow() {
  * marked read when opened or with „Przeczytane”. Renders nothing when there's nothing new,
  * so the home stays calm.
  */
-export function NotificationsPanel({ className }: { className?: string }) {
+export function NotificationsPanel({
+  className,
+  empty,
+  showHeading = true,
+}: {
+  className?: string;
+  /** Shown when there is nothing new (the bell's panel); nothing by default. */
+  empty?: React.ReactNode;
+  /** false inside the bell's panel, which has its own heading. */
+  showHeading?: boolean;
+}) {
   const { unread, mutate } = useNotifications();
   const now = useNow();
   const [status, setStatus] = useState("");
@@ -132,6 +142,7 @@ export function NotificationsPanel({ className }: { className?: string }) {
   }
 
   if (unread.length === 0) {
+    if (!status && empty) return <>{empty}</>;
     return status ? (
       <p
         ref={doneRef}
@@ -151,6 +162,7 @@ export function NotificationsPanel({ className }: { className?: string }) {
       onRead={(ids, index) => void markRead(ids, index)}
       listRef={listRef}
       headingRef={headingRef}
+      showHeading={showHeading}
       className={className}
     />
   );
@@ -166,6 +178,7 @@ export function NotificationsList({
   onRead,
   listRef,
   headingRef,
+  showHeading = true,
   className,
 }: {
   items: Notification[];
@@ -174,6 +187,7 @@ export function NotificationsList({
   onRead: (ids: string[], index?: number) => void;
   listRef?: React.Ref<HTMLUListElement>;
   headingRef?: React.Ref<HTMLHeadingElement>;
+  showHeading?: boolean;
   className?: string;
 }) {
   return (
@@ -185,7 +199,10 @@ export function NotificationsList({
         id="notifications-title"
         ref={headingRef}
         tabIndex={-1}
-        className="flex items-center gap-2 px-1 text-xl font-bold outline-none"
+        className={cn(
+          "flex items-center gap-2 px-1 text-xl font-bold outline-none",
+          !showHeading && "sr-only",
+        )}
       >
         <Bell aria-hidden className="icon shrink-0 text-primary max-sm:in-data-[font=3]:hidden" />
         {pl.home.notificationsTitle}
@@ -203,7 +220,7 @@ export function NotificationsList({
               <Link
                 href={notificationHref(n)}
                 onClick={() => onRead([n.id])}
-                className="flex min-h-(--tap) min-w-0 flex-[1_1_11em] items-center gap-3 px-(--row-pad-x) py-(--row-pad-y) font-bold text-foreground underline-offset-4 hover:underline"
+                className="flex min-h-(--tap) min-w-0 flex-[1_1_14em] items-center gap-3 px-(--row-pad-x) py-(--row-pad-y) font-bold text-foreground underline-offset-4 hover:underline"
               >
                 <Icon
                   aria-hidden

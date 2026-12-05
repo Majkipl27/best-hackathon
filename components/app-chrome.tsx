@@ -15,6 +15,7 @@ import {
   MessageCircle,
   UserRound,
 } from "lucide-react";
+import { NotificationsBell } from "@/components/notifications-bell";
 import { Button } from "@/components/ui/button";
 import { useNotifications } from "@/components/use-notifications";
 import { pl } from "@/lib/copy/pl";
@@ -115,7 +116,7 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
       variant="nav"
       size="sm"
       className={cn(
-        "-mr-1 justify-end underline decoration-[1.5px] underline-offset-4 text-right font-bold [overflow-wrap:normal] max-sm:in-data-[font=3]:[&>svg]:hidden",
+        "-mr-1 justify-end text-right font-bold [overflow-wrap:normal] underline decoration-[1.5px] underline-offset-4 max-sm:in-data-[font=3]:[&>svg]:hidden",
         className,
       )}
     >
@@ -127,7 +128,20 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
   );
 }
 
-/** Screen header: back (optional) + help on one row, then the page title. */
+/**
+ * Top right of every header (WCAG 3.2.6, same place on every screen): the notifications bell
+ * and „Pomoc / Zgłoś problem”. In a tight Prosty A++ header they stack, still top right.
+ */
+export function HeaderActions({ help = true }: { help?: boolean }) {
+  return (
+    <div className="flex min-w-0 flex-wrap items-start justify-end gap-x-2 gap-y-1">
+      <NotificationsBell />
+      {help ? <HelpLink /> : null}
+    </div>
+  );
+}
+
+/** Screen header: back (optional) + bell and help on one row, then the page title. */
 export function PageHeader({
   title,
   back,
@@ -150,7 +164,7 @@ export function PageHeader({
         ) : (
           <span />
         )}
-        {help ? <HelpLink /> : null}
+        <HeaderActions help={help} />
       </div>
       <h1 className="lista-title mt-1">{title}</h1>
       {children}

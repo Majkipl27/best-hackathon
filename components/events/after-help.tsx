@@ -129,7 +129,7 @@ function ConfirmStep({
           />
           <p className="text-muted-foreground">{t.durationHint}</p>
           <div className="flex flex-wrap gap-3 [&>*]:flex-[1_1_10em]">
-            <Button type="submit" disabled={busy || !minutes}>
+            <Button type="submit" pending={busy} disabled={!minutes}>
               {t.durationSend}
             </Button>
             <Button variant="ghost" onClick={() => setStep("question")}>
@@ -149,7 +149,7 @@ function ConfirmStep({
         >
           <VoiceTextField id="problem-note" label={t.problemNote} value={note} onChange={setNote} />
           <div className="flex flex-wrap gap-3 [&>*]:flex-[1_1_10em]">
-            <Button type="submit" variant="danger" disabled={busy}>
+            <Button type="submit" variant="danger" pending={busy}>
               {t.problemSend}
             </Button>
             <Button variant="ghost" onClick={() => setStep("question")}>
@@ -210,7 +210,7 @@ function ThanksStep({
         onChange={setMessage}
         rows={3}
       />
-      <Button variant="warm" size="lg" disabled={busy} onClick={() => void send()}>
+      <Button variant="warm" size="lg" pending={busy} onClick={() => void send()}>
         <Heart aria-hidden />
         {busy ? pl.common.loading : t.thanksCta}
       </Button>
@@ -266,7 +266,7 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
     }
     return <ErrorState onRetry={() => mutate()} />;
   }
-  if (isLoading || !c || !me) return <LoadingState />;
+  if (isLoading || !c || !me) return <LoadingState shape="page" />;
 
   const isHelper = c.helperId === me.id;
   const other = isHelper ? c.seniorFirstName : c.helperFirstName;

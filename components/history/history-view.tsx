@@ -35,7 +35,7 @@ export function HistoryView() {
       />
     );
   }
-  if (!history.data) return <LoadingState />;
+  if (!history.data) return <LoadingState shape="page" />;
 
   return <HistoryBody history={history.data} categories={categories.data ?? []} />;
 }

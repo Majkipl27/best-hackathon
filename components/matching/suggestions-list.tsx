@@ -122,7 +122,7 @@ export function SuggestionsList({
                     variant="ghost"
                     size="sm"
                     className="px-1.5"
-                    disabled={busy === s.id}
+                    pending={busy === s.id}
                     onClick={() => void dismiss(s)}
                   >
                     {pl.suggestion.notNow}
@@ -148,7 +148,10 @@ export function SuggestionsList({
                         className="inline-flex min-h-(--tap) max-w-full items-center gap-1 hover:underline active:opacity-75"
                       >
                         <span>{s.event.title}</span>
-                        <ChevronRight aria-hidden className="size-[1.1em] shrink-0 text-muted-foreground" />
+                        <ChevronRight
+                          aria-hidden
+                          className="size-[1.1em] shrink-0 text-muted-foreground"
+                        />
                       </Link>
                     </CardH>
                     <p className="text-sm text-muted-foreground">
@@ -166,7 +169,7 @@ export function SuggestionsList({
                       variant="ghost"
                       size="sm"
                       className="px-1.5"
-                      disabled={busy === s.id}
+                      pending={busy === s.id}
                       onClick={() => void dismiss(s)}
                     >
                       {pl.suggestion.notNow}

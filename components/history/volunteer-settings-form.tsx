@@ -46,7 +46,7 @@ export function VolunteerSettingsForm() {
       />
     );
   }
-  if (!settings.data || !categories.data || !me.data) return <LoadingState />;
+  if (!settings.data || !categories.data || !me.data) return <LoadingState shape="form" />;
 
   return (
     <SettingsForm

@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: `${pl.suggestion.details} · ${pl.app
 /** One announcement: status and offers for the senior, „Chętnie pomogę” for a volunteer. */
 export default function AnnouncementPage({ params }: PageProps<"/ogloszenia/[id]">) {
   return (
-    <Suspense fallback={<LoadingState />}>
+    <Suspense fallback={<LoadingState shape="page" />}>
       <Details params={params} />
     </Suspense>
   );

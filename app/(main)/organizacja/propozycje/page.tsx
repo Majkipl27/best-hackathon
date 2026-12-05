@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: `${pl.events.org.nav.proposals} · ${
 
 export default function Page() {
   return (
-    <Suspense fallback={<LoadingState />}>
+    <Suspense fallback={<LoadingState shape="page" />}>
       <OrgProposalsPage />
     </Suspense>
   );

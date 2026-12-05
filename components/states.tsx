@@ -1,20 +1,30 @@
 import { cn } from "cn";
 import { CircleExclamationPoint, Inbox, LoaderCircle } from "lucide-react";
+import { type SkeletonShape, Skeleton } from "@/components/skeleton";
 import { Button } from "@/components/ui/button";
 import { pl } from "@/lib/copy/pl";
 
 /** Every screen has loading, empty and error states (§20). None auto-dismiss (WCAG 2.2.1). */
 
+/**
+ * Loading. Without `label`: a skeleton in the shape of what is coming (`shape`, default a
+ * list of rows), see components/skeleton.tsx. With `label` (work in progress, e.g. the AI
+ * preparing a message): one line with a small loader icon, static in Prosty / reduced motion.
+ */
 export function LoadingState({
-  label = pl.states.loading,
+  label,
+  shape,
   className,
 }: {
   label?: string;
+  shape?: SkeletonShape;
   className?: string;
 }) {
+  if (!label) return <Skeleton shape={shape} className={className} />;
   return (
     <div
       role="status"
+      aria-busy="true"
       className={cn("flex min-w-0 items-center gap-3 py-6 text-muted-foreground", className)}
     >
       <LoaderCircle aria-hidden className="icon motion-safe:animate-spin" />

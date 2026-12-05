@@ -69,7 +69,7 @@ function Details({ id, me }: { id: string; me: Profile }) {
   const { byId } = useCategories();
   const now = useNow();
 
-  if (isLoading) return <LoadingState />;
+  if (isLoading) return <LoadingState shape="page" />;
   if (error) return <ErrorState onRetry={() => void mutate()} />;
   if (!a) {
     return (
