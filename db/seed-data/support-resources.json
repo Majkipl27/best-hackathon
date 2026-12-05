@@ -99,14 +99,14 @@
     "verifiedAt": "2026-12-05"
   },
   {
-    "key": "socjalne-ops-gliwice",
-    "topic": "socjalne",
+    "key": "ops-gliwice",
+    "topic": "all",
     "name": "Ośrodek Pomocy Społecznej w Gliwicach (OPS)",
     "phone": "32 335 96 00",
     "hoursText": "pon. 7:30–17:00, wt.–czw. 7:30–15:30, pt. 7:30–14:00",
     "is247": false,
     "url": "https://ops.gliwice.pl",
-    "sortOrder": 20,
+    "sortOrder": 2,
     "verifiedAt": "2026-12-05"
   },
   {

@@ -3,36 +3,16 @@
     "key": "fundacja-razem",
     "name": "Fundacja Razem Gliwice",
     "kind": "foundation",
-    "supportTopics": [
-      "samotnosc",
-      "socjalne",
-      "oszustwo",
-      "demencja"
-    ],
+    "supportTopics": ["samotnosc", "socjalne", "oszustwo", "demencja"],
     "contactPerson": "Ania",
     "contactPhone": "600 100 901",
     "responseHours": 24,
     "workingHours": {
-      "mon": [
-        "09:00",
-        "17:00"
-      ],
-      "tue": [
-        "09:00",
-        "17:00"
-      ],
-      "wed": [
-        "09:00",
-        "17:00"
-      ],
-      "thu": [
-        "09:00",
-        "17:00"
-      ],
-      "fri": [
-        "09:00",
-        "15:00"
-      ],
+      "mon": ["09:00", "17:00"],
+      "tue": ["09:00", "17:00"],
+      "wed": ["09:00", "17:00"],
+      "thu": ["09:00", "17:00"],
+      "fri": ["09:00", "15:00"],
       "sat": null,
       "sun": null
     },
@@ -47,42 +27,46 @@
     "key": "biblioteka",
     "name": "Biblioteka Miejska",
     "kind": "library",
-    "supportTopics": [
-      "samotnosc"
-    ],
+    "supportTopics": ["samotnosc"],
     "contactPerson": "Beata",
     "contactPhone": "600 100 902",
     "responseHours": 48,
     "workingHours": {
-      "mon": [
-        "10:00",
-        "18:00"
-      ],
-      "tue": [
-        "10:00",
-        "18:00"
-      ],
-      "wed": [
-        "10:00",
-        "18:00"
-      ],
-      "thu": [
-        "10:00",
-        "18:00"
-      ],
-      "fri": [
-        "10:00",
-        "18:00"
-      ],
-      "sat": [
-        "10:00",
-        "14:00"
-      ],
+      "mon": ["10:00", "18:00"],
+      "tue": ["10:00", "18:00"],
+      "wed": ["10:00", "18:00"],
+      "thu": ["10:00", "18:00"],
+      "fri": ["10:00", "18:00"],
+      "sat": ["10:00", "14:00"],
       "sun": null
     },
     "members": [
       {
         "person": "beata",
+        "role": "admin"
+      }
+    ]
+  },
+  {
+    "key": "koordynator-miejski",
+    "name": "Koordynator miejski ds. seniorów",
+    "kind": "city",
+    "supportTopics": [],
+    "contactPerson": "Marek",
+    "contactPhone": "600 100 903",
+    "responseHours": 24,
+    "workingHours": {
+      "mon": ["07:30", "15:30"],
+      "tue": ["07:30", "15:30"],
+      "wed": ["07:30", "15:30"],
+      "thu": ["07:30", "15:30"],
+      "fri": ["07:30", "14:00"],
+      "sat": null,
+      "sun": null
+    },
+    "members": [
+      {
+        "person": "marek",
         "role": "admin"
       }
     ]

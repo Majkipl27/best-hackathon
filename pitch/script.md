@@ -12,16 +12,18 @@ Which criterion each part scores: `pitch/criteria.md`.
 - Laptop on the projector, 1920×1080. Two Chrome windows side by side:
   left = profile „Halina” (Prosty, voice mode, A+), right = profile „Kuba” (Młody).
   Slides in a third window (`F11`), switch with `Alt+Tab`.
-- 10 minutes before: reset the demo with `TZ=Europe/Warsaw pnpm db:seed` (on demo day, so the next
-  bingo is Wednesday), log in Halina `600 000 001` and Kuba `600 000 002` (code `000000`),
+- 10 minutes before: reset the demo with `pnpm db:seed` (on demo day, Sunday, so the next bingo is
+  Wednesday), start `WORKER_FAST=1 pnpm worker` (Kuba's bingo invitation arrives within a minute),
+  log in Halina `600 000 001` and Kuba `600 000 002` (code `000000`),
   check the mic in Chrome (`chrome://settings/content/microphone`), volume up, Wi-Fi off if the
   app runs fully local (AI needs network: check it first, else use the fallback below).
 - Backup video open in a fourth window, paused at 0:00.
 
 Timing in brackets = when that part should end.
 
-Button labels below follow PROJECT.md §5/§12. Before the first rehearsal, replace any that differ
-with the real ones from `lib/copy/pl.ts`, so the script matches what the jury sees.
+Labels in **bold** are the real strings from `lib/copy/pl.ts` (checked 2026-12-05). Sentences built
+by the matching worker are quoted from its no-key template (`lib/matching/scoring.ts`); with the
+AI key on, the wording may differ slightly. Re-check after C4, before recording the backup video.
 
 ---
 
@@ -59,40 +61,50 @@ Zobaczcie."
 *(A: `Alt+Tab` to the two Chrome windows. B drives.)*
 
 **Halina (left window):**
-1. B shows the home screen in **Prosty**: three big tiles. **A:** „Tak widzi aplikację Pani Halina.
-   Trzy duże kafelki, duże litery, wszystko czytane na głos."
+1. B shows the home screen in **Prosty**: three big tiles **„Porozmawiajmy”**, **„Wydarzenia”**,
+   **„Moje sprawy”**. **A:** „Tak widzi aplikację Pani Halina. Trzy duże kafelki, duże litery,
+   wszystko czytane na głos."
 2. B taps **„Porozmawiajmy”**. The app asks aloud how to address her.
    **A (into the mic, as Halina):** „Pani Halino."
 3. App asks about her day. **A:** „Wnuk jest w Anglii, a ja nie umiem na tym telefonie do niego
    dzwonić… No i zakupy, woda jest ciężka."
-4. One more question (or B taps **„Wystarczy”**). Two cards appear:
-   „Pomoc w ustawieniu rozmów wideo z wnukiem” and „Pomoc z cięższymi zakupami raz w tygodniu”,
-   each with „bo Pani powiedziała: …”.
+4. One more question (or B taps **„Wystarczy”**). Under **„Oto co mogę ogłosić”** two cards
+   appear, e.g. „Pomoc w ustawieniu rozmów wideo z wnukiem” and „Pomoc z cięższymi zakupami raz
+   w tygodniu”, each quoting what she said (the AI writes the titles: point at the quote, not the
+   exact words).
    **A:** „Pani Halina nie wypełniła ani jednego pola. Aplikacja z rozmowy zrobiła gotowe
    ogłoszenia. Nic nie jest publikowane bez jej zgody."
-5. B taps **„Opublikuj”** on the first card.
+5. B taps **„Opublikuj”** on the first card → „Opublikowane! Szukamy pomocnika.”
 
 **Kuba (right window):**
-6. B refreshes Kuba's home. One suggestion: „Pani Halina, 600 m od ciebie, potrzebuje pomocy
-   z rozmowami wideo. Pomagałeś już z telefonem."
+6. B refreshes Kuba's home. Under **„Propozycja dla Ciebie”**: Halina's announcement, „Prośba od:
+   Halina”, and in **„Dlaczego Ty?”**: „600 m od Ciebie, znasz temat: telefon i komputer, masz wolne
+   przedpołudnia.” (checked with `lib/matching/check-seed.ts`: Kuba ranks first)
    **B:** „Kuba nie dostaje stu powiadomień. Dostaje jedno, z powodem: blisko, i już pomagał
    w podobnej sprawie."
 7. B taps **„Chętnie pomogę”** → shows the drafted first message → **„Wyślij”**.
 
 **Back to Halina:**
-8. Halina sees „Kuba chętnie pomoże” → B taps **„Zgadzam się”** → chat opens.
+8. Halina sees „Kuba chce pomóc” → B taps **„Tak, zgadzam się”** → chat opens.
    B sends one message as Kuba („Może w czwartek o 17?”), Halina answers with the voice button.
-9. Skip time: **A:** „Po wizycie oboje potwierdzają, że pomoc się odbyła." B confirms on both
-   sides (Kuba: 1 h). Halina taps **„Dziękuję”**.
-10. B opens Kuba's **history**: the new entry with the thank-you, next to Pani Stanisława's from
-    November. **B:** „Ta historia to w przyszłości zaświadczenie o wolontariacie — wydawane przez
+9. Skip time: **A:** „Po wizycie oboje potwierdzają, że pomoc się odbyła." „Czy pomoc się
+   odbyła?” → **„Tak”** on both sides (Kuba picks **„1 godz.”**). Halina taps **„Dziękuję”**.
+10. B opens Kuba's **„Moja historia pomocy”** (`/historia`; also linked from Profil → „Jak chcę
+    pomagać”; „Zestawienie do druku” opens the printable statement): the summary now says **Pomoce 2**, the new entry has the **„Podziękowanie”** box,
+    under it Pani Stanisława's thank-you from November and the bingo he helped at.
+    **B:** „Ta historia to w przyszłości zaświadczenie o wolontariacie — wydawane przez
     fundacje."
 
 **Events:**
-11. Halina: **„Wydarzenia”** → „Bingo w bibliotece, środa 10:00, 400 m od Pani” → **„Zapisz się”**
+11. Halina: **„Wydarzenia”** → „Bingo w bibliotece”, Wednesday 10:00, „400 m od Ciebie” →
+    **„Zapisz się”**
     → ticks **„Potrzebuję kogoś do towarzystwa”** → **„Podaj dalej”** (show the share sheet / QR,
     close it).
-12. Kuba's window: the invitation „W środę bingo w bibliotece — pomagałeś tam w zeszłym tygodniu”.
+12. Kuba's window: the invitation that has been waiting since the seed, „Bingo w bibliotece”,
+    „Organizuje: Biblioteka Miejska”, **„Dlaczego Ty?”**: „800 m od Ciebie, znasz to miejsce:
+    Biblioteka Miejska, masz wolne przedpołudnia, brakuje jeszcze 1 osoby. Przyda się Twoja pomoc.”
+    → **„Zobacz wydarzenie”**.
+    **B:** „Kuba pomagał tam w zeszłym tygodniu, więc to jego dostaje zaproszenie."
 
 **Age-adaptive switch (last 20 s of the demo):**
 13. B opens the same screen in Kuba's window (**Młody**) next to Halina's (**Prosty**), then on
@@ -156,7 +168,7 @@ demo (show contrast/A++ only).
 |---|---|
 | Speech recognition doesn't hear Halina | B types the same sentence into the text box: „Zawsze można też pisać." |
 | AI takes > 8 s | The app falls back to category tiles: B taps „Telefon i komputer”. **A:** „Gdy AI nie odpowiada, senior nigdy nie czeka — dostaje kafelki." |
-| Kuba has no suggestion | B opens „Ogłoszenia w okolicy”: Halina's announcement is on top. |
+| Kuba has no suggestion | B opens **„Ogłoszenia”** in the bottom menu: Halina's announcement is on top. |
 | Anything worse | A: „Pokażemy nagranie z dzisiejszego ranka." → backup video, A narrates the same lines over it. |
 
 ## Likely jury questions
