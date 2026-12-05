@@ -1,0 +1,162 @@
+[
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000011",
+    "userId": "10000000-0000-4000-8000-000000000021",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": 60,
+    "createdAt": "2026-11-21T18:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000011",
+    "userId": "10000000-0000-4000-8000-000000000006",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": null,
+    "createdAt": "2026-11-21T18:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000012",
+    "userId": "10000000-0000-4000-8000-000000000022",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": 120,
+    "createdAt": "2026-11-17T12:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000012",
+    "userId": "10000000-0000-4000-8000-000000000002",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": null,
+    "createdAt": "2026-11-17T12:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000013",
+    "userId": "10000000-0000-4000-8000-000000000025",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": 60,
+    "createdAt": "2026-11-26T20:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000013",
+    "userId": "10000000-0000-4000-8000-000000000007",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": null,
+    "createdAt": "2026-11-26T20:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000014",
+    "userId": "10000000-0000-4000-8000-000000000031",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": 60,
+    "createdAt": "2026-11-19T13:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000014",
+    "userId": "10000000-0000-4000-8000-000000000008",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": null,
+    "createdAt": "2026-11-19T13:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000015",
+    "userId": "10000000-0000-4000-8000-000000000004",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": 30,
+    "createdAt": "2026-11-24T14:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000015",
+    "userId": "10000000-0000-4000-8000-000000000009",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": null,
+    "createdAt": "2026-11-24T14:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000016",
+    "userId": "10000000-0000-4000-8000-000000000029",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": 60,
+    "createdAt": "2026-11-29T17:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000016",
+    "userId": "10000000-0000-4000-8000-000000000003",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": null,
+    "createdAt": "2026-11-29T17:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000017",
+    "userId": "10000000-0000-4000-8000-000000000027",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": 30,
+    "createdAt": "2026-11-28T11:30:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000017",
+    "userId": "10000000-0000-4000-8000-000000000010",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": null,
+    "createdAt": "2026-11-28T11:30:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000018",
+    "userId": "10000000-0000-4000-8000-000000000030",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": 120,
+    "createdAt": "2026-11-14T14:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000018",
+    "userId": "10000000-0000-4000-8000-000000000011",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": null,
+    "createdAt": "2026-11-14T14:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000019",
+    "userId": "10000000-0000-4000-8000-000000000026",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": 60,
+    "createdAt": "2026-11-22T21:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000019",
+    "userId": "10000000-0000-4000-8000-000000000012",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": null,
+    "createdAt": "2026-11-22T21:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000020",
+    "userId": "10000000-0000-4000-8000-000000000024",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": 90,
+    "createdAt": "2026-11-12T11:00:00+01:00"
+  },
+  {
+    "connectionId": "50000000-0000-4000-8000-000000000020",
+    "userId": "10000000-0000-4000-8000-000000000008",
+    "outcome": "ok",
+    "note": null,
+    "durationMinutes": null,
+    "createdAt": "2026-11-12T11:00:00+01:00"
+  }
+]

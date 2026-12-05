@@ -1,0 +1,281 @@
+[
+  {
+    "userId": "10000000-0000-4000-8000-000000000021",
+    "categories": [
+      4,
+      8,
+      11
+    ],
+    "availability": {
+      "morning": false,
+      "afternoon": true,
+      "evening": true,
+      "weekend": true
+    },
+    "maxDistanceKm": 3,
+    "suggestFrequency": "few_weekly",
+    "acceptsUrgent": false,
+    "acceptsPhoneHelp": true
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000022",
+    "categories": [
+      5,
+      2,
+      8
+    ],
+    "availability": {
+      "morning": true,
+      "afternoon": true,
+      "evening": false,
+      "weekend": false
+    },
+    "maxDistanceKm": 5,
+    "suggestFrequency": "daily",
+    "acceptsUrgent": true,
+    "acceptsPhoneHelp": true
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000023",
+    "categories": [
+      4,
+      11,
+      7
+    ],
+    "availability": {
+      "morning": true,
+      "afternoon": false,
+      "evening": true,
+      "weekend": true
+    },
+    "maxDistanceKm": 4,
+    "suggestFrequency": "daily",
+    "acceptsUrgent": false,
+    "acceptsPhoneHelp": true
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000024",
+    "categories": [
+      3,
+      2
+    ],
+    "availability": {
+      "morning": true,
+      "afternoon": true,
+      "evening": false,
+      "weekend": true
+    },
+    "maxDistanceKm": 10,
+    "suggestFrequency": "daily",
+    "acceptsUrgent": true,
+    "acceptsPhoneHelp": false
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000025",
+    "categories": [
+      1,
+      9
+    ],
+    "availability": {
+      "morning": false,
+      "afternoon": true,
+      "evening": true,
+      "weekend": false
+    },
+    "maxDistanceKm": 3,
+    "suggestFrequency": "daily",
+    "acceptsUrgent": true,
+    "acceptsPhoneHelp": false
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000026",
+    "categories": [
+      4,
+      6
+    ],
+    "availability": {
+      "morning": false,
+      "afternoon": false,
+      "evening": true,
+      "weekend": true
+    },
+    "maxDistanceKm": 5,
+    "suggestFrequency": "few_weekly",
+    "acceptsUrgent": false,
+    "acceptsPhoneHelp": true
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000027",
+    "categories": [
+      10,
+      7
+    ],
+    "availability": {
+      "morning": true,
+      "afternoon": true,
+      "evening": false,
+      "weekend": true
+    },
+    "maxDistanceKm": 3,
+    "suggestFrequency": "daily",
+    "acceptsUrgent": false,
+    "acceptsPhoneHelp": false
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000028",
+    "categories": [
+      3,
+      2,
+      6
+    ],
+    "availability": {
+      "morning": true,
+      "afternoon": false,
+      "evening": false,
+      "weekend": false
+    },
+    "maxDistanceKm": 10,
+    "suggestFrequency": "few_weekly",
+    "acceptsUrgent": true,
+    "acceptsPhoneHelp": false
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000029",
+    "categories": [
+      7,
+      8
+    ],
+    "availability": {
+      "morning": true,
+      "afternoon": true,
+      "evening": false,
+      "weekend": false
+    },
+    "maxDistanceKm": 3,
+    "suggestFrequency": "daily",
+    "acceptsUrgent": false,
+    "acceptsPhoneHelp": true
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000030",
+    "categories": [
+      9,
+      6,
+      1
+    ],
+    "availability": {
+      "morning": false,
+      "afternoon": false,
+      "evening": true,
+      "weekend": true
+    },
+    "maxDistanceKm": 5,
+    "suggestFrequency": "daily",
+    "acceptsUrgent": true,
+    "acceptsPhoneHelp": false
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000031",
+    "categories": [
+      5,
+      2
+    ],
+    "availability": {
+      "morning": true,
+      "afternoon": false,
+      "evening": false,
+      "weekend": false
+    },
+    "maxDistanceKm": 4,
+    "suggestFrequency": "few_weekly",
+    "acceptsUrgent": false,
+    "acceptsPhoneHelp": true
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000032",
+    "categories": [
+      4,
+      11
+    ],
+    "availability": {
+      "morning": false,
+      "afternoon": true,
+      "evening": true,
+      "weekend": false
+    },
+    "maxDistanceKm": 4,
+    "suggestFrequency": "daily",
+    "acceptsUrgent": false,
+    "acceptsPhoneHelp": true
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000033",
+    "categories": [
+      1,
+      10
+    ],
+    "availability": {
+      "morning": true,
+      "afternoon": true,
+      "evening": false,
+      "weekend": true
+    },
+    "maxDistanceKm": 3,
+    "suggestFrequency": "urgent_only",
+    "acceptsUrgent": true,
+    "acceptsPhoneHelp": false
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000034",
+    "categories": [
+      11,
+      7,
+      3
+    ],
+    "availability": {
+      "morning": false,
+      "afternoon": true,
+      "evening": true,
+      "weekend": true
+    },
+    "maxDistanceKm": 6,
+    "suggestFrequency": "daily",
+    "acceptsUrgent": false,
+    "acceptsPhoneHelp": false
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000004",
+    "categories": [
+      6,
+      9
+    ],
+    "availability": {
+      "morning": true,
+      "afternoon": true,
+      "evening": false,
+      "weekend": false
+    },
+    "maxDistanceKm": 4,
+    "suggestFrequency": "few_weekly",
+    "acceptsUrgent": false,
+    "acceptsPhoneHelp": true
+  },
+  {
+    "userId": "10000000-0000-4000-8000-000000000005",
+    "categories": [
+      7,
+      8,
+      11
+    ],
+    "availability": {
+      "morning": true,
+      "afternoon": true,
+      "evening": false,
+      "weekend": false
+    },
+    "maxDistanceKm": 3,
+    "suggestFrequency": "few_weekly",
+    "acceptsUrgent": false,
+    "acceptsPhoneHelp": true
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "80000000-0000-4000-8000-000000000001",
+    "seniorId": "10000000-0000-4000-8000-000000000003",
+    "text": "Klub książki w bibliotece. Raz w miesiącu czytamy jedną książkę i rozmawiamy o niej przy herbacie.",
+    "category": "kultura",
+    "canLead": false,
+    "status": "new",
+    "orgId": null,
+    "eventId": null,
+    "createdAt": "2026-12-03T16:20:00+01:00"
+  },
+  {
+    "id": "80000000-0000-4000-8000-000000000002",
+    "seniorId": "10000000-0000-4000-8000-000000000004",
+    "text": "Byłem elektrykiem. Mogę pokazać, jak bezpiecznie wymienić żarówkę, sprawdzić bezpieczniki i uszczelnić cieknący kran.",
+    "category": "warsztaty",
+    "canLead": true,
+    "status": "accepted",
+    "orgId": "20000000-0000-4000-8000-000000000001",
+    "eventId": "30000000-0000-4000-8000-000000000006",
+    "createdAt": "2026-11-20T10:05:00+01:00"
+  }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "id": "50000000-0000-4000-8000-000000000001",
+    "announcementId": "40000000-0000-4000-8000-000000000011",
+    "helperId": "10000000-0000-4000-8000-000000000032",
+    "seniorId": "10000000-0000-4000-8000-000000000010",
+    "status": "accepted",
+    "scheduledFor": "2026-12-07T16:00:00+01:00",
+    "phoneShared": true,
+    "intro": "Dzień dobry, Pani Danuto! Jestem Łukasz, studiuję informatykę. Chętnie ustawię większe litery w telefonie.",
+    "createdAt": "2026-12-03T18:00:00+01:00"
+  },
+  {
+    "id": "50000000-0000-4000-8000-000000000002",
+    "announcementId": "40000000-0000-4000-8000-000000000012",
+    "helperId": "10000000-0000-4000-8000-000000000034",
+    "seniorId": "10000000-0000-4000-8000-000000000002",
+    "status": "accepted",
+    "scheduledFor": "2026-12-19T13:30:00+01:00",
+    "phoneShared": false,
+    "intro": "Dzień dobry, Panie Zbigniewie! Jestem Igor. Pomagam przy wydarzeniach Fundacji. Chętnie pójdę z Panem na spotkanie opłatkowe.",
+    "createdAt": "2026-12-02T19:00:00+01:00"
+  },
+  {
+    "id": "50000000-0000-4000-8000-000000000003",
+    "announcementId": "40000000-0000-4000-8000-000000000002",
+    "helperId": "10000000-0000-4000-8000-000000000005",
+    "seniorId": "10000000-0000-4000-8000-000000000003",
+    "status": "offered",
+    "scheduledFor": null,
+    "phoneShared": false,
+    "intro": "Dzień dobry, Pani Krystyno! Mam na imię Teresa, też jestem na emeryturze i lubię spacerować. Może pójdziemy razem do parku?",
+    "createdAt": "2026-12-05T18:40:00+01:00"
+  },
+  {
+    "id": "50000000-0000-4000-8000-000000000011",
+    "announcementId": "40000000-0000-4000-8000-000000000021",
+    "helperId": "10000000-0000-4000-8000-000000000021",
+    "seniorId": "10000000-0000-4000-8000-000000000006",
+    "status": "done",
+    "scheduledFor": "2026-11-21T15:00:00+01:00",
+    "phoneShared": true,
+    "intro": "Dzień dobry! Jestem Kuba, studiuję w Gliwicach. Dobrze znam się na telefonach, chętnie pokażę rozmowy wideo.",
+    "createdAt": "2026-11-18T20:00:00+01:00"
+  },
+  {
+    "id": "50000000-0000-4000-8000-000000000012",
+    "announcementId": "40000000-0000-4000-8000-000000000022",
+    "helperId": "10000000-0000-4000-8000-000000000022",
+    "seniorId": "10000000-0000-4000-8000-000000000002",
+    "status": "done",
+    "scheduledFor": "2026-11-17T09:00:00+01:00",
+    "phoneShared": true,
+    "intro": "Dzień dobry, Panie Zbigniewie! Jestem Oksana. Mogę pójść z Panem do okulisty i odprowadzić do domu.",
+    "createdAt": "2026-11-13T20:00:00+01:00"
+  },
+  {
+    "id": "50000000-0000-4000-8000-000000000013",
+    "announcementId": "40000000-0000-4000-8000-000000000023",
+    "helperId": "10000000-0000-4000-8000-000000000025",
+    "seniorId": "10000000-0000-4000-8000-000000000007",
+    "status": "done",
+    "scheduledFor": "2026-11-26T17:00:00+01:00",
+    "phoneShared": true,
+    "intro": "Dzień dobry! Jestem Agnieszka, mieszkam niedaleko. Chętnie zrobię większe zakupy.",
+    "createdAt": "2026-11-23T20:00:00+01:00"
+  },
+  {
+    "id": "50000000-0000-4000-8000-000000000014",
+    "announcementId": "40000000-0000-4000-8000-000000000024",
+    "helperId": "10000000-0000-4000-8000-000000000031",
+    "seniorId": "10000000-0000-4000-8000-000000000008",
+    "status": "done",
+    "scheduledFor": "2026-11-19T10:00:00+01:00",
+    "phoneShared": true,
+    "intro": "Dzień dobry, Pani Ireno! Jestem Joanna, pracuję z dokumentami na co dzień. Chętnie pomogę z pismem.",
+    "createdAt": "2026-11-16T20:00:00+01:00"
+  },
+  {
+    "id": "50000000-0000-4000-8000-000000000015",
+    "announcementId": "40000000-0000-4000-8000-000000000025",
+    "helperId": "10000000-0000-4000-8000-000000000004",
+    "seniorId": "10000000-0000-4000-8000-000000000009",
+    "status": "done",
+    "scheduledFor": "2026-11-24T11:00:00+01:00",
+    "phoneShared": true,
+    "intro": "Dzień dobry, Panie Henryku! Józef z tej strony, emerytowany elektryk. Gniazdko to dla mnie drobiazg.",
+    "createdAt": "2026-11-23T20:00:00+01:00"
+  },
+  {
+    "id": "50000000-0000-4000-8000-000000000016",
+    "announcementId": "40000000-0000-4000-8000-000000000026",
+    "helperId": "10000000-0000-4000-8000-000000000029",
+    "seniorId": "10000000-0000-4000-8000-000000000003",
+    "status": "done",
+    "scheduledFor": "2026-11-29T14:00:00+01:00",
+    "phoneShared": true,
+    "intro": "Dzień dobry, Pani Krystyno! Mam na imię Ewa i też lubię spacery. Pójdziemy razem na rynek?",
+    "createdAt": "2026-11-26T20:00:00+01:00"
+  },
+  {
+    "id": "50000000-0000-4000-8000-000000000017",
+    "announcementId": "40000000-0000-4000-8000-000000000027",
+    "helperId": "10000000-0000-4000-8000-000000000027",
+    "seniorId": "10000000-0000-4000-8000-000000000010",
+    "status": "done",
+    "scheduledFor": "2026-11-28T08:30:00+01:00",
+    "phoneShared": true,
+    "intro": "Dzień dobry, Pani Danuto! Jestem Natalia, mam swojego psa i chętnie wyjdę też z Pani pieskiem.",
+    "createdAt": "2026-11-27T20:00:00+01:00"
+  },
+  {
+    "id": "50000000-0000-4000-8000-000000000018",
+    "announcementId": "40000000-0000-4000-8000-000000000028",
+    "helperId": "10000000-0000-4000-8000-000000000030",
+    "seniorId": "10000000-0000-4000-8000-000000000011",
+    "status": "done",
+    "scheduledFor": "2026-11-14T11:00:00+01:00",
+    "phoneShared": true,
+    "intro": "Dzień dobry, Pani Jadwigo! Jestem Dawid. W sobotę mam czas, przestawimy łóżko.",
+    "createdAt": "2026-11-10T20:00:00+01:00"
+  },
+  {
+    "id": "50000000-0000-4000-8000-000000000019",
+    "announcementId": "40000000-0000-4000-8000-000000000029",
+    "helperId": "10000000-0000-4000-8000-000000000026",
+    "seniorId": "10000000-0000-4000-8000-000000000012",
+    "status": "done",
+    "scheduledFor": "2026-11-22T18:00:00+01:00",
+    "phoneShared": true,
+    "intro": "Dzień dobry! Jestem Bartek. Podłączę telewizor do internetu i pokażę, jak włączyć ulubione programy.",
+    "createdAt": "2026-11-20T20:00:00+01:00"
+  },
+  {
+    "id": "50000000-0000-4000-8000-000000000020",
+    "announcementId": "40000000-0000-4000-8000-000000000030",
+    "helperId": "10000000-0000-4000-8000-000000000024",
+    "seniorId": "10000000-0000-4000-8000-000000000008",
+    "status": "done",
+    "scheduledFor": "2026-11-12T08:00:00+01:00",
+    "phoneShared": true,
+    "intro": "Dzień dobry, Pani Ireno! Jestem Paweł, mam samochód. Chętnie podwiozę do przychodni.",
+    "createdAt": "2026-11-09T20:00:00+01:00"
+  }
+]

@@ -1,0 +1,310 @@
+[
+  {
+    "id": "30000000-0000-4000-8000-000000000001",
+    "orgId": "20000000-0000-4000-8000-000000000002",
+    "createdBy": "10000000-0000-4000-8000-000000000042",
+    "title": "Bingo w bibliotece",
+    "description": "Wspólna gra w bingo przy kawie i ciastku. Karty z dużymi numerami. Nie trzeba umieć grać — wszystko wytłumaczymy.",
+    "placeName": "Biblioteka Miejska, Filia Zatorze",
+    "address": "ul. Lipowa 5, Gliwice",
+    "geo": {
+      "lat": 50.2986,
+      "lng": 18.6772
+    },
+    "startsAt": "2026-11-25T10:00:00+01:00",
+    "endsAt": "2026-11-25T12:00:00+01:00",
+    "capacity": 30,
+    "category": "gry",
+    "accessibility": {
+      "wheelchair": true,
+      "toilet": true,
+      "quietRoom": true,
+      "notes": "Sala na parterze, bez schodów."
+    },
+    "isFree": true,
+    "seniorsTeach": false,
+    "volunteersNeeded": 2,
+    "fromProposalId": null,
+    "createdAt": "2026-11-10T09:00:00+01:00"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000002",
+    "orgId": "20000000-0000-4000-8000-000000000002",
+    "createdBy": "10000000-0000-4000-8000-000000000042",
+    "title": "Bingo w bibliotece",
+    "description": "Wspólna gra w bingo przy kawie i ciastku. Karty z dużymi numerami. Nie trzeba umieć grać — wszystko wytłumaczymy.",
+    "placeName": "Biblioteka Miejska, Filia Zatorze",
+    "address": "ul. Lipowa 5, Gliwice",
+    "geo": {
+      "lat": 50.2986,
+      "lng": 18.6772
+    },
+    "startsAt": "2026-12-02T10:00:00+01:00",
+    "endsAt": "2026-12-02T12:00:00+01:00",
+    "capacity": 30,
+    "category": "gry",
+    "accessibility": {
+      "wheelchair": true,
+      "toilet": true,
+      "quietRoom": true,
+      "notes": "Sala na parterze, bez schodów."
+    },
+    "isFree": true,
+    "seniorsTeach": false,
+    "volunteersNeeded": 2,
+    "fromProposalId": null,
+    "createdAt": "2026-11-10T09:00:00+01:00"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000003",
+    "orgId": "20000000-0000-4000-8000-000000000001",
+    "createdBy": "10000000-0000-4000-8000-000000000041",
+    "title": "Herbata i rozmowa",
+    "description": "Popołudnie przy herbacie. Można porozmawiać, poznać sąsiadów i zagrać w karty. Wystarczy przyjść.",
+    "placeName": "Świetlica Fundacji Razem Gliwice",
+    "address": "ul. Zwycięstwa 30, Gliwice",
+    "geo": {
+      "lat": 50.2949,
+      "lng": 18.6683
+    },
+    "startsAt": "2026-11-28T15:00:00+01:00",
+    "endsAt": "2026-11-28T17:00:00+01:00",
+    "capacity": 25,
+    "category": "spotkania",
+    "accessibility": {
+      "wheelchair": true,
+      "toilet": true,
+      "quietRoom": false,
+      "notes": "Wejście z podjazdem od podwórza."
+    },
+    "isFree": true,
+    "seniorsTeach": false,
+    "volunteersNeeded": 2,
+    "fromProposalId": null,
+    "createdAt": "2026-11-10T09:00:00+01:00"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000004",
+    "orgId": "20000000-0000-4000-8000-000000000002",
+    "createdBy": "10000000-0000-4000-8000-000000000042",
+    "title": "Bingo w bibliotece",
+    "description": "Wspólna gra w bingo przy kawie i ciastku. Karty z dużymi numerami. Nie trzeba umieć grać — wszystko wytłumaczymy.",
+    "placeName": "Biblioteka Miejska, Filia Zatorze",
+    "address": "ul. Lipowa 5, Gliwice",
+    "geo": {
+      "lat": 50.2986,
+      "lng": 18.6772
+    },
+    "startsAt": "2026-12-09T10:00:00+01:00",
+    "endsAt": "2026-12-09T12:00:00+01:00",
+    "capacity": 30,
+    "category": "gry",
+    "accessibility": {
+      "wheelchair": true,
+      "toilet": true,
+      "quietRoom": true,
+      "notes": "Sala na parterze, bez schodów."
+    },
+    "isFree": true,
+    "seniorsTeach": false,
+    "volunteersNeeded": 2,
+    "fromProposalId": null,
+    "createdAt": "2026-11-10T09:00:00+01:00"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000005",
+    "orgId": "20000000-0000-4000-8000-000000000002",
+    "createdBy": "10000000-0000-4000-8000-000000000042",
+    "title": "Bingo w bibliotece",
+    "description": "Wspólna gra w bingo przy kawie i ciastku. Karty z dużymi numerami. Nie trzeba umieć grać — wszystko wytłumaczymy.",
+    "placeName": "Biblioteka Miejska, Filia Zatorze",
+    "address": "ul. Lipowa 5, Gliwice",
+    "geo": {
+      "lat": 50.2986,
+      "lng": 18.6772
+    },
+    "startsAt": "2026-12-16T10:00:00+01:00",
+    "endsAt": "2026-12-16T12:00:00+01:00",
+    "capacity": 30,
+    "category": "gry",
+    "accessibility": {
+      "wheelchair": true,
+      "toilet": true,
+      "quietRoom": true,
+      "notes": "Sala na parterze, bez schodów."
+    },
+    "isFree": true,
+    "seniorsTeach": false,
+    "volunteersNeeded": 2,
+    "fromProposalId": null,
+    "createdAt": "2026-11-10T09:00:00+01:00"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000006",
+    "orgId": "20000000-0000-4000-8000-000000000001",
+    "createdBy": "10000000-0000-4000-8000-000000000041",
+    "title": "Seniorzy uczą: domowe naprawy bez strachu",
+    "description": "Pan Józef, emerytowany elektryk, pokaże, jak bezpiecznie wymienić żarówkę, sprawdzić bezpieczniki i uszczelnić kran. Dla seniorów i dla młodszych.",
+    "placeName": "Świetlica Fundacji Razem Gliwice",
+    "address": "ul. Zwycięstwa 30, Gliwice",
+    "geo": {
+      "lat": 50.2949,
+      "lng": 18.6683
+    },
+    "startsAt": "2026-12-10T17:00:00+01:00",
+    "endsAt": "2026-12-10T18:30:00+01:00",
+    "capacity": 15,
+    "category": "warsztaty",
+    "accessibility": {
+      "wheelchair": true,
+      "toilet": true,
+      "quietRoom": false,
+      "notes": "Wejście z podjazdem od podwórza."
+    },
+    "isFree": true,
+    "seniorsTeach": true,
+    "volunteersNeeded": 1,
+    "fromProposalId": "80000000-0000-4000-8000-000000000002",
+    "createdAt": "2026-11-22T13:00:00+01:00"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000007",
+    "orgId": "20000000-0000-4000-8000-000000000002",
+    "createdBy": "10000000-0000-4000-8000-000000000042",
+    "title": "Smartfon bez tajemnic",
+    "description": "Przynieś swój telefon. Wolontariusze pokażą, jak powiększyć litery, zrobić zdjęcie i zadzwonić przez wideo do rodziny.",
+    "placeName": "Biblioteka Miejska, Filia Zatorze",
+    "address": "ul. Lipowa 5, Gliwice",
+    "geo": {
+      "lat": 50.2986,
+      "lng": 18.6772
+    },
+    "startsAt": "2026-12-08T11:00:00+01:00",
+    "endsAt": "2026-12-08T12:30:00+01:00",
+    "capacity": 12,
+    "category": "technologia",
+    "accessibility": {
+      "wheelchair": true,
+      "toilet": true,
+      "quietRoom": true,
+      "notes": "Sala na parterze, bez schodów."
+    },
+    "isFree": true,
+    "seniorsTeach": false,
+    "volunteersNeeded": 3,
+    "fromProposalId": null,
+    "createdAt": "2026-11-10T09:00:00+01:00"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000008",
+    "orgId": "20000000-0000-4000-8000-000000000001",
+    "createdBy": "10000000-0000-4000-8000-000000000041",
+    "title": "Spotkanie opłatkowe",
+    "description": "Świąteczne spotkanie przy stole: opłatek, kolędy i ciepła zupa. Dla wszystkich, którzy nie chcą być sami przed świętami.",
+    "placeName": "Świetlica Fundacji Razem Gliwice",
+    "address": "ul. Zwycięstwa 30, Gliwice",
+    "geo": {
+      "lat": 50.2949,
+      "lng": 18.6683
+    },
+    "startsAt": "2026-12-19T14:00:00+01:00",
+    "endsAt": "2026-12-19T17:00:00+01:00",
+    "capacity": 60,
+    "category": "spotkania",
+    "accessibility": {
+      "wheelchair": true,
+      "toilet": true,
+      "quietRoom": false,
+      "notes": "Wejście z podjazdem od podwórza."
+    },
+    "isFree": true,
+    "seniorsTeach": false,
+    "volunteersNeeded": 6,
+    "fromProposalId": null,
+    "createdAt": "2026-11-10T09:00:00+01:00"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000009",
+    "orgId": "20000000-0000-4000-8000-000000000001",
+    "createdBy": "10000000-0000-4000-8000-000000000041",
+    "title": "Spacer z kijkami po parku",
+    "description": "Spokojny spacer z kijkami w małej grupie. Idziemy w tempie najwolniejszej osoby, po drodze przerwa na ławce.",
+    "placeName": "Park Chopina, wejście od ul. Kościuszki",
+    "address": "Park Chopina, Gliwice",
+    "geo": {
+      "lat": 50.2905,
+      "lng": 18.6741
+    },
+    "startsAt": "2026-12-11T10:00:00+01:00",
+    "endsAt": "2026-12-11T11:30:00+01:00",
+    "capacity": 20,
+    "category": "ruch",
+    "accessibility": {
+      "wheelchair": false,
+      "toilet": false,
+      "quietRoom": false,
+      "notes": "Alejki utwardzone. Kijki można pożyczyć na miejscu."
+    },
+    "isFree": true,
+    "seniorsTeach": false,
+    "volunteersNeeded": 2,
+    "fromProposalId": null,
+    "createdAt": "2026-11-10T09:00:00+01:00"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000010",
+    "orgId": "20000000-0000-4000-8000-000000000001",
+    "createdBy": "10000000-0000-4000-8000-000000000041",
+    "title": "Herbata i rozmowa",
+    "description": "Popołudnie przy herbacie. Można porozmawiać, poznać sąsiadów i zagrać w karty. Wystarczy przyjść.",
+    "placeName": "Świetlica Fundacji Razem Gliwice",
+    "address": "ul. Zwycięstwa 30, Gliwice",
+    "geo": {
+      "lat": 50.2949,
+      "lng": 18.6683
+    },
+    "startsAt": "2026-12-12T15:00:00+01:00",
+    "endsAt": "2026-12-12T17:00:00+01:00",
+    "capacity": 25,
+    "category": "spotkania",
+    "accessibility": {
+      "wheelchair": true,
+      "toilet": true,
+      "quietRoom": false,
+      "notes": "Wejście z podjazdem od podwórza."
+    },
+    "isFree": true,
+    "seniorsTeach": false,
+    "volunteersNeeded": 2,
+    "fromProposalId": null,
+    "createdAt": "2026-11-10T09:00:00+01:00"
+  },
+  {
+    "id": "30000000-0000-4000-8000-000000000011",
+    "orgId": "20000000-0000-4000-8000-000000000002",
+    "createdBy": "10000000-0000-4000-8000-000000000042",
+    "title": "Kolędy w bibliotece",
+    "description": "Śpiewamy razem znane kolędy. Teksty wydrukowane dużymi literami. Na koniec herbata i pierniki.",
+    "placeName": "Biblioteka Miejska, Filia Zatorze",
+    "address": "ul. Lipowa 5, Gliwice",
+    "geo": {
+      "lat": 50.2986,
+      "lng": 18.6772
+    },
+    "startsAt": "2026-12-14T17:00:00+01:00",
+    "endsAt": "2026-12-14T18:00:00+01:00",
+    "capacity": 40,
+    "category": "kultura",
+    "accessibility": {
+      "wheelchair": true,
+      "toilet": true,
+      "quietRoom": true,
+      "notes": "Sala na parterze, bez schodów."
+    },
+    "isFree": true,
+    "seniorsTeach": false,
+    "volunteersNeeded": 2,
+    "fromProposalId": null,
+    "createdAt": "2026-11-10T09:00:00+01:00"
+  }
+]

@@ -1,0 +1,399 @@
+[
+  {
+    "id": "40000000-0000-4000-8000-000000000001",
+    "seniorId": "10000000-0000-4000-8000-000000000002",
+    "categoryId": 2,
+    "title": "Ktoś do towarzystwa u lekarza",
+    "description": "Chodzę o lasce. Potrzebuję kogoś, kto pójdzie ze mną do przychodni i poczeka, aż wyjdę od lekarza.",
+    "whenText": "wtorek 8 grudnia, 9:30",
+    "startsAt": "2026-12-08T09:30:00+01:00",
+    "district": "Śródmieście",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "soon",
+    "source": "interview",
+    "eventId": null,
+    "status": "open",
+    "createdAt": "2026-12-04T11:12:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000002",
+    "seniorId": "10000000-0000-4000-8000-000000000003",
+    "categoryId": 7,
+    "title": "Wspólny spacer po parku",
+    "description": "Od śmierci męża rzadko wychodzę. Chętnie pospaceruję z kimś po parku i porozmawiam.",
+    "whenText": "w tygodniu, przed południem",
+    "startsAt": null,
+    "district": "Sikornik",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "interview",
+    "eventId": null,
+    "status": "open",
+    "createdAt": "2026-12-03T16:15:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000003",
+    "seniorId": "10000000-0000-4000-8000-000000000007",
+    "categoryId": 1,
+    "title": "Większe zakupy raz w tygodniu",
+    "description": "Nie dam rady nosić ciężkich siatek. Lista będzie gotowa, pieniądze oddam od razu.",
+    "whenText": "czwartek albo piątek",
+    "startsAt": null,
+    "district": "Trynek",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "custom",
+    "eventId": null,
+    "status": "open",
+    "createdAt": "2026-12-05T09:40:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000004",
+    "seniorId": "10000000-0000-4000-8000-000000000008",
+    "categoryId": 5,
+    "title": "Pomoc z wnioskiem o Kartę Seniora",
+    "description": "Mam wniosek, ale nie wiem, co wpisać w kilku miejscach. Wystarczy, że ktoś usiądzie ze mną na pół godziny.",
+    "whenText": "w przyszłym tygodniu",
+    "startsAt": null,
+    "district": "Śródmieście",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "custom",
+    "eventId": null,
+    "status": "open",
+    "createdAt": "2026-12-04T14:02:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000005",
+    "seniorId": "10000000-0000-4000-8000-000000000009",
+    "categoryId": 6,
+    "title": "Wymiana żarówki i dokręcenie szafki",
+    "description": "W kuchni nie świeci lampa, a drzwiczki szafki wiszą na jednym zawiasie. Nie wejdę już na drabinę.",
+    "whenText": "w tym tygodniu, po południu",
+    "startsAt": null,
+    "district": "Łabędy",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "custom",
+    "eventId": null,
+    "status": "open",
+    "createdAt": "2026-12-05T17:30:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000006",
+    "seniorId": "10000000-0000-4000-8000-000000000010",
+    "categoryId": 10,
+    "title": "Wyprowadzenie psa w weekend",
+    "description": "Mam małego, spokojnego psa. W weekend boli mnie kolano i nie dam rady wyjść na dłuższy spacer.",
+    "whenText": "sobota i niedziela rano",
+    "startsAt": "2026-12-12T09:00:00+01:00",
+    "district": "Szobiszowice",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "soon",
+    "source": "interview",
+    "eventId": null,
+    "status": "open",
+    "createdAt": "2026-12-05T19:05:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000007",
+    "seniorId": "10000000-0000-4000-8000-000000000011",
+    "categoryId": 1,
+    "title": "Odbiór leków z apteki",
+    "description": "Recepta jest w telefonie, kod podam przez czat. Apteka jest blisko, na rogu.",
+    "whenText": "jutro rano",
+    "startsAt": "2026-12-07T09:00:00+01:00",
+    "district": "Obrońców Pokoju",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "urgent",
+    "source": "custom",
+    "eventId": null,
+    "status": "open",
+    "createdAt": "2026-12-06T08:20:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000008",
+    "seniorId": "10000000-0000-4000-8000-000000000012",
+    "categoryId": 3,
+    "title": "Podwiezienie na badanie krwi",
+    "description": "Badanie jest rano na czczo, autobusem jadę z przesiadką. Wystarczy podwózka w jedną stronę.",
+    "whenText": "piątek 11 grudnia, 7:30",
+    "startsAt": "2026-12-11T07:30:00+01:00",
+    "district": "Wójtowa Wieś",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "custom",
+    "eventId": null,
+    "status": "open",
+    "createdAt": "2026-12-04T18:45:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000009",
+    "seniorId": "10000000-0000-4000-8000-000000000006",
+    "categoryId": 9,
+    "title": "Powieszenie firanek przed świętami",
+    "description": "Firanki są wyprane, ale nie wejdę na krzesło. To zajmie może pół godziny.",
+    "whenText": "do 20 grudnia",
+    "startsAt": null,
+    "district": "Zatorze",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "interview",
+    "eventId": null,
+    "status": "open",
+    "createdAt": "2026-12-05T12:10:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000010",
+    "seniorId": "10000000-0000-4000-8000-000000000008",
+    "categoryId": 12,
+    "title": "Pomoc z kartkami świątecznymi",
+    "description": "Chcę wysłać kartki do rodziny, ale ręka mi drży. Podyktuję, a ktoś napisze.",
+    "whenText": "przed 15 grudnia",
+    "startsAt": null,
+    "district": "Śródmieście",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "interview",
+    "eventId": null,
+    "status": "open",
+    "createdAt": "2026-12-05T10:30:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000011",
+    "seniorId": "10000000-0000-4000-8000-000000000010",
+    "categoryId": 4,
+    "title": "Większe litery w telefonie",
+    "description": "Litery w telefonie są za małe i nie widzę, kto dzwoni. Proszę o pomoc w ustawieniu.",
+    "whenText": "poniedziałek po południu",
+    "startsAt": "2026-12-07T16:00:00+01:00",
+    "district": "Szobiszowice",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "interview",
+    "eventId": null,
+    "status": "matched",
+    "createdAt": "2026-12-03T10:00:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000012",
+    "seniorId": "10000000-0000-4000-8000-000000000002",
+    "categoryId": 11,
+    "title": "Towarzystwo na spotkaniu opłatkowym",
+    "description": "Chcę pójść na spotkanie opłatkowe, ale sam nie dojdę. Proszę o kogoś do towarzystwa.",
+    "whenText": "sobota 19 grudnia, 14:00",
+    "startsAt": "2026-12-19T14:00:00+01:00",
+    "district": "Śródmieście",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "event_companion",
+    "eventId": "30000000-0000-4000-8000-000000000008",
+    "status": "matched",
+    "createdAt": "2026-12-02T12:00:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000021",
+    "seniorId": "10000000-0000-4000-8000-000000000006",
+    "categoryId": 4,
+    "title": "Nauka rozmów wideo na WhatsAppie",
+    "description": "Córka mieszka w Niemczech. Chcę ją widzieć, a nie tylko słyszeć.",
+    "whenText": "sobota po południu",
+    "startsAt": "2026-11-21T15:00:00+01:00",
+    "district": "Zatorze",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "interview",
+    "eventId": null,
+    "status": "done",
+    "createdAt": "2026-11-18T10:20:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000022",
+    "seniorId": "10000000-0000-4000-8000-000000000002",
+    "categoryId": 2,
+    "title": "Ktoś do towarzystwa u okulisty",
+    "description": "Po kroplach do oczu nie widzę dobrze i nie wrócę sam.",
+    "whenText": "wtorek rano",
+    "startsAt": "2026-11-17T09:00:00+01:00",
+    "district": "Śródmieście",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "soon",
+    "source": "custom",
+    "eventId": null,
+    "status": "done",
+    "createdAt": "2026-11-13T17:00:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000023",
+    "seniorId": "10000000-0000-4000-8000-000000000007",
+    "categoryId": 1,
+    "title": "Zakupy na cały tydzień",
+    "description": "Ciężkie rzeczy: woda, ziemniaki, mleko. Lista będzie gotowa.",
+    "whenText": "czwartek",
+    "startsAt": "2026-11-26T17:00:00+01:00",
+    "district": "Trynek",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "interview",
+    "eventId": null,
+    "status": "done",
+    "createdAt": "2026-11-23T09:15:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000024",
+    "seniorId": "10000000-0000-4000-8000-000000000008",
+    "categoryId": 5,
+    "title": "Pomoc z pismem ze spółdzielni",
+    "description": "Przyszło pismo i nie rozumiem, co mam zrobić. Proszę o wyjaśnienie.",
+    "whenText": "w tygodniu, rano",
+    "startsAt": "2026-11-19T10:00:00+01:00",
+    "district": "Śródmieście",
+    "mode": [
+      "in_person",
+      "phone"
+    ],
+    "urgency": "normal",
+    "source": "custom",
+    "eventId": null,
+    "status": "done",
+    "createdAt": "2026-11-16T12:00:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000025",
+    "seniorId": "10000000-0000-4000-8000-000000000009",
+    "categoryId": 6,
+    "title": "Naprawa gniazdka w pokoju",
+    "description": "Gniazdko wypada ze ściany. Boję się go używać.",
+    "whenText": "jak najszybciej",
+    "startsAt": "2026-11-24T11:00:00+01:00",
+    "district": "Łabędy",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "soon",
+    "source": "custom",
+    "eventId": null,
+    "status": "done",
+    "createdAt": "2026-11-23T18:30:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000026",
+    "seniorId": "10000000-0000-4000-8000-000000000003",
+    "categoryId": 7,
+    "title": "Spacer na rynek",
+    "description": "Chciałabym pójść na rynek, ale nie lubię chodzić sama.",
+    "whenText": "niedziela po obiedzie",
+    "startsAt": "2026-11-29T14:00:00+01:00",
+    "district": "Sikornik",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "interview",
+    "eventId": null,
+    "status": "done",
+    "createdAt": "2026-11-26T15:40:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000027",
+    "seniorId": "10000000-0000-4000-8000-000000000010",
+    "categoryId": 10,
+    "title": "Spacer z psem, gdy byłam chora",
+    "description": "Przez kilka dni nie wychodzę z domu. Pies musi wyjść.",
+    "whenText": "sobota rano",
+    "startsAt": "2026-11-28T08:30:00+01:00",
+    "district": "Szobiszowice",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "urgent",
+    "source": "custom",
+    "eventId": null,
+    "status": "done",
+    "createdAt": "2026-11-27T19:00:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000028",
+    "seniorId": "10000000-0000-4000-8000-000000000011",
+    "categoryId": 9,
+    "title": "Przestawienie łóżka i szafki",
+    "description": "Chcę przestawić łóżko bliżej okna. Sama nie dam rady.",
+    "whenText": "sobota",
+    "startsAt": "2026-11-14T11:00:00+01:00",
+    "district": "Obrońców Pokoju",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "interview",
+    "eventId": null,
+    "status": "done",
+    "createdAt": "2026-11-10T13:00:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000029",
+    "seniorId": "10000000-0000-4000-8000-000000000012",
+    "categoryId": 4,
+    "title": "Internet w telewizorze",
+    "description": "Kupiłem nowy telewizor i nie umiem podłączyć go do internetu.",
+    "whenText": "niedziela wieczorem",
+    "startsAt": "2026-11-22T18:00:00+01:00",
+    "district": "Wójtowa Wieś",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "custom",
+    "eventId": null,
+    "status": "done",
+    "createdAt": "2026-11-20T20:10:00+01:00"
+  },
+  {
+    "id": "40000000-0000-4000-8000-000000000030",
+    "seniorId": "10000000-0000-4000-8000-000000000008",
+    "categoryId": 3,
+    "title": "Podwiezienie do przychodni",
+    "description": "Badanie na drugim końcu miasta, autobus jedzie bardzo długo.",
+    "whenText": "czwartek, 8:00",
+    "startsAt": "2026-11-12T08:00:00+01:00",
+    "district": "Śródmieście",
+    "mode": [
+      "in_person"
+    ],
+    "urgency": "normal",
+    "source": "custom",
+    "eventId": null,
+    "status": "done",
+    "createdAt": "2026-11-09T16:00:00+01:00"
+  }
+]
