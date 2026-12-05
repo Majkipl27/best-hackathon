@@ -30,6 +30,16 @@ export async function listSupportResources(
   }));
 }
 
+/**
+ * Read-only: would „Tak” on the support screen reach a foundation? Same city and topic rules
+ * as `requestSupportContact`, but creates nothing. Lets the screen skip the call-back question
+ * when no competent foundation exists (it then shows only the „Nie chcesz czekać?” list).
+ */
+export async function callbackAvailable(city: string, topic: SupportTopic): Promise<boolean> {
+  const orgs = await q.orgsForTopic(topic, city || "Gliwice");
+  return orgs.length > 0;
+}
+
 export type SupportContactResult = { expectedBy: string; orgName: string } | { noOrg: true };
 
 /**
