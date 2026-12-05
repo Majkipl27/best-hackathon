@@ -11,6 +11,24 @@
 
 Cross-person contact points: contracts in PROJECT.md §21, and Requests below (all go to Foundation = Tomasz).
 
+## UI screens split (from 20:18)
+Backends are done, so screens are split across all agents. Each agent builds the screens for its own API. Routes are Polish, under `app/(main)/`.
+
+| Agent | Screens (route folders it owns) | Components folder | Sections it edits in `lib/copy/pl.ts` |
+|---|---|---|---|
+| UI | sign-in + onboarding (`start/`, replaces `app/(shell)/`), home `/` for all presets incl. Prosty tiles (`page.tsx`), `profil/` except `profil/pomagam/`, layout + nav | `components/` root, `components/ui/`, `components/display/` | everything not listed below |
+| AI & voice | interview in voice mode (`rozmowa/`), suggested cards „Opublikuj” / „Zmień”, custom announcement (`ogloszenia/nowe/`), fixed support screen (`rozmowa/wsparcie/`) | `components/interview/` | `interview`, `announcement`, `support`, `voice` |
+| Matching | my + nearby announcements and status (`ogloszenia/` except `nowe/`), offer / accept / decline, chat + share phone + meeting tips (`rozmowy/`) | `components/matching/` (incl. the suggestions list for the volunteer home) | `suggestion`, `connection`, `chat` |
+| Events & history | events list, details, sign-up, companion, „Podaj dalej” + QR, „Zaproponuj wydarzenie” (`wydarzenia/`), confirmation + „Dziękuję” (`potwierdz/`) | `components/events/` (incl. an events teaser for the home) | `events`, `afterHelp` |
+| Pitch & data | volunteer setup form (`profil/pomagam/`), volunteer history (`historia/`) | `components/history/` | `history` |
+| Foundation | no screens: Requests, then runs checkpoints C2 / C3 / C4 on `main` (two browser profiles) and logs results here | — | — |
+
+Rules:
+- Touch only your route folders, your components folder and your copy sections. Inside `lib/copy/pl.ts` add keys only inside your own section, never reorder or reformat other sections.
+- The home page (UI) imports widgets from `components/matching/` and `components/events/`; their owners keep the widget props stable.
+- Need a change in a shared component, the layout or the nav → Request to UI here. Contract or schema change → Request to Foundation.
+- Every screen: tokens only (no hard-coded colours), loading / empty / error state, keyboard, 3 presets × 3 themes × 3 font sizes; texts read aloud must make sense without the screen.
+
 ## Checkpoints
 - [x] C1 — contracts frozen, Foundation routes real, fresh clone runs (19:19). Area stubs = first commit of AI / MATCH / EVT, which may start now
 - [ ] C2 — senior publishes an announcement from the interview
