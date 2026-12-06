@@ -23,9 +23,9 @@ One page for demo day. Spoken lines and slide texts: [pitch/script.md](../pitch/
 | 0:45 | A | slide 2 | Problem: Pani Halina, 78, Gliwice. |
 | 1:30 | A | slides 3–4 | Market, four differences. `Alt+Tab` to Edge. |
 | 1:45 | A | Halina: Start | Three big tiles in Prosty. |
-| 2:30 | A as Halina, B clicks | Halina: „Porozmawiajmy” | App asks how to address her. Halina: **„Pani Halino.”** Next question about her day. Halina: **„Wnuk jest w Anglii, a ja nie umiem na tym telefonie zrobić z nim rozmowy wideo… No i zakupy, woda jest ciężka.”** One more question → B: „Wystarczy”. Two cards under „Oto co mogę ogłosić”. |
-| 2:40 | B | Halina: cards | „Opublikuj” on the first card → „Opublikowane! Szukamy pomocnika.” |
-| 3:00 | B | Kuba: Start (refresh) | „Propozycja dla Ciebie”, „Dlaczego Ty?”: „600 m od Ciebie, znasz temat: telefon i komputer.” → „Chętnie pomogę” → „Wyślij”. |
+| 2:35 | A as Halina, B clicks | Halina: „Porozmawiajmy” | App asks how to address her. Halina: **„Pani Halino.”** Next question about her day. Halina: **„Wnuk jest w Anglii, a ja nie umiem na tym telefonie zrobić z nim rozmowy wideo… No i zakupy, woda jest ciężka.”** With the key, 1–2 follow-ups (when, should someone come). Halina, for any of them: **„Najlepiej w czwartek po południu, u mnie w domu.”** Then „Czy jest jeszcze coś, w czym przydałaby się Pani pomoc…?”. Halina: **„Nie, to wszystko, dziękuję.”** Two cards under „Oto co mogę ogłosić”. |
+| 2:45 | B | Halina: cards | „Opublikuj” on the first card → „Opublikowane! Szukamy pomocnika.” |
+| 3:00 | B | Kuba: Start (refresh) | „Propozycja dla Ciebie”, „Dlaczego Ty?”: „600 m od Ciebie, znasz temat: telefon i komputer.” (with the key it may add „masz wolne popołudnia”) → „Chętnie pomogę” → „Wyślij”. |
 | 3:25 | B, A as Halina | Halina → chat | „Kuba chce pomóc” → „Tak, zgadzam się”. Kuba writes „Może w czwartek o 17?”. Halina by voice: **„Dobrze, w czwartek o siedemnastej.”** → „Wyślij”. |
 | 3:45 | B | chat → „Czy pomoc się odbyła?” | „Tak, odbyła się” on both sides (Kuba „1 godz.”), Halina „Dziękuję”. Kuba: „Moja historia pomocy”, Pomoce 2. |
 | 4:05 | B | Halina: „Wydarzenia” | „Bingo w bibliotece” → „Zapisz się” + „Potrzebuję kogoś do towarzystwa” → „Podaj dalej”, close it. Kuba: bingo invitation, „Zobacz wydarzenie”. |
@@ -36,7 +36,7 @@ One page for demo day. Spoken lines and slide texts: [pitch/script.md](../pitch/
 | 6:20 | A | slides 9–10 | Close, „Dziękujemy”. |
 | 7:00 | — | slide 10 | Buffer. Running late: cut slide 6 to two sentences, drop the 4:15 switch. |
 
-Halina speaks, then waits: the app stops listening 2.5 s after her last word. If it cuts her off, B presses „Mów” again; the text already in the box stays.
+Halina speaks, then waits: the app stops listening 2.5 s after her last word. If it cuts her off, B presses „Mów” again; the text already in the box stays. If the AI asks something unexpected, she answers in one short sentence; „Wystarczy” ends the conversation at any time.
 
 ## What if
 

@@ -27,7 +27,11 @@ import { CategoryTiles } from "./category-tiles";
 import { markFlowStart, rememberSupport, SUPPORT_PATH, useMe } from "./hooks";
 import { InterviewResults } from "./interview-results";
 
-/** Server ends the interview after ~6 answers (lib/ai/interview.ts MAX_ANSWERS). */
+/**
+ * A usual conversation: address, everyday life, 1–2 follow-ups, „anything else?”. The real
+ * length follows the senior (cap: MAX_ANSWERS in lib/ai/interview-flow.ts), so the counter
+ * says „z około …” and grows with the conversation instead of passing its own total.
+ */
 const ABOUT_QUESTIONS = 6;
 /** Latency guard (§8): after this the senior can pick a category instead of waiting. */
 const SLOW_MS = 8_000;
@@ -231,7 +235,9 @@ export function InterviewScreen() {
       }}
     >
       <section aria-live="polite" className="flex flex-col gap-2">
-        <p className="text-muted-foreground">{pl.interview.questionOf(phase.n, ABOUT_QUESTIONS)}</p>
+        <p className="text-muted-foreground">
+          {pl.interview.questionOf(phase.n, Math.max(ABOUT_QUESTIONS, phase.n + 1))}
+        </p>
         <h2
           ref={questionRef}
           tabIndex={-1}
