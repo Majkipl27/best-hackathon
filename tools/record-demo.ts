@@ -289,7 +289,9 @@ async function main() {
     await H.waitForTimeout(1500);
     await caption(H, "4. „Wystarczy” → gotowe ogłoszenia z jej własnych słów");
     await click(H, "Wystarczy");
-    await H.getByText("Oto co mogę ogłosić").waitFor({ timeout: 20000 });
+    await H.getByText(/^Ktoś z sąsiedztwa może/)
+      .first()
+      .waitFor({ timeout: 20000 });
     await beat(H, 3500);
     await caption(H, "5. „Opublikuj” — nic nie idzie bez jej zgody");
     await click(H, /^Opublikuj/);
