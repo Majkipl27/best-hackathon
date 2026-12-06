@@ -79,6 +79,16 @@ For the M8 fresh-clone test (and before every rehearsal). Needs Node 24, pnpm (`
    - **Events:** `/wydarzenia` → „Bingo w bibliotece” → „Zapisz się” with „Potrzebuję kogoś do towarzystwa” → „Pokaż kod QR”.
 5. Write what broke (screen, preset, what you did) in `STATUS.md` → your section → Notes for others, then `pnpm db:reset-demo` to start clean.
 
+## Głos lektora na demo
+
+`speak()` reads with the best Polish voice the browser has (`pickPolishVoice` in [lib/voice/pick-voice.ts](lib/voice/pick-voice.ts)). In dev the console logs the pick as `[voice] …`.
+
+- **Chrome:** „Google polski”. It is an online voice; without a network the same text is read again with the local Mac voice (Zosia).
+- **Demo Mac:** download the Polish **Premium** voice (or Enhanced if there is no Premium): System Settings → Accessibility → Spoken Content → System Voice → Manage Voices → Polish. „Zosia (Premium)” is local, beats „Google polski” and needs no Wi-Fi. Restart Chrome afterwards and check the `[voice]` line. Not yet confirmed: that Chrome lists a downloaded Premium voice (none was installed when this was tested). Safari does.
+- **Edge:** the Microsoft natural voices („Microsoft Zofia Online (Natural)”, then Marek and Agnieszka) come first.
+
+Pace is `SPEECH_RATE = 0.95` in [lib/voice/speak.ts](lib/voice/speak.ts), a little slower than the default; change it there.
+
 ## Before going public
 
 `pnpm secrets:check` scans every commit on origin for keys, tokens and `.env` files (values redacted). Steps and the last result: [docs/release-check.md](docs/release-check.md).
