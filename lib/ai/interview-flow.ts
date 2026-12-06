@@ -18,18 +18,22 @@ export const MAX_ANSWERS = 10;
 /** Closing questions in one conversation before it finishes anyway (guards against loops). */
 export const MAX_CLOSING = 3;
 
-const CLOSING_START = "Czy jest jeszcze coś, w czym";
-const CLOSING_END = "pomoc — na przykład naprawa w domu, zakupy albo sprawa w urzędzie?";
+const CLOSING_START = "Czy jest jeszcze coś, co ";
+const CLOSING_EXAMPLES = "Na przykład naprawa w domu, zakupy albo sprawa w urzędzie.";
 
-/** „Czy jest jeszcze coś, w czym przydałaby się Pani pomoc — …?” in the senior's address form. */
+/**
+ * „Czy jest jeszcze coś, co sprawia Pani trudność albo co odkłada Pani na później? Na przykład
+ * naprawa w domu, zakupy albo sprawa w urzędzie.” in the senior's address form. Two short
+ * sentences (read aloud). Never „w czym pomóc”: seniors don't know what to ask for.
+ */
 export function closingQuestion(addressForm: string | null): string {
-  const who = {
-    pani: "przydałaby się Pani",
-    pan: "przydałaby się Panu",
-    ty: "przydałaby Ci się",
-    unknown: "przydałaby się",
+  const ask = {
+    pani: "sprawia Pani trudność albo co odkłada Pani na później?",
+    pan: "sprawia Panu trudność albo co odkłada Pan na później?",
+    ty: "sprawia Ci trudność albo co odkładasz na później?",
+    unknown: "sprawia trudność albo co czeka na później?",
   }[addressStyle(addressForm)];
-  return `${CLOSING_START} ${who} ${CLOSING_END}`;
+  return `${CLOSING_START}${ask} ${CLOSING_EXAMPLES}`;
 }
 
 export function isClosingQuestion(text: string | undefined): boolean {
@@ -45,7 +49,7 @@ export function saysNoMore(answer: string): boolean {
   if (!t) return false;
   if (guessCategory(answer)) return false;
   if (/\b(ale|tylko ze|jeszcze (by|bym|trzeba|potrzebuje|chcial\w*))\b/.test(t)) return false;
-  return /^(nie|nic|nie trzeba|to (juz )?wszystko|juz nic|chyba nie|raczej nie|na razie nie|wszystko|dziekuje)\b/.test(
+  return /^(nie|nic|nie trzeba|to (juz )?wszystko|juz nic|(chyba|raczej|na razie) (nie|nic)|wszystko|dziekuje)\b/.test(
     t,
   );
 }

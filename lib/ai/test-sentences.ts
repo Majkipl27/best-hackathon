@@ -72,7 +72,7 @@ export const ORDINARY: string[] = [
 /**
  * Everyday conversations for the real model. `answers` go to the first questions in order;
  * follow-up questions after that get `details` (or DEMO_LINES.details), the closing question
- * („Czy jest jeszcze coś…?”) gets `closing` in order, then DEMO_LINES.noMore.
+ * („Czy jest jeszcze coś, co sprawia … trudność…?”) gets `closing` in order, then DEMO_LINES.noMore.
  */
 export interface Conversation {
   name: string;

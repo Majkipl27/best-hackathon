@@ -8,12 +8,14 @@ import { CalendarDays, Lightbulb } from "lucide-react";
 import { Card } from "@/components/app-chrome";
 import { EmptyState, ErrorState } from "@/components/states";
 import { Button } from "@/components/ui/button";
+import { addressStyle } from "@/lib/ai/address";
 import { getEvent, proposeEvent } from "@/lib/api/events";
 import { formatWhen } from "@/lib/copy/format";
 import { pl } from "@/lib/copy/pl";
 import type { InterviewResult } from "@/lib/types";
 
 import { CategoryTiles } from "./category-tiles";
+import { CheckNote } from "./check-note";
 import { SuggestedCard } from "./suggested-card";
 
 type Done = Extract<InterviewResult, { status: "done" }>;
@@ -76,7 +78,15 @@ function Proposal({ proposal }: { proposal: NonNullable<Done["eventProposal"]> }
 }
 
 /** After the interview: 2–3 one-tap cards, matching events, an optional event proposal. */
-export function InterviewResults({ result, onRestart }: { result: Done; onRestart: () => void }) {
+export function InterviewResults({
+  result,
+  addressForm,
+  onRestart,
+}: {
+  result: Done;
+  addressForm: string | null;
+  onRestart: () => void;
+}) {
   return (
     <div className="flex flex-col gap-(--gap)">
       {result.announcements.length > 0 ? (
@@ -86,9 +96,10 @@ export function InterviewResults({ result, onRestart }: { result: Done; onRestar
             tabIndex={-1}
             className="text-2xl font-bold outline-none sm:text-3xl"
           >
-            {pl.interview.resultsTitle}
+            {pl.interview.resultsTitleFor(addressStyle(addressForm))}
           </h2>
-          <p className="text-muted-foreground">{pl.interview.resultsHint}</p>
+          <p className="text-lg">{pl.interview.resultsHint}</p>
+          <CheckNote addressForm={addressForm} />
           <ul className="flex flex-col gap-(--gap)">
             {result.announcements.map((a, i) => (
               <li key={`${a.categorySlug}-${i}`}>
@@ -100,7 +111,7 @@ export function InterviewResults({ result, onRestart }: { result: Done; onRestar
       ) : (
         <>
           <h2 id="results-title" tabIndex={-1} className="sr-only">
-            {pl.interview.resultsTitle}
+            {pl.interview.doneTitle}
           </h2>
           <EmptyState title={pl.interview.nothingFound} />
           <CategoryTiles />

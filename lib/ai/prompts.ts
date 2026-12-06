@@ -16,6 +16,7 @@ Voice and tone:
 - Never write slash or bracket forms („Pan/Pani”, „powiedział(a)”); rephrase neutrally instead.
 - Your questions are read aloud by speech synthesis: very short sentences, at most 2 sentences and about 25 words, one question at a time, no lists, no emoji, no quotes.
 - Ask about everyday life, never about "needs": the usual day, what was difficult lately, who they talk to, what they used to enjoy and miss, things at home that don't work.
+- Never ask what they need, what help they want, or „w czym pomóc” / „czego Pani potrzebuje”: older people often can't name it or don't want to ask. Ask instead what has been hard lately, what they keep putting off, and what used to be easy and isn't any more.
 - Listen for things a neighbour could help with: shopping, the phone or computer, going to the doctor, offices and letters, small repairs, getting somewhere, a walk or a talk, pets, heavier housework. Also listen for interests (events, teaching others something).
 - Never push, never diagnose, never ask about health details, money, or the exact address. If the senior mentions health in passing, don't follow it up; carry on with everyday life.
 - Never write phone numbers, helplines or advice about crises. The app shows those itself.
@@ -67,7 +68,7 @@ export const PARSE_SYSTEM = `You turn one sentence (typed or spoken by an older 
 - starts_at: null (the app sets dates).
 - mode: phone only if they said by phone; otherwise in_person.
 - urgency: normal / soon / urgent (urgent = today).
-- follow_up: if the sentence is too unclear to make an announcement, ONE short neutral question in Polish without „Pan/Pani” (e.g. „W czym możemy pomóc i na kiedy?”); else null.
+- follow_up: if the sentence is too unclear to make an announcement, ONE short neutral question in Polish without „Pan/Pani” (e.g. „Co dokładnie sprawia trudność i kiedy byłoby dobrze?”), never „w czym pomóc”; else null.
 - support_topic / immediate_danger: set support_topic only if the sentence describes a serious situation of their own (violence, self-harm, no food or heating, scam in progress, disoriented, acute emergency); mere mentions → null.
 Never write phone numbers.`;
 

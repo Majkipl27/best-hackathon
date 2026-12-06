@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { StoredInterviewTurn } from "@/db/schema";
 
+import { hasSlashForms } from "../address";
 import { announcementsFromAnswers } from "../heuristics";
 import {
   closingQuestion,
@@ -25,16 +26,29 @@ const noKey = (transcript: StoredInterviewTurn[], addressForm: string | null = P
   nextStep({ transcript, addressForm, modelDone: false, modelQuestion: null });
 
 describe("closing question", () => {
-  it("follows the address form and has no slash forms", () => {
+  it("asks about difficulties and postponed things in the address form, two sentences", () => {
     expect(closingQuestion("Pani Halino")).toBe(
-      "Czy jest jeszcze coś, w czym przydałaby się Pani pomoc — na przykład naprawa w domu, zakupy albo sprawa w urzędzie?",
+      "Czy jest jeszcze coś, co sprawia Pani trudność albo co odkłada Pani na później? Na przykład naprawa w domu, zakupy albo sprawa w urzędzie.",
     );
-    expect(closingQuestion("Panie Józefie")).toContain("przydałaby się Panu pomoc");
-    expect(closingQuestion("Stanisława")).toContain("przydałaby Ci się pomoc");
-    expect(closingQuestion(null)).toContain("w czym przydałaby się pomoc");
+    expect(closingQuestion("Panie Józefie")).toBe(
+      "Czy jest jeszcze coś, co sprawia Panu trudność albo co odkłada Pan na później? Na przykład naprawa w domu, zakupy albo sprawa w urzędzie.",
+    );
+    expect(closingQuestion("Stanisława")).toBe(
+      "Czy jest jeszcze coś, co sprawia Ci trudność albo co odkładasz na później? Na przykład naprawa w domu, zakupy albo sprawa w urzędzie.",
+    );
+    expect(closingQuestion(null)).toBe(
+      "Czy jest jeszcze coś, co sprawia trudność albo co czeka na później? Na przykład naprawa w domu, zakupy albo sprawa w urzędzie.",
+    );
+  });
+
+  it("is recognised in every form and never says „w czym pomóc” or a slash form", () => {
     for (const form of [PANI, "Panie Józefie", "Stanisława", null]) {
-      expect(isClosingQuestion(closingQuestion(form))).toBe(true);
+      const q = closingQuestion(form);
+      expect(isClosingQuestion(q)).toBe(true);
+      expect(q).not.toMatch(/w czym|potrzeb/i);
+      expect(hasSlashForms(q)).toBe(false);
     }
+    expect(isClosingQuestion("Czy jest coś, co lubi Pani robić?")).toBe(false);
   });
 });
 
@@ -48,6 +62,8 @@ describe("saysNoMore", () => {
     "Nic więcej, dziękuję.",
     "Na razie nie.",
     "Już nic.",
+    "Raczej nic.",
+    "Nic nie odkładam.",
   ])("„%s” → finish", (answer) => expect(saysNoMore(answer)).toBe(true));
 
   it.each([

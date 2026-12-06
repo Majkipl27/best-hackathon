@@ -39,7 +39,7 @@ describe("slash and bracket forms", () => {
     ["Jakiego rodzaju pomocy Pan/Pani potrzebuje i kiedy?", true],
     ["Czy Pani/Pan chce…", true],
     ["Dziękuję, że Pan o tym powiedział(a).", true],
-    ["W czym możemy pomóc i na kiedy?", false],
+    ["Co dokładnie sprawia trudność i kiedy byłoby dobrze?", false],
     ["Jak wygląda Pani zwykły dzień?", false],
   ])("%s → %s", (text, flagged) => {
     expect(hasSlashForms(text)).toBe(flagged);

@@ -20,7 +20,7 @@ import { introOutput, parseOutput } from "./schemas";
  */
 
 /** Used when the model's follow-up question has „Pan/Pani” forms (§12 brand voice). */
-export const NEUTRAL_FOLLOW_UP = "W czym możemy pomóc i na kiedy?";
+export const NEUTRAL_FOLLOW_UP = "Co dokładnie sprawia trudność i kiedy byłoby dobrze?";
 
 /**
  * A sentence describing a serious situation never becomes an announcement: the answer is
