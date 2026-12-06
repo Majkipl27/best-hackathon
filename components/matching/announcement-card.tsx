@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cn } from "cn";
-import { Clock, MapPin, Phone, TriangleExclamationPoint } from "lucide-react";
+import { ChevronRight, Clock, MapPin, Phone, TriangleExclamationPoint } from "lucide-react";
 
 import { Card } from "@/components/app-chrome";
 import { CategoryChip } from "@/components/category";
@@ -116,7 +116,13 @@ export function AnnouncementCard({
           href={href}
           className="inline-flex min-h-(--tap) max-w-full items-center decoration-(--warm) decoration-2 underline-offset-4 hover:underline"
         >
-          {a.title}
+          <span>
+            {a.title}
+            <ChevronRight
+              aria-hidden
+              className="ml-1 inline size-[0.9em] align-[-0.05em] text-(--warm)"
+            />
+          </span>
         </Link>
       </H>
       {viewer === "helper" ? (

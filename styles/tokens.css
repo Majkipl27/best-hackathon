@@ -305,7 +305,7 @@ html:root {
   --text-xl--line-height: 1.3;
   --text-2xl: min(1.5rem, 0.55rem + 5vw);
   --text-2xl--line-height: 1.22;
-  --text-3xl: min(2.125rem, 0.5rem + 6.5vw);
+  --text-3xl: min(2.125rem, 0.4rem + 6.3vw);
   --text-3xl--line-height: 1.12;
   --default-font-family: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
   /* Headlines only: a system serif, no download (Iowan on Apple, Charter, Georgia elsewhere). */
@@ -446,10 +446,12 @@ html:root[data-preset="prosty"] *::after {
   flex-shrink: 0;
 }
 
-/* High contrast: inline links in running text are underlined; buttons and nav are not
-   (they carry borders or fills instead). */
-html:root[data-theme="contrast"] p a:not([data-slot]) {
+/* Links inside running text are underlined in every theme (WCAG 1.4.1: not colour alone);
+   buttons and nav are not (they carry outlines, fills or the accent bar instead). */
+html:root p a:not([data-slot]) {
   text-decoration: underline;
+  text-decoration-color: var(--warm);
+  text-underline-offset: 0.2em;
 }
 
 /* A feature section (sign-up, after-help, meeting tips): ruled above and below like a boxed

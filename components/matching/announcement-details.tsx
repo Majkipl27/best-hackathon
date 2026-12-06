@@ -69,7 +69,7 @@ function Details({ id, me }: { id: string; me: Profile }) {
   const { byId } = useCategories();
   const now = useNow();
 
-  if (isLoading) return <LoadingState />;
+  if (isLoading) return <LoadingState layout="detail" />;
   if (error) return <ErrorState onRetry={() => void mutate()} />;
   if (!a) {
     return (
@@ -221,7 +221,7 @@ function OwnerPart({
               confirmLabel={pl.announcement.cancel}
               cancelLabel={pl.connection.keep}
               danger
-              onConfirm={() => void cancel()}
+              onConfirm={cancel}
               onCancel={() => setConfirm(false)}
             />
           ) : (

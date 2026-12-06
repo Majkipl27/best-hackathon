@@ -16,6 +16,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { NotificationsBell } from "@/components/notifications";
 import { useNotifications } from "@/components/use-notifications";
 import { pl } from "@/lib/copy/pl";
 
@@ -87,7 +88,7 @@ export function BackButton({ href, className }: { href?: string; className?: str
   const router = useRouter();
   if (href) {
     return (
-      <Button asChild variant="ghost" className={cn("-ml-2 px-3", className)}>
+      <Button asChild variant="ghost" className={cn("px-3", className)}>
         <Link href={href}>
           <ArrowLeft aria-hidden />
           <span>{pl.common.back}</span>
@@ -96,7 +97,7 @@ export function BackButton({ href, className }: { href?: string; className?: str
     );
   }
   return (
-    <Button variant="ghost" onClick={() => router.back()} className={cn("-ml-2 px-3", className)}>
+    <Button variant="ghost" onClick={() => router.back()} className={cn("px-3", className)}>
       <ArrowLeft aria-hidden />
       <span>{pl.common.back}</span>
     </Button>
@@ -110,7 +111,8 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
       asChild
       variant="ghost"
       size="sm"
-      className={cn("ml-auto px-2 text-sm font-bold whitespace-nowrap text-foreground", className)}
+      // No nowrap: the group moves to its own line first; at 320 px + A++ the label may wrap.
+      className={cn("ml-auto px-2 text-left text-sm font-bold text-foreground", className)}
     >
       <Link href={href}>
         <LifeBuoy aria-hidden className="size-[1.15em]" />
@@ -140,7 +142,11 @@ export function PageHeader({
           (still right-aligned) when both don't fit, never under the back link. */}
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         {back ? <BackButton href={typeof back === "string" ? back : undefined} /> : null}
-        {help ? <HelpLink /> : null}
+        {/* Right-hand group, the same on every screen: help, then the notifications bell. */}
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-1">
+          {help ? <HelpLink className="ml-0" /> : null}
+          <NotificationsBell />
+        </div>
       </div>
       <h1 className="rule-strong pb-3 text-3xl">{title}</h1>
       {children}
@@ -221,8 +227,9 @@ export function BottomNav({
                 </span>
                 <span
                   className={cn(
-                    // One word per label: never hyphenate („Wydarze-nia”), shrink instead.
-                    "max-w-full overflow-hidden text-center leading-tight whitespace-nowrap",
+                    // One word per label: no hyphens („Wydarze-nia”); the small size keeps it on
+                    // one line, and with enlarged text spacing (1.4.12) it may wrap, never clip.
+                    "max-w-full text-center leading-tight [overflow-wrap:anywhere]",
                   )}
                 >
                   {label}

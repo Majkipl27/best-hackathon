@@ -1,8 +1,8 @@
 import { LoadingState } from "@/components/states";
 
 /**
- * Route loader (Gazeta refresh): shown at once while a screen under app/(main) loads, so a
- * tap never seems to do nothing. A headline line and a few lines of type, plus the words.
+ * Route loader: shown as soon as a screen under app/(main) starts loading, so a tap never
+ * seems to do nothing. A headline line, then ruled list items (the common screen shape).
  */
 export default function Loading() {
   return (

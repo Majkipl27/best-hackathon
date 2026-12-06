@@ -118,12 +118,7 @@ export function SuggestionsList({
                       <span>{pl.suggestion.helpCta}</span>
                     </Link>
                   </Button>
-                  <Button
-                    variant="ghost"
-                    className="underline decoration-(--rule) underline-offset-4"
-                    disabled={busy === s.id}
-                    onClick={() => void dismiss(s)}
-                  >
+                  <Button variant="ghost" pending={busy === s.id} onClick={() => void dismiss(s)}>
                     {pl.suggestion.notNow}
                   </Button>
                 </div>
@@ -151,12 +146,7 @@ export function SuggestionsList({
                   <Button asChild>
                     <Link href={`/wydarzenia/${s.event.id}`}>{pl.suggestion.eventCta}</Link>
                   </Button>
-                  <Button
-                    variant="ghost"
-                    className="underline decoration-(--rule) underline-offset-4"
-                    disabled={busy === s.id}
-                    onClick={() => void dismiss(s)}
-                  >
+                  <Button variant="ghost" pending={busy === s.id} onClick={() => void dismiss(s)}>
                     {pl.suggestion.notNow}
                   </Button>
                 </div>

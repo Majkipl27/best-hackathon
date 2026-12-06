@@ -81,7 +81,7 @@ export function OfferForm({ announcementId }: { announcementId: string }) {
               />
             }
           />
-          <Button type="submit" size="lg" disabled={sending}>
+          <Button type="submit" size="lg" pending={sending}>
             <Send aria-hidden />
             <span>{sending ? pl.chat.sending : pl.suggestion.sendOffer}</span>
           </Button>

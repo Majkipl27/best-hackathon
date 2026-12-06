@@ -46,7 +46,7 @@ export function VolunteerSettingsForm() {
       />
     );
   }
-  if (!settings.data || !categories.data || !me.data) return <LoadingState />;
+  if (!settings.data || !categories.data || !me.data) return <LoadingState layout="form" />;
 
   return (
     <SettingsForm
@@ -224,7 +224,7 @@ function SettingsForm({
       </div>
 
       <div className="flex flex-col gap-3">
-        <Button type="submit" size="lg" disabled={status === "saving"}>
+        <Button type="submit" size="lg" pending={status === "saving"}>
           {status === "saving" ? t.saving : t.save}
         </Button>
         <StatusMessage>

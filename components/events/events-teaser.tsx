@@ -19,10 +19,10 @@ export function EventsTeaser({ limit = 3 }: { limit?: number }) {
   return (
     <section aria-labelledby="events-teaser-title" className="flex min-w-0 flex-col gap-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h2 id="events-teaser-title" className="text-2xl">
+        <h2 id="events-teaser-title" className="shrink-0 text-2xl">
           {pl.events.title}
         </h2>
-        <Button asChild variant="link" className="whitespace-nowrap">
+        <Button asChild variant="link">
           <Link href="/wydarzenia">
             {pl.events.seeAll}
             <ArrowRight aria-hidden />

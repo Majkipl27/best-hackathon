@@ -13,10 +13,12 @@ import {
   type LucideIcon,
   MessageCircle,
   PhoneCall,
+  X,
 } from "lucide-react";
 
 import { Card } from "@/components/app-chrome";
 import { Button } from "@/components/ui/button";
+import { useMe } from "@/components/use-me";
 import { useNotifications } from "@/components/use-notifications";
 import { markNotificationsRead } from "@/lib/api/account";
 import { pl } from "@/lib/copy/pl";
@@ -199,7 +201,7 @@ export function NotificationsList({
               <Link
                 href={notificationHref(n)}
                 onClick={() => onRead([n.id])}
-                className="flex min-h-(--tap) min-w-0 flex-[1_1_14em] items-center gap-3 rounded-(--radius) py-1 font-bold text-foreground underline-offset-4 hover:underline"
+                className="flex min-h-(--tap) min-w-0 flex-[1_1_14em] items-center gap-3 rounded-(--radius) py-1 font-bold text-foreground underline decoration-(--warm) decoration-2 underline-offset-4"
               >
                 <Icon
                   aria-hidden
@@ -239,55 +241,97 @@ export function NotificationsList({
 }
 
 /**
- * The corner bell (home header): unread count on the button, the list opens only when asked.
- * A disclosure, not a modal: Escape or a click outside closes it and focus returns to the
- * bell. Inside is the same `NotificationsPanel` (mark read, links, „Wszystko przeczytane.”).
+ * The notifications bell, top right of every page header (same place on every screen,
+ * WCAG 3.2.6). Shows the unread count as a number; the list opens only when asked, in a
+ * modal dialog: a bottom sheet on phones, a panel under the bell on wider screens. Focus
+ * goes to the list heading, Tab stays inside, Esc / „Zamknij” / a tap outside close it and
+ * focus returns to the bell. Inside is the same `NotificationsPanel` as before.
  */
 export function NotificationsBell({ className }: { className?: string }) {
+  const { me } = useMe();
   const { unread } = useNotifications();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const sheetRef = useRef<HTMLDivElement>(null);
-  const sheetId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const dialogId = useId();
   const count = unread.length;
+
+  // A tap on the backdrop (outside the panel) closes it; Esc is handled by <dialog> itself.
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (!d) return;
+    const onBackdrop = (e: MouseEvent) => {
+      if (e.target === d) d.close();
+    };
+    // Tab and Shift+Tab wrap inside the open dialog (it never hands focus to the page or
+    // the browser bar while modal).
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !d.open) return;
+      const items = [
+        ...d.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), [tabindex='0']"),
+      ].filter((el) => el.offsetParent !== null);
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (e.shiftKey && (active === first || !d.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !d.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    d.addEventListener("click", onBackdrop);
+    d.addEventListener("keydown", onKey);
+    return () => {
+      d.removeEventListener("click", onBackdrop);
+      d.removeEventListener("keydown", onKey);
+    };
+  }, [me]);
 
   useEffect(() => {
     if (!open) return;
-    const sheet = sheetRef.current;
-    (sheet?.querySelector<HTMLElement>("#notifications-title") ?? sheet)?.focus();
-    const close = (refocus: boolean) => {
-      setOpen(false);
-      if (refocus) buttonRef.current?.focus();
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close(true);
-    };
-    const onPointer = (e: PointerEvent) => {
-      const t = e.target as Node;
-      if (!sheet?.contains(t) && !buttonRef.current?.contains(t)) close(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointer);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPointer);
-    };
+    const d = dialogRef.current;
+    (
+      d?.querySelector<HTMLElement>("#notifications-title") ??
+      d?.querySelector<HTMLElement>("[data-close]")
+    )?.focus();
   }, [open]);
+
+  if (!me) return null;
+
+  function show() {
+    const d = dialogRef.current;
+    const b = buttonRef.current;
+    if (!d || !b) return;
+    const r = b.getBoundingClientRect();
+    d.style.setProperty("--bell-top", `${Math.round(r.bottom + 8)}px`);
+    d.style.setProperty(
+      "--bell-right",
+      `${Math.max(8, Math.round(window.innerWidth - r.right))}px`,
+    );
+    d.showModal();
+    setOpen(true);
+  }
 
   return (
     <div className={cn("relative", className)}>
       <Button
         ref={buttonRef}
-        variant={open ? "secondary" : "ghost"}
+        variant="ghost"
         size="sm"
         aria-expanded={open}
-        aria-controls={sheetId}
-        onClick={() => setOpen((v) => !v)}
-        className="relative px-2"
+        aria-controls={dialogId}
+        aria-haspopup="dialog"
+        aria-label={pl.nav.notificationsName(count)}
+        onClick={show}
+        className="flex-wrap px-2.5 max-sm:in-data-[font=3]:text-xs"
       >
         <Bell aria-hidden />
-        <span className="sr-only in-data-[preset=prosty]:not-sr-only">
-          {pl.home.notificationsTitle}
+        {/* Prosty: never icon-only (§12.2). */}
+        <span aria-hidden className="hidden in-data-[preset=prosty]:inline">
+          {pl.nav.notifications}
         </span>
         {count ? (
           <span
@@ -297,22 +341,49 @@ export function NotificationsBell({ className }: { className?: string }) {
             {count > 9 ? "9+" : count}
           </span>
         ) : null}
-        {count ? <span className="sr-only">{pl.nav.unread(count)}</span> : null}
       </Button>
-      {open ? (
-        <div
-          ref={sheetRef}
-          id={sheetId}
-          tabIndex={-1}
-          className="absolute top-full right-0 z-50 mt-2 max-h-[70vh] w-[min(24rem,calc(100vw-2rem))] overflow-auto border-(length:--rule-width) border-(--rule-strong) bg-(--surface) px-4 pb-4 shadow-(--shadow-sheet) outline-none"
-        >
-          {count ? (
-            <NotificationsPanel className="border-t-0" />
-          ) : (
-            <p className="pt-4 font-bold">{pl.home.allRead}</p>
-          )}
+      <dialog
+        ref={dialogRef}
+        id={dialogId}
+        aria-label={pl.nav.notifications}
+        onClose={() => {
+          setOpen(false);
+          buttonRef.current?.focus();
+        }}
+        className={cn(
+          "fixed m-0 max-w-none border-(length:--rule-width) border-(--rule-strong) bg-(--surface) p-0 text-foreground backdrop:bg-(--overlay)",
+          // Phone: a sheet from the bottom, above the bottom nav (it is in the top layer).
+          "inset-x-0 top-auto bottom-0 max-h-[85dvh] w-full border-x-0 border-b-0",
+          // Wider: a panel under the bell.
+          "sm:top-(--bell-top) sm:right-(--bell-right) sm:bottom-auto sm:left-auto sm:max-h-[70vh] sm:w-[24rem] sm:border-x sm:border-b sm:shadow-(--shadow-sheet)",
+        )}
+      >
+        <div className="flex max-h-[inherit] flex-col overflow-auto px-4 pb-4">
+          <div className="flex justify-end pt-3">
+            <Button
+              variant="ghost"
+              size="sm"
+              data-close=""
+              onClick={() => dialogRef.current?.close()}
+            >
+              <X aria-hidden />
+              {pl.nav.notificationsClose}
+            </Button>
+          </div>
+          {open ? (
+            count ? (
+              <NotificationsPanel className="border-t-0 pt-0" />
+            ) : (
+              <section aria-labelledby="notifications-title" className="flex flex-col gap-2">
+                <h2 id="notifications-title" tabIndex={-1} className="text-2xl outline-none">
+                  {pl.home.notificationsTitle}
+                </h2>
+                <p>{pl.nav.notificationsEmpty}</p>
+              </section>
+            )
+          ) : null}
         </div>
-      ) : null}
+      </dialog>
     </div>
   );
 }

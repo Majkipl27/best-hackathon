@@ -29,11 +29,11 @@ interface BaseProps<V extends string | number> {
 
 const optionClass = (layout: BaseProps<string>["layout"]) =>
   cn(
-    "group relative flex min-h-(--tap) min-w-0 cursor-pointer items-center gap-2 rounded-(--radius) border-2 border-input bg-card px-4 py-2 text-base font-bold",
+    "group relative flex min-h-(--tap) min-w-0 cursor-pointer items-center gap-2 rounded-(--radius) border-2 border-input bg-card px-4 py-2 text-base font-bold max-sm:in-data-[font=3]:px-3",
     "hover:bg-muted",
     "has-[:checked]:border-primary has-[:checked]:bg-(--primary-soft) has-[:checked]:[border-width:3px]",
     "has-[:focus-visible]:outline-(length:--focus-width) has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--focus) has-[:focus-visible]:outline-solid",
-    layout === "segmented" && "flex-[1_1_7em] justify-center text-center",
+    layout === "segmented" && "flex-[1_1_9em] justify-center text-center",
     layout === "stack" && "w-full",
   );
 

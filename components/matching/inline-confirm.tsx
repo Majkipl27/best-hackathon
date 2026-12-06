@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -21,11 +21,13 @@ export function InlineConfirm({
   confirmLabel: string;
   cancelLabel: string;
   danger?: boolean;
-  onConfirm: () => void;
+  /** Return the promise to show „in progress” on the confirm button until it settles. */
+  onConfirm: () => void | Promise<unknown>;
   onCancel: () => void;
 }) {
   const id = useId();
   const safe = useRef<HTMLButtonElement>(null);
+  const [pending, setPending] = useState(false);
   useEffect(() => safe.current?.focus(), []);
   return (
     <div role="group" aria-labelledby={id} className="flex flex-col gap-3">
@@ -33,10 +35,27 @@ export function InlineConfirm({
         {question}
       </p>
       <div className="flex flex-wrap gap-3 [&>*]:flex-1">
-        <Button variant={danger ? "danger" : "primary"} aria-describedby={id} onClick={onConfirm}>
+        <Button
+          variant={danger ? "danger" : "primary"}
+          aria-describedby={id}
+          pending={pending}
+          onClick={() => {
+            const r = onConfirm();
+            if (r instanceof Promise) {
+              setPending(true);
+              void r.finally(() => setPending(false));
+            }
+          }}
+        >
           {confirmLabel}
         </Button>
-        <Button ref={safe} variant="secondary" aria-describedby={id} onClick={onCancel}>
+        <Button
+          ref={safe}
+          variant="secondary"
+          aria-describedby={id}
+          disabled={pending}
+          onClick={onCancel}
+        >
           {cancelLabel}
         </Button>
       </div>

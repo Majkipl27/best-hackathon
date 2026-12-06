@@ -142,7 +142,7 @@ function PhoneSignIn() {
           </>
         )}
 
-        <Button type="submit" size="lg" disabled={busy} aria-disabled={busy}>
+        <Button type="submit" size="lg" pending={busy}>
           {busy ? pl.onboarding.saving : step === "phone" ? pl.auth.sendCode : pl.auth.confirm}
         </Button>
 

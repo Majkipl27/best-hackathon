@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cn } from "cn";
-import { Clock, GraduationCap, MapPin } from "lucide-react";
+import { ChevronRight, Clock, GraduationCap, MapPin } from "lucide-react";
 import { StatusBadge } from "@/components/status-badge";
 import { pl } from "@/lib/copy/pl";
 import type { EventItem } from "@/lib/types";
@@ -61,7 +61,13 @@ export function EventRow({
             href={`/wydarzenia/${event.id}`}
             className="flex min-h-(--tap) items-center decoration-(--warm) decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0"
           >
-            {event.title}
+            <span>
+              {event.title}
+              <ChevronRight
+                aria-hidden
+                className="ml-1 inline size-[0.9em] align-[-0.05em] text-(--warm)"
+              />
+            </span>
           </Link>
         </H>
         <p className="flex items-center gap-2">

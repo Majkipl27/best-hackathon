@@ -24,7 +24,7 @@ export default function AboutYouPage() {
   const o = pl.onboarding;
 
   if (error) return <ErrorState onRetry={() => void mutate()} />;
-  if (!me) return <LoadingState />;
+  if (!me) return <LoadingState layout="form" />;
 
   // Prefill from the profile (e.g. after going back), without an effect.
   const nameValue = firstName ?? me.firstName;
@@ -88,7 +88,7 @@ export default function AboutYouPage() {
           error={errors.district}
         />
         {saveError ? <ErrorState /> : null}
-        <Button type="submit" size="lg" disabled={busy}>
+        <Button type="submit" size="lg" pending={busy}>
           {busy ? o.saving : o.finish}
         </Button>
       </form>

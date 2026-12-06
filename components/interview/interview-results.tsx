@@ -66,7 +66,7 @@ function Proposal({ proposal }: { proposal: NonNullable<Done["eventProposal"]> }
       ) : (
         <>
           {state === "error" ? <ErrorState onRetry={() => void send()} /> : null}
-          <Button variant="secondary" onClick={() => void send()} disabled={state === "sending"}>
+          <Button variant="secondary" onClick={() => void send()} pending={state === "sending"}>
             {pl.interview.proposalCta}
           </Button>
         </>

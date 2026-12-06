@@ -66,7 +66,7 @@ function Screen({ id, me }: { id: string; me: Profile }) {
   });
   const now = useNow();
 
-  if (isLoading) return <LoadingState />;
+  if (isLoading) return <LoadingState layout="detail" />;
   if (error || !c) {
     const missing = error instanceof ApiClientError && error.status === 404;
     return (
@@ -294,7 +294,7 @@ function PhoneCard({
           question={pl.connection.shareConfirm(other)}
           confirmLabel={pl.common.yes}
           cancelLabel={pl.common.no}
-          onConfirm={() => void share()}
+          onConfirm={share}
           onCancel={() => setConfirm(false)}
         />
       ) : (
@@ -339,7 +339,7 @@ function CancelButton({
           confirmLabel={label}
           cancelLabel={pl.connection.keep}
           danger
-          onConfirm={() => void cancel()}
+          onConfirm={cancel}
           onCancel={() => setConfirm(false)}
         />
       ) : (

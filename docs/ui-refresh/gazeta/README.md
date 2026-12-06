@@ -1,8 +1,9 @@
 # Gazeta
 
 Branch `ui-refresh/gazeta`. A visual refresh only: no screen, route, button, field, text or
-flow was added or removed. The two exceptions Tomasz asked for on 2026-12-05 are loaders and
-notifications in a corner sheet.
+flow was removed, and nothing was added except the two things Tomasz allowed on 2026-12-05:
+loaders, and notifications behind a bell. Their few new strings are new keys in `nav`
+(„Powiadomienia”, „Zamknij”, „Nie masz nowych powiadomień.”); every other text is unchanged.
 
 ## The idea
 
@@ -85,11 +86,17 @@ times and phone numbers on buttons are set in the serif (`.dateline`).
   rule with the words in ink.
 - **Bottom nav:** paper background, ink rule on top. The active item has an accent bar above it
   and bold ink text. Labels never hyphenate („Wydarzenia”, not „Wydarze-nia”).
-- **Home (`/`):** notifications moved into a bell in the top corner. It shows the unread count
-  and opens a sheet on tap; Escape or a click outside closes it and focus returns to the bell.
-  The list and „Przeczytane” work as before. The greeting is the masthead. In Prosty the main
-  tile („Porozmawiajmy”) is set in ink and the other two are ruled entries with serif titles.
-  None of them is green or rust any more.
+- **Notifications (every screen):** the big „Nowe dla Ciebie” box at the top of home is gone;
+  the same list now opens from a bell at the top right of every page header, just right of
+  „Pomoc / Zgłoś problem”. The bell shows the unread count as a number, and its accessible name
+  says it („Powiadomienia, 3 nowe”). In Prosty it also shows the word „Powiadomienia”. The
+  list opens in a modal `<dialog>`: a bottom sheet on phones, a panel under the bell on wider
+  screens. Focus goes to the list heading, Tab wraps inside, and Esc, „Zamknij” or a tap
+  outside close it, with focus back on the bell. Every item, link, „Przeczytane” and „Oznacz
+  wszystkie jako przeczytane” works as before. The count on „Start” in the bottom nav stays.
+- **Home (`/`):** the greeting is the masthead. In Prosty the main tile („Porozmawiajmy”) is
+  set in ink and the other two are ruled entries with serif titles; none of them is green or
+  rust any more.
 - **Suggestions and nearby announcements:** „Dlaczego Ty?” is a pull quote (accent rule,
   kicker, serif). Each card has one row of actions instead of two full-width buttons:
   „Chętnie pomogę” / „Zobacz wydarzenie” at normal width and „Nie tym razem” as a plain text
@@ -103,15 +110,46 @@ times and phone numbers on buttons are set in the serif (`.dateline`).
 - **Support screen:** the fixed sentence is a serif quote with the accent rule. Phone numbers on
   „Zadzwoń” buttons are in the serif. „Zadzwoń 112” stays the only red block.
 - **`/start`:** the app name is set as a masthead.
-- **Loading:** every `LoadingState` shows its words plus a few grey „lines of type”. A new
-  route loader (`app/(main)/loading.tsx`) appears as soon as a screen starts loading. The lines
-  pulse gently in Młody and Standard and stay still in Prosty and with reduced motion.
+- **Loading:** `LoadingState` (used everywhere, no per-screen spinners) shows a skeleton in
+  the shape of the screen: ruled list items, a detail page or a form (`layout`). It appears
+  only after 300 ms, so fast loads don't flicker. The container is `aria-busy` with one polite
+  status text (`pl.states.loading`) for screen readers. Route loaders: `app/(main)/loading.tsx`
+  (list shape) and detail-shaped ones in `ogloszenia/[id]`, `wydarzenia/[id]`, `rozmowy/[id]`
+  and `potwierdz/[id]`. The grey lines pulse gently in Młody and Standard and stay still in
+  Prosty and with reduced motion.
+- **Sending:** buttons that send something get `pending`: disabled, `aria-busy`, a small
+  spinner next to the unchanged label, so a double tap can't send twice. That covers
+  „Opublikuj”, „Tak, zgadzam się” / „Nie, dziękuję”, „Wyślij” (chat, offer, proposal, report),
+  „Zapisz się” / „Wypisz się” / „Pomogę przy wydarzeniu”, „Tak, odbyła się”, „Dziękuję”,
+  „Udostępnij numer telefonu” / „Odwołaj” confirmations, settings and profile saves, sign-in
+  and onboarding steps, „Tak” on the support call-back. The spinner is static in Prosty and
+  with reduced motion.
+- **Buttons look like buttons:** every action is filled (primary, warm, danger) or outlined
+  with a border of at least 3:1 (secondary 2 px, tertiary `ghost` 1.5 px), with padding, the
+  44 / 56 px target, and hover, pressed, focus and disabled states. „Przeczytane”, „Nie tym
+  razem”, „Oznacz wszystkie…”, „Wróć”, „Pomoc / Zgłoś problem” and the bell were bare text
+  and are outlined now. Only links that go somewhere look like links: ink text with an accent
+  underline, or a headline with a trailing arrow. Three actions that used the link style
+  („Cofnij” on an event, „Zmień odpowiedź”, „To nie o to chodziło”) are buttons now.
+  Before/after: `before/buttons-before--home-notifications-and-suggestion.png` →
+  `after/buttons-after--home-suggestion.png` and `after/buttons-after--notifications-open.png`.
 
 ## Checks
 
 - `pnpm typecheck`, `pnpm lint`, `pnpm test` (112), `pnpm build`: green.
-- `pnpm test:a11y`: 240 page checks, 0 findings. The first run found one: muted text on a
-  selected choice was 6.7:1 in Prosty, so the muted ink was darkened to `#4a443e`.
+- `pnpm test:a11y` on the production build: 240 page checks, 0 findings. An earlier run found
+  one: muted text on a selected choice was 6.7:1 in Prosty, so the muted ink became `#4a443e`.
+- A script for what axe can't see (`wcag.mjs`, kept out of the repo): 18 signed-in
+  screens in Prosty·light·A++ at 320 px, Standard·light·A++ at 320 px, and Standard·dark,
+  Standard·contrast and Młody at 390 px; 4 of them in Prosty·contrast·A++ at 320 px; plus
+  `/start` and `/start/telefon` signed out. It checks sideways scroll,
+  words wider than their box (mid-word breaks), target sizes, a 3:1 boundary on every action,
+  scroll padding against the bottom nav, clipping with WCAG text spacing applied, and a visible
+  ring on the first 12 Tab stops. Result on the production build: no findings. It found and
+  this branch fixed: „Porozmawiajmy” and „Wydarzenia” breaking mid-word, the help link and an
+  arrow pushing the page sideways at 320 px, two display-settings labels too wide at A++.
+- The notifications dialog by keyboard: focus on open, Tab wraps inside, Esc closes, focus back
+  on the bell (scripted, passes).
 - Screenshots in `before/` and `after/` (390 × 844, full page). Taken with Playwright in Chrome,
   with preset, theme and font forced in the page, so no seeded person's profile was changed.
 
@@ -123,7 +161,60 @@ times and phone numbers on buttons are set in the serif (`.dateline`).
   Windows). Both are fine at these sizes; the spacing was tuned on Iowan.
 - `/design-system` and the organization panel (`/organizacja`) follow the tokens but got no
   layout pass. A few org screens still use bordered boxes.
-- In Prosty at A++ on a phone, „Pomoc / Zgłoś problem” takes its own line below „Wróć”. That
-  costs one line, but both stay big and the text stays visible.
-- The bell sheet is a disclosure, not a dialog. It is tested with the keyboard (open, Escape,
-  focus return), not yet with a screen reader.
+- In Prosty at A++ on a phone, „Pomoc / Zgłoś problem” and the bell take their own line below
+  „Wróć”. That costs one line, but both stay big and the text stays visible.
+- No screen-reader pass yet (VoiceOver / NVDA): the dialog, the busy states and the skeletons
+  were checked by role, name and focus in scripts, not by listening.
+
+## WCAG 2.2 AA check (PROJECT.md §12.5)
+
+| §12.5 row | Status on this branch | How it was checked |
+|---|---|---|
+| 1.1.1 Text alternatives | kept | Icons stay `aria-hidden` next to text; icon buttons (bell) have a name with the count; axe |
+| 1.3.1 Structure | kept | Markup edits changed classes, not levels: h1 → h2 → h3 per screen, landmarks, lists, labels; kickers are text, not headings; axe |
+| 1.4.1 Colour not the only signal | kept | Kickers are words (+ icon); statuses are icon + words with a rule; errors icon + words; active nav = bold + bar + `aria-current`; inline links underlined in every theme |
+| 1.4.3 / 1.4.11 Contrast | pass | Every token pair measured (table above): text ≥ 4.5:1, ≥ 7:1 in Prosty and contrast; field borders 5.2+; every action has a fill or border ≥ 3:1 (script); hairline rules are decorative only, never a control's only edge |
+| 1.4.4 / 1.4.10 Resize and reflow | pass | Script at 320 px with A++ (Prosty and Standard): no sideways scroll, no word wider than its box; headline sizes capped by screen width |
+| 1.4.12 Text spacing | pass | Script applies line height 1.5, letters 0.12 em, words 0.16 em, paragraphs 2 em: no clipped text; nav labels may wrap, never clip |
+| 2.1.1 Keyboard | kept | Bell dialog fully by keyboard (scripted); no new pointer-only control |
+| 2.2.1 Timing | kept | Nothing auto-dismisses; skeletons and spinners have no time limit |
+| 2.3.3 Motion | pass | Skeleton pulse and spinners off in Prosty (global rule) and with reduced motion |
+| 2.4.1 Skip link | kept | „Przejdź do treści” still the first element |
+| 2.4.3 / 2.4.7 Focus | pass | Blue ring 3 px (4 px in contrast) in all three themes; script checks the first 12 Tab stops per screen; dialog moves focus in and back |
+| 2.4.11 Focus not obscured | pass | `scroll-padding-bottom` = nav height (script); the dialog is in the top layer, above the nav |
+| 2.5.7 Dragging | kept | No drag interactions |
+| 2.5.8 Target size | pass | Script and axe: every action ≥ 44 px, ≥ 56 px in Prosty, incl. the bell and „Zamknij” |
+| 3.1.1 Language | kept | `lang="pl"` unchanged |
+| 3.2.6 Consistent help | pass | „Pomoc / Zgłoś problem” is in the same right-hand group on every screen, always just left of the bell |
+| 3.3.1 / 3.3.3 Errors | kept | Error text next to fields unchanged; error boxes keep icon + words |
+| 3.3.7 Redundant entry | kept | No form changed |
+| 3.3.8 Accessible authentication | kept | Sign-in markup unchanged |
+| 4.1.2 Name, role, value | pass | Native `<dialog>` with a name; bell has `aria-expanded`, `aria-controls`, `aria-haspopup`; pending buttons `aria-busy` + disabled |
+| 4.1.3 Status messages | kept | Existing live regions unchanged; loaders add one polite status text |
+
+## Slop check
+
+Run with Tomasz's `slop-check` skill, visual dimension, over `app/`, `components/` and `styles/`
+(copy is frozen, so out of scope). Before = `origin/main` at `8e8d997`, after = this branch.
+
+| Pass | Before | After |
+|---|---|---|
+| Inter / Roboto / Space Grotesk | 0 | 0 |
+| Purple–indigo gradients | 0 | 0 |
+| `rounded-lg/xl/2xl`, 8/12/16 px radius | 0 | 0 |
+| `shadow-md/lg/xl`, 0.1 black shadows | 0 | 0 |
+| Scroll-in fades | 0 | 0 |
+| `min-h-screen` / `100vh` | 0 | 0 |
+| 3-/4-column grids | 1 | 1 |
+| `rounded-(--radius)` boxes | 43 | 24 |
+| `shadow-(--shadow-card)` | 4 | 0 |
+| Tinted panels `bg-(--*-soft)` | 21 | 7 |
+| `rounded-full` pills | 8 | 7 |
+
+The one 3-column grid is the loading / empty / error showcase on `/design-system`, where it
+puts the three states side by side; it does work, so it is not a finding. The remaining
+`--*-soft` uses are selected states (chips, view switch, chat bubbles), where the tint says
+„this one”. The remaining pills are unread badges and calendar dots.
+
+Judged by eye: one idea (paper, ink, serif headline) on every screen, boldness spent only on
+the headlines, no decorative motion. Confirmed visual tells: 0.

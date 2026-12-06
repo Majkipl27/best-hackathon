@@ -186,6 +186,7 @@ function SignupPanel({
           <Button
             variant="secondary"
             disabled={busy !== null}
+            pending={busy === "cancel"}
             onClick={() => {
               setLastCancelled(mine);
               void run("cancel", () => cancelEventSignup(event.id), t.cancelled);
@@ -207,6 +208,7 @@ function SignupPanel({
             variant="warm"
             size="lg"
             disabled={busy !== null}
+            pending={busy === "signup"}
             onClick={() =>
               void run("signup", () =>
                 signUpForEvent(event.id, { role: "participant", needsCompanion: companion }).then(
@@ -226,6 +228,7 @@ function SignupPanel({
               <Button
                 variant="secondary"
                 disabled={busy !== null}
+                pending={busy === "helper"}
                 onClick={() =>
                   void run("helper", () =>
                     signUpForEvent(event.id, { role: "helper", needsCompanion: false }).then(
@@ -248,9 +251,11 @@ function SignupPanel({
         {status}
         {status === t.cancelled && lastCancelled ? (
           <Button
-            variant="link"
+            variant="ghost"
+            size="sm"
             className="ml-2"
             disabled={busy !== null}
+            pending={busy === "undo"}
             onClick={() =>
               void run("undo", () =>
                 signUpForEvent(event.id, {
@@ -295,7 +300,7 @@ export function EventDetails({ params }: { params: Promise<{ id: string }> }) {
     }
     return <ErrorState onRetry={() => mutate()} />;
   }
-  if (isLoading || !event) return <LoadingState />;
+  if (isLoading || !event) return <LoadingState layout="detail" />;
 
   const when = `${formatWhen(event.startsAt, now ?? undefined)}–${clock(event.endsAt)}`;
   const place = `${event.placeName}, ${event.address}`;
