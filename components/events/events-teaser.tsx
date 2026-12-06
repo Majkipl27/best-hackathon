@@ -13,6 +13,9 @@ import { EventRow } from "./event-row";
  * Home widget (UI's home imports it; props stay stable): the next few events with a link to
  * the full list. Renders its own <section> with an h2 „Wydarzenia”.
  */
+const seeAllHead = pl.events.seeAll.slice(0, pl.events.seeAll.lastIndexOf(" ") + 1);
+const seeAllLast = pl.events.seeAll.slice(pl.events.seeAll.lastIndexOf(" ") + 1);
+
 export function EventsTeaser({ limit = 3 }: { limit?: number }) {
   const { data, error, isLoading, mutate } = useSWR("/api/events", () => getEvents());
   return (
@@ -26,8 +29,12 @@ export function EventsTeaser({ limit = 3 }: { limit?: number }) {
           href="/wydarzenia"
           className="inline-block rounded-(--radius-sm) py-2.5 font-bold text-primary underline underline-offset-4 hover:decoration-2"
         >
-          {pl.events.seeAll}
-          <ArrowRight aria-hidden className="icon ml-1 inline align-[-0.25em]" />
+          {/* The arrow stays glued to the last word when the link wraps. */}
+          {seeAllHead}
+          <span className="whitespace-nowrap">
+            {seeAllLast}
+            <ArrowRight aria-hidden className="icon ml-1 inline align-[-0.25em]" />
+          </span>
         </Link>
       </div>
       {isLoading ? <LoadingState /> : null}

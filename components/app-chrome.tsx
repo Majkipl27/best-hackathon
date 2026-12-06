@@ -111,12 +111,12 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
       href={href}
       className={cn(
         "inline-flex min-h-(--tap) min-w-0 items-center gap-1.5 rounded-(--radius-sm) px-1 text-sm font-bold whitespace-nowrap text-primary underline underline-offset-4 hover:decoration-2",
-        // Only at A++ may it wrap, so 320 px still fits.
-        "in-data-[font=3]:whitespace-normal",
+        // One line down to 384 px wide; narrower than that (320 px at A++) it may wrap.
+        "max-[24rem]:whitespace-normal",
         className,
       )}
     >
-      <LifeBuoy aria-hidden className="icon" />
+      <LifeBuoy aria-hidden className="size-[1.15em] shrink-0" />
       <span>{pl.common.helpAndReport}</span>
     </Link>
   );
