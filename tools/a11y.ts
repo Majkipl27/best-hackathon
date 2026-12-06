@@ -107,6 +107,8 @@ async function screensFor(role: Role, ctx: BrowserContext): Promise<Screen[]> {
       { screen: "/logowanie", path: "/logowanie" },
       { screen: "/pomoc (signed out)", path: "/pomoc" },
       { screen: "/design-system", path: "/design-system" },
+      // Offline fallback (plain HTML from app/offline/route.ts, shown by the service worker).
+      { screen: "/offline", path: "/offline" },
     ];
   }
   if (role === "onboarding") {

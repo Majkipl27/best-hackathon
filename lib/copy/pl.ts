@@ -40,6 +40,13 @@ export const pl = {
       "Nie musisz wiedzieć, o co poprosić. Wystarczy porozmawiać — znajdziemy sąsiada, który chętnie pomoże.",
   },
 
+  /** Offline fallback page served by the service worker (app/offline). */
+  offline: {
+    title: "Brak internetu",
+    body: "Gdy połączenie wróci, aplikacja sama się odświeży.",
+    retry: "Spróbuj teraz",
+  },
+
   common: {
     skipToContent: "Przejdź do treści",
     back: "Wróć",

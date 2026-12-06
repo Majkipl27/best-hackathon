@@ -12,6 +12,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run --passWithNoTests",
     "test:a11y": "tsx tools/a11y.ts",
+    "icons": "tsx tools/pwa-icons.ts",
+    "pwa:check": "tsx tools/pwa-check.ts",
     "demo:check": "tsx tools/demo-check.ts",
     "secrets:check": "python3 tools/secrets_scan.py",
     "demo:record": "tsx tools/record-demo.ts",

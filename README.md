@@ -47,6 +47,8 @@ Everything in containers instead (app on port 3000): `docker compose --profile f
 | `pnpm db:reset-demo` | migrate, then wipe and reload the seed: the demo reset before every rehearsal |
 | `pnpm db:seed` | **wipe the DB** and load `db/seed-data/*.json` (= demo reset); `--check` only validates the files |
 | `pnpm worker` | job runner (`worker/jobs.ts`) |
+| `pnpm icons` | regenerate the app icons (`public/icons/*.png`, `app/apple-icon.png`) from the „P?” mark in `tools/pwa-icons.ts` |
+| `pnpm pwa:check` | PWA check on a production server (`PWA_URL`, default `http://localhost:3000`): Chrome's installability report, manifest and icon sizes, head tags, service worker in control, offline fallback and the reload when the network returns, nothing from `/api` or any page in Cache Storage |
 
 ## Demo check on a fresh laptop
 
@@ -92,6 +94,18 @@ For the M8 fresh-clone test (and before every rehearsal). Needs Node 24, pnpm (`
 Pace is `SPEECH_RATE = 0.95` in [lib/voice/speak.ts](lib/voice/speak.ts), a little slower than the default; change it there.
 
 **Speech input („Mów”)** listens in continuous mode and waits for slow speakers: it stops 2.5 s after the last recognised word (`SILENCE_MS` in [lib/voice/listen-session.ts](lib/voice/listen-session.ts)) or when „Zakończ mówienie” is pressed. Edge and Chrome end recognition on their own after a pause; the app starts it again and keeps the words heard so far (at most `MAX_RESTARTS = 3` restarts in a row with nothing new). The text only goes into the box; nothing is sent without „Wyślij”.
+
+## Instalacja na telefonie
+
+The app is an installable PWA: `app/manifest.ts` (name, colours, icons), `app/apple-icon.png`, theme-color per theme and a small service worker (`public/sw.js`, registered only in production builds by `app/pwa.tsx`). Browsers show their own install option; the app adds no install screen.
+
+- **Android, Chrome:** open the app, menu ⋮ → „Zainstaluj aplikację” (on some versions „Dodaj do ekranu głównego”). Chrome may also offer it in a bar at the bottom.
+- **Android, Edge:** menu ⋯ → „Dodaj do telefonu” / „Zainstaluj aplikację” (the label depends on the version).
+- **iPhone, Safari:** the share button (square with an arrow) → „Do ekranu początkowego” → „Dodaj”. Only Safari can do this on older iOS; on iOS 17+ other browsers' share menus have it too.
+
+The icon opens the app full screen, without the address bar. It needs **HTTPS** (or `localhost` on the same machine): a phone on the laptop's Wi-Fi at `http://192.168.…:3000` shows the app but can't install it or start the service worker.
+
+**Offline:** the service worker keeps only the offline page, the icons, the manifest and Next's content-hashed build files (`/_next/static`, cached only when the server marks them `immutable`). Pages and everything under `/api` always go to the network and are never stored, so no personal data sits in the cache. Without a connection a page shows „Brak internetu” (`app/offline/route.ts`, plain HTML, text in `pl.offline`) and reloads by itself when the network is back. Changing what `public/sw.js` caches → bump its `VERSION`; old caches are deleted when the new worker activates. In `pnpm dev` no worker is registered (a leftover one from a production run on the same port is removed), so hot reload is unaffected.
 
 ## Before going public
 
