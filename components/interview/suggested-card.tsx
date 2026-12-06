@@ -100,7 +100,7 @@ export function SuggestedCard({
   }
 
   return (
-    <Card as="article" className={published ? "border-(--success)" : undefined}>
+    <Card as="article" className={published ? "bg-(--color-success-container)" : undefined}>
       {category ? (
         <CategoryChip categoryId={category.id} name={category.namePl} icon={category.icon} />
       ) : null}
@@ -161,13 +161,10 @@ export function SuggestedCard({
               size="lg"
               className="w-auto"
               onClick={() => void publish()}
-              disabled={state === "publishing"}
-              aria-busy={state === "publishing"}
+              pending={state === "publishing"}
             >
               <Send aria-hidden />
-              <span>
-                {state === "publishing" ? pl.announcement.publishing : pl.announcement.publish}
-              </span>
+              <span>{state === "publishing" ? pl.announcement.publishing : pl.announcement.publish}</span>
             </Button>
             <Button
               ref={editRef}

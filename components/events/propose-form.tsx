@@ -34,11 +34,11 @@ function MyProposals() {
       <h2 id="my-proposals" className="text-2xl font-bold">
         {t.myProposals}
       </h2>
-      <ul className="flex flex-col gap-3">
+      <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
         {data.map((p) => (
           <li
             key={p.id}
-            className="flex flex-col gap-2 rounded-(--radius) border-2 border-border bg-card p-4"
+            className="flex flex-col gap-2 border-b-(length:--line) border-(--color-outline-variant) py-4"
           >
             <p className="break-words whitespace-pre-line">{p.text}</p>
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
@@ -95,7 +95,7 @@ export function ProposeForm() {
   return (
     <>
       {sent ? (
-        <div className="flex flex-col items-start gap-3 rounded-(--radius) border-2 border-(--success) bg-(--success-soft) p-5">
+        <div className="flex flex-col items-start gap-3 rounded-(--radius) border-2 border-border bg-(--color-success-container) p-5">
           <StatusMessage>{t.proposeSent}</StatusMessage>
           <Button variant="secondary" onClick={() => setSent(false)}>
             {t.proposeAnother}
@@ -126,9 +126,9 @@ export function ProposeForm() {
               {errorText(error, {})}
             </p>
           ) : null}
-          <Button type="submit" size="lg" disabled={busy}>
+          <Button type="submit" size="lg" pending={busy}>
             <Send aria-hidden />
-            {busy ? pl.common.loading : t.proposeSend}
+            {t.proposeSend}
           </Button>
         </form>
       )}

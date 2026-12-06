@@ -66,7 +66,7 @@ function Screen({ id, me }: { id: string; me: Profile }) {
   });
   const now = useNow();
 
-  if (isLoading) return <LoadingState />;
+  if (isLoading) return <LoadingState variant="detail" />;
   if (error || !c) {
     const missing = error instanceof ApiClientError && error.status === 404;
     return (
@@ -257,7 +257,9 @@ function PhoneCard({
     }
   }, [shared]);
 
+  const [pending, setPending] = useState(false);
   async function share() {
+    setPending(true);
     try {
       pendingFocus.current = true;
       onChange(await sharePhone(c.id));
@@ -265,6 +267,7 @@ function PhoneCard({
     } catch {
       setMsg(pl.connection.actionFailed);
     }
+    setPending(false);
   }
 
   return (
@@ -292,6 +295,7 @@ function PhoneCard({
           question={pl.connection.shareConfirm(other)}
           confirmLabel={pl.common.yes}
           cancelLabel={pl.common.no}
+          pending={pending}
           onConfirm={() => void share()}
           onCancel={() => setConfirm(false)}
         />
@@ -319,7 +323,9 @@ function CancelButton({
   const [msg, setMsg] = useState<string | null>(null);
   const label = c.status === "offered" && helper ? pl.connection.withdraw : pl.connection.cancel;
 
+  const [pending, setPending] = useState(false);
   async function cancel() {
+    setPending(true);
     try {
       onChange(await cancelConnection(c.id));
       setConfirm(false);
@@ -327,6 +333,7 @@ function CancelButton({
     } catch {
       setMsg(pl.connection.actionFailed);
     }
+    setPending(false);
   }
 
   return (
@@ -337,6 +344,7 @@ function CancelButton({
           confirmLabel={label}
           cancelLabel={pl.connection.keep}
           danger
+          pending={pending}
           onConfirm={() => void cancel()}
           onCancel={() => setConfirm(false)}
         />

@@ -133,7 +133,10 @@ export function HistoryStatement() {
                 {entries.map((e, i) => {
                   const cat = catName(e.categoryId);
                   return (
-                    <li key={i} className="flex flex-col gap-0.5 border-b border-border py-2">
+                    <li
+                      key={i}
+                      className="flex flex-col gap-0.5 border-b border-(--color-outline-variant) py-2"
+                    >
                       <span className="text-sm">{dateFmt.format(new Date(e.date))}</span>
                       <span className="font-bold break-words hyphens-auto">{e.title}</span>
                       <span className="text-sm break-words">
@@ -170,7 +173,7 @@ export function HistoryStatement() {
                   {entries.map((e, i) => {
                     const cat = catName(e.categoryId);
                     return (
-                      <tr key={i} className="border-b border-border align-top">
+                      <tr key={i} className="border-b border-(--color-outline-variant) align-top">
                         <td className="py-2 pr-3">{dateFmt.format(new Date(e.date))}</td>
                         <td className="py-2 pr-3 break-words">
                           <span className="font-bold">{e.title}</span>

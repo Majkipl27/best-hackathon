@@ -13,7 +13,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
       <main
         id="main"
         tabIndex={-1}
-        className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-(--gap) px-4 pt-4 pb-[calc(var(--bottom-nav-h)+1.5rem)] outline-none"
+        className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-(--gap) px-4 pt-4 pb-[calc(var(--bottom-nav-h)+1.5rem)] outline-none in-data-[font=3]:px-3"
       >
         {children}
       </main>

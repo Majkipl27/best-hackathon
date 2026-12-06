@@ -67,7 +67,7 @@ export default function AgePage() {
   }
 
   if (error) return <ErrorState onRetry={() => void mutate()} />;
-  if (!me) return <LoadingState />;
+  if (!me) return <LoadingState variant="form" />;
 
   if (offer && age) {
     // A/B flag may pre-select Prosty; otherwise Standard is first.
@@ -146,8 +146,8 @@ export default function AgePage() {
           </p>
         ) : null}
         {saveError ? <ErrorState /> : null}
-        <Button type="submit" size="lg" disabled={busy}>
-          {busy ? o.saving : pl.common.next}
+        <Button type="submit" size="lg" pending={busy}>
+          {pl.common.next}
         </Button>
       </form>
     </>

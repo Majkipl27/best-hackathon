@@ -114,7 +114,7 @@ export function AnnouncementCard({
       <H className="text-xl font-bold [overflow-wrap:anywhere]">
         <Link
           href={href}
-          className="inline-flex min-h-(--tap) max-w-full items-center underline-offset-4 hover:underline"
+          className="inline-flex min-h-(--tap) max-w-full items-center text-(--color-link) underline decoration-[0.06em] underline-offset-[0.18em] hover:decoration-[0.12em]"
         >
           {a.title}
         </Link>

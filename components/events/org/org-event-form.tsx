@@ -223,7 +223,7 @@ function EventForm({
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-5">
       {proposal ? (
-        <blockquote className="flex flex-col gap-1 border-l-4 border-(--warm) pl-4">
+        <blockquote className="flex flex-col gap-1 border-l-2 border-(--color-outline-variant) pl-4">
           <span className="text-sm font-bold">{t.proposalQuote(proposal.seniorFirstName)}</span>
           <span className="break-words whitespace-pre-line">{proposal.text}</span>
         </blockquote>
@@ -328,9 +328,9 @@ function EventForm({
         </p>
       ) : null}
       <StatusMessage>{status}</StatusMessage>
-      <Button type="submit" size="lg" disabled={busy}>
+      <Button type="submit" size="lg" pending={busy}>
         <Save aria-hidden />
-        {busy ? pl.common.loading : t.save}
+        {t.save}
       </Button>
     </form>
   );
@@ -351,7 +351,7 @@ export function OrgNewEvent({
   );
   if (proposalId) {
     if (proposals.error) return <ErrorState onRetry={() => proposals.mutate()} />;
-    if (!proposals.data) return <LoadingState />;
+    if (!proposals.data) return <LoadingState variant="form" />;
     const p = proposals.data.find((x) => x.id === proposalId && x.status === "new");
     if (!p) return <EmptyState title={t.errors.proposal_handled} />;
     return <EventForm org={org} many={many} initial={blank(p)} proposal={p} />;
@@ -364,7 +364,7 @@ export function OrgEditEvent({ org, many, id }: { org: OrgMembership; many: bool
     getOrgEvents(org.orgId),
   );
   if (error) return <ErrorState onRetry={() => mutate()} />;
-  if (!data) return <LoadingState />;
+  if (!data) return <LoadingState variant="form" />;
   const e = data.find((x) => x.id === id);
   if (!e) return <EmptyState title={pl.events.notFound} />;
   return <EventForm key={e.id} org={org} many={many} initial={fromEvent(e)} event={e} />;

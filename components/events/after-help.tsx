@@ -30,7 +30,7 @@ type Step = "question" | "duration" | "problem";
 
 function Quote({ children }: { children: React.ReactNode }) {
   return (
-    <blockquote className="border-l-4 border-(--warm) pl-4 text-lg break-words whitespace-pre-line">
+    <blockquote className="border-l-2 border-(--color-outline-variant) pl-4 text-lg break-words whitespace-pre-line">
       {children}
     </blockquote>
   );
@@ -98,7 +98,7 @@ function ConfirmStep({
         <div className="flex flex-col gap-3">
           <Button
             size="lg"
-            disabled={busy}
+            pending={busy}
             onClick={() => (isHelper ? setStep("duration") : void send({ outcome: "ok" }))}
           >
             <Check aria-hidden />
@@ -129,7 +129,7 @@ function ConfirmStep({
           />
           <p className="text-muted-foreground">{t.durationHint}</p>
           <div className="flex flex-wrap gap-3 [&>*]:flex-[1_1_10em]">
-            <Button type="submit" disabled={busy || !minutes}>
+            <Button type="submit" pending={busy} disabled={!minutes}>
               {t.durationSend}
             </Button>
             <Button variant="ghost" onClick={() => setStep("question")}>
@@ -149,7 +149,7 @@ function ConfirmStep({
         >
           <VoiceTextField id="problem-note" label={t.problemNote} value={note} onChange={setNote} />
           <div className="flex flex-wrap gap-3 [&>*]:flex-[1_1_10em]">
-            <Button type="submit" variant="danger" disabled={busy}>
+            <Button type="submit" variant="danger" pending={busy}>
               {t.problemSend}
             </Button>
             <Button variant="ghost" onClick={() => setStep("question")}>
@@ -196,7 +196,7 @@ function ThanksStep({
   return (
     <section
       aria-labelledby="thanks-title"
-      className="flex flex-col gap-4 rounded-(--radius) border-2 border-(--warm) bg-(--warm-soft) p-5"
+      className="flex flex-col gap-4 rounded-(--radius) border-2 border-border bg-(--color-container-accent) p-5"
     >
       <h2 id="thanks-title" className="text-2xl font-bold break-words hyphens-auto">
         <Heart aria-hidden className="icon mr-2 inline align-[-0.15em] text-(--warm)" />
@@ -210,9 +210,9 @@ function ThanksStep({
         onChange={setMessage}
         rows={3}
       />
-      <Button variant="warm" size="lg" disabled={busy} onClick={() => void send()}>
+      <Button variant="warm" size="lg" pending={busy} onClick={() => void send()}>
         <Heart aria-hidden />
-        {busy ? pl.common.loading : t.thanksCta}
+        {t.thanksCta}
       </Button>
       {error ? (
         <p role="alert" className="font-bold text-(--danger)">
@@ -266,7 +266,7 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
     }
     return <ErrorState onRetry={() => mutate()} />;
   }
-  if (isLoading || !c || !me) return <LoadingState />;
+  if (isLoading || !c || !me) return <LoadingState variant="detail" />;
 
   const isHelper = c.helperId === me.id;
   const other = isHelper ? c.seniorFirstName : c.helperFirstName;
@@ -289,7 +289,7 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
         <p role="status" tabIndex={-1} data-focus>
           {t.problemSaved}
         </p>
-        <Button variant="link" onClick={change}>
+        <Button variant="ghost" size="sm" onClick={change}>
           {t.changeAnswer}
         </Button>
       </div>
@@ -307,7 +307,7 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
           {isHelper ? t.doneHelper : t.doneSenior}
         </p>
         {isHelper && c.thanks ? (
-          <section className="flex flex-col gap-2 rounded-(--radius) border-2 border-(--warm) p-5">
+          <section className="flex flex-col gap-2 rounded-(--radius) border-2 border-border bg-(--color-container-accent) p-5">
             <p className="flex items-center gap-2 font-bold">
               <Heart aria-hidden className="icon text-(--warm)" />
               {t.thanksForYou(c.seniorFirstName)}
@@ -354,7 +354,7 @@ export function AfterHelp({ params }: { params: Promise<{ id: string }> }) {
         <p role="status" tabIndex={-1} data-focus className="font-bold">
           {t.waitingForOther(other)}
         </p>
-        <Button variant="link" onClick={change}>
+        <Button variant="ghost" size="sm" onClick={change}>
           {t.changeAnswer}
         </Button>
       </div>

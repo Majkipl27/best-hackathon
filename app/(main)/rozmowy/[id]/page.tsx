@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: `${pl.nav.messages} · ${pl.app.name}
 /** One connection: offer → accept / decline, chat, phone sharing, meeting tips. */
 export default function ConversationPage({ params }: PageProps<"/rozmowy/[id]">) {
   return (
-    <Suspense fallback={<LoadingState />}>
+    <Suspense fallback={<LoadingState variant="detail" />}>
       <Conversation params={params} />
     </Suspense>
   );

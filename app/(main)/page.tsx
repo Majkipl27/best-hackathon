@@ -1,11 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarDays, FolderOpen, Megaphone, MessageCircle, PencilLine, UserRound } from "lucide-react";
+import {
+  CalendarDays,
+  FolderOpen,
+  Megaphone,
+  MessageCircle,
+  PencilLine,
+  UserRound,
+} from "lucide-react";
 import { SuggestionsList } from "@/components/matching/suggestions-list";
 import { EventsTeaser } from "@/components/events/events-teaser";
-import { Card, HelpLink, HomeTile } from "@/components/app-chrome";
-import { NotificationsPanel } from "@/components/notifications";
+import { Card, HeaderActions, HomeTile } from "@/components/app-chrome";
 import { ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { useRequireProfile } from "@/components/use-me";
@@ -29,14 +35,11 @@ export default function HomePage() {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
-        <div className="flex justify-end">
-          <HelpLink />
-        </div>
+        <HeaderActions />
         <h1 className="text-3xl font-bold">
           {name ? pl.home.greeting(name) : pl.home.greetingPlain}
         </h1>
       </header>
-      <NotificationsPanel />
       {preset === "prosty" ? <ProstyHome me={me} /> : <ListHome me={me} />}
     </div>
   );
@@ -49,7 +52,12 @@ function ProstyHome({ me }: { me: Profile }) {
       <nav aria-label={pl.nav.label}>
         <ul className="flex flex-col gap-4">
           <li>
-            <HomeTile href="/rozmowa" icon={MessageCircle} title={n.tileTalk} hint={n.tileTalkHint} />
+            <HomeTile
+              href="/rozmowa"
+              icon={MessageCircle}
+              title={n.tileTalk}
+              hint={n.tileTalkHint}
+            />
           </li>
           <li>
             <HomeTile
@@ -57,7 +65,7 @@ function ProstyHome({ me }: { me: Profile }) {
               icon={CalendarDays}
               title={n.tileEvents}
               hint={n.tileEventsHint}
-              tone="warm"
+              tone="tonal"
             />
           </li>
           <li>
@@ -74,7 +82,7 @@ function ProstyHome({ me }: { me: Profile }) {
       {me.canHelp ? <SuggestionsList limit={1} /> : null}
       <EventsTeaser limit={3} />
       {/* Prosty has no bottom nav: the profile (and „Wygląd”) stays one tap away. */}
-      <Button asChild variant="secondary" size="lg">
+      <Button asChild variant="secondary" size="lg" className="justify-start text-left">
         <Link href="/profil">
           <UserRound aria-hidden />
           {pl.home.profileLink}
@@ -90,7 +98,7 @@ function ListHome({ me }: { me: Profile }) {
   return (
     <>
       {asksForHelp ? (
-        <Card as="section" aria-labelledby="home-talk" className="bg-(--primary-soft)">
+        <Card as="section" aria-labelledby="home-talk">
           <h2 id="home-talk" className="text-2xl font-bold">
             {h.seniorTitle}
           </h2>

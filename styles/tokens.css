@@ -23,188 +23,218 @@
  */
 
 /* ---------------------------------------------------------------------------
- * 1. Colour themes
+ * 1. Colour themes — one teal seed (OKLCH hue 184), Lista's neutrals
+ *
+ * Light is Lista's palette: a soft grey page (#f2f2f6), white surfaces, near-black
+ * text, one teal action colour. The tonal roles (tonal buttons, accent containers,
+ * the dark theme's surface steps) are tones of the same teal, so a screen shows one
+ * hue besides the status colours. Lists are rows on the page split by hairlines
+ * (outline-variant); white surfaces are for things you act in: inputs, tiles, sheets,
+ * inset panels. The contrast theme is pure black on white with real lines and only
+ * two role colours (link teal, error red), each ≥ 7:1 on white; success is black + icon.
+ *
+ * Semantic roles (use these in new code):
+ *   --color-surface                page background
+ *   --color-surface-container-low  white surfaces: inputs, tiles, inset panels
+ *   --color-surface-container      sheets, popovers (white in light)
+ *   --color-surface-container-high quiet fills (hover, chips, muted panels)
+ *   --color-on-surface / -variant  text / secondary text
+ *   --color-action-primary         the one filled action per screen (+ on-)
+ *   --color-action-tonal           filled-tonal buttons, selected chips (+ on-)
+ *   --color-container-accent       teal container: support, sign-up, „Dziękuję” (+ on-)
+ *   --color-link                   text links (teal; very dark teal in contrast)
+ *   --color-outline                input edges (≥ 3:1)
+ *   --color-outline-variant        row dividers (decorative; black in contrast)
+ *   --color-control-border         badge / panel edge: transparent, black in contrast
+ *   --color-control-edge           edge of unfilled controls (≥ 3:1 on page, white and tonal)
+ * The older names (--bg, --surface, --primary-base, --warm, …) stay as aliases
+ * so every screen keeps working. Ratios in comments are WCAG contrast ratios.
  * ------------------------------------------------------------------------ */
 
-/* Light (default; Młody / Standard). */
+/* Light (Młody / Standard): Lista. AA (4.5:1) for text. */
 html:root {
-  --bg: #fffbf5;
-  --surface: #ffffff;
-  --surface-2: #f5f5f4; /* quiet panels; muted text on it 7.0 */
-  --text: #1c1917; /* 17.0 on bg */
-  --text-muted: #57534e; /* 7.4 on bg */
-  --primary-base: #0f766e; /* 5.3 on bg */
-  --on-primary: #ffffff; /* 5.5 */
-  --primary-soft: #ccfbf1; /* selected chips; text on it = --text */
-  --warm: #c2410c; /* „Dziękuję”, events; 5.0 on bg */
-  --on-warm: #ffffff; /* 5.2 */
-  --warm-soft: #ffedd5;
-  --danger: #b91c1c; /* 6.3 */
-  --on-danger: #ffffff;
-  --danger-soft: #fee2e2;
-  --success: #166534; /* 6.9 */
-  --on-success: #ffffff;
-  --success-soft: #dcfce7;
-  --border-input: #78716c; /* 4.8 on white, 1.4.11 */
-  --border-card: #e7e5e4; /* decorative only */
-  --focus: #1d4ed8; /* 6.5 */
-  --focus-width: 3px;
-  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.06), 0 2px 8px rgb(28 25 23 / 0.06);
-  --overlay: rgb(28 25 23 / 0.5);
+  --color-surface: #f2f2f6;
+  --color-surface-container-low: #ffffff;
+  --color-surface-container: #ffffff;
+  --color-surface-container-high: #e8e8ed;
+  --color-surface-container-highest: #dedee4;
+  --color-on-surface: #111114; /* 16.9 on page, 18.8 on white */
+  --color-on-surface-variant: #5c5c66; /* 5.9 on page, 6.6 on white, 5.4 on fill */
+  --color-action-primary: #0f6e64; /* 5.5 on page, 6.1 on white */
+  --color-on-action-primary: #ffffff; /* 6.1 */
+  --color-action-tonal: #ddefea;
+  --color-on-action-tonal: #0b3f39; /* 9.9 */
+  --color-container-accent: #e9f5f1;
+  --color-on-container-accent: #0b3f39; /* 10.5 */
+  --color-link: var(--color-action-primary);
+  --color-outline: #6c6c74; /* 4.7 on page, 5.2 on white (1.4.11 needs 3) */
+  --color-outline-variant: #d5d5dc;
+  --color-control-border: transparent;
+  /* Edge of every control that isn't filled (tonal and outlined buttons, tiles, active nav):
+     ≥ 3:1 against the page (4.7), white (5.2) and the tonal fill (4.4), WCAG 1.4.11. */
+  --color-control-edge: #6c6c74;
+  --color-danger: #b42318; /* 6.6 on white */
+  --color-on-danger: #ffffff;
+  --color-danger-container: #fde8e6;
+  --color-success: #17683a; /* 6.8 on white, 5.9 on its container */
+  --color-on-success: #ffffff;
+  --color-success-container: #e2f2e7;
+  --color-focus: #1d4ed8; /* 6.0 on page, 6.7 on white; not the action hue */
+  --color-focus-outer: transparent;
+  /* What the focus ring is seen against: the page, or its own black ring in the contrast theme. */
+  --color-focus-ground: var(--color-surface);
 
-  /* Category colours (§12.3): fg on tint, all ≥ 4.5:1. Index = (category id − 1) mod 12. */
-  --cat-1-fg: #6d28d9;
-  --cat-1-bg: #ede9fe;
-  --cat-2-fg: #4338ca;
-  --cat-2-bg: #e0e7ff;
-  --cat-3-fg: #0369a1;
-  --cat-3-bg: #e0f2fe;
-  --cat-4-fg: #334155;
-  --cat-4-bg: #e2e8f0;
-  --cat-5-fg: #1d4ed8;
-  --cat-5-bg: #dbeafe;
-  --cat-6-fg: #166534;
-  --cat-6-bg: #dcfce7;
-  --cat-7-fg: #92400e;
-  --cat-7-bg: #fef3c7;
-  --cat-8-fg: #be123c;
-  --cat-8-bg: #ffe4e6;
-  --cat-9-fg: #9a3412;
-  --cat-9-bg: #ffedd5;
-  --cat-10-fg: #155e75;
-  --cat-10-bg: #cffafe;
-  --cat-11-fg: #a21caf;
-  --cat-11-bg: #fae8ff;
-  --cat-12-fg: #44403c;
-  --cat-12-bg: #f5f5f4;
-  --cat-border: transparent;
+  /* Aliases used by the screens. */
+  --bg: var(--color-surface);
+  --surface: var(--color-surface-container);
+  --surface-2: var(--color-surface-container-high);
+  --text: var(--color-on-surface);
+  --text-muted: var(--color-on-surface-variant);
+  --primary-base: var(--color-action-primary);
+  --on-primary: var(--color-on-action-primary);
+  --primary-soft: var(--color-action-tonal);
+  --warm: var(--color-action-primary);
+  --on-warm: var(--color-on-action-primary);
+  --warm-soft: var(--color-container-accent);
+  --danger: var(--color-danger);
+  --on-danger: var(--color-on-danger);
+  --danger-soft: var(--color-danger-container);
+  --success: var(--color-success);
+  --on-success: var(--color-on-success);
+  --success-soft: var(--color-success-container);
+  --border-input: var(--color-outline);
+  --border-card: var(--color-control-border);
+  --focus: var(--color-focus);
+  --focus-width: 3px;
+  --shadow-card: none;
+  --overlay: rgb(17 17 20 / 0.5);
+
+  /* Categories: icon + name carry the meaning (§12.3), so chips are one quiet tone. */
+  --cat-fg: var(--color-on-surface);
+  --cat-bg: var(--color-surface-container-high);
+  --cat-border: var(--color-control-border);
 
   color-scheme: light;
 }
 
-/* Prosty on light: pure white, darker primary for AAA (7:1), no muted text. */
+/* Prosty on light: AAA (7:1), no secondary grey text. Same page, darker teal. */
 html:root[data-preset="prosty"] {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f5f5f4;
-  --text: #1c1917; /* 17.5 */
-  --text-muted: #1c1917;
-  --primary-base: #115e59; /* 7.6 */
-  --warm: #9a3412; /* 7.3 */
-  --danger: #991b1b;
-  --success: #14532d;
-  --border-input: #57534e;
-  --border-card: #a8a29e;
+  --color-on-surface-variant: #111114;
+  --color-action-primary: #0a524b; /* 8.1 on page, 9.1 on white, white on it 9.1 */
+  --color-on-action-tonal: #07302b; /* 12.0 */
+  --color-on-container-accent: #07302b; /* 12.8 */
+  --color-outline: #4a4a52; /* 7.9 on page */
+  --color-control-edge: #4a4a52; /* 7.4 on the tonal fill */
+  --color-danger: #8e1b12; /* 9.1 */
+  --color-success: #0f5130; /* 8.1 on its container */
+  --color-focus: #1e3a8a; /* 9.3 */
 }
 
-/* Dark (any preset). */
+/* Dark (any preset): Tonalny's surface steps (OKLCH L 0.17 → 0.30), re-seeded on the teal
+   with Lista's dark teal as the action colour. */
 html:root[data-theme="dark"] {
-  --bg: #1c1917;
-  --surface: #292524;
-  --surface-2: #3a3532; /* muted text on it 8.1 */
-  --text: #fafaf9; /* 16.7 */
-  --text-muted: #d6d3d1; /* 11.7 */
-  --primary-base: #5eead4; /* 11.8 */
-  --on-primary: #042f2e; /* 9.8 */
-  --primary-soft: #134e4a; /* text on it 9.1 */
-  --warm: #fdba74; /* 10.4 */
-  --on-warm: #431407; /* 9.3 */
-  --warm-soft: #431407;
-  --danger: #fca5a5; /* 8.0 on surface */
-  --on-danger: #450a0a;
-  --danger-soft: #450a0a;
-  --success: #86efac; /* 10.8 on surface */
-  --on-success: #052e16;
-  --success-soft: #052e16;
-  --border-input: #a8a29e; /* 6.0 */
-  --border-card: #44403c;
-  --focus: #93c5fd; /* 9.7 */
-  --shadow-card: none;
+  --color-surface: #0c1110;
+  --color-surface-container-low: #141a19;
+  --color-surface-container: #1a1f1e;
+  --color-surface-container-high: #222827;
+  --color-surface-container-highest: #2b302f;
+  --color-on-surface: #e2eae8; /* 15.6 on page, 11.0 on highest */
+  --color-on-surface-variant: #bcc7c5; /* 11.0 on page, 7.7 on highest */
+  --color-action-primary: #4fd1be; /* 8.9 on container, 9.4 on low */
+  --color-on-action-primary: #04302a; /* 7.7 */
+  --color-action-tonal: #263a37;
+  --color-on-action-tonal: #d6eeea; /* 9.9 */
+  --color-container-accent: #12403b;
+  --color-on-container-accent: #c2eee8; /* 9.2 */
+  --color-outline: #8b9593; /* 6.2 on page, 5.4 on container */
+  --color-control-edge: #7f8987; /* 5.3 page, 4.6 container, 3.4 tonal fill */
+  --color-outline-variant: #3b4443;
+  --color-danger: #f2a89e; /* 8.6 */
+  --color-on-danger: #3c0a06;
+  --color-danger-container: #57221e;
+  --color-success: #9fd3a9; /* 7.0 on its container */
+  --color-on-success: #0b2913;
+  --color-success-container: #1c3e24;
+  --color-focus: #93c5fd; /* 10.6 */
   --overlay: rgb(0 0 0 / 0.7);
-  --cat-border: transparent; /* tinted chips stay light, self-contained contrast */
 
   color-scheme: dark;
 }
 
-/* Prosty on dark: AAA (7:1) for anything on the soft primary tint (selected choices, voice
-   buttons) and no muted text, as in Prosty light (§12.2). Found by pnpm test:a11y. */
+/* Prosty on dark: no muted text, AAA. */
 html:root[data-preset="prosty"][data-theme="dark"] {
-  --primary-soft: #0f3d3a; /* primary on it 8.1, text 11.5 */
-  --text-muted: #fafaf9; /* = text */
+  --color-on-surface: #f2f6f5;
+  --color-on-surface-variant: #f2f6f5;
+  --color-action-primary: #6fe0cf; /* 10.5 on container, on-action 9.1 */
+  --color-outline: #a3adab; /* 7.3 */
+  --color-danger: #f8c0b8; /* 8.0 on its container */
 }
 
-/* Prosty needs AAA (7:1) on category chips too: darker text on the same tints.
-   Light and dark share the tints; the contrast theme below overrides both. */
-html:root[data-preset="prosty"] {
-  --cat-1-fg: #4c1d95; /* 9.2 */
-  --cat-2-fg: #312e81; /* 9.3 */
-  --cat-3-fg: #0c4a6e; /* 8.2 */
-  --cat-4-fg: #1e293b; /* 11.9 */
-  --cat-5-fg: #1e3a8a; /* 8.5 */
-  --cat-6-fg: #14532d; /* 8.3 */
-  --cat-7-fg: #78350f; /* 8.2 */
-  --cat-8-fg: #881337; /* 8.0 */
-  --cat-9-fg: #7c2d12; /* 8.2 */
-  --cat-10-fg: #164e63; /* 8.1 */
-  --cat-11-fg: #701a75; /* 8.6 */
-  --cat-12-fg: #292524; /* 13.9 */
-}
-
-/* High contrast (any preset): black on white, no shadows, no tints, black borders. */
+/* High contrast (any preset), Klarowny: white page, black text and buttons, 2–3 px black
+   lines, no tinted surfaces, a yellow focus ring inside a black one. Two role colours,
+   each ≥ 7:1 on white and never the only signal: links a very dark teal from the app's own
+   hue + underline, errors dark red + icon. Success stays black + icon + text: a dark green
+   would sit too close in hue to the link teal. */
 html:root[data-theme="contrast"] {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #ffffff;
-  --text: #000000; /* 21 */
-  --text-muted: #000000;
-  --primary-base: #00443c; /* 11.1 */
-  --on-primary: #ffffff;
-  --primary-soft: #ffffff;
-  --warm: #8a2c00; /* 8.6 */
-  --on-warm: #ffffff;
-  --warm-soft: #ffffff;
-  --danger: #7f1d1d; /* 10.0 */
-  --on-danger: #ffffff;
-  --danger-soft: #ffffff;
-  --success: #14532d; /* 9.1 */
-  --on-success: #ffffff;
-  --success-soft: #ffffff;
-  --border-input: #000000;
-  --border-card: #000000;
-  --focus: #0000c8; /* 11.5 */
+  --color-surface: #ffffff;
+  --color-surface-container-low: #ffffff;
+  --color-surface-container: #ffffff;
+  --color-surface-container-high: #ffffff;
+  --color-surface-container-highest: #ffffff;
+  --color-on-surface: #000000; /* 21 */
+  --color-on-surface-variant: #000000;
+  --color-action-primary: #000000;
+  --color-on-action-primary: #ffffff;
+  --color-action-tonal: #ffffff;
+  --color-on-action-tonal: #000000;
+  --color-container-accent: #ffffff;
+  --color-on-container-accent: #000000;
+  --color-link: #00463f; /* 10.8, OKLCH hue ≈ 184 like the action teal */
+  --color-outline: #000000;
+  --color-outline-variant: #000000;
+  --color-control-border: #000000;
+  --color-control-edge: #000000;
+  --color-danger: #8b0000; /* 10.0 */
+  --color-on-danger: #ffffff;
+  --color-danger-container: #ffffff;
+  --color-success: #000000; /* 21, always with its icon and text */
+  --color-on-success: #ffffff;
+  --color-success-container: #ffffff;
+  --color-focus: #ffdd00; /* yellow ring … */
+  --color-focus-outer: #000000; /* … inside a black one, visible on any background */
+  --color-focus-ground: #000000; /* yellow on its black ring 15.4 */
   --focus-width: 4px;
-  --shadow-card: none;
-  --overlay: rgb(0 0 0 / 0.8);
-  --cat-border: #000000;
+  --overlay: rgb(0 0 0 / 0.85);
 
   color-scheme: light;
 }
 
-html:root[data-theme="contrast"] {
-  --cat-1-fg: #000;
-  --cat-2-fg: #000;
-  --cat-3-fg: #000;
-  --cat-4-fg: #000;
-  --cat-5-fg: #000;
-  --cat-6-fg: #000;
-  --cat-7-fg: #000;
-  --cat-8-fg: #000;
-  --cat-9-fg: #000;
-  --cat-10-fg: #000;
-  --cat-11-fg: #000;
-  --cat-12-fg: #000;
-  --cat-1-bg: #fff;
-  --cat-2-bg: #fff;
-  --cat-3-bg: #fff;
-  --cat-4-bg: #fff;
-  --cat-5-bg: #fff;
-  --cat-6-bg: #fff;
-  --cat-7-bg: #fff;
-  --cat-8-bg: #fff;
-  --cat-9-bg: #fff;
-  --cat-10-bg: #fff;
-  --cat-11-bg: #fff;
-  --cat-12-bg: #fff;
+/* Category chip tokens per id (kept for existing markup): all the same quiet tone. */
+html:root {
+  --cat-1-fg: var(--cat-fg);
+  --cat-2-fg: var(--cat-fg);
+  --cat-3-fg: var(--cat-fg);
+  --cat-4-fg: var(--cat-fg);
+  --cat-5-fg: var(--cat-fg);
+  --cat-6-fg: var(--cat-fg);
+  --cat-7-fg: var(--cat-fg);
+  --cat-8-fg: var(--cat-fg);
+  --cat-9-fg: var(--cat-fg);
+  --cat-10-fg: var(--cat-fg);
+  --cat-11-fg: var(--cat-fg);
+  --cat-12-fg: var(--cat-fg);
+  --cat-1-bg: var(--cat-bg);
+  --cat-2-bg: var(--cat-bg);
+  --cat-3-bg: var(--cat-bg);
+  --cat-4-bg: var(--cat-bg);
+  --cat-5-bg: var(--cat-bg);
+  --cat-6-bg: var(--cat-bg);
+  --cat-7-bg: var(--cat-bg);
+  --cat-8-bg: var(--cat-bg);
+  --cat-9-bg: var(--cat-bg);
+  --cat-10-bg: var(--cat-bg);
+  --cat-11-bg: var(--cat-bg);
+  --cat-12-bg: var(--cat-bg);
 }
 
 /* Map our tokens onto the shadcn slots that Tailwind utilities read. */
@@ -239,28 +269,41 @@ html:root {
   /* Standard is the default. Percentages keep the user's browser font setting. */
   --font-base: 106.25%; /* 17 px */
   --leading: 1.55;
-  --radius: 12px;
-  --radius-button: 12px;
+  /* Shape: containers medium-rounded, only buttons and chips are pills. */
+  /* Radius by role (px, so A++ doesn't inflate it): panels 16, cards and list rows 12,
+     inputs 10, home tiles 20; buttons 22 px = a pill at 44 px tall, a rounded rectangle when the
+     label wraps; chips 1 em = a pill on one line. */
+  --radius: 16px;
+  --radius-card: 12px;
+  --radius-sm: 10px;
+  --radius-tile: 20px;
+  --radius-button: 22px;
+  --radius-chip: 1em;
+  /* Headings shrink a little as the font switch grows, so A++ doesn't turn
+     a title into a wall of 60 px words (see the type scale below). */
+  --heading-damp: 1;
   --tap: max(44px, 2.75rem);
   --icon: 1.5rem; /* 24 px at base */
   --gap: 1rem;
-  --bottom-nav-h: calc(var(--tap) + 1.25rem + env(safe-area-inset-bottom, 0px));
+  /* Row dividers and strong edges (2 and 3 px in the contrast theme). */
+  --line: 1px;
+  --line-strong: 2px;
+  /* Real height of the bottom nav (+2 px top edge), so scroll-padding keeps focus visible (2.4.11). */
+  --bottom-nav-h: calc(var(--tap) + 1.25rem + 2px + env(safe-area-inset-bottom, 0px));
   --font-scale: 1;
 }
 
 html:root[data-preset="mlody"] {
   --font-base: 100%; /* 16 px */
   --leading: 1.5;
-  --radius: 20px;
-  --radius-button: 9999px; /* pill */
   --gap: 0.75rem;
 }
 
 html:root[data-preset="prosty"] {
   --font-base: 125%; /* 20 px */
   --leading: 1.6;
-  --radius: 16px;
-  --radius-button: 16px;
+  --heading-damp: 0.9;
+  --radius-card: 10px; /* Prosty: a little squarer, more room for big text */
   --tap: max(56px, 2.8rem);
   --icon: 1.4rem; /* 28 px at base */
   --gap: 1.25rem;
@@ -269,9 +312,25 @@ html:root[data-preset="prosty"] {
 
 html:root[data-font="2"] {
   --font-scale: 1.25;
+  --heading-damp: 0.88;
 }
 html:root[data-font="3"] {
   --font-scale: 1.5;
+  --heading-damp: 0.76;
+}
+html:root[data-theme="contrast"] {
+  --line: 2px;
+  --line-strong: 3px;
+}
+/* At A++ two-line nav labels make the bar taller. */
+html:root[data-font="3"]:not([data-preset="prosty"]) {
+  --bottom-nav-h: calc(var(--tap) + 2.25rem + 2px + env(safe-area-inset-bottom, 0px));
+}
+html:root[data-preset="prosty"][data-font="2"] {
+  --heading-damp: 0.8;
+}
+html:root[data-preset="prosty"][data-font="3"] {
+  --heading-damp: 0.68;
 }
 
 html:root {
@@ -283,12 +342,13 @@ html:root {
   --text-base--line-height: var(--leading);
   --text-lg: 1.125rem;
   --text-lg--line-height: var(--leading);
-  --text-xl: 1.25rem;
-  --text-xl--line-height: 1.4;
-  --text-2xl: 1.5rem;
-  --text-2xl--line-height: 1.3;
-  --text-3xl: 2rem;
-  --text-3xl--line-height: 1.2;
+  --text-xl: calc(1.25rem * (0.5 + var(--heading-damp) / 2));
+  --text-xl--line-height: 1.35;
+  --text-2xl: calc(1.5rem * var(--heading-damp));
+  --text-2xl--line-height: 1.25;
+  --text-3xl: calc(1.875rem * var(--heading-damp));
+  --text-3xl--line-height: 1.15;
+  /* Atkinson only, digits included: its slashed zero is a legibility feature (0 vs O). */
   --default-font-family: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
   /* WCAG 2.4.11: focused elements are never hidden behind the bottom nav. */
   scroll-padding-bottom: var(--bottom-nav-h);
@@ -302,6 +362,8 @@ html:root {
 html:root body {
   background: var(--bg);
   color: var(--text);
+  /* Equal-width digits so times and counts line up; the glyphs (slashed zero) stay Atkinson's. */
+  font-variant-numeric: tabular-nums;
   font-size: 1rem;
   line-height: var(--leading);
   /* Long Polish words at A++ wrap instead of overflowing (WCAG 1.4.10). */
@@ -313,7 +375,14 @@ html:root body {
 html:root :focus-visible {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
-  box-shadow: none;
+  /* Transparent except in the contrast theme: black, then the yellow ring, then black again. */
+  box-shadow: 0 0 0 calc(var(--focus-width) + 4px) var(--color-focus-outer);
+}
+/* Contrast: text links (not buttons) also turn yellow with black text, like a highlighter. */
+html:root[data-theme="contrast"] a:not([data-slot="button"]):focus-visible {
+  background-color: var(--color-focus);
+  color: #000000;
+  text-decoration-color: #000000;
 }
 
 /* Skip link (WCAG 2.4.1): first focusable element, visible on focus. */
@@ -359,7 +428,16 @@ html:root[data-preset="prosty"] *::after {
   flex-shrink: 0;
 }
 
-/* High contrast: no tinted surfaces anywhere, underline links. */
-html:root[data-theme="contrast"] a {
+/* High contrast: underline only links inside running text (not buttons, nav or cards). */
+html:root[data-theme="contrast"] :is(p, dd, td, blockquote) > a:not([data-slot="button"]) {
+  color: var(--color-link);
   text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Long words never hyphenate mid-word on their own; they wrap at spaces and only
+   break inside a word when it cannot fit at all. */
+html:root :is(h1, h2, h3, h4) {
+  hyphens: manual;
+  text-wrap: balance;
 }

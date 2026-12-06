@@ -102,9 +102,9 @@ function MonthGrid({
                       aria-pressed={selected === k}
                       onClick={() => onSelect(k)}
                       className={cn(
-                        "flex min-h-(--tap) w-full flex-col items-center justify-center rounded-(--radius) border-2 font-bold",
-                        "border-(--warm) bg-(--warm-soft) hover:bg-[color-mix(in_oklab,var(--warm-soft),var(--warm)_15%)]",
-                        "aria-pressed:bg-(--warm) aria-pressed:text-(--on-warm)",
+                        "flex min-h-(--tap) w-full flex-col items-center justify-center rounded-(--radius-sm) border-2 font-bold",
+                        "border-(--color-control-edge) bg-(--color-action-tonal) text-(--color-on-action-tonal) hover:bg-[color-mix(in_oklab,var(--color-action-tonal),var(--text)_8%)]",
+                        "aria-pressed:bg-(--color-action-primary) aria-pressed:text-(--color-on-action-primary)",
                       )}
                     >
                       <span className={cn(isToday && "underline decoration-2 underline-offset-4")}>
@@ -238,7 +238,7 @@ export function EventsCalendar() {
                 <h3 className="text-xl font-bold first-letter:uppercase">
                   {dayTitle(k, todayKey)}
                 </h3>
-                <ul className="flex flex-col gap-3">
+                <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
                   {(byDay.get(k) ?? []).map((e) => (
                     <li key={e.id}>
                       <EventRow event={e} headingLevel={4} />

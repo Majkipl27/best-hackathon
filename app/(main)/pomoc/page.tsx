@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import useSWR from "swr";
-import { Clock, MessageCircle, Phone, ShieldAlert, Siren, Type } from "lucide-react";
+import { ChevronDown, Clock, MessageCircle, Phone, ShieldAlert, Siren, Type } from "lucide-react";
 import { Card, PageHeader } from "@/components/app-chrome";
 import { LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
@@ -36,7 +36,7 @@ export default function HelpPage() {
         <p className="text-lg">{h.intro}</p>
       </PageHeader>
 
-      <Card as="section" aria-labelledby="help-emergency" className="border-(--danger)">
+      <Card as="section" aria-labelledby="help-emergency" className="bg-(--color-danger-container)">
         <h2 id="help-emergency" className="text-2xl font-bold">
           {h.emergencyTitle}
         </h2>
@@ -48,14 +48,16 @@ export default function HelpPage() {
         <h2 id="help-faq" className="text-2xl font-bold">
           {h.faqTitle}
         </h2>
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
           {h.faq.map((f) => (
             <li key={f.q}>
-              <details className="group rounded-(--radius) border-2 border-border bg-card">
-                <summary className="flex min-h-(--tap) cursor-pointer items-center px-4 py-2 text-lg font-bold">
-                  {f.q}
+              <details className="group border-b-(length:--line) border-(--color-outline-variant)">
+                {/* A row that opens: the chevron turns when open (state by shape, not colour). */}
+                <summary className="flex min-h-(--tap) cursor-pointer items-center justify-between gap-3 py-3 text-lg font-bold hover:bg-(--color-surface-container-high)">
+                  <span className="min-w-0">{f.q}</span>
+                  <ChevronDown aria-hidden className="icon shrink-0 group-open:rotate-180" />
                 </summary>
-                <p className="px-4 pb-4">{f.a}</p>
+                <p className="pb-4">{f.a}</p>
               </details>
             </li>
           ))}
@@ -81,7 +83,7 @@ export default function HelpPage() {
         </Button>
       </Card>
 
-      <Card as="section" aria-labelledby="help-scam" className="bg-(--warm-soft)">
+      <Card as="section" aria-labelledby="help-scam" className="bg-(--color-container-accent)">
         <h2 id="help-scam" className="flex items-center gap-2 text-2xl font-bold">
           <ShieldAlert aria-hidden className="icon shrink-0" />
           {h.scamTitle}
@@ -97,13 +99,17 @@ export default function HelpPage() {
         {resources.error ? (
           <div className="flex flex-col gap-3">
             <p role="alert">{pl.support.resourcesError}</p>
-            <Button variant="secondary" className="self-start" onClick={() => void resources.mutate()}>
+            <Button
+              variant="secondary"
+              className="self-start"
+              onClick={() => void resources.mutate()}
+            >
               {pl.common.retry}
             </Button>
           </div>
         ) : null}
         {resources.data?.length ? (
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
             {resources.data.map((r) => (
               <Card as="li" key={r.id}>
                 <p className="text-xl font-bold">{r.name}</p>

@@ -66,7 +66,7 @@ export function OfferDecision({
   }
 
   return (
-    <Card as="section" aria-labelledby={`offer-${c.id}`} className="border-primary">
+    <Card as="section" aria-labelledby={`offer-${c.id}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id={`offer-${c.id}`} className="text-2xl font-bold">
           {pl.connection.offerTitle(c.helperFirstName)}
@@ -81,7 +81,7 @@ export function OfferDecision({
           <figcaption className="text-sm font-bold text-muted-foreground">
             {pl.connection.introFrom(c.helperFirstName)}
           </figcaption>
-          <blockquote className="rounded-(--radius) bg-muted p-4 text-lg [overflow-wrap:anywhere]">
+          <blockquote className="border-l-(length:--line-strong) border-(--color-outline) pl-3 text-lg [overflow-wrap:anywhere]">
             {c.intro}
           </blockquote>
         </figure>

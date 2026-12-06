@@ -29,9 +29,11 @@ interface BaseProps<V extends string | number> {
 
 const optionClass = (layout: BaseProps<string>["layout"]) =>
   cn(
-    "group relative flex min-h-(--tap) min-w-0 cursor-pointer items-center gap-2 rounded-(--radius) border-2 border-input bg-card px-4 py-2 text-base font-bold",
-    "hover:bg-muted",
-    "has-[:checked]:border-primary has-[:checked]:bg-(--primary-soft) has-[:checked]:[border-width:3px]",
+    "group relative flex min-h-(--tap) min-w-0 cursor-pointer items-center gap-2 border-2 border-input bg-(--color-surface) px-4 py-2 text-base font-bold",
+    layout === "stack" ? "rounded-(--radius-card)" : "rounded-(--radius-chip)",
+    "hover:bg-(--color-surface-container-high)",
+    // Selected: tonal fill + darker, thicker edge + check icon (never colour alone).
+    "has-[:checked]:border-(--color-on-action-tonal) has-[:checked]:bg-(--color-action-tonal) has-[:checked]:text-(--color-on-action-tonal) has-[:checked]:[border-width:3px]",
     "has-[:focus-visible]:outline-(length:--focus-width) has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--focus) has-[:focus-visible]:outline-solid",
     layout === "segmented" && "flex-[1_1_7em] justify-center text-center",
     layout === "stack" && "w-full",
@@ -48,7 +50,7 @@ function OptionBody<V extends string | number>({ option }: { option: ChoiceOptio
           <span className="text-sm font-normal text-muted-foreground">{option.hint}</span>
         ) : null}
       </span>
-      <Check aria-hidden className="icon ml-auto hidden text-primary group-has-[:checked]:block" />
+      <Check aria-hidden className="icon ml-auto hidden group-has-[:checked]:block" />
     </>
   );
 }

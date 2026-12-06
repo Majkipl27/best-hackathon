@@ -42,13 +42,13 @@ export function OrgEvents({ org, many }: { org: OrgMembership; many: boolean }) 
     <div className="flex flex-col gap-4">
       <StatusMessage>{added ? t.created : null}</StatusMessage>
       {add}
-      <ul className="flex flex-col gap-3">
+      <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
         {data.map((e) => {
           const ended = !!now && new Date(e.endsAt) < now;
           return (
             <li
               key={e.id}
-              className="flex min-w-0 flex-wrap gap-4 rounded-(--radius) border-2 border-border bg-card p-4"
+              className="@container/event flex min-w-0 flex-wrap gap-4 border-b-(length:--line) border-(--color-outline-variant) py-4"
             >
               <DateBlock iso={e.startsAt} />
               <div className="flex min-w-0 flex-[1_1_14em] flex-col gap-1">

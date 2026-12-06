@@ -78,7 +78,7 @@ export function CategoryChip({
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center gap-2 rounded-full border-2 font-bold",
+        "inline-flex w-fit items-center gap-2 rounded-(--radius-chip) border-2 font-bold",
         size === "md" ? "px-3 py-1 text-sm" : "px-4 py-2 text-base",
         className,
       )}

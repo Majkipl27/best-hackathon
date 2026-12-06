@@ -159,7 +159,7 @@ function SignupPanel({
   return (
     <section
       aria-labelledby="signup-title"
-      className="flex flex-col gap-4 rounded-(--radius) border-2 border-(--warm) bg-(--warm-soft) p-5"
+      className="flex flex-col gap-4 rounded-(--radius) border-2 border-border bg-(--color-container-accent) p-5"
     >
       <h2 id="signup-title" className="sr-only">
         {t.signUp}
@@ -189,6 +189,7 @@ function SignupPanel({
           <Button
             variant="secondary"
             disabled={busy !== null}
+            pending={busy === "cancel"}
             onClick={() => {
               setLastCancelled(mine);
               void run("cancel", () => cancelEventSignup(event.id), t.cancelled);
@@ -210,6 +211,7 @@ function SignupPanel({
             variant="warm"
             size="lg"
             disabled={busy !== null}
+            pending={busy === "signup"}
             onClick={() =>
               void run("signup", () =>
                 signUpForEvent(event.id, { role: "participant", needsCompanion: companion }).then(
@@ -224,11 +226,12 @@ function SignupPanel({
             {full ? t.joinWaitlist : t.signUp}
           </Button>
           {helpersWanted ? (
-            <div className="flex flex-col gap-2 border-t-2 border-(--warm) pt-4">
+            <div className="flex flex-col gap-2 border-t-2 border-(--color-outline-variant) pt-4">
               <p>{t.helperHint(event.volunteersNeeded)}</p>
               <Button
                 variant="secondary"
                 disabled={busy !== null}
+                pending={busy === "helper"}
                 onClick={() =>
                   void run("helper", () =>
                     signUpForEvent(event.id, { role: "helper", needsCompanion: false }).then(
@@ -251,9 +254,11 @@ function SignupPanel({
         {status}
         {status === t.cancelled && lastCancelled ? (
           <Button
-            variant="link"
+            variant="ghost"
+            size="sm"
             className="ml-2"
             disabled={busy !== null}
+            pending={busy === "undo"}
             onClick={() =>
               void run("undo", () =>
                 signUpForEvent(event.id, {
@@ -298,7 +303,7 @@ export function EventDetails({ params }: { params: Promise<{ id: string }> }) {
     }
     return <ErrorState onRetry={() => mutate()} />;
   }
-  if (isLoading || !event) return <LoadingState />;
+  if (isLoading || !event) return <LoadingState variant="detail" />;
 
   const when = `${formatWhen(event.startsAt, now ?? undefined)}–${clock(event.endsAt)}`;
   const place = `${event.placeName}, ${event.address}`;

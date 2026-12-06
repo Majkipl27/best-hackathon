@@ -14,6 +14,7 @@ import {
   MessageCircle,
   UserRound,
 } from "lucide-react";
+import { NotificationsBell } from "@/components/notifications-bell";
 import { Button } from "@/components/ui/button";
 import { useNotifications } from "@/components/use-notifications";
 import { pl } from "@/lib/copy/pl";
@@ -86,7 +87,7 @@ export function BackButton({ href, className }: { href?: string; className?: str
   const router = useRouter();
   if (href) {
     return (
-      <Button asChild variant="ghost" className={cn("-ml-2 px-3", className)}>
+      <Button asChild variant="ghost" className={cn("px-3", className)}>
         <Link href={href}>
           <ArrowLeft aria-hidden />
           <span>{pl.common.back}</span>
@@ -95,7 +96,7 @@ export function BackButton({ href, className }: { href?: string; className?: str
     );
   }
   return (
-    <Button variant="ghost" onClick={() => router.back()} className={cn("-ml-2 px-3", className)}>
+    <Button variant="ghost" onClick={() => router.back()} className={cn("px-3", className)}>
       <ArrowLeft aria-hidden />
       <span>{pl.common.back}</span>
     </Button>
@@ -104,17 +105,53 @@ export function BackButton({ href, className }: { href?: string; className?: str
 
 /** „Pomoc / Zgłoś problem”: same place on every screen (WCAG 3.2.6). */
 export function HelpLink({ href = "/pomoc", className }: { href?: string; className?: string }) {
+  // A link (it goes somewhere), not a pill: icon + underlined link-colour text. Tight icon gap
+  // and padding (em-based) so it stays on one line at 390 px even in Prosty A++; it wraps only
+  // when it can't fit at all (320 px at A++, or with user text spacing, WCAG 1.4.12).
   return (
-    <Button asChild variant="ghost" size="sm" className={cn("text-primary", className)}>
-      <Link href={href}>
-        <LifeBuoy aria-hidden />
-        <span>{pl.common.helpAndReport}</span>
-      </Link>
-    </Button>
+    <Link
+      href={href}
+      className={cn(
+        "inline-flex min-h-(--tap) min-w-0 items-center gap-[0.3em] rounded-(--radius-sm) px-0.5 text-sm font-bold text-(--color-link) underline underline-offset-4 hover:decoration-2",
+        className,
+      )}
+    >
+      <LifeBuoy aria-hidden className="size-[1.15em] shrink-0" />
+      <span>{pl.common.helpAndReport}</span>
+    </Link>
   );
 }
 
-/** Screen header: back (optional) + help on one row, then the page title. */
+/**
+ * Top bar of every page header, always in this order (WCAG 3.2.6, and the Tab order matches what
+ * you see): „Wróć”, „Pomoc / Zgłoś problem” left-aligned at the content edge, the bell on the
+ * right. One row when all fit. When they don't, „Wróć” takes the first row and help + bell share
+ * the second; if even those two don't fit, the bell drops to its own row, still on the right.
+ */
+function HeaderBar({ back, help = true }: { back?: boolean | string; help?: boolean }) {
+  return (
+    <div className="@container/hdr">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        {back ? (
+          <>
+            <BackButton className="shrink-0" href={typeof back === "string" ? back : undefined} />
+            {/* Line break after „Wróć” until the three fit on one row (~ 30 rem of header). */}
+            <span aria-hidden className="h-0 basis-full @min-[30rem]/hdr:hidden" />
+          </>
+        ) : null}
+        {help ? <HelpLink /> : null}
+        <NotificationsBell className="ml-auto" />
+      </div>
+    </div>
+  );
+}
+
+/** Header actions without „Wróć” (the home page): help left, bell right. */
+export function HeaderActions({ help = true }: { help?: boolean }) {
+  return <HeaderBar help={help} />;
+}
+
+/** Screen header: the top bar („Wróć”, help, bell), then the page title. */
 export function PageHeader({
   title,
   back,
@@ -130,10 +167,7 @@ export function PageHeader({
 }) {
   return (
     <header className="flex flex-col gap-2 pb-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        {back ? <BackButton href={typeof back === "string" ? back : undefined} /> : <span />}
-        {help ? <HelpLink /> : null}
-      </div>
+      <HeaderBar back={back} help={help} />
       <h1 className="text-3xl font-bold">{title}</h1>
       {children}
     </header>
@@ -177,7 +211,7 @@ export function BottomNav({
     <nav
       aria-label={preview ? pl.nav.labelPreview : pl.nav.label}
       className={cn(
-        "border-t-2 border-border bg-card",
+        "border-t-2 border-border bg-(--color-surface-container)",
         preview
           ? "rounded-(--radius) border-2"
           : "fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] in-data-[preset=prosty]:hidden",
@@ -194,27 +228,33 @@ export function BottomNav({
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-[calc(var(--tap)+1rem)] flex-col items-center justify-center gap-0.5 px-0.5 py-1 text-sm",
-                  active ? "font-bold text-primary" : "text-muted-foreground hover:text-foreground",
+                  "group/nav flex min-h-[calc(var(--tap)+1rem)] flex-col items-center justify-center gap-1 px-0 py-1.5",
+                  active
+                    ? "font-bold text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <span className="relative">
+                {/* Active = a tonal pill behind the icon + bold label (shape, not colour alone). */}
+                <span
+                  className={cn(
+                    "relative flex h-8 w-14 items-center justify-center rounded-full border-2",
+                    active
+                      ? "border-(--color-control-edge) bg-(--color-action-tonal) text-(--color-on-action-tonal)"
+                      : "border-transparent group-hover/nav:bg-(--color-surface-container-high)",
+                  )}
+                >
                   <Icon aria-hidden className="icon" strokeWidth={active ? 2.5 : 2} />
                   {badge ? (
                     <span
                       aria-hidden
-                      className="absolute -top-1.5 -right-2.5 flex min-w-[1.4em] items-center justify-center rounded-full border-2 border-card bg-(--warm) px-1 text-xs leading-tight font-bold text-(--on-warm)"
+                      className="absolute -top-1 right-1 flex min-w-[1.4em] items-center justify-center rounded-full border-2 border-(--color-surface-container) bg-(--color-action-primary) px-1 text-xs leading-tight font-bold text-(--color-on-action-primary)"
                     >
                       {badge > 9 ? "9+" : badge}
                     </span>
                   ) : null}
                 </span>
-                <span
-                  className={cn(
-                    "max-w-full text-center leading-tight hyphens-auto in-data-[font=3]:text-xs",
-                    active && "underline underline-offset-4",
-                  )}
-                >
+                {/* No hyphenation: one-word labels fit at A and A+; only A++ may break them. */}
+                <span className="max-w-full text-center text-[0.78rem] leading-tight tracking-[-0.01em] [overflow-wrap:normal] in-data-[font=3]:text-[0.7rem] in-data-[font=3]:[overflow-wrap:anywhere]">
                   {label}
                   {badge ? <span className="sr-only">{pl.nav.unread(badge)}</span> : null}
                 </span>
@@ -227,7 +267,11 @@ export function BottomNav({
   );
 }
 
-/** Big home tile for Prosty (§12.2): icon + title + one-line hint, whole tile is the link. */
+/**
+ * Big home tile for Prosty (§12.2): icon, title, one-line hint; the whole tile is the link.
+ * „primary” is the one prominent extended action (filled); the others are tonal and quiet.
+ * Icon sits above the title so the title gets the full width and never splits mid-word.
+ */
 export function HomeTile({
   href,
   icon: Icon,
@@ -239,36 +283,55 @@ export function HomeTile({
   icon: LucideIcon;
   title: string;
   hint?: string;
-  tone?: "primary" | "warm" | "plain";
+  /** "warm" is kept for older markup and renders as tonal. */
+  tone?: "primary" | "warm" | "tonal" | "plain";
 }) {
+  const filled = tone === "primary";
   return (
     <Link
       href={href}
       className={cn(
-        "flex min-h-[7rem] min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-(--radius) border-2 p-4 shadow-(--shadow-card) sm:p-5",
-        tone === "primary" && "border-transparent bg-primary text-primary-foreground",
-        tone === "warm" && "border-transparent bg-(--warm) text-(--on-warm)",
-        tone === "plain" && "border-input bg-card text-foreground hover:bg-muted",
+        "flex min-w-0 flex-col items-start gap-2 rounded-(--radius-tile) border-2",
+        filled ? "border-(--color-control-border)" : "border-(--color-control-edge)",
+        filled
+          ? "min-h-[8.5rem] bg-primary p-5 text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_12%)] in-data-[font=3]:p-4"
+          : "min-h-[5.5rem] p-4 in-data-[font=3]:p-3",
+        (tone === "warm" || tone === "tonal") &&
+          "bg-(--color-action-tonal) text-(--color-on-action-tonal) hover:bg-[color-mix(in_oklab,var(--color-action-tonal),var(--text)_8%)]",
+        tone === "plain" &&
+          "bg-(--color-surface-container) text-foreground hover:bg-(--color-surface-container-high)",
+        filled && "contrast:border-[3px]",
       )}
     >
-      <Icon aria-hidden className="size-[2.5rem] shrink-0 max-sm:in-data-[font=3]:size-[1.75rem]" />
-      <span className="flex min-w-0 flex-col [overflow-wrap:break-word] hyphens-auto">
-        <span className="text-2xl font-bold max-sm:in-data-[font=3]:text-lg">{title}</span>
+      <Icon aria-hidden className={cn("shrink-0", filled ? "size-[2.25rem]" : "size-[1.75rem]")} />
+      <span className="flex w-full min-w-0 flex-col">
+        <span className="text-2xl font-bold">{title}</span>
         {hint ? <span className="text-base">{hint}</span> : null}
       </span>
     </Link>
   );
 }
 
+/**
+ * Content block (Klarowny layout). By default a full-width row on the page, closed by a hairline:
+ * put rows in a list with a top hairline (`border-t-(length:--line) border-(--color-outline-variant)`) and they read as one list, with no
+ * boxes. Given a background class (`bg-…`) it becomes an inset panel instead: a white or tinted
+ * surface with rounded corners, for the few things that must stand apart (support, scam warning,
+ * a published announcement). The contrast theme gives panels a black edge.
+ */
 export function Card({
   className,
   as: Comp = "div",
   ...props
 }: React.HTMLAttributes<HTMLElement> & { as?: "div" | "section" | "article" | "li" }) {
+  const panel = /(^|\s)bg-/.test(className ?? "");
   return (
     <Comp
       className={cn(
-        "flex min-w-0 flex-col gap-3 rounded-(--radius) border-2 border-border bg-card p-4 text-card-foreground shadow-(--shadow-card) sm:p-5",
+        "flex min-w-0 flex-col gap-3 text-foreground",
+        panel
+          ? "rounded-(--radius-card) border-2 border-(--color-control-border) p-4 in-data-[font=3]:p-3 sm:p-5 contrast:border-(length:--line-strong)"
+          : "border-b-(length:--line) border-(--color-outline-variant) py-5 in-data-[font=3]:py-4 [header+&]:pt-0",
         className,
       )}
       {...props}

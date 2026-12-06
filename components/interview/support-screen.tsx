@@ -104,7 +104,7 @@ export function SupportScreen() {
         </section>
       ) : null}
 
-      <Card as="section" aria-labelledby="support-warm" className="bg-(--primary-soft)">
+      <Card as="section" aria-labelledby="support-warm" className="bg-(--color-container-accent)">
         <p
           id="support-warm"
           className="text-xl leading-snug font-bold [overflow-wrap:break-word] hyphens-auto sm:text-2xl"
@@ -132,8 +132,7 @@ export function SupportScreen() {
                 size="lg"
                 className="w-auto"
                 onClick={() => void askCallback()}
-                disabled={callback.kind === "sending"}
-                aria-busy={callback.kind === "sending"}
+                pending={callback.kind === "sending"}
               >
                 {callback.kind === "sending" ? pl.support.callbackSending : pl.support.callbackYes}
               </Button>
@@ -189,7 +188,7 @@ export function SupportScreen() {
           </Button>
         ) : null}
         {resources.data?.length ? (
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
             {resources.data.map((r) => (
               <Card as="li" key={r.id}>
                 <p className="text-xl font-bold">{r.name}</p>
@@ -218,8 +217,8 @@ export function SupportScreen() {
       {showTiles ? (
         <CategoryTiles />
       ) : (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-border pt-4">
-          <Button variant="link" size="sm" onClick={() => setShowTiles(true)}>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-(--color-outline-variant) pt-4">
+          <Button variant="ghost" size="sm" onClick={() => setShowTiles(true)}>
             {pl.support.notThis}
           </Button>
           <Button asChild variant="link" size="sm">

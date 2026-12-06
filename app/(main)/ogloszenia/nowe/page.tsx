@@ -13,7 +13,7 @@ export default function NewAnnouncementPage() {
   return (
     <>
       <PageHeader title={pl.announcement.customTitle} back />
-      <Suspense fallback={<LoadingState />}>
+      <Suspense fallback={<LoadingState variant="form" />}>
         <CustomAnnouncement />
       </Suspense>
     </>
