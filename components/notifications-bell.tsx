@@ -14,7 +14,8 @@ import { usePreset } from "@/lib/preferences/client";
 /**
  * Notifications on demand (UI refresh „Lista”): a bell at the top right of every page header,
  * next to „Pomoc / Zgłoś problem” (same place on every screen, WCAG 3.2.6). The unread count is
- * a number on the bell and in its name („Powiadomienia, 3 nowe”), never colour alone. In Prosty
+ * a number on the bell and in its name („Powiadomienia, 3 nowe”, built from the visible text),
+ * never colour alone. In Prosty
  * the word „Powiadomienia” is shown, not just the icon.
  *
  * The panel is a native modal <dialog>: a sheet from the bottom on phones, a panel under the
@@ -53,20 +54,20 @@ export function NotificationsBell() {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={pl.nav.bellLabel(n)}
         onClick={openPanel}
         className="relative shrink-0 gap-1.5"
       >
         <Bell aria-hidden />
-        {prosty ? <span>{pl.nav.bell}</span> : null}
+        {/* Name built from what is visible (WCAG 2.5.3): „Powiadomienia, 3 nowe”. The word is
+            shown in Prosty, read only by screen readers elsewhere. */}
+        <span className={prosty ? undefined : "sr-only"}>{pl.nav.bell}</span>
+        {n ? <span className="sr-only">, </span> : null}
         {n ? (
-          <span
-            aria-hidden
-            className="flex min-w-[1.5em] items-center justify-center rounded-full bg-primary px-1.5 text-[min(0.8125rem,15px)] leading-[1.5] font-bold text-primary-foreground"
-          >
+          <span className="flex min-w-[1.5em] items-center justify-center rounded-full bg-primary px-1.5 text-[min(0.8125rem,15px)] leading-[1.5] font-bold text-primary-foreground">
             {n > 9 ? "9+" : n}
           </span>
         ) : null}
+        {n ? <span className="sr-only"> {pl.nav.bellNew(n)}</span> : null}
       </Button>
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- tap-outside shortcut only; keyboards close with Esc (native dialog) or „Zamknij” */}
       <dialog

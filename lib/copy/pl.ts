@@ -95,14 +95,9 @@ export const pl = {
           : `, ${n} nowych powiadomień`,
     /** Bell in the page header (UI refresh): visible word in Prosty, accessible name everywhere. */
     bell: "Powiadomienia",
-    bellLabel: (n: number) =>
-      n === 0
-        ? "Powiadomienia"
-        : n === 1
-          ? "Powiadomienia, 1 nowe"
-          : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)
-            ? `Powiadomienia, ${n} nowe`
-            : `Powiadomienia, ${n} nowych`,
+    /** Word after the unread number in the bell's name: „Powiadomienia, 3 nowe”. */
+    bellNew: (n: number) =>
+      n === 1 || (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "nowe" : "nowych",
     notificationsEmpty: "Nie ma nowych powiadomień.",
   },
 
