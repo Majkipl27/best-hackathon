@@ -98,7 +98,7 @@ export function NotificationsBell({ className }: { className?: string }) {
         className={cn(
           "text-foreground backdrop:bg-(--overlay)",
           // Phone: a sheet from the bottom, up to 85 % of the screen.
-          "fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-[1.75rem] border-2 border-border bg-(--color-surface-container-low) p-0",
+          "fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-(--radius-tile) border-2 border-border bg-(--color-surface-container-low) p-0",
           // Wide: a panel under the header's top-right corner.
           "sm:top-4 sm:right-4 sm:bottom-auto sm:left-auto sm:max-h-[min(36rem,85dvh)] sm:w-[26rem] sm:rounded-(--radius)",
         )}

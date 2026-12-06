@@ -57,24 +57,24 @@ export function EventRow({
   const H = `h${headingLevel}` as const;
   const full = event.spotsLeft === 0 && !event.mySignup;
   return (
-    <article className="@container relative min-w-0 rounded-(--radius) border-2 border-border bg-card p-4 hover:bg-(--color-surface-container-high)">
+    <article className="@container relative min-w-0 rounded-(--radius-card) border-2 border-border bg-card p-4 hover:bg-(--color-surface-container-high) in-data-[font=3]:p-3 in-data-[preset=prosty]:in-data-[font=2]:p-3">
       <div className="flex min-w-0 gap-3 @max-[15rem]:flex-col @max-[15rem]:gap-1">
         <DateBlock iso={event.startsAt} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <H className="text-xl font-bold break-words">
             <Link
               href={`/wydarzenia/${event.id}`}
-              className="flex min-h-(--tap) items-center after:absolute after:inset-0 after:rounded-(--radius) hover:underline hover:underline-offset-4"
+              className="flex min-h-(--tap) items-center after:absolute after:inset-0 after:rounded-(--radius-card) hover:underline hover:underline-offset-4"
             >
               {event.title}
             </Link>
           </H>
-          <p className="flex items-center gap-2">
-            <Clock aria-hidden className="icon shrink-0 text-muted-foreground" />
+          <p className="flex items-baseline gap-1.5 [&>svg]:translate-y-[0.15em]">
+            <Clock aria-hidden className="size-[1em] shrink-0 text-muted-foreground" />
             <span>{timeRange(event.startsAt, event.endsAt)}</span>
           </p>
-          <p className="flex items-center gap-2">
-            <MapPin aria-hidden className="icon shrink-0 text-muted-foreground" />
+          <p className="flex items-baseline gap-1.5 [&>svg]:translate-y-[0.15em]">
+            <MapPin aria-hidden className="size-[1em] shrink-0 text-muted-foreground" />
             <span className="min-w-0 break-words">{event.placeName}</span>
           </p>
           {event.mySignup || full || event.seniorsTeach ? (

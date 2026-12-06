@@ -48,7 +48,7 @@ export function OrgEvents({ org, many }: { org: OrgMembership; many: boolean }) 
           return (
             <li
               key={e.id}
-              className="flex min-w-0 flex-wrap gap-4 rounded-(--radius) border-2 border-border bg-card p-4"
+              className="flex min-w-0 flex-wrap gap-4 rounded-(--radius-card) border-2 border-border bg-card p-4"
             >
               <DateBlock iso={e.startsAt} />
               <div className="flex min-w-0 flex-[1_1_14em] flex-col gap-1">

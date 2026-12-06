@@ -51,7 +51,7 @@ export default function HelpPage() {
         <ul className="flex flex-col gap-3">
           {h.faq.map((f) => (
             <li key={f.q}>
-              <details className="group rounded-(--radius) border-2 border-border bg-card">
+              <details className="group rounded-(--radius-card) border-2 border-border bg-card">
                 <summary className="flex min-h-(--tap) cursor-pointer items-center px-4 py-2 text-lg font-bold">
                   {f.q}
                 </summary>

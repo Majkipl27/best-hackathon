@@ -30,7 +30,7 @@ function ReportCard({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   return (
-    <li className="flex flex-col gap-2 rounded-(--radius) border-2 border-border bg-card p-4">
+    <li className="flex flex-col gap-2 rounded-(--radius-card) border-2 border-border bg-card p-4">
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge tone={r.reviewedAt ? "off" : "waiting"}>
           {r.reviewedAt ? t.reviewed : t.unreviewed}

@@ -105,19 +105,20 @@ export function BackButton({ href, className }: { href?: string; className?: str
 
 /** „Pomoc / Zgłoś problem”: same place on every screen (WCAG 3.2.6). */
 export function HelpLink({ href = "/pomoc", className }: { href?: string; className?: string }) {
+  // A link (it goes somewhere), not a pill: icon + underlined accent text on one line.
   return (
-    <Button
-      asChild
-      variant="ghost"
-      size="sm"
-      className={cn("min-w-0 shrink px-3 text-primary", className)}
+    <Link
+      href={href}
+      className={cn(
+        "inline-flex min-h-(--tap) min-w-0 items-center gap-1.5 rounded-(--radius-sm) px-1 text-sm font-bold whitespace-nowrap text-primary underline underline-offset-4 hover:decoration-2",
+        // Only at A++ may it wrap, so 320 px still fits.
+        "in-data-[font=3]:whitespace-normal",
+        className,
+      )}
     >
-      <Link href={href}>
-        {/* Below 352 px the text alone keeps the row from overflowing at A++. */}
-        <LifeBuoy aria-hidden className="max-[22rem]:hidden" />
-        <span className="text-left leading-tight">{pl.common.helpAndReport}</span>
-      </Link>
-    </Button>
+      <LifeBuoy aria-hidden className="icon" />
+      <span>{pl.common.helpAndReport}</span>
+    </Link>
   );
 }
 
@@ -127,9 +128,9 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
  */
 export function HeaderActions({ help = true }: { help?: boolean }) {
   return (
-    <div className="ml-auto flex min-w-0 items-center justify-end gap-1 in-data-[font=3]:flex-wrap in-data-[preset=prosty]:flex-wrap">
-      <NotificationsBell />
-      {help ? <HelpLink /> : null}
+    <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+      <NotificationsBell className="ml-auto" />
+      {help ? <HelpLink className="order-last max-sm:basis-full" /> : null}
     </div>
   );
 }
@@ -150,14 +151,14 @@ export function PageHeader({
 }) {
   return (
     <header className="flex flex-col gap-2 pb-4">
-      {/* Top bar: „Wróć” left, help right, always on one row (help wraps inside itself). */}
-      <div className="flex items-center justify-between gap-1 in-data-[font=3]:flex-wrap in-data-[preset=prosty]:flex-wrap">
+      {/* Top bar: „Wróć” and the bell on the first row; the help link joins them when there is
+          room, otherwise it takes the second row from the content edge (same order everywhere). */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         {back ? (
           <BackButton className="shrink-0" href={typeof back === "string" ? back : undefined} />
-        ) : (
-          <span />
-        )}
-        <HeaderActions help={help} />
+        ) : null}
+        <NotificationsBell className="ml-auto" />
+        {help ? <HelpLink className="order-last max-sm:basis-full" /> : null}
       </div>
       <h1 className="text-3xl font-bold">{title}</h1>
       {children}
@@ -282,11 +283,11 @@ export function HomeTile({
     <Link
       href={href}
       className={cn(
-        "flex min-w-0 flex-col items-start gap-2 rounded-[1.75rem] border-2",
+        "flex min-w-0 flex-col items-start gap-2 rounded-(--radius-tile) border-2",
         filled ? "border-(--color-control-border)" : "border-(--color-control-edge)",
         filled
-          ? "min-h-[8.5rem] bg-primary p-5 text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_12%)]"
-          : "min-h-[5.5rem] p-4",
+          ? "min-h-[8.5rem] bg-primary p-5 text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_12%)] in-data-[font=3]:p-4"
+          : "min-h-[5.5rem] p-4 in-data-[font=3]:p-3",
         (tone === "warm" || tone === "tonal") &&
           "bg-(--color-action-tonal) text-(--color-on-action-tonal) hover:bg-[color-mix(in_oklab,var(--color-action-tonal),var(--text)_8%)]",
         tone === "plain" &&
@@ -311,7 +312,7 @@ export function Card({
   return (
     <Comp
       className={cn(
-        "flex min-w-0 flex-col gap-3 rounded-(--radius) border-2 border-border bg-card p-4 text-card-foreground sm:p-5",
+        "flex min-w-0 flex-col gap-3 rounded-(--radius-card) border-2 border-border bg-card p-4 text-card-foreground in-data-[font=3]:p-3 in-data-[preset=prosty]:in-data-[font=2]:p-3 sm:p-5",
         className,
       )}
       {...props}

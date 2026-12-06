@@ -53,8 +53,8 @@ name carry the meaning (§12.3), the 12 hues are gone.
 | Faces | Atkinson Hyperlegible Next for everything, digits included — its slashed zero stays (0 vs O for low-vision readers); `font-variant-numeric: tabular-nums` only aligns widths |
 | Base size | Młody 16 px, Standard 17 px, Prosty 20 px; × 1 / 1.25 / 1.5 for A / A+ / A++ |
 | Scale | sm 0.875 · base 1 · lg 1.125 · xl 1.25→1.12 · 2xl 1.5×d · 3xl 1.875×d rem, where `--heading-damp` d = 1 / 0.88 / 0.76 (A / A+ / A++), Prosty 0.9 / 0.8 / 0.68 — headings grow less than body text |
-| Spacing | 4 px increment; gaps 12 (Młody) / 16 (Standard) / 20 px (Prosty); cards p-4, p-5 from 640 px |
-| Radius | containers 16 px, inputs 12 px, buttons 1.5 rem, chips 1 em — a pill on one line, a soft rectangle when the label wraps at A++; home tiles 28 px |
+| Spacing | 4 px increment; gaps 12 (Młody) / 16 (Standard) / 20 px (Prosty); cards p-4, p-5 from 640 px, p-3 at A++ and in Prosty A+; page gutter 1 rem, 0.75 rem at A++ |
+| Radius (by role, px so A++ doesn't inflate it) | panels and dialogs 16 px · cards and list rows 12 px (10 px in Prosty) · inputs and small controls 10 px · home tiles and the sheet's top corners 20 px · buttons 22 px (a pill at 44 px, a rounded rectangle when the label wraps) · chips 1 em (a pill on one line) |
 | Depth | no shadows anywhere; elevation = a lighter or darker tone |
 | Tap targets | unchanged: 44 px, 56 px in Prosty |
 | Bottom nav height | `--bottom-nav-h` = the bar's real height (+2 px edge; taller at A++), so `scroll-padding-bottom` keeps focus visible |
@@ -63,12 +63,13 @@ name carry the meaning (§12.3), the 12 hues are gone.
 
 - **Everywhere:** cards are tonal containers without edges or shadows; status badges and
   category chips are quiet tonal pills; dividers use `outline-variant`; selected choices = tonal
-  fill + darker 3 px edge + check. The screen header: „Wróć” left, „Powiadomienia” + „Pomoc /
-  Zgłoś problem” right, one row (in Prosty and at A++ the right group takes its own row, still
-  top right). Headings don't hyphenate. Digits are tabular (aligned), still Atkinson's.
+  fill + darker 3 px edge + check. The screen header: „Wróć” left and the bell (the one pill)
+  right on the first row; „Pomoc / Zgłoś problem” is a link with its icon on one line, after
+  them when there is room, else on the second row from the content edge. (Prosty A++ is the one
+  case with three rows: „Wróć” and the bell with its word don't fit side by side.) Headings don't hyphenate. Digits are tabular (aligned), still Atkinson's.
 - **Buttons look like buttons, links like links:** filled (the one main action), filled-tonal
   with a 3:1 edge (secondary), outlined with a 3:1 edge (small and tertiary: „Przeczytane”, „Nie
-  tym razem”, „Oznacz wszystkie…”, „Wróć”, „Pomoc”, icon buttons). `link` is navigation only
+  tym razem”, „Oznacz wszystkie…”, „Wróć”, icon buttons). `link` is navigation only
   (accent + underline); the four actions that used it („Cofnij”, „Zmień odpowiedź” ×2, „To nie o
   to chodziło”) are outlined buttons now. Notification items are links with a trailing arrow.
   Pressed = 1 px nudge, hover = darker tone, disabled 60 %. Pair:
@@ -98,6 +99,8 @@ name carry the meaning (§12.3), the 12 hues are gone.
   Dziękuję, Udostępnij numer, Odwołaj, settings and profile saves, sign-in steps, reports, org
   actions) uses `Button pending`: disabled (no double submit), `aria-busy`, a spinner replaces
   its icon, the label stays the same.
+- **„Wszystkie wydarzenia”** (home teaser): a left-aligned link, the arrow right after the last
+  word.
 - **Events (list, home teaser, calendar day, suggestions):** agenda rows — weekday / day / month
   as a narrow leading label (day number in the action colour), no date box; in a narrow row
   (large text) the date becomes one line above the title. Calendar days are tonal, the picked day
@@ -162,7 +165,7 @@ Manual checks ran as a Playwright script over 13 screens × 6 variants plus the 
 |---|---|---|---|
 | `Inter\|Roboto\|Space Grotesk` | 23 lines | 23 lines | all `setInterval` / `Interview…` identifiers; no font from the list is used |
 | purple / indigo gradients | 0 | 0 | — |
-| `rounded-lg\|xl\|2xl\|radius 8/12/16px` | 0 | 0 | radius comes from role tokens: containers 16 (40 uses), inputs 12 (4), buttons 1.5 rem (5), chips 1 em (2), tiles / sheet 28 |
+| `rounded-lg\|xl\|2xl\|radius 8/12/16px` | 0 | 0 | radius by role: panels 16 (23 uses), cards / rows 12 (16), small controls 10 (7), buttons 22 (5), chips 1 em (3), tiles / sheet 20 (2) |
 | `shadow-md\|lg\|xl\|rgba(0,0,0,.1)` | 0 | 0 | plus the token shadow on cards: 4 → **0** (depth is tone now) |
 | `whileInView\|animate-fade\|data-aos\|.reveal` | 0 | 0 | the only motion: skeleton pulse and pending spinner (state changes), off in Prosty / reduced motion |
 | `min-h-screen\|100vh` | 0 | 0 | — |
@@ -172,10 +175,10 @@ Manual checks ran as a Playwright script over 13 screens × 6 variants plus the 
 Judgment pass: one idea (tone from one seed) applied everywhere; boldness only on the one filled
 action per screen; no emoji markers, no centred layouts, no gradients, no illustrations. Fixed
 during the check: the accent bars beside „Dlaczego Ty?” and the after-help quotes (an accent bar on
-a rounded card) are now thin neutral quote rules. **Remaining confirmed tell: 1** — containers
-share one 16 px radius (40 uses) and the same p-4 / p-5 padding; tone and size carry the
-hierarchy, but a stricter pass would give list rows a smaller radius than panels. Verdict: reads
-as made by a person.
+a rounded card) are now thin neutral quote rules. After the review the one-radius tell is gone (six roles, see the
+token table; no 28 px corners left). **Remaining confirmed tell: 1** — most containers still share
+the same p-4 / p-5 padding; tone and size carry the hierarchy. Verdict: reads as made by a
+person.
 
 ## Known gaps
 

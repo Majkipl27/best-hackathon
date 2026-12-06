@@ -263,10 +263,14 @@ html:root {
   --font-base: 106.25%; /* 17 px */
   --leading: 1.55;
   /* Shape: containers medium-rounded, only buttons and chips are pills. */
+  /* Radius by role (px, so A++ doesn't inflate it): panels 16, cards and list rows 12,
+     inputs 10, home tiles 20; buttons 22 px = a pill at 44 px tall, a rounded rectangle when the
+     label wraps; chips 1 em = a pill on one line. */
   --radius: 16px;
-  --radius-sm: 12px;
-  /* Pill when the label fits on one line, a soft rounded rectangle when it wraps (A++). */
-  --radius-button: 1.5rem;
+  --radius-card: 12px;
+  --radius-sm: 10px;
+  --radius-tile: 20px;
+  --radius-button: 22px;
   --radius-chip: 1em;
   /* Headings shrink a little as the font switch grows, so A++ doesn't turn
      a title into a wall of 60 px words (see the type scale below). */
@@ -289,6 +293,7 @@ html:root[data-preset="prosty"] {
   --font-base: 125%; /* 20 px */
   --leading: 1.6;
   --heading-damp: 0.9;
+  --radius-card: 10px; /* Prosty: a little squarer, more room for big text */
   --tap: max(56px, 2.8rem);
   --icon: 1.4rem; /* 28 px at base */
   --gap: 1.25rem;

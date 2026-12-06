@@ -51,7 +51,7 @@ function ProposalCard({
   }
 
   return (
-    <li className="flex flex-col gap-3 rounded-(--radius) border-2 border-border bg-card p-4">
+    <li className="flex flex-col gap-3 rounded-(--radius-card) border-2 border-border bg-card p-4">
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge tone={TONE[p.status]}>{t.proposalStatus[p.status]}</StatusBadge>
         {p.canLead ? (
