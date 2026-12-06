@@ -84,7 +84,7 @@ export const pl = {
     profile: "Profil",
     // Prosty home tiles (§12.2)
     tileTalk: "Porozmawiajmy",
-    tileTalkHint: "Potrzebuję pomocy",
+    tileTalkHint: "Opowiedz o swoim dniu",
     tileEvents: "Wydarzenia",
     tileEventsHint: "Spotkania w okolicy",
     tileMine: "Moje sprawy",
@@ -224,8 +224,8 @@ export const pl = {
   home: {
     greeting: (name: string) => `Dzień dobry, ${name}!`,
     talkCta: "Porozmawiajmy",
-    talkCtaHint: "Opowiedz o swoim dniu, a my podpowiemy, w czym ktoś może pomóc.",
-    customCta: "Napisz albo powiedz, w czym pomóc",
+    talkCtaHint: "Opowiedz o swoim dniu, a znajdziemy kogoś z sąsiedztwa, kto pomoże.",
+    customCta: "Napisz albo powiedz, co sprawia trudność",
     suggestionsTitle: "Propozycja dla Ciebie",
     nearbyTitle: "Ogłoszenia w okolicy",
     eventsTitle: "Wydarzenia",
@@ -252,7 +252,7 @@ export const pl = {
     saved: "Zapisano.",
     saveError: "Nie udało się zapisać. Spróbuj jeszcze raz.",
     roleTitle: "Jak korzystam",
-    asksForHelp: "Szukam pomocy: mogę rozmawiać z aplikacją i ogłaszać, w czym pomóc.",
+    asksForHelp: "Szukam pomocy: porozmawiam z aplikacją o tym, co sprawia mi trudność.",
     canHelp: "Chcę pomagać innym",
     canHelpHint: "Będziemy czasem proponować, komu w okolicy możesz pomóc.",
     helperSettings: "Jak i kiedy pomagam",
@@ -273,7 +273,7 @@ export const pl = {
     faq: [
       {
         q: "Jak poprosić o pomoc?",
-        a: "Na stronie głównej naciśnij „Porozmawiajmy”. Zadam kilka pytań i przygotuję ogłoszenie. Można też od razu napisać, w czym pomóc.",
+        a: "Na stronie głównej naciśnij „Porozmawiajmy”. Zadam kilka pytań i przygotuję ogłoszenie. Można też od razu napisać, co sprawia trudność.",
       },
       {
         q: "Czy to coś kosztuje?",

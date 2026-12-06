@@ -35,6 +35,12 @@ const FLOW = [
   ...texts(pl.announcement),
   ...texts(pl.support),
   ...texts(pl.voice),
+  // Entry points to the interview in other sections (approved by Tomasz, 2026-12-06).
+  pl.nav.tileTalkHint,
+  pl.home.talkCtaHint,
+  pl.home.customCta,
+  pl.profile.asksForHelp,
+  ...texts(pl.help),
   ...FORMS.flatMap((f) => [closingQuestion(f), ...fallbackQuestions(f)]),
 ];
 
