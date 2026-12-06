@@ -110,9 +110,11 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
     <Link
       href={href}
       className={cn(
-        "inline-flex min-h-(--tap) min-w-0 items-center gap-1.5 rounded-(--radius-sm) px-1 text-sm font-bold whitespace-nowrap text-primary underline underline-offset-4 hover:decoration-2",
-        // One line down to 384 px wide; narrower than that (320 px at A++) it may wrap.
-        "max-[24rem]:whitespace-normal",
+        "inline-flex min-h-(--tap) min-w-0 items-center gap-1.5 rounded-(--radius-sm) px-1 text-sm font-bold text-(--color-link) underline underline-offset-4 hover:decoration-2",
+        // Below 640 px it has a row of its own and stays on one line whenever it fits; it wraps
+        // only when it can't (320 px at A++, or with user text spacing, WCAG 1.4.12). Beside the
+        // bell (640 px and up) it never wraps.
+        "sm:whitespace-nowrap",
         className,
       )}
     >
@@ -304,15 +306,26 @@ export function HomeTile({
   );
 }
 
+/**
+ * Content block (Klarowny layout). By default a full-width row on the page, closed by a hairline:
+ * put rows in a list with a top hairline (`border-t-(length:--line) border-(--color-outline-variant)`) and they read as one list, with no
+ * boxes. Given a background class (`bg-…`) it becomes an inset panel instead: a white or tinted
+ * surface with rounded corners, for the few things that must stand apart (support, scam warning,
+ * a published announcement). The contrast theme gives panels a black edge.
+ */
 export function Card({
   className,
   as: Comp = "div",
   ...props
 }: React.HTMLAttributes<HTMLElement> & { as?: "div" | "section" | "article" | "li" }) {
+  const panel = /(^|\s)bg-/.test(className ?? "");
   return (
     <Comp
       className={cn(
-        "flex min-w-0 flex-col gap-3 rounded-(--radius-card) border-2 border-border bg-card p-4 text-card-foreground in-data-[font=3]:p-3 in-data-[preset=prosty]:in-data-[font=2]:p-3 sm:p-5",
+        "flex min-w-0 flex-col gap-3 text-foreground",
+        panel
+          ? "rounded-(--radius-card) border-2 border-(--color-control-border) p-4 in-data-[font=3]:p-3 sm:p-5 contrast:border-(length:--line-strong)"
+          : "border-b-(length:--line) border-(--color-outline-variant) py-5 in-data-[font=3]:py-4 [header+&]:pt-0",
         className,
       )}
       {...props}

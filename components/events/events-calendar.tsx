@@ -238,7 +238,7 @@ export function EventsCalendar() {
                 <h3 className="text-xl font-bold first-letter:uppercase">
                   {dayTitle(k, todayKey)}
                 </h3>
-                <ul className="flex flex-col gap-3">
+                <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
                   {(byDay.get(k) ?? []).map((e) => (
                     <li key={e.id}>
                       <EventRow event={e} headingLevel={4} />

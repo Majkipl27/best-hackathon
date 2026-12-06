@@ -108,7 +108,7 @@ function MineList() {
       ) : !data || data.length === 0 ? (
         <EmptyState title={pl.announcement.mineEmpty} />
       ) : (
-        <ul className="flex flex-col gap-(--gap)">
+        <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
           {data.map((a) => (
             <AnnouncementCard
               key={a.id}
@@ -147,7 +147,7 @@ function NearbyList({
         {pl.suggestion.nearbyTitle}
       </h2>
       <p className="text-muted-foreground">{pl.suggestion.nearbyHint}</p>
-      <details className="rounded-(--radius-card) border-2 border-border bg-card p-4">
+      <details className="border-y-(length:--line) border-(--color-outline-variant) py-3">
         <summary className="min-h-(--tap) cursor-pointer content-center font-bold">
           {pl.suggestion.filters.category} · {pl.suggestion.filters.distance}
         </summary>
@@ -182,7 +182,7 @@ function NearbyList({
       ) : !data || data.length === 0 ? (
         <EmptyState title={pl.suggestion.nearbyEmpty}>{pl.suggestion.nearbyEmptyHint}</EmptyState>
       ) : (
-        <ul className="flex flex-col gap-(--gap)">
+        <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
           {data.map((a) => (
             <AnnouncementCard
               key={a.id}

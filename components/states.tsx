@@ -25,7 +25,7 @@ function Bar({ className }: { className?: string }) {
 
 function SkeletonCard({ lines = 2 }: { lines?: number }) {
   return (
-    <span className="flex flex-col gap-3 rounded-(--radius-card) border-2 border-border bg-card p-4 sm:p-5">
+    <span className="flex flex-col gap-3 border-b-(length:--line) border-(--color-outline-variant) py-5">
       <Bar className="h-[1.25em] w-3/5" />
       {Array.from({ length: lines }, (_, i) => (
         <Bar key={i} className={i % 2 ? "w-2/5" : "w-4/5"} />

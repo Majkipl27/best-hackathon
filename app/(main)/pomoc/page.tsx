@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import useSWR from "swr";
-import { Clock, MessageCircle, Phone, ShieldAlert, Siren, Type } from "lucide-react";
+import { ChevronDown, Clock, MessageCircle, Phone, ShieldAlert, Siren, Type } from "lucide-react";
 import { Card, PageHeader } from "@/components/app-chrome";
 import { LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
@@ -48,14 +48,16 @@ export default function HelpPage() {
         <h2 id="help-faq" className="text-2xl font-bold">
           {h.faqTitle}
         </h2>
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
           {h.faq.map((f) => (
             <li key={f.q}>
-              <details className="group rounded-(--radius-card) border-2 border-border bg-card">
-                <summary className="flex min-h-(--tap) cursor-pointer items-center px-4 py-2 text-lg font-bold">
-                  {f.q}
+              <details className="group border-b-(length:--line) border-(--color-outline-variant)">
+                {/* A row that opens: the chevron turns when open (state by shape, not colour). */}
+                <summary className="flex min-h-(--tap) cursor-pointer items-center justify-between gap-3 py-3 text-lg font-bold hover:bg-(--color-surface-container-high)">
+                  <span className="min-w-0">{f.q}</span>
+                  <ChevronDown aria-hidden className="icon shrink-0 group-open:rotate-180" />
                 </summary>
-                <p className="px-4 pb-4">{f.a}</p>
+                <p className="pb-4">{f.a}</p>
               </details>
             </li>
           ))}
@@ -107,7 +109,7 @@ export default function HelpPage() {
           </div>
         ) : null}
         {resources.data?.length ? (
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
             {resources.data.map((r) => (
               <Card as="li" key={r.id}>
                 <p className="text-xl font-bold">{r.name}</p>

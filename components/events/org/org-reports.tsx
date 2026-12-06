@@ -30,7 +30,7 @@ function ReportCard({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   return (
-    <li className="flex flex-col gap-2 rounded-(--radius-card) border-2 border-border bg-card p-4">
+    <li className="flex flex-col gap-2 border-b-(length:--line) border-(--color-outline-variant) py-4">
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge tone={r.reviewedAt ? "off" : "waiting"}>
           {r.reviewedAt ? t.reviewed : t.unreviewed}
@@ -40,7 +40,7 @@ function ReportCard({
       <p className="text-lg break-words whitespace-pre-line">{r.reason}</p>
       <p className="text-muted-foreground">{t.reportWho(r.reporterFirstName, r.targetFirstName)}</p>
       {r.eventId && r.eventTitle ? (
-        <Link href={`/wydarzenia/${r.eventId}`} className="self-start text-primary underline">
+        <Link href={`/wydarzenia/${r.eventId}`} className="self-start text-(--color-link) underline underline-offset-4">
           {t.reportEvent(r.eventTitle)}
         </Link>
       ) : null}
@@ -87,7 +87,7 @@ export function OrgReports({ org }: { org: OrgMembership }) {
       {data.length === 0 ? (
         <EmptyState title={t.noReports} />
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
           {data.map((r) => (
             <ReportCard
               key={r.id}

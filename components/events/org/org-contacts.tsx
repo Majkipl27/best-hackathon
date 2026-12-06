@@ -44,7 +44,7 @@ function ContactCard({
   }
 
   return (
-    <li className="flex flex-col gap-3 rounded-(--radius-card) border-2 border-border bg-card p-4">
+    <li className="flex flex-col gap-3 border-b-(length:--line) border-(--color-outline-variant) py-4">
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge
           tone={c.status === "new" ? "waiting" : c.status === "contacted" ? "done" : "off"}
@@ -110,7 +110,7 @@ export function OrgContacts({ org }: { org: OrgMembership }) {
       {data.length === 0 ? (
         <EmptyState title={t.noContacts} />
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
           {data.map((c) => (
             <ContactCard
               key={c.id}

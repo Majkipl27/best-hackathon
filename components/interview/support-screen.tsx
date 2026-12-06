@@ -188,7 +188,7 @@ export function SupportScreen() {
           </Button>
         ) : null}
         {resources.data?.length ? (
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
             {resources.data.map((r) => (
               <Card as="li" key={r.id}>
                 <p className="text-xl font-bold">{r.name}</p>

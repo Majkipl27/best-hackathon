@@ -18,9 +18,8 @@ export function MySignupBadge({ signup }: { signup: EventItem["mySignup"] }) {
 }
 
 /**
- * Agenda date label: weekday over the day number over the month, a narrow column at the
- * start of the row (calendar-agenda style). No box, no fill. Decorative for screen readers:
- * the time line next to it carries the date in words.
+ * Date column (Klarowny): weekday, big day number, month, plain text with no box or fill.
+ * Decorative for screen readers: the time line next to it carries the date in words.
  */
 export function DateBlock({ iso, className }: { iso: string; className?: string }) {
   const d = dateBlock(iso);
@@ -28,17 +27,15 @@ export function DateBlock({ iso, className }: { iso: string; className?: string 
     <div
       aria-hidden
       className={cn(
-        "flex w-[3.25em] shrink-0 flex-col items-center self-start text-center leading-none",
-        // In a narrow row (large text) the date becomes one line above the title.
-        "@max-[15rem]:w-auto @max-[15rem]:flex-row @max-[15rem]:items-baseline @max-[15rem]:gap-1.5",
+        "flex w-[3.25em] shrink-0 flex-col items-center self-start text-center leading-tight",
+        // A narrow row (phone + large text): the date becomes one line above the title.
+        "@max-[20em]/event:w-auto @max-[20em]/event:flex-row @max-[20em]/event:items-baseline @max-[20em]/event:gap-2",
         className,
       )}
     >
-      <span className="text-sm text-muted-foreground">{d.weekday}</span>
-      <span className="pt-1 text-2xl font-bold text-(--color-action-primary) @max-[15rem]:pt-0 @max-[15rem]:text-xl">
-        {d.day}
-      </span>
-      <span className="text-sm text-muted-foreground">{d.month}</span>
+      <span className="text-sm font-bold">{d.weekday}</span>
+      <span className="text-2xl font-bold @max-[20em]/event:text-lg">{d.day}</span>
+      <span className="text-sm">{d.month}</span>
     </div>
   );
 }
@@ -57,14 +54,15 @@ export function EventRow({
   const H = `h${headingLevel}` as const;
   const full = event.spotsLeft === 0 && !event.mySignup;
   return (
-    <article className="@container relative min-w-0 rounded-(--radius-card) border-2 border-border bg-card p-4 hover:bg-(--color-surface-container-high) in-data-[font=3]:p-3 in-data-[preset=prosty]:in-data-[font=2]:p-3">
-      <div className="flex min-w-0 gap-3 @max-[15rem]:flex-col @max-[15rem]:gap-1">
+    <article className="@container/event relative min-w-0 border-b-(length:--line) border-(--color-outline-variant) hover:bg-(--color-surface-container-high)">
+      <div className="flex min-w-0 gap-4 py-4 @max-[20em]/event:flex-col @max-[20em]/event:gap-1">
         <DateBlock iso={event.startsAt} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <H className="text-xl font-bold break-words">
+            {/* The title is the link (underlined, link colour); its ::after makes the whole row clickable. */}
             <Link
               href={`/wydarzenia/${event.id}`}
-              className="flex min-h-(--tap) items-center after:absolute after:inset-0 after:rounded-(--radius-card) hover:underline hover:underline-offset-4"
+              className="flex min-h-(--tap) items-center text-(--color-link) underline decoration-[0.06em] underline-offset-[0.18em] after:absolute after:inset-0 hover:decoration-[0.12em]"
             >
               {event.title}
             </Link>

@@ -20,11 +20,13 @@ const COLOUR_TOKENS = [
   "--warm",
   "--on-warm",
   "--warm-soft",
+  "--color-link",
   "--danger",
   "--success",
   "--border-input",
   "--border-card",
   "--focus",
+  "--color-focus-ground",
 ] as const;
 
 type Kind = "text" | "ui";
@@ -41,10 +43,11 @@ const PAIRS: {
   { fg: "--on-primary", bg: "--primary-base", kind: "text" },
   { fg: "--warm", bg: "--bg", kind: "text" },
   { fg: "--on-warm", bg: "--warm", kind: "text" },
+  { fg: "--color-link", bg: "--bg", kind: "text" },
   { fg: "--danger", bg: "--surface", kind: "text" },
   { fg: "--success", bg: "--surface", kind: "text" },
   { fg: "--border-input", bg: "--surface", kind: "ui" },
-  { fg: "--focus", bg: "--bg", kind: "ui" },
+  { fg: "--focus", bg: "--color-focus-ground", kind: "ui" },
 ];
 
 export function ColourSwatches() {

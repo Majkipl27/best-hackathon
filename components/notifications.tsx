@@ -211,14 +211,16 @@ export function NotificationsList({
           {pl.home.notificationsTitle}
         </h2>
       )}
-      <ul ref={listRef} className="flex flex-col gap-2">
+      {/* No divider lines between notifications: space separates them, and „Przeczytane” gets
+          room of its own beside the link (or under it when the line is too narrow). */}
+      <ul ref={listRef} className="flex flex-col gap-4">
         {items.map((n, i) => {
           const Icon = ICONS[n.kind];
           const text = pl.notifications[n.kind](n.params, now);
           return (
             <li
               key={n.id}
-              className="flex min-w-0 flex-wrap items-center gap-x-2 border-b border-(--color-outline-variant) pb-1 last:border-0 last:pb-0"
+              className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1"
             >
               <Link
                 href={notificationHref(n)}

@@ -99,7 +99,7 @@ export function SuggestionsList({
           </Button>
         </EmptyState>
       ) : (
-        <ul className="flex flex-col gap-(--gap)">
+        <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
           {list.map((s) =>
             s.kind === "announcement" && s.announcement ? (
               <AnnouncementCard
@@ -111,7 +111,7 @@ export function SuggestionsList({
                 headingLevel={headingLevel === 2 ? 3 : 4}
               >
                 <Reason s={s} />
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <Button asChild>
                     <Link href={`/ogloszenia/${s.announcement.id}?pomoc=1`}>
                       <HandHeart aria-hidden />
@@ -132,7 +132,7 @@ export function SuggestionsList({
                 <CardH className="text-xl font-bold [overflow-wrap:anywhere]">
                   <Link
                     href={`/wydarzenia/${s.event.id}`}
-                    className="inline-flex min-h-(--tap) max-w-full items-center hover:underline"
+                    className="inline-flex min-h-(--tap) max-w-full items-center text-(--color-link) underline decoration-[0.06em] underline-offset-[0.18em] hover:decoration-[0.12em]"
                   >
                     {s.event.title}
                   </Link>
@@ -141,7 +141,7 @@ export function SuggestionsList({
                   {formatWhen(s.event.startsAt, now)} · {s.event.placeName}
                 </p>
                 <Reason s={s} />
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <Button asChild>
                     <Link href={`/wydarzenia/${s.event.id}`}>{pl.suggestion.eventCta}</Link>
                   </Button>
@@ -164,8 +164,9 @@ function Reason({ s }: { s: Suggestion }) {
   const text = s.reasonText || s.reasons.join(", ");
   if (!text) return null;
   return (
-    <div className="flex flex-col gap-0.5 border-l-2 border-(--color-outline-variant) pl-3">
-      <p className="text-sm font-bold text-muted-foreground">{pl.suggestion.whyTitle}</p>
+    // Inset text with a rule on its left (Klarowny): the reason reads as a quote, not a box.
+    <div className="flex flex-col gap-0.5 border-l-(length:--line-strong) border-(--color-outline) pl-3">
+      <p className="text-sm font-bold">{pl.suggestion.whyTitle}</p>
       <p>{text}</p>
     </div>
   );

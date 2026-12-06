@@ -37,7 +37,7 @@ const buttonVariants = cva(
         danger:
           "bg-(--danger) text-(--on-danger) hover:bg-[color-mix(in_oklab,var(--danger),var(--text)_14%)]",
         /** Navigation only (goes somewhere): accent text, underline, no box. Actions use a button style. */
-        link: "min-w-0 rounded-(--radius-sm) px-1 text-primary underline underline-offset-4 hover:decoration-2",
+        link: "min-w-0 rounded-(--radius-sm) px-1 text-(--color-link) underline underline-offset-4 hover:decoration-2",
       },
       size: {
         default: "",

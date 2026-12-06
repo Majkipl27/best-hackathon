@@ -43,7 +43,7 @@ function LinkRow({
   return (
     <Link
       href={href}
-      className="flex min-h-(--tap) min-w-0 items-center gap-3 rounded-(--radius-card) border-2 border-border bg-card p-4 text-foreground hover:bg-muted"
+      className="flex min-h-(--tap) min-w-0 items-center gap-3 py-4 text-foreground hover:bg-(--color-surface-container-high)"
     >
       <Icon aria-hidden className="icon shrink-0 text-primary max-sm:in-data-[font=3]:hidden" />
       <span className="flex min-w-0 flex-1 flex-col [overflow-wrap:break-word]">
@@ -232,7 +232,7 @@ export default function ProfilePage() {
             </>
           ) : null}
           {me.canHelp ? (
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col divide-y-(length:--line) divide-(--color-outline-variant) border-t-(length:--line) border-(--color-outline-variant)">
               <li>
                 <LinkRow href="/profil/pomagam" icon={HandHeart} title={p.helperSettings} />
               </li>
@@ -244,7 +244,8 @@ export default function ProfilePage() {
         </Card>
       ) : null}
 
-      <ul className="flex flex-col gap-3">
+      {/* Always after a row (the role or „O mnie” section), which already draws the line above. */}
+      <ul className="flex flex-col divide-y-(length:--line) divide-(--color-outline-variant) border-b-(length:--line) border-(--color-outline-variant)">
         <li>
           <LinkRow
             href="/profil/wyglad"

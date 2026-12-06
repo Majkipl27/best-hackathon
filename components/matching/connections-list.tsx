@@ -48,14 +48,15 @@ function List({ me }: { me: Profile }) {
       ) : !data || data.length === 0 ? (
         <EmptyState title={pl.connection.listEmpty}>{pl.connection.listEmptyHint}</EmptyState>
       ) : (
-        <ul className="flex flex-col gap-(--gap)">
+        <ul className="flex flex-col border-t-(length:--line) border-(--color-outline-variant)">
           {[...data]
             .sort((a, b) => rank(a, me.id) - rank(b, me.id))
             .map((c) => {
               const helper = c.helperId === me.id;
               const waitingForMe = c.status === "offered" && !helper;
               return (
-                <Card as="li" key={c.id} className={waitingForMe ? "border-primary" : undefined}>
+                // A row like the others: „Czeka na Ciebie” (badge text) and the sort order mark the offer.
+                <Card as="li" key={c.id}>
                   <Link
                     href={`/rozmowy/${c.id}`}
                     className="flex min-h-(--tap) items-center justify-between gap-3"

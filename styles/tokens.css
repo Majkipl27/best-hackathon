@@ -23,59 +23,66 @@
  */
 
 /* ---------------------------------------------------------------------------
- * 1. Colour themes — „Tonalny”: one warm seed, tonal surfaces
+ * 1. Colour themes — one teal seed (OKLCH hue 184), Lista's neutrals
  *
- * Seed: terracotta, OKLCH hue 45. Every colour is a tone (OKLCH lightness) of
- * that seed or of a near-neutral derived from it, so a screen never shows more
- * than one hue besides the status colours. Surfaces and containers differ by
- * tone only: no borders, no shadows (except inputs, which keep an outline so
- * their edge stays visible, WCAG 1.4.11). The contrast theme is the exception:
- * pure black on white with real borders.
+ * Light is Lista's palette: a soft grey page (#f2f2f6), white surfaces, near-black
+ * text, one teal action colour. The tonal roles (tonal buttons, accent containers,
+ * the dark theme's surface steps) are tones of the same teal, so a screen shows one
+ * hue besides the status colours. Lists are rows on the page split by hairlines
+ * (outline-variant); white surfaces are for things you act in: inputs, tiles, sheets,
+ * inset panels. The contrast theme is pure black on white with real lines and only
+ * three role colours (link blue, error red, success green), each ≥ 7:1 on white.
  *
  * Semantic roles (use these in new code):
  *   --color-surface                page background
- *   --color-surface-container-low  cards, list rows
- *   --color-surface-container      grouped panels
+ *   --color-surface-container-low  white surfaces: inputs, tiles, inset panels
+ *   --color-surface-container      sheets, popovers (white in light)
  *   --color-surface-container-high quiet fills (hover, chips, muted panels)
  *   --color-on-surface / -variant  text / secondary text
  *   --color-action-primary         the one filled action per screen (+ on-)
  *   --color-action-tonal           filled-tonal buttons, selected chips (+ on-)
- *   --color-container-accent       warm container: sign-up, „Dziękuję” (+ on-)
- *   --color-outline                input edges (3:1)
- *   --color-outline-variant        dividers (decorative)
- *   --color-control-border         button / chip / card edge: transparent, black in contrast
+ *   --color-container-accent       teal container: support, sign-up, „Dziękuję” (+ on-)
+ *   --color-link                   text links (teal; dark blue in contrast)
+ *   --color-outline                input edges (≥ 3:1)
+ *   --color-outline-variant        row dividers (decorative; black in contrast)
+ *   --color-control-border         badge / panel edge: transparent, black in contrast
+ *   --color-control-edge           edge of unfilled controls (≥ 3:1 on page, white and tonal)
  * The older names (--bg, --surface, --primary-base, --warm, …) stay as aliases
- * so every screen keeps working.
+ * so every screen keeps working. Ratios in comments are WCAG contrast ratios.
  * ------------------------------------------------------------------------ */
 
-/* Light (Młody / Standard). AA (4.5:1) for text, ratios in comments. */
+/* Light (Młody / Standard): Lista. AA (4.5:1) for text. */
 html:root {
-  --color-surface: #fef9f4;
-  --color-surface-container-low: #f7f3ee;
-  --color-surface-container: #f0ece7;
-  --color-surface-container-high: #eae5e1;
-  --color-surface-container-highest: #e3dfda;
-  --color-on-surface: #1d1a17; /* 16.6 on surface, 13.1 on highest */
-  --color-on-surface-variant: #554b43; /* 8.1 on surface, 6.4 on highest */
-  --color-action-primary: #9d4616; /* 6.0 on surface */
-  --color-on-action-primary: #ffffff; /* 6.3 */
-  --color-action-tonal: #f6dbcf;
-  --color-on-action-tonal: #301c13; /* 12.3 */
-  --color-container-accent: #ffd7bf;
-  --color-on-container-accent: #4a200c; /* 10.5 */
-  --color-outline: #71665e; /* 5.3 on surface, 4.7 on containers (1.4.11 needs 3) */
-  --color-outline-variant: #dacfc6;
+  --color-surface: #f2f2f6;
+  --color-surface-container-low: #ffffff;
+  --color-surface-container: #ffffff;
+  --color-surface-container-high: #e8e8ed;
+  --color-surface-container-highest: #dedee4;
+  --color-on-surface: #111114; /* 16.9 on page, 18.8 on white */
+  --color-on-surface-variant: #5c5c66; /* 5.9 on page, 6.6 on white, 5.4 on fill */
+  --color-action-primary: #0f6e64; /* 5.5 on page, 6.1 on white */
+  --color-on-action-primary: #ffffff; /* 6.1 */
+  --color-action-tonal: #ddefea;
+  --color-on-action-tonal: #0b3f39; /* 9.9 */
+  --color-container-accent: #e9f5f1;
+  --color-on-container-accent: #0b3f39; /* 10.5 */
+  --color-link: var(--color-action-primary);
+  --color-outline: #6c6c74; /* 4.7 on page, 5.2 on white (1.4.11 needs 3) */
+  --color-outline-variant: #d5d5dc;
   --color-control-border: transparent;
   /* Edge of every control that isn't filled (tonal and outlined buttons, tiles, active nav):
-     ≥ 3:1 against the page (4.1), cards (3.7) and the tonal fill itself (3.3), WCAG 1.4.11. */
-  --color-control-edge: #84786f;
-  --color-danger: #a83630; /* 6.2 */
+     ≥ 3:1 against the page (4.7), white (5.2) and the tonal fill (4.4), WCAG 1.4.11. */
+  --color-control-edge: #6c6c74;
+  --color-danger: #b42318; /* 6.6 on white */
   --color-on-danger: #ffffff;
-  --color-danger-container: #ffd9d2;
-  --color-success: #236436; /* 5.9 on its container */
+  --color-danger-container: #fde8e6;
+  --color-success: #17683a; /* 6.8 on white, 5.9 on its container */
   --color-on-success: #ffffff;
-  --color-success-container: #d1f2d7;
-  --color-focus: #1d4ed8; /* 6.4, deliberately not the seed hue */
+  --color-success-container: #e2f2e7;
+  --color-focus: #1d4ed8; /* 6.0 on page, 6.7 on white; not the action hue */
+  --color-focus-outer: transparent;
+  /* What the focus ring is seen against: the page, or its own black ring in the contrast theme. */
+  --color-focus-ground: var(--color-surface);
 
   /* Aliases used by the screens. */
   --bg: var(--color-surface);
@@ -100,57 +107,52 @@ html:root {
   --focus: var(--color-focus);
   --focus-width: 3px;
   --shadow-card: none;
-  --overlay: rgb(29 26 23 / 0.5);
+  --overlay: rgb(17 17 20 / 0.5);
 
   /* Categories: icon + name carry the meaning (§12.3), so chips are one quiet tone. */
-  --cat-fg: var(--color-on-action-tonal);
+  --cat-fg: var(--color-on-surface);
   --cat-bg: var(--color-surface-container-high);
   --cat-border: var(--color-control-border);
 
   color-scheme: light;
 }
 
-/* Prosty on light: AAA (7:1) everywhere, white page, no muted text. */
+/* Prosty on light: AAA (7:1), no secondary grey text. Same page, darker teal. */
 html:root[data-preset="prosty"] {
-  --color-surface: #fffef9;
-  --color-surface-container-low: #f7f3ee;
-  --color-surface-container: #f0ece7;
-  --color-surface-container-high: #e8e4df;
-  --color-surface-container-highest: #e1ddd8;
-  --color-on-surface: #14110e; /* 18.6 */
-  --color-on-surface-variant: #14110e;
-  --color-action-primary: #7d2800; /* 9.6 on surface, white on it 9.7 */
-  --color-action-tonal: #f6dbcf;
-  --color-on-action-tonal: #28150c; /* 13.3 */
-  --color-on-container-accent: #441b06; /* 11.2 */
-  --color-outline: #5d534b; /* 7.4 */
-  --color-outline-variant: #c7bbb2;
-  --color-danger: #861213; /* 9.9 */
-  --color-success: #085023; /* 8.0 on its container */
+  --color-on-surface-variant: #111114;
+  --color-action-primary: #0a524b; /* 8.1 on page, 9.1 on white, white on it 9.1 */
+  --color-on-action-tonal: #07302b; /* 12.0 */
+  --color-on-container-accent: #07302b; /* 12.8 */
+  --color-outline: #4a4a52; /* 7.9 on page */
+  --color-control-edge: #4a4a52; /* 7.4 on the tonal fill */
+  --color-danger: #8e1b12; /* 9.1 */
+  --color-success: #0f5130; /* 8.1 on its container */
+  --color-focus: #1e3a8a; /* 9.3 */
 }
 
-/* Dark (any preset), from the same seed. */
+/* Dark (any preset): Tonalny's surface steps (OKLCH L 0.17 → 0.30), re-seeded on the teal
+   with Lista's dark teal as the action colour. */
 html:root[data-theme="dark"] {
-  --color-surface: #120f0c;
-  --color-surface-container-low: #1b1814;
-  --color-surface-container: #211d1a;
-  --color-surface-container-high: #292622;
-  --color-surface-container-highest: #322e2b;
-  --color-on-surface: #ebe7e2; /* 15.5 */
-  --color-on-surface-variant: #cdc2b9; /* 10.9, 7.7 on highest */
-  --color-action-primary: #f2a07c; /* 8.5 on container-low */
-  --color-on-action-primary: #3c1401; /* 7.8 */
-  --color-action-tonal: #433129;
-  --color-on-action-tonal: #f7e3da; /* 9.9 */
-  --color-container-accent: #572913;
-  --color-on-container-accent: #ffdbca; /* 9.4 */
-  --color-outline: #9b9087; /* 6.1 */
-  --color-control-edge: #90847a; /* 5.3 page, 4.6 cards, 3.4 tonal fill */
-  --color-outline-variant: #4a4039;
-  --color-danger: #f2a89e;
+  --color-surface: #0c1110;
+  --color-surface-container-low: #141a19;
+  --color-surface-container: #1a1f1e;
+  --color-surface-container-high: #222827;
+  --color-surface-container-highest: #2b302f;
+  --color-on-surface: #e2eae8; /* 15.6 on page, 11.0 on highest */
+  --color-on-surface-variant: #bcc7c5; /* 11.0 on page, 7.7 on highest */
+  --color-action-primary: #4fd1be; /* 8.9 on container, 9.4 on low */
+  --color-on-action-primary: #04302a; /* 7.7 */
+  --color-action-tonal: #263a37;
+  --color-on-action-tonal: #d6eeea; /* 9.9 */
+  --color-container-accent: #12403b;
+  --color-on-container-accent: #c2eee8; /* 9.2 */
+  --color-outline: #8b9593; /* 6.2 on page, 5.4 on container */
+  --color-control-edge: #7f8987; /* 5.3 page, 4.6 container, 3.4 tonal fill */
+  --color-outline-variant: #3b4443;
+  --color-danger: #f2a89e; /* 8.6 */
   --color-on-danger: #3c0a06;
   --color-danger-container: #57221e;
-  --color-success: #9fd3a9;
+  --color-success: #9fd3a9; /* 7.0 on its container */
   --color-on-success: #0b2913;
   --color-success-container: #1c3e24;
   --color-focus: #93c5fd; /* 10.6 */
@@ -161,16 +163,17 @@ html:root[data-theme="dark"] {
 
 /* Prosty on dark: no muted text, AAA. */
 html:root[data-preset="prosty"][data-theme="dark"] {
-  --color-surface: #120f0c;
-  --color-on-surface: #f4f1ec;
-  --color-on-surface-variant: #f4f1ec;
-  --color-action-primary: #f6b293;
-  --color-container-accent: #4d2210; /* accent text on it 7.5 */
-  --color-outline: #b3a89e;
+  --color-on-surface: #f2f6f5;
+  --color-on-surface-variant: #f2f6f5;
+  --color-action-primary: #6fe0cf; /* 10.5 on container, on-action 9.1 */
+  --color-outline: #a3adab; /* 7.3 */
+  --color-danger: #f8c0b8; /* 8.0 on its container */
 }
 
-/* High contrast (any preset): black on white. No tints, no tonal surfaces, real
-   2–3 px black edges, solid black actions with white text, one 4 px focus ring. */
+/* High contrast (any preset), Klarowny: white page, black text and buttons, 2–3 px black
+   lines, no tinted surfaces, a yellow focus ring inside a black one. Three role colours,
+   each ≥ 7:1 on white and never the only signal: links dark blue + underline, errors
+   dark red + icon, success dark green + icon. */
 html:root[data-theme="contrast"] {
   --color-surface: #ffffff;
   --color-surface-container-low: #ffffff;
@@ -185,19 +188,22 @@ html:root[data-theme="contrast"] {
   --color-on-action-tonal: #000000;
   --color-container-accent: #ffffff;
   --color-on-container-accent: #000000;
+  --color-link: #0b3d91; /* 10.0 */
   --color-outline: #000000;
   --color-outline-variant: #000000;
   --color-control-border: #000000;
   --color-control-edge: #000000;
-  --color-danger: #8b0000; /* 10.6, always with an icon */
+  --color-danger: #8b0000; /* 10.0 */
   --color-on-danger: #ffffff;
   --color-danger-container: #ffffff;
-  --color-success: #000000;
+  --color-success: #005a30; /* 8.4 */
   --color-on-success: #ffffff;
   --color-success-container: #ffffff;
-  --color-focus: #0000c8; /* 11.5 */
+  --color-focus: #ffdd00; /* yellow ring … */
+  --color-focus-outer: #000000; /* … inside a black one, visible on any background */
+  --color-focus-ground: #000000; /* yellow on its black ring 15.4 */
   --focus-width: 4px;
-  --overlay: rgb(0 0 0 / 0.8);
+  --overlay: rgb(0 0 0 / 0.85);
 
   color-scheme: light;
 }
@@ -278,6 +284,9 @@ html:root {
   --tap: max(44px, 2.75rem);
   --icon: 1.5rem; /* 24 px at base */
   --gap: 1rem;
+  /* Row dividers and strong edges (2 and 3 px in the contrast theme). */
+  --line: 1px;
+  --line-strong: 2px;
   /* Real height of the bottom nav (+2 px top edge), so scroll-padding keeps focus visible (2.4.11). */
   --bottom-nav-h: calc(var(--tap) + 1.25rem + 2px + env(safe-area-inset-bottom, 0px));
   --font-scale: 1;
@@ -307,6 +316,10 @@ html:root[data-font="2"] {
 html:root[data-font="3"] {
   --font-scale: 1.5;
   --heading-damp: 0.76;
+}
+html:root[data-theme="contrast"] {
+  --line: 2px;
+  --line-strong: 3px;
 }
 /* At A++ two-line nav labels make the bar taller. */
 html:root[data-font="3"]:not([data-preset="prosty"]) {
@@ -361,7 +374,14 @@ html:root body {
 html:root :focus-visible {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
-  box-shadow: none;
+  /* Transparent except in the contrast theme: black, then the yellow ring, then black again. */
+  box-shadow: 0 0 0 calc(var(--focus-width) + 4px) var(--color-focus-outer);
+}
+/* Contrast: text links (not buttons) also turn yellow with black text, like a highlighter. */
+html:root[data-theme="contrast"] a:not([data-slot="button"]):focus-visible {
+  background-color: var(--color-focus);
+  color: #000000;
+  text-decoration-color: #000000;
 }
 
 /* Skip link (WCAG 2.4.1): first focusable element, visible on focus. */
@@ -409,6 +429,7 @@ html:root[data-preset="prosty"] *::after {
 
 /* High contrast: underline only links inside running text (not buttons, nav or cards). */
 html:root[data-theme="contrast"] :is(p, dd, td, blockquote) > a:not([data-slot="button"]) {
+  color: var(--color-link);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
