@@ -30,7 +30,7 @@ type Step = "question" | "duration" | "problem";
 
 function Quote({ children }: { children: React.ReactNode }) {
   return (
-    <blockquote className="border-l-4 border-(--warm) pl-4 text-lg break-words whitespace-pre-line">
+    <blockquote className="border-l-2 border-(--color-outline-variant) pl-4 text-lg break-words whitespace-pre-line">
       {children}
     </blockquote>
   );

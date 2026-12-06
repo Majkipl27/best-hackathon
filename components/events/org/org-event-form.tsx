@@ -223,7 +223,7 @@ function EventForm({
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-5">
       {proposal ? (
-        <blockquote className="flex flex-col gap-1 border-l-4 border-(--warm) pl-4">
+        <blockquote className="flex flex-col gap-1 border-l-2 border-(--color-outline-variant) pl-4">
           <span className="text-sm font-bold">{t.proposalQuote(proposal.seniorFirstName)}</span>
           <span className="break-words whitespace-pre-line">{proposal.text}</span>
         </blockquote>

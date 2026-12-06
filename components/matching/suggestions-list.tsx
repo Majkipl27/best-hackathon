@@ -164,7 +164,7 @@ function Reason({ s }: { s: Suggestion }) {
   const text = s.reasonText || s.reasons.join(", ");
   if (!text) return null;
   return (
-    <div className="flex flex-col gap-0.5 border-l-4 border-(--color-action-primary) pl-3">
+    <div className="flex flex-col gap-0.5 border-l-2 border-(--color-outline-variant) pl-3">
       <p className="text-sm font-bold text-muted-foreground">{pl.suggestion.whyTitle}</p>
       <p>{text}</p>
     </div>

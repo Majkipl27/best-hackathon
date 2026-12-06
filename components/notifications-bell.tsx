@@ -51,18 +51,19 @@ export function NotificationsBell({ className }: { className?: string }) {
         aria-expanded={open}
         aria-controls={DIALOG_ID}
         aria-haspopup="dialog"
-        aria-label={pl.nav.bellLabel(n)}
         onClick={() => setOpen(true)}
         className={cn("relative shrink-0 px-3", className)}
       >
         <Bell aria-hidden />
-        {/* Prosty: the word, not an icon alone (§12.2). */}
-        <span className="hidden in-data-[preset=prosty]:inline">{pl.nav.bell}</span>
+        {/* Name from content (WCAG 2.5.3): „Powiadomienia 3 nowe”. Prosty shows the word too,
+            not an icon alone (§12.2); elsewhere it is read but not shown. */}
+        <span className="sr-only in-data-[preset=prosty]:not-sr-only">{pl.nav.bell}</span>
         {n ? (
           <span className="flex min-w-[1.5em] items-center justify-center rounded-full bg-(--color-action-primary) px-1.5 text-sm leading-normal font-bold text-(--color-on-action-primary)">
             {n > 9 ? "9+" : n}
           </span>
         ) : null}
+        <span className="sr-only">{` ${pl.nav.bellCount(n)}`}</span>
       </Button>
       <dialog
         ref={dialogRef}
