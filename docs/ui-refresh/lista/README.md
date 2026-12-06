@@ -81,15 +81,15 @@ takes only the digits 0–9 from the system font (Helvetica Neue / Segoe UI / Ro
 ## Changes per screen
 
 - **Everywhere:** grey page + white groups; `Card` lost its border and shadow (2 px black in
-  contrast). `PageHeader`: back (`‹ Wróć`) left and help right on one row that never wraps under
-  each other (help wraps inside itself at A++); large title under them. Buttons: primary = tint,
-  secondary = grey fill with tint text, ghost = tint text; in contrast black/white with black
-  outlines. Status badges are coloured text with an icon, not pills. Category chips are an icon
+  contrast). `PageHeader`: back (`‹ Wróć`) left; the bell and „Pomoc / Zgłoś problem” right, on
+  one row; large title under them. Buttons: primary = filled tint, secondary = white with a 2 px
+  tint outline, ghost (tertiary) = white with a grey 2 px outline and tint text; in contrast
+  black/white with black outlines. Status badges are coloured text with an icon, not pills. Category chips are an icon
   square + quiet name. Empty / error states are plain groups (error keeps a danger outline).
 - **Tab bar:** white with a hairline, labels on one line at every font size (no „Wydarze-nia”),
   badge in the tint.
-- **Home:** large greeting; the main actions first, „Nowe dla Ciebie” after them as a grouped list
-  with „Przeczytane” at each row's end. Prosty: the three tiles are big list rows (icon square,
+- **Home:** large greeting; the main actions first. The big „Nowe dla Ciebie” box is gone from
+  home: notifications moved behind the bell (below). Prosty: the three tiles are big list rows (icon square,
   title, hint, chevron); the title never breaks mid-word (at A++ on a phone the icon moves above).
 - **Ogłoszenia (mine / nearby) and the volunteer suggestions:** one grouped list; each announcement
   is a row: category icon square + caption, title, „Prośba od …”, one quiet line of facts. A
@@ -109,18 +109,122 @@ takes only the digits 0–9 from the system font (Helvetica Neue / Segoe UI / Ro
   quiet pills, chosen = soft tint + border + check.
 - **High contrast:** black on white, black buttons with white text, 2 px black group borders, no
   tints, no shadows, 4 px focus ring; underline only for links inside running text.
+- **Notifications bell** (`components/notifications-bell.tsx`): top right of every page header, the
+  same spot on every screen. The unread count is a number on the bell, and the button's name is built
+  from visible text plus screen-reader-only text: „Powiadomienia, 3 nowe” (Polish plural via
+  `pl.nav.bellNew`). Prosty shows the word „Powiadomienia” next to the icon; „Start” in the Prosty
+  menu keeps its unread info. The panel is a native modal `<dialog>`: a bottom sheet under 640 px,
+  a panel under the bell on wide screens. Opening moves focus to its heading, Tab stays inside, Esc,
+  „Zamknij” or a tap outside close it, and focus goes back to the bell. It sits in the top layer, so
+  the bottom nav never covers it. Inside is the unchanged `NotificationsPanel` (same rows, same
+  „Przeczytane” / „Oznacz wszystkie jako przeczytane”, same focus handling after each).
+- **Loaders:** `app/(main)/loading.tsx` plus every `Suspense` fallback and `LoadingState` call now
+  show a skeleton in the shape of the final screen (`page`, `list`, `form`, `chat` in
+  `components/skeleton.tsx`). It stays invisible for the first 300 ms, so fast loads never flash. It
+  is `role="status"`, `aria-busy="true"`, `aria-live="polite"` with „Wczytuję…” for screen readers;
+  the pulse is `motion-safe` only and off in Prosty.
+- **Sending buttons:** `Button` got a `pending` prop: disabled, a spinner before the label (static
+  under reduced motion), `aria-busy`. Used on every button that sends something: proposals, event
+  forms, sign-up / cancel, „Chętnie pomogę” / „Nie tym razem”, offer accept / decline, chat send,
+  confirm / thanks / problem, report, profile save, onboarding steps, phone card. A second click
+  while it waits does nothing.
+- **Pressable vs link:** every action is filled or outlined with a ≥ 3:1 edge (tint 6.1:1, grey
+  `--color-control-border` 5.2:1 on white) and has hover, pressed, focus and disabled states; no
+  button is bare text. Navigation is a link look: tint + underline (help) or tint + chevron (back,
+  rows). Tappable list rows carry a trailing chevron and darken while pressed. Before / after:
+  [`before/standard-light-1__home.png`](before/standard-light-1__home.png) (notification list and
+  suggestion card on home, flat text buttons) vs
+  [`after/standard-light-1__powiadomienia.png`](after/standard-light-1__powiadomienia.png) (the
+  same list in the bell's panel) and
+  [`after/standard-light-1__ogloszenia.png`](after/standard-light-1__ogloszenia.png) (suggestion
+  rows with outlined „Chętnie pomogę” / „Nie tym razem”).
 
 ## Checks
 
-- `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green.
+- `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build` green on the pushed commit.
 - Accessibility: `tools/a11y.ts` rules (axe WCAG 2.2 AA + AAA contrast in Prosty / contrast, tap
-  target size, visible focus) on every screen × 6 variants: **0 findings** (240 page checks). Note:
-  the stock `pnpm test:a11y` sets the variant only through the `pz_prefs` cookie, but a signed-in
-  person's saved profile now wins, so for signed-in roles it measures the person's own preset
-  against the AAA thresholds of the Prosty / contrast variants (false findings on `main` too). The
-  run above used a copy that also sets the variant on throw-away users' profiles; worth fixing in
-  `tools/a11y.ts` on `main` (Foundation).
-- Reflow: every screen at 320, 390 and 1280 px in 3 presets × A / A+ / A++.
+  target size, visible focus) on every screen × 6 variants: **0 findings** (240 page checks, after
+  the bell and loaders). Note for Foundation: the stock `pnpm test:a11y` sets the variant only through
+  the `pz_prefs` cookie, but a signed-in person's saved profile wins over the cookie, so for
+  signed-in roles it measures the person's own preset against the AAA thresholds of the Prosty /
+  contrast variants (false findings on `main` too). The run above used a copy that also PATCHes the
+  variant onto throw-away users' profiles; worth fixing in `tools/a11y.ts` on `main`.
+- Reflow: every screen at 320, 390 and 1280 px in 3 presets × A / A+ / A++, no horizontal scroll
+  and no clipped text (1026 page loads).
+- Keyboard: the core loop from part 4 by keyboard only; the bell by keyboard in Standard and Prosty
+  at 390 and 1280 px (reach, open, focus on heading, Tab stays inside, „Przeczytane” moves focus to
+  the next row, Esc returns focus to the bell).
+
+## Screenshots
+
+`before/` (main at `8e8d997`) and `after/` hold the same 38 names, 390 × 844 full page at 1×:
+13 screens in Prosty · light · A++ (senior) and Standard · light · A (volunteer), plus home,
+Wydarzenia and Ogłoszenia in Młody · light, Standard · dark, Standard · contrast and Prosty ·
+contrast · A++. `after/` also has `*__powiadomienia.png`: the bell's panel open (no „before” for
+it; the list used to sit on home).
+
+## WCAG 2.2 AA check
+
+Every row of PROJECT.md §12.5, checked on this branch.
+
+| Criterion | Status | How it was checked |
+|---|---|---|
+| 1.1.1 Text alternatives | ✓ | All icons `aria-hidden` next to visible text; the bell's name comes from text, not an icon. axe 0. |
+| 1.3.1 Structure | ✓ | One `h1` per page (the large title), `h2` per group, groups are `ul`/`dl`; bell panel has an `h2` and `aria-labelledby`. axe 0. |
+| 1.4.1 Colour not the only signal | ✓ | Status = icon + word; selected options get a check mark and a 2 px ring, not just the soft tint; unread count is a number. |
+| 1.4.3 Contrast | ✓ | Ratios in the token table: body ≥ 4.5 everywhere, ≥ 7 in Prosty and contrast (secondary text = label colour there). axe with AAA rules in those variants: 0. |
+| 1.4.11 Non-text contrast | ✓ | Control edges: tint 6.1, `--color-control-border` 5.2 (light), 5.2 (dark); segmented thumb has a 2 px tint ring; checkbox/radio rings use the control border. Hairline separators (`#d5d5dc`) only divide rows and carry no meaning; every tappable row also has a chevron and text. |
+| 1.4.4 / 1.4.10 Resize and reflow | ✓ | Reflow script, 320 / 390 / 1280 px × 3 presets × 3 font sizes, 0 overflow; titles scale down at A+ / A++ so long Polish words fit at 320 px. |
+| 1.4.12 Text spacing | ✓ | No fixed heights on text; rows and buttons use `min-height`. |
+| 2.1.1 Keyboard | ✓ | Keyboard loop + bell script (above). |
+| 2.2.1 Timing | ✓ | Unchanged; skeletons don't time out. |
+| 2.3.3 Motion | ✓ | Skeleton pulse and spinner are `motion-safe` only, and off in Prosty; no scroll effects. |
+| 2.4.1 Skip link | ✓ | „Przejdź do treści” still the first Tab stop (bell comes after it). |
+| 2.4.3 / 2.4.7 Focus | ✓ | 3 px ring (4 px in contrast) on every control, inset inside groups so it isn't clipped; dialog moves focus to its heading and back to the bell. |
+| 2.4.11 Focus not obscured | ✓ | `scroll-padding-bottom` = bottom nav; the bell panel is in the top layer above the nav. |
+| 2.5.3 Label in name | ✓ | Bell name starts with its visible word („Powiadomienia, 3 nowe”); found and fixed during this work. |
+| 2.5.7 Dragging | ✓ | No drag; the sheet closes by button, Esc or a tap, not a swipe. |
+| 2.5.8 Target size | ✓ | `--tap` 44 / 56 px on all buttons, rows and segments; axe target-size 0. |
+| 3.1.1 Language | ✓ | `lang="pl"` unchanged. |
+| 3.2.6 Consistent help | ✓ | Bell and „Pomoc / Zgłoś problem” at the top right of every header in the same order. |
+| 3.3.1 / 3.3.3 Errors | ✓ | Field errors unchanged (text next to the field); error state keeps a danger outline + icon + text. |
+| 3.3.7 / 3.3.8 | ✓ | Flows unchanged. |
+| 4.1.2 Name, role, value | ✓ | Native `button`, `dialog`, `input`; bell has `aria-haspopup="dialog"`, `aria-expanded`, `aria-controls`; pending buttons `disabled` + `aria-busy`. |
+| 4.1.3 Status messages | ✓ | Skeletons are `role="status"` + polite live region; existing „Wysłano” / notification announcements untouched. |
+
+## Slop check
+
+`~/.claude/skills/slop-check`, VISUAL dimension, its `rg` passes on `app`, `components`, `styles`
+(fonts pass also on the whole repo). Before = `main` at `8e8d997`.
+
+| Pass | Before | After |
+|---|---|---|
+| `Inter|Roboto|Space Grotesk`, whole repo | 118 | 120 |
+| same, app / components / styles | 23 | 25 |
+| purple / indigo gradients | 0 | 0 |
+| `rounded-lg/xl/2xl`, 8/12/16 px radius literals | 0 | 0 |
+| `shadow-md/lg/xl`, 0.1 black shadows | 0 | 0 |
+| `whileInView`, fade-in reveals | 0 | 0 |
+| `min-h-screen`, `100vh` | 0 | 0 |
+| grain, `<Stars>`, hidden scrollbars | 0 | 0 |
+| `grid-cols-3/4` | 1 | 1 |
+| `shadow-(--shadow-card)` (same shadow on every card) | 4 | 0 |
+| `border-2` (heavy outline on every box) | 46 | 27 |
+| `rounded-(--radius)` | 43 | 49 |
+| distinct hex values in `tokens.css` | 69 | 70 |
+
+What the numbers mean:
+
+- The font hits are not Inter or Roboto as the face. Almost all are the word „Interview” (component
+  and type names). The two new ones are `Roboto` in the digit fallback list (`Lista Digits` takes
+  0–9 from the system UI font, Roboto on Android) and in the reasoning comment next to it.
+- `grid-cols-3` is the three state samples on `/design-system`, an internal page, not a card grid.
+- `rounded-(--radius)` went up because grouped lists replaced boxes with their own radii; the
+  radius is per preset (12 / 14 px), and buttons, segments and chips each use a different one.
+- Hex count +1 is the separate Prosty dark soft tint.
+- One tell stays, confirmed: stock lucide line icons at their default 2 px stroke, used in 52 files
+  and in every icon square. Anyone who has seen a shadcn starter recognises them. Drawing our own
+  set is out of scope for a presentation-only overnight pass, so it is listed here and not fixed.
 
 ## Known gaps
 
