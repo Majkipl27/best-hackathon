@@ -329,10 +329,8 @@ html:root {
   --text-2xl--line-height: 1.25;
   --text-3xl: calc(1.875rem * var(--heading-damp));
   --text-3xl--line-height: 1.15;
-  /* Digits come from the system sans (see @font-face „Pz Digits”): Atkinson only has
-     a slashed zero, which read as „1Ø:ØØ” in times and dates. */
-  --default-font-family:
-    "Pz Digits", "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  /* Atkinson only, digits included: its slashed zero is a legibility feature (0 vs O). */
+  --default-font-family: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
   /* WCAG 2.4.11: focused elements are never hidden behind the bottom nav. */
   scroll-padding-bottom: var(--bottom-nav-h);
   scroll-padding-top: 1rem;
@@ -342,26 +340,10 @@ html:root {
  * 3. Base
  * ------------------------------------------------------------------------ */
 
-@font-face {
-  font-family: "Pz Digits";
-  font-weight: 400;
-  src:
-    local("Helvetica Neue"), local("HelveticaNeue"), local("Segoe UI"), local("Roboto"),
-    local("Arial");
-  unicode-range: U+0030-0039;
-}
-@font-face {
-  font-family: "Pz Digits";
-  font-weight: 700;
-  src:
-    local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("Segoe UI Bold"),
-    local("Roboto Bold"), local("Arial Bold"), local("Arial-BoldMT");
-  unicode-range: U+0030-0039;
-}
-
 html:root body {
   background: var(--bg);
   color: var(--text);
+  /* Equal-width digits so times and counts line up; the glyphs (slashed zero) stay Atkinson's. */
   font-variant-numeric: tabular-nums;
   font-size: 1rem;
   line-height: var(--leading);

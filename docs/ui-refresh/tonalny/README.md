@@ -50,7 +50,7 @@ name carry the meaning (§12.3), the 12 hues are gone.
 
 | | Value |
 |---|---|
-| Faces | Atkinson Hyperlegible Next (all text); **digits 0–9 from the system sans** (`@font-face "Pz Digits"`, `unicode-range` U+0030–0039: Helvetica Neue / Segoe UI / Roboto / Arial), `font-variant-numeric: tabular-nums` |
+| Faces | Atkinson Hyperlegible Next for everything, digits included — its slashed zero stays (0 vs O for low-vision readers); `font-variant-numeric: tabular-nums` only aligns widths |
 | Base size | Młody 16 px, Standard 17 px, Prosty 20 px; × 1 / 1.25 / 1.5 for A / A+ / A++ |
 | Scale | sm 0.875 · base 1 · lg 1.125 · xl 1.25→1.12 · 2xl 1.5×d · 3xl 1.875×d rem, where `--heading-damp` d = 1 / 0.88 / 0.76 (A / A+ / A++), Prosty 0.9 / 0.8 / 0.68 — headings grow less than body text |
 | Spacing | 4 px increment; gaps 12 (Młody) / 16 (Standard) / 20 px (Prosty); cards p-4, p-5 from 640 px |
@@ -65,7 +65,7 @@ name carry the meaning (§12.3), the 12 hues are gone.
   category chips are quiet tonal pills; dividers use `outline-variant`; selected choices = tonal
   fill + darker 3 px edge + check. The screen header: „Wróć” left, „Powiadomienia” + „Pomoc /
   Zgłoś problem” right, one row (in Prosty and at A++ the right group takes its own row, still
-  top right). Headings don't hyphenate. Digits are unslashed and tabular.
+  top right). Headings don't hyphenate. Digits are tabular (aligned), still Atkinson's.
 - **Buttons look like buttons, links like links:** filled (the one main action), filled-tonal
   with a 3:1 edge (secondary), outlined with a 3:1 edge (small and tertiary: „Przeczytane”, „Nie
   tym razem”, „Oznacz wszystkie…”, „Wróć”, „Pomoc”, icon buttons). `link` is navigation only
@@ -160,7 +160,7 @@ Manual checks ran as a Playwright script over 13 screens × 6 variants plus the 
 
 | Pass | `main` (before) | this branch | Reading |
 |---|---|---|---|
-| `Inter\|Roboto\|Space Grotesk` | 23 lines | 25 lines | all but 2 are `setInterval` / `Interview…` identifiers; the 2 real ones are `local("Roboto")` / `local("Roboto Bold")` as the Android source of unslashed digits — doing work, not a body-face default |
+| `Inter\|Roboto\|Space Grotesk` | 23 lines | 23 lines | all `setInterval` / `Interview…` identifiers; no font from the list is used |
 | purple / indigo gradients | 0 | 0 | — |
 | `rounded-lg\|xl\|2xl\|radius 8/12/16px` | 0 | 0 | radius comes from role tokens: containers 16 (40 uses), inputs 12 (4), buttons 1.5 rem (5), chips 1 em (2), tiles / sheet 28 |
 | `shadow-md\|lg\|xl\|rgba(0,0,0,.1)` | 0 | 0 | plus the token shadow on cards: 4 → **0** (depth is tone now) |
@@ -186,17 +186,14 @@ as made by a person.
    tool that also sets `<html data-*>` after load (not committed: `tools/` is Foundation's); with
    it: 0 findings. Fix for `main`: set the variant via `PATCH /api/me` for a throw-away user, or
    the same `<html>` override in `tools/a11y.ts`.
-2. Digits come from the system font, so their shape differs per OS (Helvetica on macOS, Segoe UI
-   on Windows, Roboto on Android); Atkinson's slashed zero was there on purpose (0 vs O for low
-   vision) — the trade-off is visible in phone numbers too.
-3. Bottom-nav labels at **A++** in Standard / Młody still break inside „Ogłoszenia” and
+2. Bottom-nav labels at **A++** in Standard / Młody still break inside „Ogłoszenia” and
    „Wydarzenia” at 390 px (no width left for 5 items at 25 px text); A and A+ don't.
-6. Pending buttons announce themselves through `aria-busy` and the disabled state; some screen
+3. Pending buttons announce themselves through `aria-busy` and the disabled state; some screen
    readers say nothing until the result's own status message arrives (all those screens already
    have one).
-7. The bell's dialog is modal on wide screens too (a panel at the top right, not a non-modal
+4. The bell's dialog is modal on wide screens too (a panel at the top right, not a non-modal
    popover), so the page behind is inert while it's open.
-4. `/design-system` shows the new tokens through the old alias names in its swatch and contrast
+5. `/design-system` shows the new tokens through the old alias names in its swatch and contrast
    tables; the semantic `--color-*` names are documented here, not yet on the page.
-5. Organization panel and printable history got the shared changes only (tokens, cards, buttons);
+6. Organization panel and printable history got the shared changes only (tokens, cards, buttons);
    no screen-specific pass.
