@@ -82,10 +82,11 @@ function ProstyHome({ me }: { me: Profile }) {
       {me.canHelp ? <SuggestionsList limit={1} /> : null}
       <EventsTeaser limit={3} />
       {/* Prosty has no bottom nav: the profile (and „Wygląd”) stays one tap away. */}
-      <Button asChild variant="secondary" size="lg" className="justify-start text-left">
+      <Button asChild variant="secondary" size="lg" className="justify-start px-4 text-left">
         <Link href="/profil">
           <UserRound aria-hidden />
-          {pl.home.profileLink}
+          {/* Its own flex item, so wrapped lines start at the left like the tiles above. */}
+          <span className="min-w-0 flex-1 text-left">{pl.home.profileLink}</span>
         </Link>
       </Button>
     </>
