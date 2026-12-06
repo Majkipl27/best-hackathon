@@ -50,11 +50,13 @@ accent hue from every screen without touching their markup.
 Category colours (`--cat-N-fg/bg`) stay, but only inside small icon squares; the category name is
 quiet secondary text. In high contrast the squares are black-outlined and white.
 
-### Type (Atkinson Hyperlegible Next; digits from the system UI font)
+### Type (Atkinson Hyperlegible Next, every glyph)
 
-Atkinson's slashed zero made times read „1Ø:ØØ”. A `@font-face` with `unicode-range: U+0030-0039`
-takes only the digits 0–9 from the system font (Helvetica Neue / Segoe UI / Roboto / Arial), so
-„10:00” reads plainly; everything else stays Atkinson. Numbers are tabular.
+Atkinson's slashed zero stays everywhere: times, dates, distances, phone numbers, the OTP code. It
+tells 0 from O for low-vision readers, which is why the face was picked. An earlier version of this
+branch swapped the digits for the system font; that was reverted. Where a row of digits looked
+heavy (event times next to the place), the time went from bold to regular weight with +0.02 em
+letter-spacing instead.
 
 | | Młody | Standard | Prosty |
 |---|---|---|---|
@@ -200,8 +202,8 @@ Every row of PROJECT.md §12.5, checked on this branch.
 
 | Pass | Before | After |
 |---|---|---|
-| `Inter|Roboto|Space Grotesk`, whole repo | 118 | 120 |
-| same, app / components / styles | 23 | 25 |
+| `Inter|Roboto|Space Grotesk`, tracked files outside `docs/ui-refresh` | 117 | 117 |
+| same, app / components / styles | 23 | 23 |
 | purple / indigo gradients | 0 | 0 |
 | `rounded-lg/xl/2xl`, 8/12/16 px radius literals | 0 | 0 |
 | `shadow-md/lg/xl`, 0.1 black shadows | 0 | 0 |
@@ -216,9 +218,8 @@ Every row of PROJECT.md §12.5, checked on this branch.
 
 What the numbers mean:
 
-- The font hits are not Inter or Roboto as the face. Almost all are the word „Interview” (component
-  and type names). The two new ones are `Roboto` in the digit fallback list (`Lista Digits` takes
-  0–9 from the system UI font, Roboto on Android) and in the reasoning comment next to it.
+- The font hits are not Inter or Roboto as the face: they are the word „Interview” (component and
+  type names). No change from `main`.
 - `grid-cols-3` is the three state samples on `/design-system`, an internal page, not a card grid.
 - `rounded-(--radius)` went up because grouped lists replaced boxes with their own radii; the
   radius is per preset (12 / 14 px), and buttons, segments and chips each use a different one.

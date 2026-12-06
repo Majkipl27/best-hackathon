@@ -68,7 +68,7 @@ export function EventRow({
           </Link>
         </H>
         <p className="text-sm text-muted-foreground">
-          <span className="font-bold text-foreground">
+          <span className="tracking-[0.02em] text-foreground">
             {timeRange(event.startsAt, event.endsAt)}
           </span>
           {" · "}

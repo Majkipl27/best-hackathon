@@ -17,25 +17,6 @@
  * Contrast ratios in comments were computed with the WCAG formula (see README).
  */
 
-/* Digits 0–9 from the system UI font: Atkinson's slashed zero reads as „1Ø:ØØ” in times
-   and dates. Everything else stays Atkinson Hyperlegible Next. */
-@font-face {
-  font-family: "Lista Digits";
-  src:
-    local("Helvetica Neue"), local("HelveticaNeue"), local("Segoe UI"), local("Roboto"),
-    local("Arial");
-  unicode-range: U+0030-0039;
-  font-weight: 400;
-}
-@font-face {
-  font-family: "Lista Digits";
-  src:
-    local("Helvetica Neue Bold"), local("HelveticaNeue-Bold"), local("Segoe UI Bold"),
-    local("Roboto Bold"), local("Arial Bold");
-  unicode-range: U+0030-0039;
-  font-weight: 700;
-}
-
 /* ---------------------------------------------------------------------------
  * 1. Semantic colour tokens
  * ------------------------------------------------------------------------ */
@@ -318,8 +299,7 @@ html:root {
   --text-2xl--line-height: 1.25;
   --text-3xl: var(--title-size);
   --text-3xl--line-height: 1.1;
-  --default-font-family:
-    "Lista Digits", "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --default-font-family: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
   /* WCAG 2.4.11: focused elements are never hidden behind the bottom nav. */
   scroll-padding-bottom: var(--bottom-nav-h);
   scroll-padding-top: 1rem;
@@ -338,7 +318,6 @@ html:root body {
   /* Long Polish words at A++ wrap at the edge instead of overflowing (WCAG 1.4.10),
      never hyphenated in the middle by default. */
   overflow-wrap: break-word;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Large title: left-aligned, bold, tight. Titles never break mid-word. */
