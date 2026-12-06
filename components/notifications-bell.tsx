@@ -57,7 +57,8 @@ export function NotificationsBell() {
         onClick={openPanel}
         className="relative shrink-0 gap-1.5"
       >
-        <Bell aria-hidden />
+        {/* Prosty at A++ on a phone: the word alone, so „Powiadomienia” fits at 320 px. */}
+        <Bell aria-hidden className={prosty ? "max-sm:in-data-[font=3]:hidden" : undefined} />
         {/* Name built from what is visible (WCAG 2.5.3): „Powiadomienia, 3 nowe”. The word is
             shown in Prosty, read only by screen readers elsewhere. */}
         <span className={prosty ? undefined : "sr-only"}>{pl.nav.bell}</span>

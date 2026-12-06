@@ -279,6 +279,19 @@ html:root[data-font="3"] {
   --font-scale: 1.5;
   --title-scale: 0.74;
 }
+/* A++ on a phone: rem-based row padding would eat a third of a 320 px row; tighter sides
+   keep times like „11:00–12:30” on one line next to their icon. */
+@media (max-width: 639.98px) {
+  html:root[data-font="3"] {
+    --row-pad-x: 0.625rem;
+  }
+  /* Leading icon squares in list rows give their width to the text when it is large: any
+     preset at A++, Prosty from A+ („Śródmieście” must fit at 320 px). */
+  html:root[data-font="3"] .row-icon-tight,
+  html:root[data-preset="prosty"][data-font="2"] .row-icon-tight {
+    display: none;
+  }
+}
 
 html:root {
   font-size: calc(var(--font-base) * var(--font-scale));
@@ -308,7 +321,11 @@ html:root {
 /* ---------------------------------------------------------------------------
  * 5. Base
  * ------------------------------------------------------------------------ */
-html:root,
+/* The page colour on <html> too, so the grey runs past short content. Only the background:
+   html's font-size is the preset × A / A+ / A++ size set above. */
+html:root {
+  background: var(--bg);
+}
 html:root body {
   background: var(--bg);
   color: var(--text);

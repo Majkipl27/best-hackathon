@@ -114,7 +114,7 @@ export function AnnouncementCard({
             name=""
             icon={category.icon}
             size="lg"
-            className="mt-1 shrink-0 max-sm:in-data-[font=3]:hidden"
+            className="row-icon-tight mt-1 shrink-0"
           />
         ) : null}
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">

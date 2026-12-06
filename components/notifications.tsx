@@ -220,7 +220,7 @@ export function NotificationsList({
               <Link
                 href={notificationHref(n)}
                 onClick={() => onRead([n.id])}
-                className="flex min-h-(--tap) min-w-0 flex-[1_1_14em] items-center gap-3 px-(--row-pad-x) py-(--row-pad-y) font-bold text-foreground underline-offset-4 hover:underline"
+                className="flex min-h-(--tap) min-w-0 flex-[1_1_14em] items-center gap-3 px-(--row-pad-x) py-(--row-pad-y) font-bold text-foreground underline-offset-4 hover:underline active:bg-[color-mix(in_oklab,var(--surface),var(--text)_9%)]"
               >
                 <Icon
                   aria-hidden

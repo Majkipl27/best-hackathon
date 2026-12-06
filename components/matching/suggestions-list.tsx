@@ -135,7 +135,7 @@ export function SuggestionsList({
                 className="flex min-w-0 flex-col gap-2 px-(--row-pad-x) py-(--row-pad-y)"
               >
                 <div className="flex min-w-0 items-start gap-3">
-                  <RowIcon tone="tint" className="mt-1 size-[2.25rem]">
+                  <RowIcon tone="tint" className="row-icon-tight mt-1 size-[2.25rem]">
                     <CalendarDays />
                   </RowIcon>
                   <div className="flex min-w-0 flex-1 flex-col gap-0.5">

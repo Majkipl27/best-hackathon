@@ -54,9 +54,13 @@ quiet secondary text. In high contrast the squares are black-outlined and white.
 
 Atkinson's slashed zero stays everywhere: times, dates, distances, phone numbers, the OTP code. It
 tells 0 from O for low-vision readers, which is why the face was picked. An earlier version of this
-branch swapped the digits for the system font; that was reverted. Where a row of digits looked
-heavy (event times next to the place), the time went from bold to regular weight with +0.02 em
-letter-spacing instead.
+branch swapped the digits for the system font; that was reverted. Event times went from bold to
+regular weight so a row of zeros doesn't look heavy; normal letter-spacing.
+
+The preset × A / A+ / A++ size lives on `<html>` (`font-size: calc(var(--font-base) *
+var(--font-scale))`, so Prosty A++ is 30 px). Between 52226bf and the review fix a base rule set
+`font-size: 1rem` on `html` as well as `body`, which pinned every variant to 16 px and made Prosty
+look like Standard in the screenshots. Fixed: `html` now only gets the page background.
 
 | | Młody | Standard | Prosty |
 |---|---|---|---|
@@ -83,8 +87,11 @@ letter-spacing instead.
 ## Changes per screen
 
 - **Everywhere:** grey page + white groups; `Card` lost its border and shadow (2 px black in
-  contrast). `PageHeader`: back (`‹ Wróć`) left; the bell and „Pomoc / Zgłoś problem” right, on
-  one row; large title under them. Buttons: primary = filled tint, secondary = white with a 2 px
+  contrast). `PageHeader`: back (`‹ Wróć`) left; the bell and „Pomoc / Zgłoś problem” right, help
+  under the bell; large title under them. In Prosty the bell shows the word „Powiadomienia”, so
+  when back and bell don't fit (A++ on a phone) the bell and help move to their own line, still
+  right-aligned. „Pomoc / Zgłoś problem” wraps only after „/”, never inside a word or between
+  „Zgłoś” and „problem”; at 320 px A++ the bell drops its icon and keeps the word. Buttons: primary = filled tint, secondary = white with a 2 px
   tint outline, ghost (tertiary) = white with a grey 2 px outline and tint text; in contrast
   black/white with black outlines. Status badges are coloured text with an icon, not pills. Category chips are an icon
   square + quiet name. Empty / error states are plain groups (error keeps a danger outline).
@@ -92,7 +99,8 @@ letter-spacing instead.
   badge in the tint.
 - **Home:** large greeting; the main actions first. The big „Nowe dla Ciebie” box is gone from
   home: notifications moved behind the bell (below). Prosty: the three tiles are big list rows (icon square,
-  title, hint, chevron); the title never breaks mid-word (at A++ on a phone the icon moves above).
+  title, hint, chevron); the title never breaks mid-word. At A++ on a phone the icon sits above the
+  title and the chevron moves up beside the icon, so „Porozmawiajmy” gets the whole width.
 - **Ogłoszenia (mine / nearby) and the volunteer suggestions:** one grouped list; each announcement
   is a row: category icon square + caption, title, „Prośba od …”, one quiet line of facts. A
   suggestion keeps its „Dlaczego Ty?” as one line (two at most; full in Prosty) and compact
@@ -101,8 +109,12 @@ letter-spacing instead.
 - **Rozmowy:** conversations as rows; chat bubbles: mine in the tint, the other person's white;
   meeting tips and phone card as plain groups.
 - **Wydarzenia:** Lista / Kalendarz as a segmented control; events as rows with the day number in
-  the tint instead of a heavy date block (in Prosty on a phone the date sits on one line above the
-  title); calendar days use the soft tint, not rust. Event details: the facts are one grouped list,
+  the tint instead of a heavy date block. Time and place stay on their own lines with the clock
+  and pin icons, as on `main`. Every row ends in a chevron and darkens while pressed; the title
+  link stretches over the row, so the row has one accessible name (the title) and nothing
+  interactive inside it. In Prosty on a phone the date sits on one line above the title with the
+  chevron on that line, and rows use narrower side padding at A++ so „11:00–12:30” stays on one
+  line; calendar days use the soft tint, not rust. Event details: the facts are one grouped list,
   sign-up box a plain group.
 - **Potwierdź / Dziękuję, Historia, Profil, Pomoc, Rozmowa, Wsparcie, Start:** same groups; history
   totals as quiet groups, the thank-you in a grey quote box; profile links as one list; scam note
@@ -152,8 +164,9 @@ letter-spacing instead.
   contrast variants (false findings on `main` too). The run above used a copy that also PATCHes the
   variant onto throw-away users' profiles; worth fixing in `tools/a11y.ts` on `main`.
 - Reflow: every screen at 320, 390 and 1280 px in 3 presets × A / A+ / A++, no horizontal scroll
-  and no clipped text (1026 page loads; re-run at 320 and 1280 px after the bell and button
-  changes, 684 loads, clean).
+  and no clipped text (1026 page loads), re-run on the final commit after the font-size fix.
+- Prosty A++ checked on a throw-away profile saved with `preset=prosty, fontScale=3`: `<html>` is
+  `data-preset="prosty" data-font="3"`, root 30 px, page title 41.6 px, tap targets 56 px.
 - Keyboard: the core loop from part 4 by keyboard only; the bell by keyboard in Standard and Prosty
   at 390 and 1280 px (reach, open, focus on heading, Tab stays inside, „Przeczytane” moves focus to
   the next row, Esc returns focus to the bell).
@@ -232,8 +245,11 @@ What the numbers mean:
 
 - „Dlaczego Ty?” in suggestions is clamped to two lines in Młody / Standard (full in Prosty and on
   the details screen); a strict „one line” would hide most of the reason.
-- „Pomoc / Zgłoś problem” takes three short lines in Prosty A++ at 390 px (it no longer drops under
-  „Wróć” or breaks mid-word).
+- In Prosty A++ on a phone the header takes three short lines before the title (back; bell;
+  „Pomoc /” „Zgłoś problem”). Nothing overlaps or breaks mid-label, but it is tall.
+- Rows that hold buttons (announcement and suggestion rows, notifications) are not whole-row links:
+  the title is the link, with its own chevron and pressed state, so buttons never sit inside a
+  link.
 - `history-statement` (printable) and `preset-preview` (onboarding previews) kept their own print /
   preview styling.
 - Organization panel screens only got the global changes (tokens, cards, buttons), no list rework.

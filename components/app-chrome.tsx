@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "cn";
 import {
@@ -122,7 +122,15 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
     >
       <Link href={href}>
         <LifeBuoy aria-hidden />
-        <span>{pl.common.helpAndReport}</span>
+        {/* Wraps only after „/”, never inside „Zgłoś problem” (Prosty A++ at 320 px). */}
+        <span>
+          {pl.common.helpAndReport.split(" / ").map((part, i, all) => (
+            <Fragment key={part}>
+              <span className="whitespace-nowrap">{i < all.length - 1 ? `${part} /` : part}</span>
+              {i < all.length - 1 ? " " : null}
+            </Fragment>
+          ))}
+        </span>
       </Link>
     </Button>
   );
@@ -134,7 +142,7 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
  */
 export function HeaderActions({ help = true }: { help?: boolean }) {
   return (
-    <div className="flex min-w-0 flex-wrap items-start justify-end gap-x-2 gap-y-1">
+    <div className="ml-auto flex min-w-0 max-w-full flex-wrap items-start justify-end gap-x-2 gap-y-1 in-data-[preset=prosty]:min-w-auto max-sm:in-data-[preset=prosty]:w-min">
       <NotificationsBell />
       {help ? <HelpLink /> : null}
     </div>
@@ -157,8 +165,10 @@ export function PageHeader({
 }) {
   return (
     <header className="flex flex-col gap-2 pb-1">
-      {/* Back on the left, help on the right, never wrapped under each other. */}
-      <div className="flex items-start justify-between gap-3">
+      {/* Back on the left, bell and help on the right; help wraps under the bell. In Prosty
+          the bell carries a word, so when back and bell don't fit (A++ on a phone) the right
+          cluster moves to its own line, still right-aligned. */}
+      <div className="flex items-start justify-between gap-x-3 gap-y-2 in-data-[preset=prosty]:flex-wrap">
         {back ? (
           <BackButton href={typeof back === "string" ? back : undefined} className="shrink-0" />
         ) : (
@@ -282,12 +292,12 @@ export function HomeTile({
     <Link
       href={href}
       className={cn(
-        "group flex min-h-[6rem] min-w-0 items-center gap-3 rounded-(--radius) bg-card p-4 text-foreground [border:var(--group-border)] hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)] active:bg-[color-mix(in_oklab,var(--surface),var(--text)_9%)]",
+        "group relative flex min-h-[6rem] min-w-0 items-center gap-3 rounded-(--radius) bg-card p-4 max-sm:in-data-[font=3]:px-3 text-foreground [border:var(--group-border)] hover:bg-[color-mix(in_oklab,var(--surface),var(--text)_4%)] active:bg-[color-mix(in_oklab,var(--surface),var(--text)_9%)]",
       )}
     >
       {/* Icon and text wrap inside their own box (icon above at A++ on a phone); the chevron
           always stays on the right. */}
-      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2">
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2 max-sm:in-data-[font=3]:flex-col max-sm:in-data-[font=3]:items-start">
         <span
           aria-hidden
           className={cn(
@@ -304,7 +314,12 @@ export function HomeTile({
           {hint ? <span className="text-base text-muted-foreground">{hint}</span> : null}
         </span>
       </span>
-      <ChevronRight aria-hidden className="icon shrink-0 text-muted-foreground" />
+      {/* At A++ on a phone the icon sits above the title, so the chevron moves up beside the
+          icon and the title gets the whole width. */}
+      <ChevronRight
+        aria-hidden
+        className="icon shrink-0 text-muted-foreground max-sm:in-data-[font=3]:absolute max-sm:in-data-[font=3]:top-[calc(1rem+1.125rem)] max-sm:in-data-[font=3]:right-3 max-sm:in-data-[font=3]:-translate-y-1/2"
+      />
     </Link>
   );
 }
