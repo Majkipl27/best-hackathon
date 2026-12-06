@@ -35,7 +35,11 @@ describe("pickPolishVoice", () => {
   });
 
   it("Chrome with an Enhanced voice only: Google polski stays first", () => {
-    const voices = [...MAC_VOICES, v("Ewa (Enhanced)", "pl-PL"), v("Google polski", "pl-PL", false)];
+    const voices = [
+      ...MAC_VOICES,
+      v("Ewa (Enhanced)", "pl-PL"),
+      v("Google polski", "pl-PL", false),
+    ];
     expect(pickPolishVoice(voices)?.name).toBe("Google polski");
   });
 

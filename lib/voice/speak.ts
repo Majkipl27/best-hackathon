@@ -81,7 +81,12 @@ export interface SpeakOptions {
 }
 
 /** Errors that mean the voice itself failed (e.g. an online voice with no network). */
-const VOICE_FAILED = new Set(["network", "synthesis-unavailable", "synthesis-failed", "voice-unavailable"]);
+const VOICE_FAILED = new Set([
+  "network",
+  "synthesis-unavailable",
+  "synthesis-failed",
+  "voice-unavailable",
+]);
 
 /**
  * Read `text` aloud in Polish, replacing whatever is being read now.
@@ -118,7 +123,9 @@ export async function speak(text: string, opts: SpeakOptions = {}): Promise<void
         if (!started && !fallback && v && !v.localService && VOICE_FAILED.has(e.error)) {
           const local = pickPolishVoice(voices.filter((x) => x.localService));
           if (process.env.NODE_ENV !== "production") {
-            console.info(`[voice] ${v.name} failed (${e.error}); using ${local?.name ?? "default"}`);
+            console.info(
+              `[voice] ${v.name} failed (${e.error}); using ${local?.name ?? "default"}`,
+            );
           }
           void say(local, true).then(resolve);
           return;

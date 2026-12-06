@@ -81,13 +81,17 @@ For the M8 fresh-clone test (and before every rehearsal). Needs Node 24, pnpm (`
 
 ## Głos lektora na demo
 
+**The demo runs in Microsoft Edge** (two profiles, headset mic, microphone allowed for localhost; steps in [docs/rehearsal.md](docs/rehearsal.md)). Chrome is the fallback.
+
 `speak()` reads with the best Polish voice the browser has (`pickPolishVoice` in [lib/voice/pick-voice.ts](lib/voice/pick-voice.ts)). In dev the console logs the pick as `[voice] …`.
 
-- **Chrome:** „Google polski”. It is an online voice; without a network the same text is read again with the local Mac voice (Zosia).
-- **Demo Mac:** download the Polish **Premium** voice (or Enhanced if there is no Premium): System Settings → Accessibility → Spoken Content → System Voice → Manage Voices → Polish. „Zosia (Premium)” is local, beats „Google polski” and needs no Wi-Fi. Restart Chrome afterwards and check the `[voice]` line. Not yet confirmed: that Chrome lists a downloaded Premium voice (none was installed when this was tested). Safari does.
-- **Edge:** the Microsoft natural voices („Microsoft Zofia Online (Natural)”, then Marek and Agnieszka) come first.
+- **Edge:** the Microsoft natural voices („Microsoft Zofia Online (Natural)”, then Marek and Agnieszka) come first. They won the listening test.
+- **Chrome:** „Google polski”. Both are online voices; without a network the same text is read again with the local system voice (Zosia on a Mac).
+- **Mac with Chrome:** download the Polish **Premium** voice (or Enhanced if there is no Premium): System Settings → Accessibility → Spoken Content → System Voice → Manage Voices → Polish. „Zosia (Premium)” is local, beats „Google polski” and needs no Wi-Fi. Restart Chrome afterwards and check the `[voice]` line. Not yet confirmed: that Chrome lists a downloaded Premium voice (none was installed when this was tested). Safari does.
 
 Pace is `SPEECH_RATE = 0.95` in [lib/voice/speak.ts](lib/voice/speak.ts), a little slower than the default; change it there.
+
+**Speech input („Mów”)** listens in continuous mode and waits for slow speakers: it stops 2.5 s after the last recognised word (`SILENCE_MS` in [lib/voice/listen-session.ts](lib/voice/listen-session.ts)) or when „Zakończ mówienie” is pressed. Edge and Chrome end recognition on their own after a pause; the app starts it again and keeps the words heard so far (at most `MAX_RESTARTS = 3` restarts in a row with nothing new). The text only goes into the box; nothing is sent without „Wyślij”.
 
 ## Before going public
 
