@@ -28,7 +28,7 @@ every colour on screen goes through a `--color-*` role, and the four picks share
 | Senior home (Prosty) | **Tonalny** | big filled „Porozmawiajmy” extended action, tonal and plain tiles, Prosty fixes | none |
 | Volunteer suggestions | **Klarowny** | rows, „Dlaczego Ty?” as inset text with a rule, action row (filled + outlined „Nie tym razem”) | rule in `--color-outline` (visible on the grey page) |
 | Events list | **Klarowny** | plain date column, title as an underlined link (the whole row clicks through it), rows with dividers, „Wszystkie wydarzenia” after the list | arrow glued to the last word (Tonalny's fix) |
-| Page header, bell, notifications sheet | **Tonalny** | „Wróć” and the bell on the first row, help link, native `<dialog>` sheet | no divider lines between notifications in the sheet: 16 px of space instead, „Przeczytane” gets its own room |
+| Page header, bell, notifications sheet | **Tonalny** (row order from **Klarowny**) | bell with its count / word, help as a link, native `<dialog>` sheet | top bar is „Wróć”, help left-aligned, bell right, in one row when they fit; no divider lines between notifications in the sheet (16 px of space instead, „Przeczytane” gets its own room) |
 | Dark theme | **Tonalny** | surface steps OKLCH L 0.17 / 0.21 / 0.23 / 0.27 / 0.30 | hue moved from terracotta (45) to the teal (185); action colour is Lista's dark teal `#4fd1be` |
 | High contrast | **Klarowny** | white, black text and buttons, 2 px lines / 3 px strong, no tints, yellow `#ffdd00` focus with a black ring, yellow highlight on focused links | role colours added: links `#0b3d91`, errors `#8b0000`, success `#005a30` |
 | Loaders | **Tonalny** | skeletons shaped like the content (300 ms delay), `Button pending` | list skeleton is now rows, like the list it stands for |
@@ -100,8 +100,14 @@ grey (light).
 - **Chats:** the „waiting for you” row lost its coloured edge; the badge text and the sort order
   carry it. The helper's intro in the offer is a quote with a rule, like „Dlaczego Ty?”.
 - **FAQ on /pomoc:** rows that open, with a chevron that turns (state by shape).
-- **Help link:** keeps one line whenever it fits; below 640 px it may wrap on its own row
-  (needed for user text spacing at Prosty A++, WCAG 1.4.12).
+- **Page header:** „Wróć”, „Pomoc / Zgłoś problem” left-aligned at the content edge, the bell on
+  the right, in this order everywhere (Tab order = visual order). One row when the three fit;
+  otherwise „Wróć” takes the first row (a container query on the header, ~30 rem) and help + bell
+  share the second; if those two don't fit either (Standard A++, Prosty) the bell drops to its
+  own row, still on the right. At 390 px: Standard / Młody home = one row, pages with „Wróć” = two
+  rows; Prosty A++ = help alone on one line. The help link's icon gap and padding are em-based
+  and tight, so it fits on one line at 390 px in Prosty A++; it wraps only when it can't fit at
+  all (320 px at A++, or with user text spacing, WCAG 1.4.12).
 - **`/design-system`:** swatch and contrast tables include `--color-link`; the focus pair is
   measured against what the ring is seen on (`--color-focus-ground`: the page, or its own black
   ring in contrast).
@@ -144,7 +150,7 @@ Manual checks ran as a Playwright script over 13 screens × 6 variants plus the 
 | 2.5.7 Dragging | ✔ | none |
 | 2.5.8 Target size | ✔ | axe target check (≥ 44 / 56 px); row links keep `min-h-(--tap)` |
 | 3.1.1 Language | ✔ | `lang="pl"` unchanged |
-| 3.2.6 Consistent help | ✔ | script: „Powiadomienia” then „Pomoc / Zgłoś problem”, same place on every screen × variant |
+| 3.2.6 Consistent help | ✔ | script: „Pomoc / Zgłoś problem” then „Powiadomienia” in the header, same order and place on every screen × variant; positions measured at 320 / 390 / 640 / 1024 px × Młody, Standard A / A++, Prosty A / A++ |
 | 3.3.1 / 3.3.3 Errors | ✔ | error text + icon next to the field, unchanged |
 | 3.3.7 / 3.3.8 | ✔ | sign-in flow untouched |
 | 4.1.2 Name, role, value | ✔ | native `<button>`, `<dialog>`, `<details>`; `aria-expanded`, `aria-controls`, `aria-busy` |

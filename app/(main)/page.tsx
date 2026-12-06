@@ -35,9 +35,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
-        <div className="flex justify-end">
-          <HeaderActions />
-        </div>
+        <HeaderActions />
         <h1 className="text-3xl font-bold">
           {name ? pl.home.greeting(name) : pl.home.greetingPlain}
         </h1>

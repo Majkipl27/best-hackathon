@@ -105,16 +105,14 @@ export function BackButton({ href, className }: { href?: string; className?: str
 
 /** „Pomoc / Zgłoś problem”: same place on every screen (WCAG 3.2.6). */
 export function HelpLink({ href = "/pomoc", className }: { href?: string; className?: string }) {
-  // A link (it goes somewhere), not a pill: icon + underlined accent text on one line.
+  // A link (it goes somewhere), not a pill: icon + underlined link-colour text. Tight icon gap
+  // and padding (em-based) so it stays on one line at 390 px even in Prosty A++; it wraps only
+  // when it can't fit at all (320 px at A++, or with user text spacing, WCAG 1.4.12).
   return (
     <Link
       href={href}
       className={cn(
-        "inline-flex min-h-(--tap) min-w-0 items-center gap-1.5 rounded-(--radius-sm) px-1 text-sm font-bold text-(--color-link) underline underline-offset-4 hover:decoration-2",
-        // Below 640 px it has a row of its own and stays on one line whenever it fits; it wraps
-        // only when it can't (320 px at A++, or with user text spacing, WCAG 1.4.12). Beside the
-        // bell (640 px and up) it never wraps.
-        "sm:whitespace-nowrap",
+        "inline-flex min-h-(--tap) min-w-0 items-center gap-[0.3em] rounded-(--radius-sm) px-0.5 text-sm font-bold text-(--color-link) underline underline-offset-4 hover:decoration-2",
         className,
       )}
     >
@@ -125,19 +123,35 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
 }
 
 /**
- * Top-right of every page header: „Powiadomienia” then „Pomoc / Zgłoś problem”, always in this
- * order and place (WCAG 3.2.6). On a narrow screen at large text they stack on the right.
+ * Top bar of every page header, always in this order (WCAG 3.2.6, and the Tab order matches what
+ * you see): „Wróć”, „Pomoc / Zgłoś problem” left-aligned at the content edge, the bell on the
+ * right. One row when all fit. When they don't, „Wróć” takes the first row and help + bell share
+ * the second; if even those two don't fit, the bell drops to its own row, still on the right.
  */
-export function HeaderActions({ help = true }: { help?: boolean }) {
+function HeaderBar({ back, help = true }: { back?: boolean | string; help?: boolean }) {
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-      <NotificationsBell className="ml-auto" />
-      {help ? <HelpLink className="order-last max-sm:basis-full" /> : null}
+    <div className="@container/hdr">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        {back ? (
+          <>
+            <BackButton className="shrink-0" href={typeof back === "string" ? back : undefined} />
+            {/* Line break after „Wróć” until the three fit on one row (~ 30 rem of header). */}
+            <span aria-hidden className="h-0 basis-full @min-[30rem]/hdr:hidden" />
+          </>
+        ) : null}
+        {help ? <HelpLink /> : null}
+        <NotificationsBell className="ml-auto" />
+      </div>
     </div>
   );
 }
 
-/** Screen header: back (optional) + help on one row, then the page title. */
+/** Header actions without „Wróć” (the home page): help left, bell right. */
+export function HeaderActions({ help = true }: { help?: boolean }) {
+  return <HeaderBar help={help} />;
+}
+
+/** Screen header: the top bar („Wróć”, help, bell), then the page title. */
 export function PageHeader({
   title,
   back,
@@ -153,15 +167,7 @@ export function PageHeader({
 }) {
   return (
     <header className="flex flex-col gap-2 pb-4">
-      {/* Top bar: „Wróć” and the bell on the first row; the help link joins them when there is
-          room, otherwise it takes the second row from the content edge (same order everywhere). */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        {back ? (
-          <BackButton className="shrink-0" href={typeof back === "string" ? back : undefined} />
-        ) : null}
-        <NotificationsBell className="ml-auto" />
-        {help ? <HelpLink className="order-last max-sm:basis-full" /> : null}
-      </div>
+      <HeaderBar back={back} help={help} />
       <h1 className="text-3xl font-bold">{title}</h1>
       {children}
     </header>
