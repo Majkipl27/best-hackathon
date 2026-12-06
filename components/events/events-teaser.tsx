@@ -22,7 +22,7 @@ export function EventsTeaser({ limit = 3 }: { limit?: number }) {
         <h2 id="events-teaser-title" className="shrink-0 text-2xl">
           {pl.events.title}
         </h2>
-        <Button asChild variant="link">
+        <Button asChild variant="link" className="justify-start text-left">
           <Link href="/wydarzenia">
             {pl.events.seeAll}
             <ArrowRight aria-hidden />

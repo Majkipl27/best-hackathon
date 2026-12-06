@@ -112,7 +112,10 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
       variant="ghost"
       size="sm"
       // No nowrap: the group moves to its own line first; at 320 px + A++ the label may wrap.
-      className={cn("ml-auto px-2 text-left text-sm font-bold text-foreground", className)}
+      className={cn(
+        "ml-auto px-2 text-left text-sm font-bold text-foreground max-sm:in-data-[font=3]:text-xs",
+        className,
+      )}
     >
       <Link href={href}>
         <LifeBuoy aria-hidden className="size-[1.15em]" />
@@ -266,7 +269,8 @@ export function HomeTile({
     <Link
       href={href}
       className={cn(
-        "group flex min-h-[6.5rem] min-w-0 items-center gap-4 rounded-(--radius) px-4 py-4 max-sm:in-data-[font=3]:gap-2 max-sm:in-data-[font=3]:px-3 sm:px-5",
+        // Narrow screen at A++: the icon sits above the title, so the title gets the full width.
+        "group flex min-h-[6.5rem] min-w-0 items-center gap-4 rounded-(--radius) px-4 py-4 max-sm:in-data-[font=3]:flex-col max-sm:in-data-[font=3]:items-start max-sm:in-data-[font=3]:gap-1 max-sm:in-data-[font=3]:px-3 sm:px-5",
         tone === "primary"
           ? "bg-primary text-primary-foreground"
           : "border-(length:--rule-width) border-(--rule-strong) text-foreground hover:bg-muted",
@@ -275,7 +279,7 @@ export function HomeTile({
       <Icon
         aria-hidden
         className={cn(
-          "size-[2.25rem] shrink-0 max-sm:in-data-[font=3]:hidden",
+          "size-[2.25rem] shrink-0 max-sm:in-data-[font=3]:size-[1.75rem]",
           tone === "warm" && "text-(--warm)",
         )}
       />

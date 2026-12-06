@@ -65,8 +65,10 @@ running text are underlined; buttons and navigation are not.
 The headline sizes are capped by the screen width. On a 390 px phone at A++, a page title is
 about 40 px against 30 px body text, so „Porozmawiajmy” fits on one line and headlines don't
 dwarf the text. Kickers are 0.8125 em, bold, upper case, tracked 0.08 em, in the accent.
-Atkinson's zero is always slashed (no OpenType feature switches it off; checked), so dates,
-times and phone numbers on buttons are set in the serif (`.dateline`).
+Atkinson's zero is always slashed („6Ø0 m”) and no OpenType feature switches it off (checked).
+So a small `@font-face` („Pz Figures”) takes only the digits 0–9 from the same system serif and
+sits first in the body font stack: every number in the app reads „600 m”, „10:00”, while the
+letters stay Atkinson. Dates and times in lists are also set fully in the serif (`.dateline`).
 
 ### Space, shape, depth
 
@@ -134,6 +136,19 @@ times and phone numbers on buttons are set in the serif (`.dateline`).
   Before/after: `before/buttons-before--home-notifications-and-suggestion.png` →
   `after/buttons-after--home-suggestion.png` and `after/buttons-after--notifications-open.png`.
 
+## Review fixes (orchestrator review of 9753549)
+
+- „Nie tym razem”, „Przeczytane”, „Oznacz wszystkie…”: outlined buttons (done in `2aa374f`).
+- Icons put back where the first pass hid them at A++ on a phone: the Prosty home tiles (chat,
+  calendar, folder; now above the title on narrow screens) and the clock and pin in event rows.
+- Prosty bell: „Powiadomienia” with the count, right-aligned with „Pomoc / Zgłoś problem”. They
+  share one row when they fit, and wrap to two right-aligned rows when they don't. At A++ on a
+  phone the help label is set a size smaller so it stays on one line.
+- Page title: `text-wrap: pretty` instead of `balance`; at A++ it reads „Dzień dobry, Panie /
+  Zbigniewie!”, not „Dzień / dobry, Panie / Zbigniewie!”.
+- No slashed zero anywhere (serif digits, see Type).
+- „Mój profil i wygląd” in Prosty: icon and label left-aligned like the tiles.
+
 ## Checks
 
 - `pnpm typecheck`, `pnpm lint`, `pnpm test` (112), `pnpm build`: green.
@@ -155,8 +170,9 @@ times and phone numbers on buttons are set in the serif (`.dateline`).
 
 ## Known gaps
 
-- Body digits in Atkinson still have the slashed zero. Only dates, times and phone numbers on
-  buttons were moved to the serif.
+- The serif digits come from local system fonts. On a device with none of them (rare: Iowan,
+  Charter, Georgia or Cambria cover Apple, Windows and most Linux desktops) digits fall back to
+  Atkinson's slashed zero.
 - The serif is a system font, so it differs by platform (Iowan on Apple devices, Georgia on
   Windows). Both are fine at these sizes; the spacing was tuned on Iowan.
 - `/design-system` and the organization panel (`/organizacja`) follow the tokens but got no

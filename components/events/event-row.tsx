@@ -73,14 +73,14 @@ export function EventRow({
         <p className="flex items-center gap-2">
           <Clock
             aria-hidden
-            className="icon shrink-0 text-muted-foreground max-sm:in-data-[font=3]:hidden"
+            className="icon shrink-0 text-muted-foreground max-sm:in-data-[font=3]:size-[1em]"
           />
           <span className="dateline">{timeRange(event.startsAt, event.endsAt)}</span>
         </p>
         <p className="flex items-center gap-2">
           <MapPin
             aria-hidden
-            className="icon shrink-0 text-muted-foreground max-sm:in-data-[font=3]:hidden"
+            className="icon shrink-0 text-muted-foreground max-sm:in-data-[font=3]:size-[1em]"
           />
           <span className="min-w-0 break-words">{event.placeName}</span>
         </p>
