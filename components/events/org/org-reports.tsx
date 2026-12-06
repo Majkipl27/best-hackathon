@@ -40,7 +40,10 @@ function ReportCard({
       <p className="text-lg break-words whitespace-pre-line">{r.reason}</p>
       <p className="text-muted-foreground">{t.reportWho(r.reporterFirstName, r.targetFirstName)}</p>
       {r.eventId && r.eventTitle ? (
-        <Link href={`/wydarzenia/${r.eventId}`} className="self-start text-(--color-link) underline underline-offset-4">
+        <Link
+          href={`/wydarzenia/${r.eventId}`}
+          className="self-start text-(--color-link) underline underline-offset-4"
+        >
           {t.reportEvent(r.eventTitle)}
         </Link>
       ) : null}

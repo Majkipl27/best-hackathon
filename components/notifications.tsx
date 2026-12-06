@@ -218,10 +218,7 @@ export function NotificationsList({
           const Icon = ICONS[n.kind];
           const text = pl.notifications[n.kind](n.params, now);
           return (
-            <li
-              key={n.id}
-              className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1"
-            >
+            <li key={n.id} className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
               <Link
                 href={notificationHref(n)}
                 onClick={() => onRead([n.id])}
