@@ -93,6 +93,14 @@ export const pl = {
         : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)
           ? `, ${n} nowe powiadomienia`
           : `, ${n} nowych powiadomień`,
+    // Notifications bell in the page header (opens the list on demand).
+    bell: "Powiadomienia",
+    /** Read after the number on the bell: „Powiadomienia, 3 nowe”. */
+    bellNew: (n: number) =>
+      n === 1 || (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? "nowe" : "nowych",
+    bellNone: "brak nowych",
+    bellClose: "Zamknij",
+    bellEmpty: "Nie masz nowych powiadomień.",
   },
 
   display: {

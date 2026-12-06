@@ -73,7 +73,7 @@ export function OrgEvents({ org, many }: { org: OrgMembership; many: boolean }) 
                       <span className="sr-only">: {e.title}</span>
                     </Link>
                   </Button>
-                  <Button asChild variant="ghost" size="sm">
+                  <Button asChild variant="link" size="sm">
                     <Link href={`/wydarzenia/${e.id}`}>
                       <Eye aria-hidden />
                       {t.preview}

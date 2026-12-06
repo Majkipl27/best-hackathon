@@ -161,8 +161,7 @@ export function SuggestedCard({
               size="lg"
               className="w-auto"
               onClick={() => void publish()}
-              disabled={state === "publishing"}
-              aria-busy={state === "publishing"}
+              pending={state === "publishing"}
             >
               <Send aria-hidden />
               <span>

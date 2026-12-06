@@ -70,7 +70,7 @@ function ProposalCard({
           <div className="flex flex-col gap-2">
             <p className="font-bold">{t.declineConfirm}</p>
             <div className="flex flex-wrap gap-2 [&>*]:flex-[1_1_9em]">
-              <Button variant="danger" disabled={busy} onClick={() => void decline()}>
+              <Button variant="danger" pending={busy} onClick={() => void decline()}>
                 {t.declineYes}
               </Button>
               <Button variant="secondary" onClick={() => setConfirming(false)}>

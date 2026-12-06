@@ -198,7 +198,7 @@ export function InterviewScreen() {
     return (
       <div className="flex flex-col gap-(--gap)">
         {phase.question ? <p className="text-xl text-muted-foreground">{phase.question}</p> : null}
-        <LoadingState label={pl.interview.thinking} />
+        <LoadingState shape="inline" label={pl.interview.thinking} />
         {slow ? (
           <>
             <p role="status" className="text-lg">

@@ -69,7 +69,7 @@ function Details({ id, me }: { id: string; me: Profile }) {
   const { byId } = useCategories();
   const now = useNow();
 
-  if (isLoading) return <LoadingState />;
+  if (isLoading) return <LoadingState shape="detail" />;
   if (error) return <ErrorState onRetry={() => void mutate()} />;
   if (!a) {
     return (
@@ -160,7 +160,9 @@ function OwnerPart({
   const offersRef = useRef<HTMLHeadingElement>(null);
   const live = related.filter((c) => c.status !== "declined" && c.status !== "cancelled");
 
+  const [cancelling, setCancelling] = useState(false);
   async function cancel() {
+    setCancelling(true);
     try {
       onAnnouncement(await cancelAnnouncement(a.id));
       onConnection();
@@ -221,6 +223,7 @@ function OwnerPart({
               confirmLabel={pl.announcement.cancel}
               cancelLabel={pl.connection.keep}
               danger
+              pending={cancelling}
               onConfirm={() => void cancel()}
               onCancel={() => setConfirm(false)}
             />

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: `${pl.events.title} · ${pl.app.name}
 
 export default function EventPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<LoadingState />}>
+    <Suspense fallback={<LoadingState shape="detail" />}>
       <EventDetails params={params} />
     </Suspense>
   );

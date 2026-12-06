@@ -15,6 +15,7 @@ import {
   MessageCircle,
   UserRound,
 } from "lucide-react";
+import { NotificationsBell } from "@/components/notifications-bell";
 import { Button } from "@/components/ui/button";
 import { useNotifications } from "@/components/use-notifications";
 import { pl } from "@/lib/copy/pl";
@@ -87,7 +88,7 @@ export function BackButton({ href, className }: { href?: string; className?: str
   const router = useRouter();
   if (href) {
     return (
-      <Button asChild variant="ghost" className={cn("-ml-3 px-3 underline", className)}>
+      <Button asChild variant="link" className={cn("-ml-1", className)}>
         <Link href={href}>
           <ArrowLeft aria-hidden />
           <span>{pl.common.back}</span>
@@ -96,11 +97,7 @@ export function BackButton({ href, className }: { href?: string; className?: str
     );
   }
   return (
-    <Button
-      variant="ghost"
-      onClick={() => router.back()}
-      className={cn("-ml-3 px-3 underline", className)}
-    >
+    <Button variant="link" onClick={() => router.back()} className={cn("-ml-1", className)}>
       <ArrowLeft aria-hidden />
       <span>{pl.common.back}</span>
     </Button>
@@ -112,10 +109,10 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
   return (
     <Button
       asChild
-      variant="ghost"
+      variant="link"
       size="sm"
       // Stays on the back link's row; its own words wrap, right-aligned, if they must.
-      className={cn("-mr-3 min-w-0 justify-end text-right text-primary underline", className)}
+      className={cn("-mr-1 min-w-0 justify-end text-right", className)}
     >
       <Link href={href}>
         <LifeBuoy aria-hidden className="max-sm:in-data-[font=3]:hidden" />
@@ -125,7 +122,20 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
   );
 }
 
-/** Screen header: back (optional) + help on one row, then the page title. */
+/**
+ * Top-right of every screen, always in this order (WCAG 3.2.6): notifications bell, then
+ * „Pomoc / Zgłoś problem”.
+ */
+export function HeaderActions({ help = true }: { help?: boolean }) {
+  return (
+    <div className="ml-auto flex min-w-0 flex-1 items-start justify-end gap-2">
+      <NotificationsBell />
+      {help ? <HelpLink /> : null}
+    </div>
+  );
+}
+
+/** Screen header: back (optional) + bell and help on one row, then the page title. */
 export function PageHeader({
   title,
   back,
@@ -141,13 +151,12 @@ export function PageHeader({
 }) {
   return (
     <header className="flex flex-col gap-3 pb-2">
-      <div className="flex items-start justify-between gap-3">
+      {/* One row; only with very big text (Prosty or A++ on a phone) may the actions drop below. */}
+      <div className="flex items-start justify-between gap-3 max-sm:in-data-[font=3]:flex-wrap max-sm:in-data-[preset=prosty]:flex-wrap">
         {back ? (
           <BackButton href={typeof back === "string" ? back : undefined} className="shrink-0" />
-        ) : (
-          <span />
-        )}
-        {help ? <HelpLink /> : null}
+        ) : null}
+        <HeaderActions help={help} />
       </div>
       <h1 className="text-3xl font-bold">{title}</h1>
       {children}

@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
+import { LoaderCircle } from "lucide-react";
 import { Slot } from "radix-ui";
 
 /**
@@ -24,14 +25,18 @@ const buttonVariants = cva(
       variant: {
         /** The one strong thing on a screen (Klarowny): solid action colour. */
         primary:
-          "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_25%)]",
+          "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),var(--text)_25%)] active:bg-[color-mix(in_oklab,var(--primary),var(--text)_40%)]",
         /** Outlined, no fill: everything that is not the main action. */
         secondary:
-          "border-input bg-transparent text-foreground hover:bg-muted aria-pressed:border-primary aria-pressed:bg-(--primary-soft)",
+          "border-input bg-transparent text-foreground hover:bg-muted active:bg-[color-mix(in_oklab,var(--muted),var(--text)_10%)] aria-pressed:border-primary aria-pressed:bg-(--primary-soft)",
         warm: "bg-(--warm) text-(--on-warm) hover:bg-[color-mix(in_oklab,var(--warm),var(--bg)_20%)]",
-        ghost: "text-foreground underline-offset-4 hover:bg-muted hover:underline",
+        /** Third-level action (Przeczytane, Nie tym razem, Przeczytaj na głos): still a button —
+         *  thin outline in the strong line colour (≥ 3:1, 1.4.11), never bare text. */
+        ghost:
+          "border-(length:--line) border-input bg-transparent text-foreground hover:bg-muted active:bg-[color-mix(in_oklab,var(--muted),var(--text)_10%)]",
         danger:
           "bg-(--danger) text-(--on-danger) hover:bg-[color-mix(in_oklab,var(--danger),var(--text)_20%)]",
+        /** Navigation only (goes somewhere): action colour + underline, no box. Never an action. */
         link: "min-w-0 px-1 text-primary underline decoration-[0.08em] underline-offset-[0.2em] hover:decoration-[0.15em]",
       },
       size: {
@@ -53,11 +58,19 @@ function Button({
   variant = "primary",
   size = "default",
   asChild = false,
+  pending = false,
   type,
+  disabled,
+  children,
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
+    /**
+     * Sending: disabled (no double submit), `aria-busy`, a small spinner next to the unchanged
+     * label. The spinner is static in Prosty and with reduced motion.
+     */
+    pending?: boolean;
   }) {
   const Comp = asChild ? Slot.Root : "button";
 
@@ -68,9 +81,20 @@ function Button({
       data-size={size}
       // Never submit a form by accident.
       type={asChild ? undefined : (type ?? "button")}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, className }), pending && "cursor-progress")}
+      disabled={asChild ? disabled : disabled || pending}
+      aria-busy={pending || undefined}
       {...props}
-    />
+    >
+      {pending && !asChild ? (
+        <>
+          <LoaderCircle aria-hidden className="motion-safe:animate-spin" />
+          {children}
+        </>
+      ) : (
+        children
+      )}
+    </Comp>
   );
 }
 

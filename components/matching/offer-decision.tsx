@@ -103,7 +103,12 @@ export function OfferDecision({
         />
       </details>
       <div className="flex flex-col gap-3">
-        <Button size="lg" disabled={busy !== null} onClick={() => void answer("accept")}>
+        <Button
+          size="lg"
+          disabled={busy !== null}
+          pending={busy === "accept"}
+          onClick={() => void answer("accept")}
+        >
           <Check aria-hidden />
           <span>{pl.connection.accept}</span>
         </Button>
@@ -111,6 +116,7 @@ export function OfferDecision({
           size="lg"
           variant="secondary"
           disabled={busy !== null}
+          pending={busy === "decline"}
           onClick={() => void answer("decline")}
         >
           <X aria-hidden />

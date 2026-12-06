@@ -27,12 +27,12 @@ function ContactCard({
   now: Date | null;
   onChange: (c: OrgSupportContact) => void;
 }) {
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<false | "contacted" | "closed">(false);
   const [error, setError] = useState<string | null>(null);
   const overdue = c.status === "new" && !!now && new Date(c.dueAt) < now;
 
   async function set(status: "contacted" | "closed") {
-    setBusy(true);
+    setBusy(status);
     setError(null);
     try {
       onChange(await setSupportContactStatus(org.orgId, c.id, status));
@@ -70,10 +70,20 @@ function ContactCard({
       )}
       {c.status === "new" ? (
         <div className="flex flex-wrap gap-2 [&>*]:flex-[1_1_9em]">
-          <Button variant="secondary" disabled={busy} onClick={() => void set("contacted")}>
+          <Button
+            variant="secondary"
+            disabled={busy !== false}
+            pending={busy === "contacted"}
+            onClick={() => void set("contacted")}
+          >
             {t.markContacted}
           </Button>
-          <Button variant="ghost" disabled={busy} onClick={() => void set("closed")}>
+          <Button
+            variant="ghost"
+            disabled={busy !== false}
+            pending={busy === "closed"}
+            onClick={() => void set("closed")}
+          >
             {t.markClosed}
           </Button>
         </div>
@@ -81,7 +91,8 @@ function ContactCard({
         <Button
           variant="ghost"
           className="self-start"
-          disabled={busy}
+          disabled={busy !== false}
+          pending={busy === "closed"}
           onClick={() => void set("closed")}
         >
           {t.markClosed}

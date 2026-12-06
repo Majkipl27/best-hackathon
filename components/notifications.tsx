@@ -15,7 +15,6 @@ import {
   PhoneCall,
 } from "lucide-react";
 
-import { Card } from "@/components/app-chrome";
 import { Button } from "@/components/ui/button";
 import { useNotifications } from "@/components/use-notifications";
 import { markNotificationsRead } from "@/lib/api/account";
@@ -82,14 +81,24 @@ function useNow() {
 }
 
 /**
- * „Nowe dla Ciebie” on the home page (request C3): unread notifications as links, each
- * marked read when opened or with „Przeczytane”. Renders nothing when there's nothing new,
- * so the home stays calm.
+ * „Nowe dla Ciebie”: unread notifications as links, each marked read when opened or with
+ * „Przeczytane”. Lives in the bell's dialog (`inDialog`: no own box or heading, the dialog has
+ * them, and an empty state). Elsewhere it renders nothing when there's nothing new.
  */
-export function NotificationsPanel({ className }: { className?: string }) {
+export function NotificationsPanel({
+  className,
+  inDialog = false,
+  onNavigate,
+}: {
+  className?: string;
+  inDialog?: boolean;
+  /** Called when a notification link is followed (the dialog closes). */
+  onNavigate?: () => void;
+}) {
   const { unread, mutate } = useNotifications();
   const now = useNow();
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState<string[]>([]);
   // The item (and its focused button) disappears when marked read: keep keyboard users in place.
   const listRef = useRef<HTMLUListElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -115,6 +124,7 @@ export function NotificationsPanel({ className }: { className?: string }) {
     const all = ids.length === unread.length;
     // Set before the update: the list re-renders as soon as the cache changes.
     if (index !== undefined) focusAfter.current = all ? "done" : index;
+    if (index !== undefined) setSending(ids);
     try {
       await mutate(
         async (cur) => {
@@ -128,10 +138,25 @@ export function NotificationsPanel({ className }: { className?: string }) {
     } catch {
       // Not important enough to interrupt: the item stays and can be tried again.
       focusAfter.current = null;
+    } finally {
+      setSending([]);
     }
   }
 
   if (unread.length === 0) {
+    if (inDialog) {
+      return (
+        <p
+          ref={doneRef}
+          tabIndex={-1}
+          role="status"
+          aria-live="polite"
+          className={cn("font-bold outline-none", className)}
+        >
+          {status || pl.nav.bellEmpty}
+        </p>
+      );
+    }
     return status ? (
       <p
         ref={doneRef}
@@ -148,9 +173,14 @@ export function NotificationsPanel({ className }: { className?: string }) {
     <NotificationsList
       items={unread}
       now={now}
-      onRead={(ids, index) => void markRead(ids, index)}
+      onRead={(ids, index) => {
+        void markRead(ids, index);
+        if (index === undefined) onNavigate?.();
+      }}
       listRef={listRef}
       headingRef={headingRef}
+      headless={inDialog}
+      sending={sending}
       className={className}
     />
   );
@@ -166,6 +196,8 @@ export function NotificationsList({
   onRead,
   listRef,
   headingRef,
+  headless = false,
+  sending = [],
   className,
 }: {
   items: Notification[];
@@ -174,19 +206,32 @@ export function NotificationsList({
   onRead: (ids: string[], index?: number) => void;
   listRef?: React.Ref<HTMLUListElement>;
   headingRef?: React.Ref<HTMLHeadingElement>;
+  /** In the bell's dialog: the dialog supplies the box and the heading. */
+  headless?: boolean;
+  /** Ids being marked read right now (their buttons show the pending state). */
+  sending?: string[];
   className?: string;
 }) {
   return (
-    <Card as="section" aria-labelledby="notifications-title" className={className}>
-      <h2
-        id="notifications-title"
-        ref={headingRef}
-        tabIndex={-1}
-        className="flex items-center gap-2 text-2xl font-bold outline-none"
-      >
-        <Bell aria-hidden className="icon shrink-0 text-(--warm) max-sm:in-data-[font=3]:hidden" />
-        {pl.home.notificationsTitle}
-      </h2>
+    <section
+      aria-labelledby={headless ? undefined : "notifications-title"}
+      className={cn(
+        "flex min-w-0 flex-col gap-3",
+        !headless && "border-b-(length:--line) border-border py-6",
+        className,
+      )}
+    >
+      {headless ? null : (
+        <h2
+          id="notifications-title"
+          ref={headingRef}
+          tabIndex={-1}
+          className="flex items-center gap-2 text-2xl font-bold outline-none"
+        >
+          <Bell aria-hidden className="icon shrink-0 max-sm:in-data-[font=3]:hidden" />
+          {pl.home.notificationsTitle}
+        </h2>
+      )}
       <ul ref={listRef} className="flex flex-col gap-2">
         {items.map((n, i) => {
           const Icon = ICONS[n.kind];
@@ -211,6 +256,8 @@ export function NotificationsList({
                 variant="ghost"
                 size="sm"
                 onClick={() => onRead([n.id], i)}
+                pending={sending.length === 1 && sending[0] === n.id}
+                disabled={sending.length > 0}
                 aria-label={pl.home.markReadFor(text)}
               >
                 <Check aria-hidden />
@@ -224,6 +271,7 @@ export function NotificationsList({
         <Button
           variant="secondary"
           className="self-start"
+          pending={sending.length > 1}
           onClick={() =>
             onRead(
               items.map((n) => n.id),
@@ -234,6 +282,6 @@ export function NotificationsList({
           {pl.home.markAllRead}
         </Button>
       ) : null}
-    </Card>
+    </section>
   );
 }

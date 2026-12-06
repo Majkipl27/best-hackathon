@@ -118,13 +118,8 @@ export function SuggestionsList({
                       <span>{pl.suggestion.helpCta}</span>
                     </Link>
                   </Button>
-                  {/* Klarowny: one strong button per row; „Nie tym razem” is a quiet text button. */}
-                  <Button
-                    variant="ghost"
-                    className="underline"
-                    disabled={busy === s.id}
-                    onClick={() => void dismiss(s)}
-                  >
+                  {/* Klarowny: one strong button per row; „Nie tym razem” is the quiet outlined button. */}
+                  <Button variant="ghost" pending={busy === s.id} onClick={() => void dismiss(s)}>
                     {pl.suggestion.notNow}
                   </Button>
                 </div>
@@ -138,7 +133,7 @@ export function SuggestionsList({
                 <CardH className="text-xl font-bold [overflow-wrap:anywhere]">
                   <Link
                     href={`/wydarzenia/${s.event.id}`}
-                    className="inline-flex min-h-(--tap) max-w-full items-center hover:underline"
+                    className="inline-flex min-h-(--tap) max-w-full items-center text-primary underline decoration-[0.06em] underline-offset-[0.18em] hover:decoration-[0.12em]"
                   >
                     {s.event.title}
                   </Link>
@@ -151,13 +146,8 @@ export function SuggestionsList({
                   <Button asChild className="flex-none">
                     <Link href={`/wydarzenia/${s.event.id}`}>{pl.suggestion.eventCta}</Link>
                   </Button>
-                  {/* Klarowny: one strong button per row; „Nie tym razem” is a quiet text button. */}
-                  <Button
-                    variant="ghost"
-                    className="underline"
-                    disabled={busy === s.id}
-                    onClick={() => void dismiss(s)}
-                  >
+                  {/* Klarowny: one strong button per row; „Nie tym razem” is the quiet outlined button. */}
+                  <Button variant="ghost" pending={busy === s.id} onClick={() => void dismiss(s)}>
                     {pl.suggestion.notNow}
                   </Button>
                 </div>
@@ -176,7 +166,7 @@ function Reason({ s }: { s: Suggestion }) {
   const text = s.reasonText || s.reasons.join(", ");
   if (!text) return null;
   return (
-    <div className="flex flex-col gap-1 border-l-[5px] border-border py-1 pl-4">
+    <div className="flex flex-col gap-1">
       <p className="text-sm font-bold">{pl.suggestion.whyTitle}</p>
       <p>{text}</p>
     </div>

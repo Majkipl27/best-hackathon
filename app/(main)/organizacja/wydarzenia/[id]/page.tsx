@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: `${pl.events.org.editTitle} · ${pl.a
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<LoadingState />}>
+    <Suspense fallback={<LoadingState shape="form" />}>
       <OrgEditEventPage params={params} />
     </Suspense>
   );

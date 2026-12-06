@@ -374,3 +374,64 @@ html:root[data-theme="contrast"] :is(p, dd, figcaption) a:not([data-slot="button
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
+
+/* Disclosure toggles (<summary>) are actions: they look like an outlined button with a
+ * triangle that turns when open (1.4.11 boundary, 2.5.8 target). */
+html:root summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: var(--tap);
+  padding: 0.5rem 1rem;
+  border: var(--line) solid var(--border-input);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+html:root summary::-webkit-details-marker {
+  display: none;
+}
+html:root summary::before {
+  content: "";
+  flex-shrink: 0;
+  border-block: 0.35em solid transparent;
+  border-inline-start: 0.55em solid currentColor;
+  transition: transform 120ms;
+}
+html:root details[open] > summary::before {
+  transform: rotate(90deg);
+}
+html:root summary:hover {
+  background: var(--muted);
+}
+
+/* Loading skeletons (components/states.tsx): quiet blocks; a slow shimmer only where motion is
+ * welcome (not Prosty, not reduced motion — those rules above stop the animation). */
+html:root .skeleton {
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--bg) 60%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: skeleton-shimmer 1.6s linear infinite;
+}
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+/* Contrast theme has no grey: placeholders are dashed black outlines. */
+html:root[data-theme="contrast"] .skeleton {
+  background: none;
+  border: 2px dashed #000000;
+  animation: none;
+}

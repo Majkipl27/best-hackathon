@@ -64,7 +64,7 @@ export function HistoryStatement() {
       />
     );
   }
-  if (!me.data || !history.data) return <LoadingState />;
+  if (!me.data || !history.data) return <LoadingState shape="detail" />;
 
   const { totals, entries } = history.data;
   const catName = (id: number | null) =>

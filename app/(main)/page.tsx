@@ -11,8 +11,7 @@ import {
 } from "lucide-react";
 import { SuggestionsList } from "@/components/matching/suggestions-list";
 import { EventsTeaser } from "@/components/events/events-teaser";
-import { Card, HelpLink, HomeTile } from "@/components/app-chrome";
-import { NotificationsPanel } from "@/components/notifications";
+import { Card, HeaderActions, HomeTile } from "@/components/app-chrome";
 import { ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { useRequireProfile } from "@/components/use-me";
@@ -24,8 +23,7 @@ import type { Profile } from "@/lib/types";
  * Home `/` (§5, §12.2). Signed-out → /start, unfinished onboarding → its next step.
  * Prosty: three big tiles + events, one thing at a time. Standard / Młody: „Porozmawiajmy”
  * for seniors, suggestions for people who help (both for a senior who also helps), events.
- * New notifications come right after the main action (Klarowny: the action first, then
- * what's new), in every preset.
+ * New notifications open on demand from the bell in the header (every screen, same place).
  */
 export default function HomePage() {
   const { me, error, mutate } = useRequireProfile();
@@ -38,7 +36,7 @@ export default function HomePage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
         <div className="flex justify-end">
-          <HelpLink />
+          <HeaderActions />
         </div>
         <h1 className="text-3xl font-bold">
           {name ? pl.home.greeting(name) : pl.home.greetingPlain}
@@ -83,7 +81,6 @@ function ProstyHome({ me }: { me: Profile }) {
           </li>
         </ul>
       </nav>
-      <NotificationsPanel />
       {me.canHelp ? <SuggestionsList limit={1} /> : null}
       <EventsTeaser limit={3} />
       {/* Prosty has no bottom nav: the profile (and „Wygląd”) stays one tap away. */}
@@ -121,7 +118,7 @@ function ListHome({ me }: { me: Profile }) {
                 {h.customCta}
               </Link>
             </Button>
-            <Button asChild variant="ghost">
+            <Button asChild variant="link">
               <Link href="/ogloszenia">
                 <FolderOpen aria-hidden />
                 {h.mineLink}
@@ -131,7 +128,6 @@ function ListHome({ me }: { me: Profile }) {
         </Card>
       ) : null}
 
-      {asksForHelp ? <NotificationsPanel /> : null}
       {me.canHelp ? (
         <div className="flex flex-col gap-3">
           <SuggestionsList limit={3} />
@@ -143,7 +139,6 @@ function ListHome({ me }: { me: Profile }) {
           </Button>
         </div>
       ) : null}
-      {asksForHelp ? null : <NotificationsPanel />}
 
       <EventsTeaser limit={3} />
     </>

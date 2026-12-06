@@ -51,11 +51,9 @@ export default function HelpPage() {
         <ul className="flex flex-col gap-3">
           {h.faq.map((f) => (
             <li key={f.q}>
-              <details className="group border-b-(length:--line) border-border">
-                <summary className="flex min-h-(--tap) cursor-pointer items-center px-4 py-2 text-lg font-bold">
-                  {f.q}
-                </summary>
-                <p className="px-4 pb-4">{f.a}</p>
+              <details className="group">
+                <summary className="text-lg">{f.q}</summary>
+                <p className="px-4 pt-3 pb-2">{f.a}</p>
               </details>
             </li>
           ))}

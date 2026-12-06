@@ -197,7 +197,7 @@ export function Chat({
               />
             }
           />
-          <Button type="submit" disabled={sending || !text.trim()}>
+          <Button type="submit" disabled={!text.trim()} pending={sending}>
             <Send aria-hidden />
             <span>{sending ? pl.chat.sending : pl.chat.send}</span>
           </Button>
