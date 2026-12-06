@@ -150,7 +150,8 @@ takes only the digits 0–9 from the system font (Helvetica Neue / Segoe UI / Ro
   contrast variants (false findings on `main` too). The run above used a copy that also PATCHes the
   variant onto throw-away users' profiles; worth fixing in `tools/a11y.ts` on `main`.
 - Reflow: every screen at 320, 390 and 1280 px in 3 presets × A / A+ / A++, no horizontal scroll
-  and no clipped text (1026 page loads).
+  and no clipped text (1026 page loads; re-run at 320 and 1280 px after the bell and button
+  changes, 684 loads, clean).
 - Keyboard: the core loop from part 4 by keyboard only; the bell by keyboard in Standard and Prosty
   at 390 and 1280 px (reach, open, focus on heading, Tab stays inside, „Przeczytane” moves focus to
   the next row, Esc returns focus to the bell).
