@@ -50,7 +50,7 @@ Every text pair is ≥ 7:1 (AAA) in every theme, so Prosty needs no colours of i
 Category colours are gone: every category tag is the same quiet tag (icon + name); categories
 were never told apart by colour alone anyway (1.4.1).
 
-### Type (Atkinson Hyperlegible Next; digits from the system sans)
+### Type (Atkinson Hyperlegible Next, digits included)
 
 Root size = preset base × font switch (A / A+ / A++ = ×1 / ×1.25 / ×1.5).
 
@@ -64,9 +64,10 @@ Root size = preset base × font switch (A / A+ / A++ = ×1 / ×1.25 / ×1.5).
 
 Headings grow less than body text when the font switch goes up, so at A++ an h1 is 1.67× the body,
 not 2×. Home-tile titles are also capped at 8.5 vw so „Porozmawiajmy” fits one line on a phone.
-Nothing is hyphenated; long words wrap whole. Digits 0–9 come from Arial / Helvetica / Segoe UI /
-Roboto via a `unicode-range` face („Klarowny Digits”), because Atkinson's slashed zero has no
-OpenType alternative (checked: `zero`, `ss01`–`ss04`, `salt`, `cv01`–`cv04`); numbers are tabular.
+Nothing is hyphenated; long words wrap whole. Digits stay Atkinson's, **with its slashed zero**:
+it tells 0 from O for low-vision readers (phone numbers, the OTP code, times, distances), so it is
+never substituted or switched off. Numbers are tabular (`tnum` keeps the slash). An earlier commit
+on this branch swapped digits for a system sans; that was reverted after Tomasz's correction.
 
 ### Spacing, shape, depth
 
@@ -203,7 +204,7 @@ before = `main` at `8e8d997`, after = this branch.
 
 | Pass | Before | After | Reading |
 |---|---|---|---|
-| `Inter\|Roboto\|Space Grotesk` (raw) | 23 | 25 | all hits are `Interval` / `Interview`, except 2 in `tokens.css`: Roboto as one of the system faces for digits only — body face stays Atkinson |
+| `Inter\|Roboto\|Space Grotesk` (raw) | 23 | 23 | all hits are `Interval` / `Interview`; the only face is Atkinson Hyperlegible Next |
 | purple / indigo gradients | 0 | 0 | |
 | `rounded-lg/xl/2xl`, 8–16 px radius | 0 | 0 | |
 | `shadow-md/lg/xl`, `rgba(0,0,0,.1)` | 0 | 0 | plus `shadow-(--shadow-card)`: 4 → 0, no shadows at all |
@@ -244,6 +245,4 @@ plain: „Powiadomienia”, „nowe / nowych”, „brak nowych”, „Zamknij�
   screen). On Standard / Młody phones all three fit one row.
 - Buttons with long labels at A++ wrap to two centred lines; left-aligned button text would be
   more GOV.UK but changes every button.
-- The system-digit face depends on Arial / Helvetica / Segoe UI / Roboto being installed (true on
-  macOS, Windows, Android, most Linux); without them digits fall back to Atkinson's.
 - Org panel and `/zestawienie` got the generic rules but no per-screen polish pass.
