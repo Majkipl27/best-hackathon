@@ -31,7 +31,7 @@
  * hue besides the status colours. Lists are rows on the page split by hairlines
  * (outline-variant); white surfaces are for things you act in: inputs, tiles, sheets,
  * inset panels. The contrast theme is pure black on white with real lines and only
- * three role colours (link blue, error red, success green), each ≥ 7:1 on white.
+ * two role colours (link teal, error red), each ≥ 7:1 on white; success is black + icon.
  *
  * Semantic roles (use these in new code):
  *   --color-surface                page background
@@ -42,7 +42,7 @@
  *   --color-action-primary         the one filled action per screen (+ on-)
  *   --color-action-tonal           filled-tonal buttons, selected chips (+ on-)
  *   --color-container-accent       teal container: support, sign-up, „Dziękuję” (+ on-)
- *   --color-link                   text links (teal; dark blue in contrast)
+ *   --color-link                   text links (teal; very dark teal in contrast)
  *   --color-outline                input edges (≥ 3:1)
  *   --color-outline-variant        row dividers (decorative; black in contrast)
  *   --color-control-border         badge / panel edge: transparent, black in contrast
@@ -171,9 +171,10 @@ html:root[data-preset="prosty"][data-theme="dark"] {
 }
 
 /* High contrast (any preset), Klarowny: white page, black text and buttons, 2–3 px black
-   lines, no tinted surfaces, a yellow focus ring inside a black one. Three role colours,
-   each ≥ 7:1 on white and never the only signal: links dark blue + underline, errors
-   dark red + icon, success dark green + icon. */
+   lines, no tinted surfaces, a yellow focus ring inside a black one. Two role colours,
+   each ≥ 7:1 on white and never the only signal: links a very dark teal from the app's own
+   hue + underline, errors dark red + icon. Success stays black + icon + text: a dark green
+   would sit too close in hue to the link teal. */
 html:root[data-theme="contrast"] {
   --color-surface: #ffffff;
   --color-surface-container-low: #ffffff;
@@ -188,7 +189,7 @@ html:root[data-theme="contrast"] {
   --color-on-action-tonal: #000000;
   --color-container-accent: #ffffff;
   --color-on-container-accent: #000000;
-  --color-link: #0b3d91; /* 10.0 */
+  --color-link: #00463f; /* 10.8, OKLCH hue ≈ 184 like the action teal */
   --color-outline: #000000;
   --color-outline-variant: #000000;
   --color-control-border: #000000;
@@ -196,7 +197,7 @@ html:root[data-theme="contrast"] {
   --color-danger: #8b0000; /* 10.0 */
   --color-on-danger: #ffffff;
   --color-danger-container: #ffffff;
-  --color-success: #005a30; /* 8.4 */
+  --color-success: #000000; /* 21, always with its icon and text */
   --color-on-success: #ffffff;
   --color-success-container: #ffffff;
   --color-focus: #ffdd00; /* yellow ring … */

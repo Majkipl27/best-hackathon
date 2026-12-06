@@ -11,8 +11,9 @@ page is a soft grey (`#f2f2f6`). Lists are rows on that page, split by hairlines
 White is kept for things you act in: inputs, home tiles, the notifications sheet and a few inset
 panels. One teal (`#0f6e64`) is the only action colour. Dark keeps Tonalny's five surface steps,
 re-seeded on the teal. High contrast is Klarowny's: white page, black text and buttons, 2–3 px
-black lines and a yellow focus ring inside a black one, plus three role colours, each at least
-7:1 on white.
+black lines and a yellow focus ring inside a black one, plus two role colours, each at least
+7:1 on white: links in a very dark teal from the app's own hue, errors in dark red. Success is
+black with its icon and text.
 
 Ported by rebuilding in one token set (`styles/tokens.css`), not by pasting branches side by side:
 every colour on screen goes through a `--color-*` role, and the four picks share the same roles.
@@ -24,13 +25,13 @@ every colour on screen goes through a `--color-*` role, and the four picks share
 | Colours / palette | **Lista** | page `#f2f2f6`, white surfaces, text `#111114` / `#5c5c66`, separator `#d5d5dc`, teal `#0f6e64` (Prosty `#0a524b`), soft teal `#ddefea`, control grey `#6c6c74`, danger / success / focus | mapped onto Tonalny's roles; the tonal roles (tonal button, accent container) are tones of the same teal |
 | Headings and type | **Tonalny** | Atkinson only (slashed zero kept), scale, weights, per-preset sizes, `--heading-damp` | none |
 | Content layout | **Klarowny** | full-width rows closed by a hairline, a top hairline on the list, inset panels only for what must stand apart | `Card` decides it: no background class = row, a `bg-…` class = rounded inset panel (no accent bar, see slop check) |
-| Buttons | **Tonalny** | filled pill (one per screen), filled-tonal with a ≥ 3:1 edge, outlined, danger, link = navigation only | Lista's colours; links use `--color-link` (dark blue in contrast) |
+| Buttons | **Tonalny** | filled pill (one per screen), filled-tonal with a ≥ 3:1 edge, outlined, danger, link = navigation only | Lista's colours; links use `--color-link` (very dark teal in contrast) |
 | Senior home (Prosty) | **Tonalny** | big filled „Porozmawiajmy” extended action, tonal and plain tiles, Prosty fixes | none |
 | Volunteer suggestions | **Klarowny** | rows, „Dlaczego Ty?” as inset text with a rule, action row (filled + outlined „Nie tym razem”) | rule in `--color-outline` (visible on the grey page) |
 | Events list | **Klarowny** | plain date column, title as an underlined link (the whole row clicks through it), rows with dividers, „Wszystkie wydarzenia” after the list | arrow glued to the last word (Tonalny's fix) |
 | Page header, bell, notifications sheet | **Tonalny** (row order from **Klarowny**) | bell with its count / word, help as a link, native `<dialog>` sheet | top bar is „Wróć”, help left-aligned, bell right, in one row when they fit; no divider lines between notifications in the sheet (16 px of space instead, „Przeczytane” gets its own room) |
 | Dark theme | **Tonalny** | surface steps OKLCH L 0.17 / 0.21 / 0.23 / 0.27 / 0.30 | hue moved from terracotta (45) to the teal (185); action colour is Lista's dark teal `#4fd1be` |
-| High contrast | **Klarowny** | white, black text and buttons, 2 px lines / 3 px strong, no tints, yellow `#ffdd00` focus with a black ring, yellow highlight on focused links | role colours added: links `#0b3d91`, errors `#8b0000`, success `#005a30` |
+| High contrast | **Klarowny** | white, black text and buttons, 2 px lines / 3 px strong, no tints, yellow `#ffdd00` focus with a black ring, yellow highlight on focused links | role colours added: links `#00463f` (very dark teal, the app's hue), errors `#8b0000`; success stays black + icon |
 | Loaders | **Tonalny** | skeletons shaped like the content (300 ms delay), `Button pending` | list skeleton is now rows, like the list it stands for |
 
 Dark comparison, same person (Kuba's home, Standard·dark): `after/themes/compare-tonalny-standard-dark-home-kuba.png`
@@ -54,13 +55,13 @@ Ratios are WCAG contrast ratios, computed from the hex values.
 | `--color-action-primary` / on | `#0f6e64` / `#fff` (6.1; 5.5 as text on page) | `#0a524b` / `#fff` (9.1; 8.1 on page) | `#4fd1be` / `#04302a` (7.7; 8.9 on container); Prosty `#6fe0cf` (9.1) | `#000` / `#fff` |
 | `--color-action-tonal` / on | `#ddefea` / `#0b3f39` (9.9) | `#ddefea` / `#07302b` (12.0) | `#263a37` / `#d6eeea` (9.9) | `#fff` / `#000` + black edge |
 | `--color-container-accent` / on | `#e9f5f1` / `#0b3f39` (10.5) | `#e9f5f1` / `#07302b` (12.8) | `#12403b` / `#c2eee8` (9.2) | `#fff` / `#000` |
-| `--color-link` | = action (5.5 page) | = action (8.1) | = action (10.2 page) | `#0b3d91` (10.0) + underline |
+| `--color-link` | = action (5.5 page) | = action (8.1) | = action (10.2 page) | `#00463f` (10.8) + underline |
 | `--color-outline` (inputs) | `#6c6c74` (4.7 page, 5.2 white) | `#4a4a52` (7.9) | `#8b9593` (6.2); Prosty `#a3adab` (7.3) | `#000` |
 | `--color-control-edge` (unfilled controls) | `#6c6c74` (4.7 page, 5.2 white, 4.4 tonal) | `#4a4a52` (7.4 on tonal) | `#7f8987` (5.3 / 4.6 / 3.4 tonal) | `#000` |
 | `--color-outline-variant` (row hairlines) | `#d5d5dc` | same | `#3b4443` | `#000` |
 | `--color-control-border` (panel / badge edge) | transparent | transparent | transparent | `#000` |
 | `--color-danger` / container | `#b42318` (6.6) / `#fde8e6` | `#8e1b12` (9.1; 7.7 on container) | `#f2a89e` (8.6) / `#57221e`; Prosty `#f8c0b8` (8.0) | `#8b0000` (10.0) / `#fff` + icon |
-| `--color-success` / container | `#17683a` (6.8) / `#e2f2e7` (5.9) | `#0f5130` (8.1) | `#9fd3a9` (7.0) / `#1c3e24` | `#005a30` (8.4) / `#fff` + icon |
+| `--color-success` / container | `#17683a` (6.8) / `#e2f2e7` (5.9) | `#0f5130` (8.1) | `#9fd3a9` (7.0) / `#1c3e24` | `#000` (21) / `#fff` + icon and text |
 | `--color-focus` (+ outer ring) | `#1d4ed8` 3 px (6.0 page) | `#1e3a8a` (9.3) | `#93c5fd` (10.6) | `#ffdd00` 4 px inside `#000` (15.4 on its ring) |
 
 Category chips: one quiet fill for all categories (`--cat-bg` = container-high, text
