@@ -48,7 +48,7 @@ function draftFromTile(category: HelpCategory, text: string): SuggestedAnnouncem
 }
 
 /**
- * „Napisz albo powiedz, w czym pomóc” (§5.2): one sentence → AI fills the details → plain
+ * Custom announcement (§5.2): one sentence → AI fills the details → plain
  * summary → „Opublikuj”. ≤ 3 taps: Mów/type → „Dalej” → „Opublikuj” (§12.6).
  * `?kategoria=<slug>` (from the category tiles) keeps the chosen category.
  */

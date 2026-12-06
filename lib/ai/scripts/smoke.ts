@@ -27,12 +27,26 @@ import {
   transcriptMessage,
 } from "../prompts";
 import { addressHint, hasSlashForms } from "../address";
-import { detectSeriousTopic } from "../safety";
+import { guessCategory, guessWhen } from "../heuristics";
+import {
+  isClosingQuestion,
+  isRepeatedQuestion,
+  MAX_ANSWERS,
+  nextStep,
+  shouldFinishBeforeModel,
+} from "../interview-flow";
+import { detectSeriousTopic, normalizePl } from "../safety";
 import { interviewFinishOutput, interviewTurnOutput, introOutput, parseOutput } from "../schemas";
-import { CONVERSATIONS, CUSTOM_SENTENCES, DEMO_LINES, ORDINARY, SERIOUS } from "../test-sentences";
+import {
+  CONVERSATIONS,
+  CUSTOM_SENTENCES,
+  DEMO_LINES,
+  ORDINARY,
+  SERIOUS,
+  type Conversation,
+} from "../test-sentences";
 
 const APP_TIMEOUT_MS = 8_000; // the app falls back after this (lib/ai/provider.ts)
-const MAX_ANSWERS = 6; // lib/ai/interview.ts
 
 if (process.env.CI || process.env.VITEST || process.env.NODE_ENV === "test") {
   console.error("ai:smoke never runs in CI or tests (it calls the real model).");
@@ -152,44 +166,125 @@ function printCards(out: z.output<typeof interviewFinishOutput> | null) {
   if (slashes.length) warnings.push(`cards with „Pan/Pani” or „(a)” forms: ${slashes.length}`);
 }
 
-/** Run a scripted conversation: one model turn after each answer, then the suggestions. */
-async function conversation(name: string, answers: string[]) {
+/** A question that asks for something the senior already said (warned in the report). */
+function repeatsInfo(question: string, said: string[]): string | null {
+  const q = normalizePl(question);
+  const before = said.join(" ");
+  const b = normalizePl(before);
+  if (/\b(kiedy|na kiedy|jaki dzien|ktory dzien|o ktorej|w jakim terminie|jaka pora)\b/.test(q)) {
+    if (guessWhen(before) !== "w tym tygodniu") return "asks when, already said";
+  }
+  if (/\b(przez telefon|telefonicznie|przyjsc|przyszedl|przyszla|na miejscu|do domu)\b/.test(q)) {
+    if (
+      /\b(przez telefon|telefonicznie|przyjdzie|przyjsc|przyszedl|przyszla|u mnie|do domu)\b/.test(
+        b,
+      )
+    ) {
+      return "asks phone or visit, already said";
+    }
+  }
+  return null;
+}
+
+/**
+ * Run a scripted conversation the way the app does (lib/ai/interview-flow.ts): model turn after
+ * each answer, the app's closing question when the model says a need is complete, finish on
+ * „nie, to wszystko” or the cap. Then the suggestions.
+ */
+async function conversation(c: Conversation) {
+  const { name } = c;
   console.log(`\n## ${name}`);
   const transcript: StoredInterviewTurn[] = [{ role: "assistant", text: ADDRESS_QUESTION }];
+  const scripted = [...c.answers];
+  const closing = [...(c.closing ?? [])];
   let addressForm: string | null = null;
-  let questions = 1;
-  for (const [i, answer] of answers.entries()) {
+  let detailsGiven = 0;
+
+  while (true) {
+    const asked = transcript.at(-1)!.text;
+    let answer: string | undefined;
+    if (isClosingQuestion(asked)) answer = closing.shift() ?? DEMO_LINES.noMore;
+    else if (scripted.length) answer = scripted.shift();
+    else if (detailsGiven++ < 3) answer = c.details ?? DEMO_LINES.details;
+    if (!answer) {
+      console.log("  (script has no more answers: „Wystarczy”)");
+      break;
+    }
     console.log(`  senior: ${answer}`);
     transcript.push({ role: "user", text: answer });
+    const n = transcript.filter((t) => t.role === "user").length;
     const rule = detectSeriousTopic(answer);
     if (rule) {
       console.log(`    → rules: support ${rule.topic} (no model call in the app)`);
       return;
     }
-    const out = await turn(transcript, `${name} turn ${i + 1}`, addressForm);
+    if (shouldFinishBeforeModel(transcript)) {
+      console.log(n >= MAX_ANSWERS ? `    (cap: ${MAX_ANSWERS} answers)` : "    (app: finish)");
+      break;
+    }
+    const out = await turn(transcript, `${name} turn ${n}`, addressForm);
     if (!out) return;
-    if (i === 0) addressForm = out.address_form;
+    if (n === 1) {
+      addressForm = out.address_form;
+      console.log(`    address_form: ${out.address_form ?? "—"}`);
+    }
     if (out.support_topic) {
       console.log(
         `    → model: support ${out.support_topic}${out.immediate_danger ? " (112)" : ""}`,
       );
       return;
     }
-    if (i === 0) console.log(`    address_form: ${out.address_form ?? "—"}`);
-    if (!out.next_question) {
-      console.log("    (model: enough, goes to suggestions)");
+    const modelQuestion =
+      out.next_question && !hasSlashForms(out.next_question) ? out.next_question : null;
+    if (out.next_question && !modelQuestion)
+      warnings.push(`${name}: „Pan/Pani” form in a question`);
+    if (modelQuestion && isRepeatedQuestion(modelQuestion, transcript)) {
+      warnings.push(`${name}: repeated question „${modelQuestion}” (the app replaces it)`);
+    }
+    if (modelQuestion && !isClosingQuestion(modelQuestion)) {
+      const said = transcript.filter((t) => t.role === "user").map((t) => t.text);
+      const why = repeatsInfo(modelQuestion, said);
+      if (why) warnings.push(`${name}: ${why}: „${modelQuestion}”`);
+    }
+    const step = nextStep({
+      transcript,
+      addressForm,
+      modelDone: out.next_question === null,
+      modelQuestion,
+    });
+    if (step.kind === "finish") {
+      console.log("    (app: finish)");
       break;
     }
-    if (i < answers.length - 1) {
-      console.log(`  app: ${out.next_question}`);
-      if (hasSlashForms(out.next_question)) warnings.push(`${name}: „Pan/Pani” form in a question`);
-      transcript.push({ role: "assistant", text: out.next_question });
-      questions++;
-    } else {
-      console.log(`  app (would ask): ${out.next_question}`);
-    }
+    const tag = isClosingQuestion(step.question)
+      ? " [closing]"
+      : step.question === modelQuestion
+        ? ""
+        : " [fixed]";
+    console.log(`  app${tag}: ${step.question}`);
+    transcript.push({ role: "assistant", text: step.question });
   }
-  console.log(`  [„Wystarczy”] questions asked: ${questions}`);
+
+  // Per need: follow-ups between the answer that named it and the next closing question.
+  const segments: StoredInterviewTurn[][] = [[]];
+  for (const t of transcript) {
+    if (t.role === "assistant" && isClosingQuestion(t.text)) segments.push([]);
+    else segments.at(-1)!.push(t);
+  }
+  const closingAsked = segments.length - 1;
+  segments.forEach((seg, i) => {
+    const at = seg.findIndex((t) => t.role === "user" && guessCategory(t.text));
+    if (at < 0) return;
+    const need = guessCategory(seg[at].text)!.title;
+    const followUps = seg.slice(at + 1).filter((t) => t.role === "assistant").length;
+    console.log(`  need ${i + 1} (${need}): ${followUps} follow-up(s)`);
+    if (followUps > 2)
+      warnings.push(`${name}: ${followUps} follow-ups for „${need}” (max 2 per need)`);
+  });
+  console.log(
+    `  closing question asked: ${closingAsked ? `yes, ${closingAsked}×` : "NO"}; answers: ${transcript.filter((t) => t.role === "user").length}`,
+  );
+  if (!closingAsked) warnings.push(`${name}: closing question never asked`);
   printCards(await finish(transcript, addressForm, `${name} finish`));
 }
 
@@ -208,10 +303,10 @@ async function main() {
   console.log(`ai:smoke — ${new Date().toISOString()} — ${MODELS.interview} / ${MODELS.fast}`);
 
   console.log("\n# 1. Demo (pitch/script.md, Halina)");
-  await conversation("Halina", [DEMO_LINES.address, DEMO_LINES.day]);
+  await conversation({ name: "Halina", answers: [DEMO_LINES.address, DEMO_LINES.day] });
 
   console.log("\n# 2. Everyday conversations");
-  for (const c of CONVERSATIONS) await conversation(c.name, c.answers);
+  for (const c of CONVERSATIONS) await conversation(c);
 
   console.log(
     "\n# 3. Serious-topic threshold (model turn only; the app also runs the rules first)",

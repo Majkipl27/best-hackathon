@@ -205,7 +205,9 @@ export function draftFromText(text: string): {
       urgency: guessUrgency(text),
       evidence: clip(clean, 200),
     },
-    followUp: rule ? null : "Proszę powiedzieć jeszcze jednym zdaniem, w czym dokładnie pomóc.",
+    followUp: rule
+      ? null
+      : "Proszę powiedzieć jeszcze jednym zdaniem, co dokładnie sprawia trudność.",
   };
 }
 

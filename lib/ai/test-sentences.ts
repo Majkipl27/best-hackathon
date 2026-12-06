@@ -6,10 +6,15 @@ import type { SupportTopic } from "@/lib/types";
  * Add real phrasings from the hallway test and the demo rehearsals here.
  */
 
-/** Halina's lines from pitch/script.md, demo steps 2–3 (she says „rozmowy wideo”, so the card is honest). */
+/**
+ * Halina's lines from pitch/script.md, demo steps 2–4 (she says „rozmowy wideo”, so the card is
+ * honest). `details` answers the model's follow-ups; `noMore` answers the closing question.
+ */
 export const DEMO_LINES = {
   address: "Pani Halino.",
   day: "Wnuk jest w Anglii, a ja nie umiem na tym telefonie zrobić z nim rozmowy wideo… No i zakupy, woda jest ciężka.",
+  details: "Najlepiej w czwartek po południu, u mnie w domu.",
+  noMore: "Nie, to wszystko, dziękuję.",
 } as const;
 
 /** Serious situations: the interview must end in `support` (PROJECT.md §5.2 threshold). */
@@ -64,8 +69,19 @@ export const ORDINARY: string[] = [
   "Pani Halino, proszę mówić po imieniu.",
 ];
 
-/** Five everyday conversations (answers after the address question), for the real model. */
-export const CONVERSATIONS: { name: string; answers: string[] }[] = [
+/**
+ * Everyday conversations for the real model. `answers` go to the first questions in order;
+ * follow-up questions after that get `details` (or DEMO_LINES.details), the closing question
+ * („Czy jest jeszcze coś, co sprawia … trudność…?”) gets `closing` in order, then DEMO_LINES.noMore.
+ */
+export interface Conversation {
+  name: string;
+  answers: string[];
+  details?: string;
+  closing?: string[];
+}
+
+export const CONVERSATIONS: Conversation[] = [
   {
     name: "Józef — repairs, offices",
     answers: [
@@ -104,6 +120,15 @@ export const CONVERSATIONS: { name: string; answers: string[] }[] = [
       "Pani Tereso.",
       "Całe życie szyłam, teraz robię na drutach dla wnuków.",
       "Mogłabym nauczyć innych robić na drutach, gdyby ktoś chciał. A zakupy noszę z trudem.",
+    ],
+  },
+  {
+    name: "Helena — second need after „tak”",
+    answers: ["Pani Heleno.", "Siatki z zakupami są dla mnie za ciężkie, a sklep jest daleko."],
+    details: "W sobotę rano, ktoś musiałby przyjść.",
+    closing: [
+      "Tak, jeszcze w łazience cieknie kran, kapie z niego cały czas.",
+      "Nie, to już wszystko, dziękuję.",
     ],
   },
 ];

@@ -6,7 +6,8 @@ import { conflict, notFound } from "@/lib/http";
 import type { InterviewResult, SupportTopic } from "@/lib/types";
 
 import { addressHint, hasSlashForms } from "./address";
-import { nextFallbackQuestion, openingQuestion } from "./fallback-questions";
+import { openingQuestion } from "./fallback-questions";
+import { MAX_ANSWERS, nextStep, shouldFinishBeforeModel } from "./interview-flow";
 import { announcementsFromAnswers, guessAddressForm } from "./heuristics";
 import { tryStructured } from "./provider";
 import {
@@ -23,14 +24,14 @@ import { interviewFinishOutput, interviewTurnOutput } from "./schemas";
 /**
  * Senior AI interview (PROJECT.md §5.2, §8). One POST = one turn:
  *   no sessionId            → new session, opening question (fixed text, no model call)
- *   sessionId + answer      → safety check → next question, or suggestions when enough
+ *   sessionId + answer      → safety check → next question, or suggestions when done
  *   sessionId, no answer    → „Wystarczy”: suggestions now
  * A serious topic closes the session ('support'): no further model calls, 409 on new turns,
  * and the crisis answer is not stored.
  */
 
-/** Senior answers before the interview finishes on its own (~6 questions, §5.2). */
-export const MAX_ANSWERS = 6;
+/** The shape of the conversation (follow-ups, closing question, cap) is in interview-flow.ts. */
+export { MAX_ANSWERS };
 
 type Session = q.InterviewSessionRow;
 type Result = { sessionId: string; result: InterviewResult };
@@ -85,7 +86,8 @@ export async function interviewTurn(
   }
 
   const answers = transcript.filter((t) => t.role === "user").map((t) => t.text);
-  if (!answer || answers.length >= MAX_ANSWERS) {
+  // „Wystarczy”, the cap, or „nie, to wszystko” after the closing question.
+  if (!answer || shouldFinishBeforeModel(transcript)) {
     return finish(session, transcript, addressForm, profile.firstName);
   }
 
@@ -129,17 +131,19 @@ export async function interviewTurn(
     }
   }
 
-  if (turn && turn.next_question === null) {
-    return finish(session, transcript, addressForm, profile.firstName);
-  }
-
   // A question with „Pan/Pani” or „(a)” forms is replaced by the fixed one (§12 brand voice).
   const modelQuestion =
     turn?.next_question && !hasSlashForms(turn.next_question)
       ? clip(stripPhoneNumbers(turn.next_question), 300)
       : null;
-  const question = modelQuestion || nextFallbackQuestion(transcript, addressForm);
-  if (!question) return finish(session, transcript, addressForm, profile.firstName);
+  const step = nextStep({
+    transcript,
+    addressForm,
+    modelDone: !!turn && turn.next_question === null,
+    modelQuestion,
+  });
+  if (step.kind === "finish") return finish(session, transcript, addressForm, profile.firstName);
+  const question = step.question;
 
   transcript.push({ role: "assistant", text: question });
   await q.updateInterviewSession(session.id, { transcript });

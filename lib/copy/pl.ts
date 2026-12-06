@@ -21,6 +21,9 @@ import type {
 } from "@/lib/types";
 import { formatDistance, formatWhen } from "./format";
 
+/** How the senior is addressed (lib/ai/address.ts addressStyle): „Pani …”, „Pan …”, first name, unknown. */
+type AddressStyle = "pani" | "pan" | "ty" | "unknown";
+
 type Params = Record<string, string | number>;
 const when = (p: Params, now?: Date) =>
   typeof p.startsAt === "string" ? formatWhen(p.startsAt, now) : "";
@@ -81,7 +84,7 @@ export const pl = {
     profile: "Profil",
     // Prosty home tiles (§12.2)
     tileTalk: "Porozmawiajmy",
-    tileTalkHint: "Potrzebuję pomocy",
+    tileTalkHint: "Opowiedz o swoim dniu",
     tileEvents: "Wydarzenia",
     tileEventsHint: "Spotkania w okolicy",
     tileMine: "Moje sprawy",
@@ -221,8 +224,8 @@ export const pl = {
   home: {
     greeting: (name: string) => `Dzień dobry, ${name}!`,
     talkCta: "Porozmawiajmy",
-    talkCtaHint: "Opowiedz o swoim dniu, a my podpowiemy, w czym ktoś może pomóc.",
-    customCta: "Napisz albo powiedz, w czym pomóc",
+    talkCtaHint: "Opowiedz o swoim dniu, a znajdziemy kogoś z sąsiedztwa, kto pomoże.",
+    customCta: "Napisz albo powiedz, co sprawia trudność",
     suggestionsTitle: "Propozycja dla Ciebie",
     nearbyTitle: "Ogłoszenia w okolicy",
     eventsTitle: "Wydarzenia",
@@ -249,7 +252,7 @@ export const pl = {
     saved: "Zapisano.",
     saveError: "Nie udało się zapisać. Spróbuj jeszcze raz.",
     roleTitle: "Jak korzystam",
-    asksForHelp: "Szukam pomocy: mogę rozmawiać z aplikacją i ogłaszać, w czym pomóc.",
+    asksForHelp: "Szukam pomocy: porozmawiam z aplikacją o tym, co sprawia mi trudność.",
     canHelp: "Chcę pomagać innym",
     canHelpHint: "Będziemy czasem proponować, komu w okolicy możesz pomóc.",
     helperSettings: "Jak i kiedy pomagam",
@@ -270,7 +273,7 @@ export const pl = {
     faq: [
       {
         q: "Jak poprosić o pomoc?",
-        a: "Na stronie głównej naciśnij „Porozmawiajmy”. Zadam kilka pytań i przygotuję ogłoszenie. Można też od razu napisać, w czym pomóc.",
+        a: "Na stronie głównej naciśnij „Porozmawiajmy”. Zadam kilka pytań i przygotuję ogłoszenie. Można też od razu napisać, co sprawia trudność.",
       },
       {
         q: "Czy to coś kosztuje?",
@@ -309,20 +312,38 @@ export const pl = {
     send: "Wyślij",
     answerLabel: "Odpowiedź",
     thinking: "Zastanawiam się…",
-    slow: "To trwa dłużej niż zwykle. Można od razu wybrać, w czym pomóc:",
-    questionOf: (n: number, total: number) => `Pytanie ${n} z około ${total}`,
-    resultsTitle: "Oto co mogę ogłosić",
-    resultsHint: "Nic nie opublikuję bez potwierdzenia.",
+    slow: "To trwa dłużej niż zwykle. Można od razu wybrać, z czym ostatnio jest trudno:",
+    resultsTitleFor: (a: AddressStyle) =>
+      ({
+        pani: "Ktoś z sąsiedztwa może Pani pomóc",
+        pan: "Ktoś z sąsiedztwa może Panu pomóc",
+        ty: "Ktoś z sąsiedztwa może Ci pomóc",
+        unknown: "Ktoś z sąsiedztwa może pomóc",
+      })[a],
+    resultsHint: "Dzieli nas od tego jedno kliknięcie: wystarczy nacisnąć „Opublikuj”.",
+    /** Screen-reader heading of the results step when there is no card. */
+    doneTitle: "Rozmowa zakończona",
+    /** Shown and read on the start screen and above the cards. */
+    checkNoteFor: (a: AddressStyle) =>
+      `Asystent stara się dobrze zrozumieć, ale może się pomylić. Warto sprawdzić, czy wszystko się zgadza, ${
+        {
+          pani: "zanim Pani opublikuje.",
+          pan: "zanim Pan opublikuje.",
+          ty: "zanim opublikujesz.",
+          unknown: "zanim ogłoszenie trafi do sąsiadów.",
+        }[a]
+      }`,
     eventMatchesTitle: "To może zainteresować",
     proposalTitle: "Pomysł na spotkanie",
     proposalCta: "Zaproponuj to",
-    nothingFound: "Tym razem nie mam propozycji ogłoszenia. Zawsze można napisać, w czym pomóc.",
+    nothingFound:
+      "Tym razem nie mam propozycji ogłoszenia. Zawsze można napisać, co ostatnio sprawia trudność.",
     start: "Zaczynamy",
     startHint: "W trybie głosowym przeczytam pytania na głos.",
     questionLabel: "Pytanie",
     sent: "Wysłano odpowiedź.",
     evidence: (words: string) => `Z rozmowy: „${words}”`,
-    tilesTitle: "Albo od razu: w czym pomóc?",
+    tilesTitle: "Albo od razu: z czym ostatnio jest trudno?",
     eventLink: "Zobacz wydarzenie",
     proposalSent: "Dziękuję! Przekażę ten pomysł organizacjom w mieście.",
     restart: "Porozmawiajmy jeszcze raz",
@@ -330,7 +351,8 @@ export const pl = {
     resultsRead: (n: number) =>
       n === 1 ? "Mam jedną propozycję ogłoszenia." : `Mam ${n} propozycje ogłoszeń.`,
     /** Read aloud after the titles, so the next step is clear without the screen. */
-    resultsReadNext: "Pod każdą propozycją jest przycisk Opublikuj. Nic nie opublikuję bez niego.",
+    resultsReadNext:
+      "Dzieli nas od tego jedno kliknięcie: wystarczy nacisnąć Opublikuj pod propozycją. Bez tego nic nie opublikuję.",
     answerRequired: "Proszę napisać albo powiedzieć odpowiedź. Można też nacisnąć „Wystarczy”.",
   },
 
@@ -338,9 +360,9 @@ export const pl = {
     publish: "Opublikuj",
     published: "Opublikowane! Szukamy pomocnika.",
     edit: "Zmień",
-    customTitle: "W czym pomóc?",
-    customLabel: "Jednym zdaniem: w czym pomóc?",
-    customPlaceholder: "Np. potrzebuję pomocy z zakupami w czwartek",
+    customTitle: "Co ostatnio sprawia trudność?",
+    customLabel: "Jednym zdaniem: co jest trudne albo co czeka na później?",
+    customPlaceholder: "Np. ciężko mi nosić zakupy, najlepiej w czwartek",
     summaryTitle: "Proszę sprawdzić, czy dobrze rozumiem",
     fieldTitle: "Co trzeba zrobić",
     fieldWhen: "Kiedy",
@@ -371,7 +393,7 @@ export const pl = {
     fieldDescription: "Szczegóły",
     fieldUrgency: "Jak pilne",
     saveChanges: "Zapisz zmiany",
-    titleRequired: "Proszę krótko napisać, w czym pomóc.",
+    titleRequired: "Proszę krótko napisać, co trzeba zrobić.",
     whenRequired: "Proszę napisać, kiedy byłoby dobrze.",
     modeRequired: "Proszę wybrać co najmniej jedną możliwość.",
     textRequired: "Proszę napisać albo powiedzieć chociaż kilka słów.",
@@ -842,7 +864,7 @@ export const pl = {
     call112: "Zadzwoń 112",
     open247: "Całą dobę",
     notThis: "To nie o to chodziło",
-    tilesTitle: "W czym możemy pomóc?",
+    tilesTitle: "Z czym ostatnio jest trudno?",
     whereTitle: "Gdzie szukać wsparcia",
     /** Gendered variants of `warm` / `callbackQuestion` for reading aloud; null = neutral wording. */
     warmFor: (g: "f" | "m" | null) =>

@@ -11,6 +11,7 @@ import {
   appendText,
   MicButton,
   MuteButton,
+  ReadAloud,
   ReadAloudButton,
   RepeatButton,
   speechErrorText,
@@ -23,12 +24,13 @@ import { pl } from "@/lib/copy/pl";
 import type { InterviewResult } from "@/lib/types";
 import { speak, stopSpeaking, useIsSpeaking, useSpeechInput } from "@/lib/voice";
 
+import { addressStyle } from "@/lib/ai/address";
+
 import { CategoryTiles } from "./category-tiles";
+import { CheckNote, checkNoteText } from "./check-note";
 import { markFlowStart, rememberSupport, SUPPORT_PATH, useMe } from "./hooks";
 import { InterviewResults } from "./interview-results";
 
-/** Server ends the interview after ~6 answers (lib/ai/interview.ts MAX_ANSWERS). */
-const ABOUT_QUESTIONS = 6;
 /** Latency guard (§8): after this the senior can pick a category instead of waiting. */
 const SLOW_MS = 8_000;
 
@@ -114,14 +116,18 @@ export function InterviewScreen() {
     }
     track("interview_completed", { outcome: stopped ? "stopped" : "done", questions: n });
     setPhase({ kind: "done", result });
+    const form = result.addressForm ?? me?.addressForm;
     read(
-      [
-        result.announcements.length
-          ? pl.interview.resultsRead(result.announcements.length)
-          : pl.interview.nothingFound,
-        ...result.announcements.map((a) => `${a.title}.`),
-        result.announcements.length ? pl.interview.resultsReadNext : "",
-      ].join(" "),
+      (result.announcements.length
+        ? [
+            `${pl.interview.resultsTitleFor(addressStyle(form))}.`,
+            pl.interview.resultsRead(result.announcements.length),
+            checkNoteText(form),
+            ...result.announcements.map((a) => `${a.title}.`),
+            pl.interview.resultsReadNext,
+          ]
+        : [pl.interview.nothingFound]
+      ).join(" "),
     );
   }
 
@@ -175,6 +181,14 @@ export function InterviewScreen() {
           {phase.kind === "closed" ? pl.interview.closed : pl.interview.intro}
         </p>
         {voiceMode ? <p className="text-muted-foreground">{pl.interview.startHint}</p> : null}
+        <CheckNote addressForm={me?.addressForm} />
+        <ReadAloud
+          className="self-start"
+          text={[
+            phase.kind === "closed" ? pl.interview.closed : pl.interview.intro,
+            checkNoteText(me?.addressForm),
+          ].join(" ")}
+        />
         <Button
           size="lg"
           onClick={() => {
@@ -190,7 +204,15 @@ export function InterviewScreen() {
     );
   }
 
-  if (phase.kind === "done") return <InterviewResults result={phase.result} onRestart={restart} />;
+  if (phase.kind === "done") {
+    return (
+      <InterviewResults
+        result={phase.result}
+        addressForm={phase.result.addressForm ?? me?.addressForm ?? null}
+        onRestart={restart}
+      />
+    );
+  }
 
   if (phase.kind === "error") return <ErrorState onRetry={phase.retry} />;
 
@@ -231,7 +253,6 @@ export function InterviewScreen() {
       }}
     >
       <section aria-live="polite" className="flex flex-col gap-2">
-        <p className="text-muted-foreground">{pl.interview.questionOf(phase.n, ABOUT_QUESTIONS)}</p>
         <h2
           ref={questionRef}
           tabIndex={-1}
