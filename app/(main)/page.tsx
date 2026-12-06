@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { SuggestionsList } from "@/components/matching/suggestions-list";
 import { EventsTeaser } from "@/components/events/events-teaser";
-import { Card, HeaderActions, HomeTile } from "@/components/app-chrome";
+import { Card, HeaderBar, HomeTile } from "@/components/app-chrome";
 import { ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { useRequireProfile } from "@/components/use-me";
@@ -35,11 +35,9 @@ export default function HomePage() {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
-        <div className="flex justify-end">
-          <HeaderActions />
-        </div>
+        <HeaderBar />
         <h1 className="text-3xl font-bold">
-          {name ? pl.home.greeting(name) : pl.home.greetingPlain}
+          {name ? <KeepNameTogether text={pl.home.greeting(name)} /> : pl.home.greetingPlain}
         </h1>
       </header>
       {preset === "prosty" ? <ProstyHome me={me} /> : <ListHome me={me} />}
@@ -84,7 +82,7 @@ function ProstyHome({ me }: { me: Profile }) {
       {me.canHelp ? <SuggestionsList limit={1} /> : null}
       <EventsTeaser limit={3} />
       {/* Prosty has no bottom nav: the profile (and „Wygląd”) stays one tap away. */}
-      <Button asChild variant="secondary" size="lg">
+      <Button asChild variant="secondary" size="lg" className="justify-start text-left">
         <Link href="/profil">
           <UserRound aria-hidden />
           {pl.home.profileLink}
@@ -141,6 +139,21 @@ function ListHome({ me }: { me: Profile }) {
       ) : null}
 
       <EventsTeaser limit={3} />
+    </>
+  );
+}
+
+/**
+ * „Dzień dobry, Panie Zbigniewie!”: the part after the comma is an inline-block, so on a narrow
+ * screen it moves to the next line as a whole instead of leaving „Panie” alone (it still wraps
+ * inside if it can't fit on a line of its own). The text itself is unchanged.
+ */
+function KeepNameTogether({ text }: { text: string }) {
+  const at = text.indexOf(", ");
+  if (at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at + 1)} <span className="inline-block">{text.slice(at + 2)}</span>
     </>
   );
 }

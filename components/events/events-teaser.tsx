@@ -36,12 +36,28 @@ export function EventsTeaser({ limit = 3 }: { limit?: number }) {
         </ul>
       ) : null}
       {/* „Wszystkie wydarzenia” after the list, left-aligned: read the list, then go further. */}
-      <Button asChild variant="link" className="justify-start self-start text-left">
+      {/* Inline flow, not a flex box, and the last word glued to the arrow: when the label wraps,
+          the arrow stays right after the text instead of drifting to the far edge or a line of
+          its own. */}
+      <Button asChild variant="link" className="-ml-1 block self-start py-2 text-left">
         <Link href="/wydarzenia">
-          {pl.events.seeAll}
-          <ArrowRight aria-hidden />
+          <GluedArrow text={pl.events.seeAll} />
         </Link>
       </Button>
     </section>
+  );
+}
+
+/** „Wszystkie wydarzenia →” with the arrow kept on the line of the last word. */
+function GluedArrow({ text }: { text: string }) {
+  const at = text.lastIndexOf(" ");
+  return (
+    <>
+      {at > 0 ? `${text.slice(0, at)} ` : null}
+      <span className="whitespace-nowrap">
+        {text.slice(at + 1)}
+        <ArrowRight aria-hidden className="ml-1 inline size-[1.1em] align-[-0.2em]" />
+      </span>
+    </>
   );
 }

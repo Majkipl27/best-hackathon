@@ -60,10 +60,13 @@ Root size = preset base × font switch (A / A+ / A++ = ×1 / ×1.25 / ×1.5).
 | line height | 1.45 | 1.5 | 1.55 |
 | `text-xl` (h3) | 1 rem + 0.25 rem ÷ font scale | same | same |
 | `text-2xl` (h2) | 1 rem + 0.5 rem ÷ font scale | same | same |
-| `text-3xl` (h1) | min(1 rem + 1 rem ÷ font scale, 11 vw) | same | same |
+| `text-3xl` (h1) | min(1 rem + 1 rem ÷ font scale, 9.75 vw) | same | same |
 
 Headings grow less than body text when the font switch goes up, so at A++ an h1 is 1.67× the body,
-not 2×. Home-tile titles are also capped at 8.5 vw so „Porozmawiajmy” fits one line on a phone.
+not 2×. Headings wrap with `text-wrap: pretty` (no one-word last line). On home the part of the
+greeting after the comma is one inline block, so at Prosty A++ on a phone it reads „Dzień dobry, /
+Panie Zbigniewie!” instead of leaving „Panie” alone; the 9.75 vw cap is what lets that second line
+fit at 390 px. Home-tile titles are capped at 8.5 vw so „Porozmawiajmy” fits one line on a phone.
 Nothing is hyphenated; long words wrap whole. Digits stay Atkinson's, **with its slashed zero**:
 it tells 0 from O for low-vision readers (phone numbers, the OTP code, times, distances), so it is
 never substituted or switched off. Numbers are tabular (`tnum` keeps the slash). An earlier commit
@@ -99,8 +102,10 @@ on this branch swapped digits for a system sans; that was reverted after Tomasz'
   title, hint, chevron; title moves under the icon instead of breaking words.
 - **Bottom nav:** white with a 2 px top line, active tab = 4 px bar on top + bold label in the
   action colour; labels never wrap or hyphenate (sized to fit five tabs at 320 px).
-- **Page header:** „Wróć” and „Pomoc / Zgłoś problem” always on one row; the help link's own
-  words wrap right-aligned at A++.
+- **Page header (`HeaderBar`):** the same on every screen — „Wróć”, then „Pomoc / Zgłoś problem”
+  at the left, the bell last, pushed to the top-right content edge. In Prosty and at A++ on a
+  phone the three stack as full-width, left-aligned rows: „Wróć”, help on one line (the lifebuoy
+  icon drops on phones to make room), then „Powiadomienia N”.
 - **Tags:** square status tags (tint + bold text; problem/off outlined); category tags quiet grey
   (plain icon + name in the contrast theme so they never look like a status).
 - **Fields and choices:** 2 px near-black borders, 4 px corners; selected choice = action tint +
@@ -110,8 +115,8 @@ on this branch swapped digits for a system sans; that was reverted after Tomasz'
 
 ## Notifications bell (addendum 2B)
 
-`components/notifications-bell.tsx`, placed by `HeaderActions` in every screen header, always
-bell first, then „Pomoc / Zgłoś problem” (3.2.6). The unread count is a number in a black tag
+`components/notifications-bell.tsx`, placed by `HeaderBar` in every screen header, always
+after „Pomoc / Zgłoś problem”, in the top-right corner (3.2.6). The unread count is a number in a black tag
 (not colour); the accessible name is the visible text „Powiadomienia, 3 nowe” (the word is
 visible in Prosty and on wide screens, screen-reader-only on Standard/Młody phones);
 `aria-haspopup="dialog"`, `aria-expanded`, `aria-controls`. It opens a native `<dialog>` with
@@ -144,7 +149,8 @@ light, 390 Prosty contrast A++, 1280 dark) 0 violations; smallest target 47 px (
 
 - **Home:** the main action comes first; „Nowe dla Ciebie” is no longer a box on home — it opens
   from the bell. The senior block is a plain section, not a mint box. Events as rows,
-  „Wszystkie wydarzenia” after the list.
+  „Wszystkie wydarzenia” after the list. In Prosty, „Mój profil i wygląd” is left-aligned
+  (icon + label) like the tiles above it.
 - **/ogloszenia:** suggestions and nearby announcements as rows; „Dlaczego Ty?” is inset text
   with a grey left rule instead of a mint panel; one solid button + a text „Nie tym razem” per
   suggestion; nearby „Chętnie pomogę” no longer full width (still full width in Prosty on a phone).
@@ -188,7 +194,7 @@ focus ring) and the 288-load reflow run.
 | 2.5.7 Dragging | ✅ unchanged | no drag interactions |
 | 2.5.8 Target size | ✅ | test:a11y target check (44 / 56 px) 0 findings; dialog smallest target 47 px |
 | 3.1.1 Language | ✅ unchanged | `lang="pl"` |
-| 3.2.6 Consistent help | ✅ | script: „Pomoc / Zgłoś problem” in the header row, bell always before it, on every page |
+| 3.2.6 Consistent help | ✅ | script: „Pomoc / Zgłoś problem” in the header row, bell always after it, on every page |
 | 3.3.1 / 3.3.3 Errors | ✅ unchanged | error text next to the field, icon + text; error panel 5 px border |
 | 3.3.7 Redundant entry | ✅ unchanged | no form changed |
 | 3.3.8 Accessible authentication | ✅ unchanged | OTP field untouched |
@@ -240,9 +246,10 @@ plain: „Powiadomienia”, „nowe / nowych”, „brak nowych”, „Zamknij�
 
 - Category colour is gone on purpose; if colour coding is wanted back, only the `--cat-*` tokens
   need values again.
-- At Prosty (and A++) on a phone the header row wraps: „Wróć” on one line, then the bell
-  „Powiadomienia N” and „Pomoc / Zgłoś problem” (their order and place stay the same on every
-  screen). On Standard / Młody phones all three fit one row.
+- At Prosty (and A++) on a phone the header is three rows (back, help, bell), which pushes the
+  h1 about 150 px down. Same order on every screen; on Standard / Młody phones all three fit one
+  row. „Wszystkie wydarzenia →” wraps to two lines at Prosty A++ on a phone (the arrow stays
+  with „wydarzenia”).
 - Buttons with long labels at A++ wrap to two centred lines; left-aligned button text would be
   more GOV.UK but changes every button.
 - Org panel and `/zestawienie` got the generic rules but no per-screen polish pass.

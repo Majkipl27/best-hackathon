@@ -111,31 +111,45 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
       asChild
       variant="link"
       size="sm"
-      // Stays on the back link's row; its own words wrap, right-aligned, if they must.
-      className={cn("-mr-1 min-w-0 justify-end text-right", className)}
+      className={cn("-ml-1 min-w-0 justify-start px-1 text-left", className)}
     >
       <Link href={href}>
-        <LifeBuoy aria-hidden className="max-sm:in-data-[font=3]:hidden" />
-        <span>{pl.common.helpAndReport}</span>
+        <LifeBuoy aria-hidden className="max-sm:hidden" />
+        {/* One line even in Prosty A++ at 320 px: the label is capped by the screen width. */}
+        <span className="in-data-[preset=prosty]:text-[min(1em,5.2vw)] in-data-[preset=prosty]:whitespace-nowrap max-sm:in-data-[font=3]:text-[min(1em,5.2vw)] max-sm:in-data-[font=3]:whitespace-nowrap">
+          {pl.common.helpAndReport}
+        </span>
       </Link>
     </Button>
   );
 }
 
 /**
- * Top-right of every screen, always in this order (WCAG 3.2.6): notifications bell, then
- * „Pomoc / Zgłoś problem”.
+ * The bar above every screen's title, the same on every screen (WCAG 3.2.6). DOM and visual
+ * order are the same everywhere: „Wróć” (if any), „Pomoc / Zgłoś problem”, the bell.
+ * Standard / Młody: one row — back and help at the left edge, the bell in the top-right corner.
+ * Prosty, and A++ on a phone: full-width rows, all left-aligned, one item per line, so nothing
+ * has to squeeze or wrap mid-label.
  */
-export function HeaderActions({ help = true }: { help?: boolean }) {
+export function HeaderBar({ back, help = true }: { back?: boolean | string; help?: boolean }) {
   return (
-    <div className="ml-auto flex min-w-0 flex-1 items-start justify-end gap-2">
-      <NotificationsBell />
+    <div
+      className={cn(
+        "flex items-center gap-x-2 gap-y-1",
+        "in-data-[preset=prosty]:flex-col in-data-[preset=prosty]:items-start",
+        "max-sm:in-data-[font=3]:flex-col max-sm:in-data-[font=3]:items-start",
+      )}
+    >
+      {back ? (
+        <BackButton href={typeof back === "string" ? back : undefined} className="shrink-0" />
+      ) : null}
       {help ? <HelpLink /> : null}
+      <NotificationsBell className="ml-auto in-data-[preset=prosty]:ml-0 max-sm:in-data-[font=3]:ml-0" />
     </div>
   );
 }
 
-/** Screen header: back (optional) + bell and help on one row, then the page title. */
+/** Screen header: the bar (back, help, bell), then the page title. */
 export function PageHeader({
   title,
   back,
@@ -151,13 +165,7 @@ export function PageHeader({
 }) {
   return (
     <header className="flex flex-col gap-3 pb-2">
-      {/* One row; only with very big text (Prosty or A++ on a phone) may the actions drop below. */}
-      <div className="flex items-start justify-between gap-3 max-sm:in-data-[font=3]:flex-wrap max-sm:in-data-[preset=prosty]:flex-wrap">
-        {back ? (
-          <BackButton href={typeof back === "string" ? back : undefined} className="shrink-0" />
-        ) : null}
-        <HeaderActions help={help} />
-      </div>
+      <HeaderBar back={back} help={help} />
       <h1 className="text-3xl font-bold">{title}</h1>
       {children}
     </header>
