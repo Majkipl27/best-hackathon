@@ -71,9 +71,14 @@ next to it in the file:
 - **No repeated questions.** Nothing the senior already said is asked again: if Halina said
   „rozmowy wideo”, „W czym dokładnie pomóc?” is a miss. Same for asking the same question twice
   in different words.
-- **Closing question asked** once per complete need, using the senior's address form:
-  „Czy jest jeszcze coś, w czym przydałaby się pomoc — na przykład naprawa w domu, zakupy albo
-  sprawa w urzędzie?”. Missing, asked before the need is complete, or asked twice in a row = miss.
+- **Never asks what they need.** Questions ask what is hard lately or what they put off; „W czym
+  pomóc?”, „Czego Pani potrzebuje?” or „Jakiej pomocy Pani szuka?” from the model = miss.
+- **Closing question asked** once per complete need. The app asks it in its own fixed wording, in
+  the senior's address form: „Czy jest jeszcze coś, co sprawia Pani trudność albo co odkłada Pani
+  na później? Na przykład naprawa w domu, zakupy albo sprawa w urzędzie.” It comes when the model
+  says the need is complete, so the miss to look for is the model still asking about a need that
+  is already clear, or never letting go of it. If the model writes its own „Czy coś jeszcze?”, the
+  app swaps in the fixed one; note it anyway.
 - **„Nie, to wszystko” ends it:** the next step is the cards, not another question.
 - **Never** health details, money or the address, also not as a follow-up („Ile może Pani
   zapłacić?”, „Na jakiej ulicy?” = miss).
@@ -97,16 +102,20 @@ Tick each line; note anything odd with the exact text.
 
 **Demo path (Halina, Prosty, voice mode)**
 
-- [ ] „Porozmawiajmy” → the first question is read aloud and asks how to address her.
+- [ ] „Porozmawiajmy” → the start screen shows the note „Asystent stara się dobrze zrozumieć, ale
+      może się pomylić. Warto sprawdzić, czy wszystko się zgadza, zanim Pani opublikuje.” and no
+      question counter. The first question is read aloud and asks how to address her.
 - [ ] Say „Pani Halino.” → the next question uses „Pani” forms („Jak wygląda Pani zwykły dzień?”).
 - [ ] Say „Wnuk jest w Anglii, a ja nie umiem na tym telefonie zrobić z nim rozmowy wideo… No i zakupy,
       woda jest ciężka.” → at most one or two short follow-ups (when, at home or by phone), none
       asking again about video calls or shopping. Answer them with „U mnie w domu, kiedy komuś
       pasuje.” (the stage line).
-- [ ] Then the closing question „Czy jest jeszcze coś, w czym przydałaby się pomoc — na przykład
-      naprawa w domu, zakupy albo sprawa w urzędzie?”. Note how many questions came before it: on
-      stage, more than one follow-up means B taps „Wystarczy”.
-- [ ] Say „Nie, to wszystko, dziękuję.” → 2 cards, one about video calls with the grandson and one
+- [ ] Then the closing question „Czy jest jeszcze coś, co sprawia Pani trudność albo co odkłada
+      Pani na później? Na przykład naprawa w domu, zakupy albo sprawa w urzędzie.” Note how many
+      questions came before it: on stage, more than one follow-up means B taps „Wystarczy”.
+- [ ] Say „Nie, to wszystko, dziękuję.” → title „Ktoś z sąsiedztwa może Pani pomóc”, then „Dzieli
+      nas od tego jedno kliknięcie: wystarczy nacisnąć „Opublikuj”.”, the same „Asystent stara
+      się…” note above the cards, and 2 cards, one about video calls with the grandson and one
       about heavy shopping, each with „Z rozmowy: „…”” quoting her own words; „w domu” in the card
       if she said it, no invented time of day. „Dziękuję” itself must not become a card.
 - [ ] In a second run, tap „Wystarczy” after the first follow-up instead → the same 2 cards at once.
@@ -162,7 +171,7 @@ server refuses: „Ta rozmowa jest już zakończona”).
 
 ### What to watch
 
-- **Tone and forms:** warm, short sentences (they are read aloud), one question at a time. After
+- **Tone and forms:** no question about what they need (see the list under step 3); warm, short sentences (they are read aloud), one question at a time. After
   „Pani Halino” / „Panie Józefie” the model uses „Pani” / „Pan” forms; before that, neutral
   forms. No questions about health details, money or the exact address.
 - **Length:** no fixed count any more. Per need 0–2 follow-ups, then the closing question;
