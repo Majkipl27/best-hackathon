@@ -244,7 +244,7 @@ export function NotificationsList({
               <Link
                 href={notificationHref(n)}
                 onClick={() => onRead([n.id])}
-                className="flex min-h-(--tap) min-w-0 flex-[1_1_14em] items-center gap-3 rounded-(--radius) py-1 font-bold text-foreground underline-offset-4 hover:underline"
+                className="flex min-h-(--tap) min-w-0 flex-[1_1_14em] items-center gap-3 py-1 font-bold text-primary underline decoration-[0.06em] underline-offset-[0.18em] hover:decoration-[0.12em]"
               >
                 <Icon
                   aria-hidden
