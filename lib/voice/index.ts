@@ -15,9 +15,13 @@ export {
 } from "./speech-input";
 export {
   isSpeechOutputSupported,
+  SPEECH_PITCH,
+  SPEECH_RATE,
   speak,
   stopSpeaking,
   useIsSpeaking,
   useSpeechOutputSupported,
   type SpeakOptions,
 } from "./speak";
+export { pickPolishVoice, type VoiceInfo } from "./pick-voice";
+export { MAX_RESTARTS, SILENCE_MS } from "./listen-session";
