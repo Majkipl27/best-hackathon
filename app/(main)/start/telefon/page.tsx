@@ -143,7 +143,7 @@ function PhoneSignIn() {
         )}
 
         <Button type="submit" size="lg" pending={busy}>
-          {step === "phone" ? pl.auth.sendCode : pl.auth.confirm}
+          {busy ? pl.onboarding.saving : step === "phone" ? pl.auth.sendCode : pl.auth.confirm}
         </Button>
 
         {step === "code" ? (

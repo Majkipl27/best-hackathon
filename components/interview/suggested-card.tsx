@@ -164,7 +164,7 @@ export function SuggestedCard({
               pending={state === "publishing"}
             >
               <Send aria-hidden />
-              <span>{pl.announcement.publish}</span>
+              <span>{state === "publishing" ? pl.announcement.publishing : pl.announcement.publish}</span>
             </Button>
             <Button
               ref={editRef}

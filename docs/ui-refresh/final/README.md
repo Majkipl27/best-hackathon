@@ -109,6 +109,18 @@ grey (light).
   rows; Prosty A++ = help alone on one line. The help link's icon gap and padding are em-based
   and tight, so it fits on one line at 390 px in Prosty A++; it wraps only when it can't fit at
   all (320 px at A++, or with user text spacing, WCAG 1.4.12).
+- **Notifications bell (fix after E2E):** following a link in the panel used to leave the modal
+  `<dialog>` open on the previous page, which Next keeps mounted but hidden, so the new page was
+  inert (nothing clickable, Tab went nowhere). The dialog now closes when a link inside is
+  followed (focus is left to the new page), on every route change, when the page is hidden or
+  unmounted, and on a tap on the backdrop; Esc and „Zamknij” still close it and return focus to
+  the bell. Regression check: `checks/bell-navigation.ts` (open the bell, follow a link by click
+  and by Enter, then the new page's main control must be focusable and hit-testable, Tab must move,
+  no dialog open; backdrop closes it). Mark-read is intercepted, so seeded people's notifications
+  stay unread. It fails on the old bell code and passes now.
+- **Sending labels restored:** the buttons that had a „…ing” label keep it next to the spinner:
+  „Wysyłam prośbę…” (support call-back), „Wysyłam…” (chat, offer), „Publikuję…”, „Zapisuję…”
+  (sign-in step).
 - **`/design-system`:** swatch and contrast tables include `--color-link`; the focus pair is
   measured against what the ring is seen on (`--color-focus-ground`: the page, or its own black
   ring in contrast).

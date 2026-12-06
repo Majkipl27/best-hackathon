@@ -68,7 +68,7 @@ function Button({
     asChild?: boolean;
     /**
      * Sending: disabled (no double submit), aria-busy, a small spinner replaces the leading
-     * icon and the label stays as it is. The spinner doesn't spin in Prosty or with reduced
+     * icon. Where the copy has a „…ing” label („Wysyłam…”, „Publikuję…”), the caller swaps it in. The spinner doesn't spin in Prosty or with reduced
      * motion (WCAG 2.3.3).
      */
     pending?: boolean;

@@ -134,7 +134,7 @@ export function SupportScreen() {
                 onClick={() => void askCallback()}
                 pending={callback.kind === "sending"}
               >
-                {pl.support.callbackYes}
+                {callback.kind === "sending" ? pl.support.callbackSending : pl.support.callbackYes}
               </Button>
               <Button
                 size="lg"

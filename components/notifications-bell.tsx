@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { cn } from "cn";
 import { Bell, X } from "lucide-react";
 import { NotificationsPanel } from "@/components/notifications";
@@ -19,6 +20,11 @@ const DIALOG_ID = "notifications-dialog";
  * Opens a modal <dialog>: a sheet from the bottom on phones, a panel under the bell on wide
  * screens. Native showModal() keeps Tab inside, puts it above the bottom nav (2.4.11) and
  * closes on Esc; focus goes to the heading on open and back to the bell on close.
+ *
+ * It also closes on a tap outside it (the backdrop), when a link inside it is followed, on every
+ * route change and when this page is hidden or unmounted. Next keeps the previous page mounted
+ * but hidden; a modal <dialog> left open there would make the new page inert (nothing clickable,
+ * Tab goes nowhere). When it closes because you navigated, focus is left to the new page.
  */
 export function NotificationsBell({ className }: { className?: string }) {
   const { me } = useMe();
@@ -27,6 +33,54 @@ export function NotificationsBell({ className }: { className?: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const bellRef = useRef<HTMLButtonElement>(null);
+  // Set when the dialog closes because of navigation: focus belongs to the new page then.
+  const leaving = useRef(false);
+  const pathname = usePathname();
+  // The bell (and its dialog) renders only once the profile is known: effects that need the
+  // dialog element run again then.
+  const rendered = !!me;
+
+  // Any route change closes it (a link inside, browser back / forward while it is open). The
+  // dialog's own close event then resets `open`; `leaving` is cleared there too (it fires later).
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (d?.open) {
+      leaving.current = true;
+      d.close();
+    }
+  }, [pathname]);
+
+  // Pointer extras on top of Esc / „Zamknij” / the links themselves (keyboard paths exist).
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (!d) return;
+    const onClick = (e: MouseEvent) => {
+      // A tap on the backdrop lands on the <dialog> itself (its content fills the box).
+      if (e.target === d) {
+        d.close();
+        return;
+      }
+      // Following a link (mouse, touch or Enter): close now and let the new page take focus.
+      if (e.target instanceof Element && e.target.closest("a[href]")) {
+        leaving.current = true;
+        d.close();
+      }
+    };
+    d.addEventListener("click", onClick);
+    return () => d.removeEventListener("click", onClick);
+  }, [rendered]);
+
+  // Hidden (Next keeps the old page in a hidden Activity, which runs effect cleanups) or
+  // unmounted: never leave a modal dialog open behind the new page.
+  useEffect(() => {
+    const d = dialogRef.current;
+    return () => {
+      if (d?.open) {
+        leaving.current = true;
+        d.close();
+      }
+    };
+  }, [rendered]);
 
   useEffect(() => {
     const d = dialogRef.current;
@@ -93,6 +147,10 @@ export function NotificationsBell({ className }: { className?: string }) {
         }}
         onClose={() => {
           setOpen(false);
+          if (leaving.current) {
+            leaving.current = false;
+            return;
+          }
           bellRef.current?.focus();
         }}
         className={cn(

@@ -122,7 +122,7 @@ export function NotificationsPanel({
     focusAfter.current = null;
     const links = listRef.current?.querySelectorAll<HTMLAnchorElement>("a");
     (links?.[Math.min(target, links.length - 1)] ?? headingRef.current)?.focus();
-  }, [unread.length, status]);
+  }, [unread.length, status, headingRef]);
 
   /** `index`: the item's place, to focus the next one (not for links: they navigate away). */
   async function markRead(ids: string[], index?: number) {
