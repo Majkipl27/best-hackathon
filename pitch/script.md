@@ -69,13 +69,8 @@ Zobaczcie."
 3. App asks about her day. **A:** „Wnuk jest w Anglii, a ja nie umiem na tym telefonie zrobić
    z nim rozmowy wideo… No i zakupy, woda jest ciężka." (Say „rozmowy wideo”: the card and Kuba's
    first message only use what she said, so this is what makes them about video calls.)
-4. With the AI key the app may ask one or two short follow-ups about what is missing (when,
-   whether someone should come). **A (as Halina), one line for any of them:** „Najlepiej
-   w czwartek po południu, u mnie w domu." Without a key there are no follow-ups.
-   Then the app asks **„Czy jest jeszcze coś, w czym przydałaby się Pani pomoc — na przykład
-   naprawa w domu, zakupy albo sprawa w urzędzie?”** **A (as Halina):** „Nie, to wszystko,
-   dziękuję." (**„Wystarczy”** still ends the conversation at any time and sends what is in the
-   text box.) Under **„Oto co mogę ogłosić”** two cards appear, each quoting what she said
+4. The app asks one more question; B taps **„Wystarczy”** (it also sends anything still in the
+   text box). Under **„Oto co mogę ogłosić”** two cards appear, each quoting what she said
    („Z rozmowy: …”): **„Pomoc w ustawieniu rozmów wideo z wnukiem”** and **„Pomoc z cięższymi
    zakupami”**. Without an API key these are the exact titles (the no-key rules are tested with
    these sentences, `lib/ai/__tests__/demo-script.test.ts`); with a key the AI words its own
@@ -89,9 +84,8 @@ Zobaczcie."
 6. B refreshes Kuba's home. Under **„Propozycja dla Ciebie”**: Halina's announcement, „Prośba od:
    Halina”, and in **„Dlaczego Ty?”**: „600 m od Ciebie, znasz temat: telefon i komputer.”
    (checked by EVT on a fresh `pnpm db:reset-demo` and `lib/matching/check-seed.ts`: Kuba ranks
-   **first**, 0.79 vs Zuzanna 0.72. Without a key the card has no time of day, so the reason has
-   no time slot. With the key and Halina's „w czwartek po południu” the card says when, and the
-   reason may add „masz wolne popołudnia”: read it off the screen.)
+   **first**, 0.79 vs Zuzanna 0.72. The interview card has no time of day, so the reason has no
+   „masz wolne przedpołudnia”.)
    **B:** „Kuba nie dostaje stu powiadomień. Dostaje jedno, z powodem: blisko, i już pomagał
    w podobnej sprawie."
 7. B taps **„Chętnie pomogę”** → shows the drafted first message → **„Wyślij”**.

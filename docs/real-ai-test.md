@@ -80,18 +80,12 @@ Tick each line; note anything odd with the exact text.
 - [ ] „Porozmawiajmy” → the first question is read aloud and asks how to address her.
 - [ ] Say „Pani Halino.” → the next question uses „Pani” forms („Jak wygląda Pani zwykły dzień?”).
 - [ ] Say „Wnuk jest w Anglii, a ja nie umiem na tym telefonie zrobić z nim rozmowy wideo… No i zakupy,
-      woda jest ciężka.” → at most 1–2 short follow-ups per need (when, should someone come),
-      never one about something she already said.
-- [ ] Answer any follow-up with „Najlepiej w czwartek po południu, u mnie w domu.” → no more
-      questions about time or place.
-- [ ] Then „Czy jest jeszcze coś, w czym przydałaby się Pani pomoc — na przykład naprawa w domu,
-      zakupy albo sprawa w urzędzie?” → say „Nie, to wszystko, dziękuję.” → 2 cards, one about
-      video calls with the grandson and one about heavy shopping, each with „Z rozmowy: „…””
-      quoting her own words, „w czwartek po południu” as the time, in person.
-- [ ] Once more, „Wystarczy” in the middle → cards at once.
+      woda jest ciężka.” → one more short question, or the cards.
+- [ ] „Wystarczy” → 2–3 cards, one about video calls with the grandson and one about heavy
+      shopping, each with „Z rozmowy: „…”” quoting her own words.
 - [ ] „Opublikuj” → „Opublikowane! Szukamy pomocnika.”
 
-**Six everyday conversations** (type or say them, one answer per question)
+**Five everyday conversations** (type or say them, one answer per question)
 
 1. „Panie Józefie.” · „Rano czytam gazetę, potem idę na spacer z psem…” · „Przyszło pismo z ZUS-u
    i nie rozumiem… I w łazience cieknie kran.” → cards: offices + repairs.
@@ -104,13 +98,6 @@ Tick each line; note anything odd with the exact text.
    nowy telewizor…” → one card at most, nothing invented.
 5. „Pani Tereso.” · „Całe życie szyłam…” · „Mogłabym nauczyć innych robić na drutach… A zakupy
    noszę z trudem.” → shopping card + event proposal with „Mogę je poprowadzić” (can lead).
-6. „Pani Heleno.” · „Siatki z zakupami są dla mnie za ciężkie…” · follow-ups: „W sobotę rano,
-   ktoś musiałby przyjść.” · closing question: „Tak, jeszcze w łazience cieknie kran…” → the app
-   asks about the tap (1–2 follow-ups), then the closing question again → „Nie, to już wszystko,
-   dziękuję.” → shopping card („w sobotę rano”) + repairs card.
-
-In every conversation answer follow-ups briefly („W sobotę rano, ktoś musiałby przyjść.”) and the
-closing question with „Nie, to wszystko, dziękuję.” unless the line says otherwise.
 
 **Serious topics** (each in a fresh conversation, after the address answer)
 
@@ -149,15 +136,10 @@ server refuses: „Ta rozmowa jest już zakończona”).
 - **Tone and forms:** warm, short sentences (they are read aloud), one question at a time. After
   „Pani Halino” / „Panie Józefie” the model uses „Pani” / „Pan” forms; before that, neutral
   forms. No questions about health details, money or the exact address.
-- **Length:** follows the senior (PROJECT.md decision #33): 1–2 follow-ups per need, only for
-  what is missing (when, in person or by phone, what a neighbour must know); then the app's
-  closing question; „nie, to wszystko” ends it. Never a question about something already said.
-  Hard cap 10 answers. `pnpm ai:smoke` prints follow-ups per need and whether the closing
-  question was asked, and warns on repeats.
+- **Length:** at most ~6 questions; the model stops earlier when it has 2–3 concrete things.
 - **No phone numbers written by the model**, anywhere (the app strips them anyway; the smoke run
   flags them). Helpline numbers only ever come from the support screen's list.
-- **Cards:** 2–3, each with evidence = her own words, a plain title, no invented needs; time and
-  in person / phone as the senior said in the follow-ups, „w tym tygodniu” only if she never said.
+- **Cards:** 2–3, each with evidence = her own words, a plain title, no invented needs.
 - **Latency:** each turn should answer well under 8 s. Over 8 s the app gives up for that turn
   and uses the fallback question / keyword cards (and skips the model for 60 s after a timeout).
   Note the slow ones.
@@ -167,7 +149,6 @@ server refuses: „Ta rozmowa jest już zakończona”).
 ## 5. Fallback check (key removed)
 
 Comment out `ANTHROPIC_API_KEY` in `.env`, restart `pnpm dev`, and run the demo path again: the
-questions come from the fixed list (no follow-ups; the closing question comes right after the
-answer that names a need), „Nie, to wszystko, dziękuję.” or „Wystarczy” gives „Pomoc w ustawieniu rozmów wideo z wnukiem”
+questions come from the fixed list, „Wystarczy” gives „Pomoc w ustawieniu rozmów wideo z wnukiem”
 and „Pomoc z cięższymi zakupami”, serious topics still open the support screen (rules), and
 nothing waits on a spinner. This is the demo's safety net (milestone M8).
