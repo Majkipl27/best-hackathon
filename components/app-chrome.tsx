@@ -127,7 +127,7 @@ export function HelpLink({ href = "/pomoc", className }: { href?: string; classN
  */
 export function HeaderActions({ help = true }: { help?: boolean }) {
   return (
-    <div className="flex min-w-0 items-center justify-end gap-1 in-data-[font=3]:flex-wrap in-data-[preset=prosty]:flex-wrap">
+    <div className="ml-auto flex min-w-0 items-center justify-end gap-1 in-data-[font=3]:flex-wrap in-data-[preset=prosty]:flex-wrap">
       <NotificationsBell />
       {help ? <HelpLink /> : null}
     </div>
@@ -151,7 +151,7 @@ export function PageHeader({
   return (
     <header className="flex flex-col gap-2 pb-4">
       {/* Top bar: „Wróć” left, help right, always on one row (help wraps inside itself). */}
-      <div className="flex items-center justify-between gap-1">
+      <div className="flex items-center justify-between gap-1 in-data-[font=3]:flex-wrap in-data-[preset=prosty]:flex-wrap">
         {back ? (
           <BackButton className="shrink-0" href={typeof back === "string" ? back : undefined} />
         ) : (

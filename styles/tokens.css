@@ -274,7 +274,8 @@ html:root {
   --tap: max(44px, 2.75rem);
   --icon: 1.5rem; /* 24 px at base */
   --gap: 1rem;
-  --bottom-nav-h: calc(var(--tap) + 1.25rem + env(safe-area-inset-bottom, 0px));
+  /* Real height of the bottom nav (+2 px top edge), so scroll-padding keeps focus visible (2.4.11). */
+  --bottom-nav-h: calc(var(--tap) + 1.25rem + 2px + env(safe-area-inset-bottom, 0px));
   --font-scale: 1;
 }
 
@@ -301,6 +302,10 @@ html:root[data-font="2"] {
 html:root[data-font="3"] {
   --font-scale: 1.5;
   --heading-damp: 0.76;
+}
+/* At A++ two-line nav labels make the bar taller. */
+html:root[data-font="3"]:not([data-preset="prosty"]) {
+  --bottom-nav-h: calc(var(--tap) + 2.25rem + 2px + env(safe-area-inset-bottom, 0px));
 }
 html:root[data-preset="prosty"][data-font="2"] {
   --heading-damp: 0.8;
