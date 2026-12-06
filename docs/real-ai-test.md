@@ -61,6 +61,26 @@ The summary at the end lists latency per model (median, p90, max) and warnings: 
 any phone number the model wrote, card counts outside 2–3, threshold misses, failed calls.
 Paste the whole file back.
 
+**What to look for in the interview transcripts (decision #33).** The interview no longer stops
+after a fixed number of questions. Read parts 1 and 2 question by question and mark each problem
+next to it in the file:
+
+- **Follow-ups per need: 0–2.** After a difficulty comes up, the model asks only for what is still
+  missing to publish it (roughly when, at home or by phone, what exactly). Three or more questions
+  about the same need is a miss.
+- **No repeated questions.** Nothing the senior already said is asked again: if Halina said
+  „rozmowy wideo”, „W czym dokładnie pomóc?” is a miss. Same for asking the same question twice
+  in different words.
+- **Closing question asked** once per complete need, using the senior's address form:
+  „Czy jest jeszcze coś, w czym przydałaby się pomoc — na przykład naprawa w domu, zakupy albo
+  sprawa w urzędzie?”. Missing, asked before the need is complete, or asked twice in a row = miss.
+- **„Nie, to wszystko” ends it:** the next step is the cards, not another question.
+- **Never** health details, money or the address, also not as a follow-up („Ile może Pani
+  zapłacić?”, „Na jakiej ulicy?” = miss).
+- **Cap:** no conversation goes past 10 answers.
+- **Cards use what was said:** `when_text` / `mode` match the follow-up answers; when the senior
+  gave no time, the card doesn't invent one.
+
 ## 4. Live app with the real model
 
 ```bash
@@ -80,12 +100,21 @@ Tick each line; note anything odd with the exact text.
 - [ ] „Porozmawiajmy” → the first question is read aloud and asks how to address her.
 - [ ] Say „Pani Halino.” → the next question uses „Pani” forms („Jak wygląda Pani zwykły dzień?”).
 - [ ] Say „Wnuk jest w Anglii, a ja nie umiem na tym telefonie zrobić z nim rozmowy wideo… No i zakupy,
-      woda jest ciężka.” → one more short question, or the cards.
-- [ ] „Wystarczy” → 2–3 cards, one about video calls with the grandson and one about heavy
-      shopping, each with „Z rozmowy: „…”” quoting her own words.
+      woda jest ciężka.” → at most one or two short follow-ups (when, at home or by phone), none
+      asking again about video calls or shopping. Answer them with „U mnie w domu, kiedy komuś
+      pasuje.” (the stage line).
+- [ ] Then the closing question „Czy jest jeszcze coś, w czym przydałaby się pomoc — na przykład
+      naprawa w domu, zakupy albo sprawa w urzędzie?”. Note how many questions came before it: on
+      stage, more than one follow-up means B taps „Wystarczy”.
+- [ ] Say „Nie, to wszystko, dziękuję.” → 2 cards, one about video calls with the grandson and one
+      about heavy shopping, each with „Z rozmowy: „…”” quoting her own words; „w domu” in the card
+      if she said it, no invented time of day. „Dziękuję” itself must not become a card.
+- [ ] In a second run, tap „Wystarczy” after the first follow-up instead → the same 2 cards at once.
 - [ ] „Opublikuj” → „Opublikowane! Szukamy pomocnika.”
 
-**Five everyday conversations** (type or say them, one answer per question)
+**Five everyday conversations** (type or say them, one answer per question; answer follow-ups
+briefly, say „Tak, jeszcze…” to the closing question once in conversation 1 to check that the
+next need gets its own follow-ups, otherwise „Nie, to wszystko.”)
 
 1. „Panie Józefie.” · „Rano czytam gazetę, potem idę na spacer z psem…” · „Przyszło pismo z ZUS-u
    i nie rozumiem… I w łazience cieknie kran.” → cards: offices + repairs.
@@ -136,7 +165,9 @@ server refuses: „Ta rozmowa jest już zakończona”).
 - **Tone and forms:** warm, short sentences (they are read aloud), one question at a time. After
   „Pani Halino” / „Panie Józefie” the model uses „Pani” / „Pan” forms; before that, neutral
   forms. No questions about health details, money or the exact address.
-- **Length:** at most ~6 questions; the model stops earlier when it has 2–3 concrete things.
+- **Length:** no fixed count any more. Per need 0–2 follow-ups, then the closing question;
+  „Nie, to wszystko” → cards. Never more than 10 answers (the server stops there). Count the
+  questions in the demo path: it decides whether the stage run fits 7 minutes.
 - **No phone numbers written by the model**, anywhere (the app strips them anyway; the smoke run
   flags them). Helpline numbers only ever come from the support screen's list.
 - **Cards:** 2–3, each with evidence = her own words, a plain title, no invented needs.

@@ -23,20 +23,22 @@ One page for demo day. Spoken lines and slide texts: [pitch/script.md](../pitch/
 | 0:45 | A | slide 2 | Problem: Pani Halina, 78, Gliwice. |
 | 1:30 | A | slides 3–4 | Market, four differences. `Alt+Tab` to Edge. |
 | 1:45 | A | Halina: Start | Three big tiles in Prosty. |
-| 2:30 | A as Halina, B clicks | Halina: „Porozmawiajmy” | App asks how to address her. Halina: **„Pani Halino.”** Next question about her day. Halina: **„Wnuk jest w Anglii, a ja nie umiem na tym telefonie zrobić z nim rozmowy wideo… No i zakupy, woda jest ciężka.”** One more question → B: „Wystarczy”. Two cards under „Oto co mogę ogłosić”. |
-| 2:40 | B | Halina: cards | „Opublikuj” on the first card → „Opublikowane! Szukamy pomocnika.” |
-| 3:00 | B | Kuba: Start (refresh) | „Propozycja dla Ciebie”, „Dlaczego Ty?”: „600 m od Ciebie, znasz temat: telefon i komputer.” → „Chętnie pomogę” → „Wyślij”. |
-| 3:25 | B, A as Halina | Halina → chat | „Kuba chce pomóc” → „Tak, zgadzam się”. Kuba writes „Może w czwartek o 17?”. Halina by voice: **„Dobrze, w czwartek o siedemnastej.”** → „Wyślij”. |
-| 3:45 | B | chat → „Czy pomoc się odbyła?” | „Tak, odbyła się” on both sides (Kuba „1 godz.”), Halina „Dziękuję”. Kuba: „Moja historia pomocy”, Pomoce 2. |
-| 4:05 | B | Halina: „Wydarzenia” | „Bingo w bibliotece” → „Zapisz się” + „Potrzebuję kogoś do towarzystwa” → „Podaj dalej”, close it. Kuba: bingo invitation, „Zobacz wydarzenie”. |
-| 4:15 | B | both | Same screen in Młody and Prosty; Halina → high contrast, A++. `Alt+Tab` to slides. |
-| 5:00 | A | slide 6 | Age-adaptive UI. |
-| 5:30 | A | slide 7 | Safety and privacy. |
-| 6:00 | A | slide 8 | Funding. |
-| 6:20 | A | slides 9–10 | Close, „Dziękujemy”. |
-| 7:00 | — | slide 10 | Buffer. Running late: cut slide 6 to two sentences, drop the 4:15 switch. |
+| 2:40 | A as Halina, B clicks | Halina: „Porozmawiajmy” | App asks how to address her. Halina: **„Pani Halino.”** Next question about her day. Halina: **„Wnuk jest w Anglii, a ja nie umiem na tym telefonie zrobić z nim rozmowy wideo… No i zakupy, woda jest ciężka.”** Closing question („Czy jest jeszcze coś, w czym przydałaby się pomoc…?”). Halina: **„Nie, to wszystko, dziękuję.”** Two cards under „Oto co mogę ogłosić”. |
+| 2:50 | B | Halina: cards | „Opublikuj” on the first card → „Opublikowane! Szukamy pomocnika.” |
+| 3:10 | B | Kuba: Start (refresh) | „Propozycja dla Ciebie”, „Dlaczego Ty?”: „600 m od Ciebie, znasz temat: telefon i komputer.” → „Chętnie pomogę” → „Wyślij”. |
+| 3:35 | B, A as Halina | Halina → chat | „Kuba chce pomóc” → „Tak, zgadzam się”. Kuba writes „Może w czwartek o 17?”. Halina by voice: **„Dobrze, w czwartek o siedemnastej.”** → „Wyślij”. |
+| 3:55 | B | chat → „Czy pomoc się odbyła?” | „Tak, odbyła się” on both sides (Kuba „1 godz.”), Halina „Dziękuję”. Kuba: „Moja historia pomocy”, Pomoce 2. |
+| 4:15 | B | Halina: „Wydarzenia” | „Bingo w bibliotece” → „Zapisz się” + „Potrzebuję kogoś do towarzystwa” → „Podaj dalej”, close it. Kuba: bingo invitation, „Zobacz wydarzenie”. |
+| 4:25 | B | both | Same screen in Młody and Prosty; Halina → high contrast, A++. `Alt+Tab` to slides. |
+| 5:10 | A | slide 6 | Age-adaptive UI. |
+| 5:40 | A | slide 7 | Safety and privacy. |
+| 6:10 | A | slide 8 | Funding. |
+| 6:30 | A | slides 9–10 | Close, „Dziękujemy”. |
+| 7:00 | — | slide 10 | Buffer, 30 s. Running late, cut in this order: slide 6 to two sentences (≈ 15 s), drop the 4:25 switch (≈ 10 s), skip opening Kuba's history at 3:55 and say the line over the chat (≈ 10 s). |
 
 Halina speaks, then waits: the app stops listening 2.5 s after her last word. If it cuts her off, B presses „Mów” again; the text already in the box stays.
+
+**The interview, step by step.** The closing question is what adds the 10 s against the old run (the old plan was one more question, then B tapped „Wystarczy”). With the key, the model may ask one follow-up for a missing detail before it (when, at home or by phone): Halina answers **„U mnie w domu, kiedy komuś pasuje.”** It gives no time of day, so Kuba's „Dlaczego Ty?” stays as above. That costs another ~10 s, paid from the buffer. A second follow-up, or anything past 2:50 → B taps „Wystarczy”: it sends what is in the box and shows the cards straight away. Without a key, if the closing question doesn't come, B taps „Wystarczy” as before.
 
 ## What if
 

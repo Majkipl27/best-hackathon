@@ -56,7 +56,7 @@ My robimy cztery rzeczy inaczej."
 propozycję, a nie zalew powiadomień. I pomoc, i wydarzenia, dla całego miasta, w jednym miejscu.
 Zobaczcie."
 
-## 3. Live demo (4:15) — slide 5, then the app
+## 3. Live demo (4:25) — slide 5, then the app
 
 *(A: `Alt+Tab` to the two Chrome windows. B drives.)*
 
@@ -69,8 +69,15 @@ Zobaczcie."
 3. App asks about her day. **A:** „Wnuk jest w Anglii, a ja nie umiem na tym telefonie zrobić
    z nim rozmowy wideo… No i zakupy, woda jest ciężka." (Say „rozmowy wideo”: the card and Kuba's
    first message only use what she said, so this is what makes them about video calls.)
-4. The app asks one more question; B taps **„Wystarczy”** (it also sends anything still in the
-   text box). Under **„Oto co mogę ogłosić”** two cards appear, each quoting what she said
+4. The app asks the closing question: „Czy jest jeszcze coś, w czym przydałaby się pomoc — na
+   przykład naprawa w domu, zakupy albo sprawa w urzędzie?”
+   **A (as Halina):** „Nie, to wszystko, dziękuję.”
+   With the key the model may first ask one follow-up about a missing detail (when, at home or by
+   phone). Halina answers it in one line: **„U mnie w domu, kiedy komuś pasuje.”** (no time of day,
+   so Kuba's reason in step 6 stays the same). A second follow-up → B taps **„Wystarczy”**, which
+   sends anything still in the text box and shows the cards at once. Without a key, if the
+   closing question doesn't come, B taps **„Wystarczy”** as before.
+   Under **„Oto co mogę ogłosić”** two cards appear, each quoting what she said
    („Z rozmowy: …”): **„Pomoc w ustawieniu rozmów wideo z wnukiem”** and **„Pomoc z cięższymi
    zakupami”**. Without an API key these are the exact titles (the no-key rules are tested with
    these sentences, `lib/ai/__tests__/demo-script.test.ts`); with a key the AI words its own
@@ -121,7 +128,7 @@ Zobaczcie."
 
 *(A: `Alt+Tab` back to slides, slide 6.)*
 
-## 4. Innovation: age-adaptive UI (5:00) — slide 6
+## 4. Innovation: age-adaptive UI (5:10) — slide 6
 
 **A:**
 „To jest nasza główna innowacja: interfejs, który dopasowuje się do wieku. Trzy wersje — Młody,
@@ -131,7 +138,7 @@ Domyślną wersję ustawia flaga w PostHogu, więc miasto może przetestować A/
 działa dla seniorów. Wyników jeszcze nie mamy — infrastruktura jest gotowa.
 A wolontariusze: maksymalnie jedna propozycja dziennie, zawsze z powodem, nigdy ta sama dwa razy."
 
-## 5. Safety and privacy (5:30) — slide 7
+## 5. Safety and privacy (5:40) — slide 7
 
 **A:**
 „Co, jeśli senior w rozmowie powie coś poważnego? Rozmowa z AI kończy się od razu. Senior widzi
@@ -143,7 +150,7 @@ W MVP używamy API Claude'a na warunkach komercyjnych: rozmowy nie służą do t
 i są automatycznie usuwane po 30 dniach; my sami nie zapisujemy fragmentów kryzysowych. Docelowo
 model w UE albo lokalny u miasta."
 
-## 6. Funding and growth (6:00) — slide 8
+## 6. Funding and growth (6:10) — slide 8
 
 **A:**
 „Użytkownicy nigdy nie płacą. Klientem jest miasto i ośrodek pomocy społecznej — pieniądze na to
@@ -154,7 +161,7 @@ Fundacje i biblioteki przyprowadzają wolontariuszy i seniorów, a dostają narz
 swoich grantów. Dalej: zaświadczenia o wolontariacie, weryfikacja przez login.gov.pl i kolejne
 miasta."
 
-## 7. Theme fit and close (6:20) — slide 9, then 10
+## 7. Theme fit and close (6:30) — slide 9, then 10
 
 **A:**
 „Nie marnuj — podaj dalej. Czas wolontariuszy się nie marnuje, bo trafia tam, gdzie jest potrzebny.
@@ -165,8 +172,11 @@ sąsiada, który chętnie pomoże. Dziękujemy."
 
 *(slide 10 with the repo link stays on during questions)*
 
-Buffer: ~40 s. If running late, shorten slide 6 to its first two sentences and skip step 13 of the
-demo (show contrast/A++ only).
+Buffer: ~30 s. The closing question and Halina's „Nie, to wszystko, dziękuję.” cost about 10 s,
+taken from the old 40 s buffer; a follow-up from the model costs another ~10 s. If running late,
+cut in this order: shorten slide 6 to its first two sentences (≈ 15 s), skip step 13 of the demo
+(show contrast/A++ only, ≈ 10 s), then in step 10 skip opening Kuba's history and say B's line
+over the chat screen (≈ 10 s).
 
 ---
 
