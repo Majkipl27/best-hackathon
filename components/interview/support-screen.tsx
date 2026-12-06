@@ -207,7 +207,7 @@ export function SupportScreen() {
                   <a href={telHref(r.phone)}>
                     <Phone aria-hidden />
                     <span>
-                      {pl.support.call} <span className="dateline">{r.phone}</span>
+                      {pl.support.call} {r.phone}
                       <span className="sr-only">{pl.support.callToHidden(r.name)}</span>
                     </span>
                   </a>

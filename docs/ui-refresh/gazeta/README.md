@@ -65,10 +65,10 @@ running text are underlined; buttons and navigation are not.
 The headline sizes are capped by the screen width. On a 390 px phone at A++, a page title is
 about 40 px against 30 px body text, so „Porozmawiajmy” fits on one line and headlines don't
 dwarf the text. Kickers are 0.8125 em, bold, upper case, tracked 0.08 em, in the accent.
-Atkinson's zero is always slashed („6Ø0 m”) and no OpenType feature switches it off (checked).
-So a small `@font-face` („Pz Figures”) takes only the digits 0–9 from the same system serif and
-sits first in the body font stack: every number in the app reads „600 m”, „10:00”, while the
-letters stay Atkinson. Dates and times in lists are also set fully in the serif (`.dateline`).
+Atkinson's slashed zero stays in all Atkinson text (body, distances, phone numbers, the SMS
+code): it is a legibility feature that tells 0 from O for low-vision readers. Serif figures
+appear only where the text is set in the serif on purpose: headlines and the datelines (dates
+and times in lists, chat times, meeting times; `.dateline`).
 
 ### Space, shape, depth
 
@@ -110,7 +110,7 @@ letters stay Atkinson. Dates and times in lists are also set fully in the serif 
 - **Chat, meeting time, „Umówione na”:** times in the serif.
 - **History:** totals and entries are ruled items; the thank-you is a pull quote.
 - **Support screen:** the fixed sentence is a serif quote with the accent rule. Phone numbers on
-  „Zadzwoń” buttons are in the serif. „Zadzwoń 112” stays the only red block.
+  „Zadzwoń” buttons keep Atkinson's digits. „Zadzwoń 112” stays the only red block.
 - **`/start`:** the app name is set as a masthead.
 - **Loading:** `LoadingState` (used everywhere, no per-screen spinners) shows a skeleton in
   the shape of the screen: ruled list items, a detail page or a form (`layout`). It appears
@@ -146,7 +146,8 @@ letters stay Atkinson. Dates and times in lists are also set fully in the serif 
   phone the help label is set a size smaller so it stays on one line.
 - Page title: `text-wrap: pretty` instead of `balance`; at A++ it reads „Dzień dobry, Panie /
   Zbigniewie!”, not „Dzień / dobry, Panie / Zbigniewie!”.
-- No slashed zero anywhere (serif digits, see Type).
+- Digits: an extra serif-digit font was tried for all text and then removed again on purpose;
+  Atkinson's slashed zero stays in Atkinson text (see Type).
 - „Mój profil i wygląd” in Prosty: icon and label left-aligned like the tiles.
 
 ## Checks
@@ -170,9 +171,6 @@ letters stay Atkinson. Dates and times in lists are also set fully in the serif 
 
 ## Known gaps
 
-- The serif digits come from local system fonts. On a device with none of them (rare: Iowan,
-  Charter, Georgia or Cambria cover Apple, Windows and most Linux desktops) digits fall back to
-  Atkinson's slashed zero.
 - The serif is a system font, so it differs by platform (Iowan on Apple devices, Georgia on
   Windows). Both are fine at these sizes; the spacing was tuned on Iowan.
 - `/design-system` and the organization panel (`/organizacja`) follow the tokens but got no

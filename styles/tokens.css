@@ -23,29 +23,6 @@
  */
 
 /* ---------------------------------------------------------------------------
- * 0. Figures: Atkinson's zero is always slashed („6Ø0 m”), and no OpenType feature turns it
- *    off. This face covers only the digits 0–9 with the system serif the headlines use, and
- *    sits first in the body stack, so every number in the app reads „600 m”, „10:00”.
- *    If none of the local fonts exists, the digits fall back to Atkinson.
- * ------------------------------------------------------------------------ */
-@font-face {
-  font-family: "Pz Figures";
-  src:
-    local("Iowan Old Style Roman"), local("IowanOldStyle-Roman"), local("Charter Roman"),
-    local("Charter-Roman"), local("Georgia"), local("Cambria");
-  font-weight: 400;
-  unicode-range: U+0030-0039;
-}
-@font-face {
-  font-family: "Pz Figures";
-  src:
-    local("Iowan Old Style Bold"), local("IowanOldStyle-Bold"), local("Charter Bold"),
-    local("Charter-Bold"), local("Georgia Bold"), local("Georgia-Bold"), local("Cambria Bold");
-  font-weight: 700;
-  unicode-range: U+0030-0039;
-}
-
-/* ---------------------------------------------------------------------------
  * 1. Colour themes — „Gazeta” (docs/ui-refresh/gazeta/README.md)
  *
  * Paper, ink and one accent. Semantic tokens first (--color-*), then the names the
@@ -330,8 +307,7 @@ html:root {
   --text-2xl--line-height: 1.22;
   --text-3xl: min(2.125rem, 0.4rem + 6.3vw);
   --text-3xl--line-height: 1.12;
-  --default-font-family:
-    "Pz Figures", "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --default-font-family: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
   /* Headlines only: a system serif, no download (Iowan on Apple, Charter, Georgia elsewhere). */
   --font-serif:
     "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Georgia, Cambria,
@@ -384,8 +360,8 @@ html:root .kicker {
   line-height: 1.35;
 }
 
-/* Dateline: dates and times as a newspaper sets them. Serif numerals avoid Atkinson's
-   slashed zero („10:00”, not „1Ø:ØØ”). */
+/* Dateline: dates and times in lists, set in the serif like a newspaper dateline. (Body text
+   keeps Atkinson's slashed zero on purpose: it tells 0 from O for low-vision readers.) */
 html:root .dateline {
   font-family: var(--font-serif);
   font-variant-numeric: lining-nums tabular-nums;
